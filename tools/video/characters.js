@@ -23,6 +23,7 @@
     doctor: { camisa: C.cel, pantalon: '#1b2a6b', zapatos: '#101943', bata: true, estetoscopio: true, pelo: 'corto' },
     cientifico: { camisa: '#3a4fb0', pantalon: '#1b2a6b', zapatos: '#101943', bata: true, gafas: 'proteccion', pelo: 'rizado', objeto: 'matraz' },
     programador: { camisa: '#2d3f95', pantalon: '#101943', zapatos: '#f4f6fb', capucha: 'atras', audifonos: true, pelo: 'corto', objeto: 'laptop' },
+    gamer: { camisa: '#d9433b', pantalon: '#101943', zapatos: '#f4f6fb', audifonos: true, pelo: 'corto', objeto: 'control', pose: 'sostener', expresion: 'feliz' },
     hacker: { camisa: '#1a1f3a', pantalon: '#101943', zapatos: '#101943', capucha: 'puesta', pelo: 'corto', objeto: 'laptop', expresion: 'serio' },
     ejecutivo: { camisa: '#1b2a6b', pantalon: '#1b2a6b', zapatos: '#101943', saco: true, corbata: C.oro, pelo: 'corto', objeto: 'telefono' },
     obrero: { camisa: '#3a4fb0', pantalon: '#24317a', zapatos: '#3a2a1e', sombrero: 'casco_obra', chaleco: '#f08a24', pelo: 'corto' },
@@ -55,6 +56,7 @@
     catalejo: `<rect x="-90" y="-16" width="110" height="32" rx="8" fill="#8a5a2b" transform="rotate(-20)"/><rect x="10" y="-12" width="50" height="24" rx="6" fill="${C.oro}" transform="rotate(-20)"/>`,
     casco: `<g transform="translate(0,-40)"><circle r="68" fill="#eef2fb" stroke="#c9d1e8" stroke-width="8"/><path d="M-50,-10 A52,46 0 0 1 50,-10 L50,20 A52,30 0 0 1 -50,20Z" fill="${C.oro}" opacity=".85"/></g>`,
     tarjeta: `<rect x="-50" y="-34" width="100" height="64" rx="10" fill="${C.oro}"/><rect x="-50" y="-18" width="100" height="12" fill="#101943"/>`,
+    control: `<g transform="translate(0,-20)"><path d="M-70,-24 Q-70,-44 -48,-44 L48,-44 Q70,-44 70,-24 L78,22 Q82,44 62,44 Q48,44 38,24 L-38,24 Q-48,44 -62,44 Q-82,44 -78,22Z" fill="#2a3352" stroke="#101943" stroke-width="5"/><path d="M-46,-22 v20 M-56,-12 h20" stroke="#e6eeff" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="-22" r="7" fill="${C.oro}"/><circle cx="54" cy="-8" r="7" fill="${C.cel}"/><circle cx="26" cy="-8" r="7" fill="#d9433b"/><circle cx="40" cy="6" r="7" fill="#7CFFB2"/><rect x="-12" y="-30" width="24" height="10" rx="5" fill="${C.cel}" opacity=".8"/></g>`,
     corazon: `<path d="M0,20 C-60,-20 -40,-70 0,-45 C40,-70 60,-20 0,20Z" fill="#d9433b"/>`,
   };
 

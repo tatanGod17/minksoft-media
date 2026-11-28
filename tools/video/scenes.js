@@ -384,10 +384,65 @@
     };
   }
 
+  // ---------- ciudad de playa al atardecer (estilo Miami): palmeras, rascacielos, mar y neón ----------
+  function miami(o, id) {
+    const r = R(113); const ROSA = '#ff5fa2';
+    let h = `<defs>${lg(id + 'sky', [[0, '#1b2a6b'], [0.45, '#6b3f8f'], [0.75, '#ff7a6b'], [1, C.oro]])}${lg(id + 'sea', [[0, '#3b52b8'], [1, '#101943']])}${rg(id + 'sun', '#ffd27a', 0.7)}${blur(id + 'b', 8)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 30, 380)}`;
+    h += `<circle cx="540" cy="900" r="330" fill="url(#${id}sun)"/><circle cx="540" cy="900" r="190" fill="#ffd27a"/>${[0, 1, 2, 3, 4].map(i => `<rect x="300" y="${880 + i * 34}" width="480" height="${6 + i * 3}" fill="#ff7a6b" opacity=".9"/>`).join('')}`;
+    // rascacielos
+    let x = -10; while (x < W) { const bw = 60 + r() * 80, bh = 220 + r() * 420; const y = 1040 - bh; h += `<rect x="${f(x)}" y="${f(y)}" width="${f(bw)}" height="${f(bh)}" fill="#24204f"/>`; for (let wy = y + 18; wy < 1030; wy += 28) for (let wx = x + 10; wx < x + bw - 12; wx += 20) { if (r() < 0.45) h += `<rect class="wn" x="${f(wx)}" y="${f(wy)}" width="9" height="14" fill="${r() < 0.2 ? ROSA : C.cel}" opacity="${f(0.35 + r() * 0.5)}"/>` } x += bw + 6 + r() * 20 }
+    h += `<path d="M120,600 L120,1040 M110,600 L130,600" stroke="#24204f" stroke-width="12"/>`;
+    // mar
+    h += `<rect x="0" y="1040" width="${W}" height="300" fill="url(#${id}sea)"/>${[...Array(8)].map((_, i) => `<rect class="wv" data-i="${i}" x="${100 + (i % 4) * 230}" y="${1070 + i * 30}" width="${120 - i * 6}" height="6" rx="3" fill="#ffd27a" opacity=".55"/>`).join('')}`;
+    // arena y paseo con neón
+    h += `<path d="M0,1300 Q540,1250 1080,1300 L1080,1920 L0,1920Z" fill="#e8c48a"/><rect x="0" y="1480" width="${W}" height="440" fill="#d9a066"/><rect x="0" y="1470" width="${W}" height="14" fill="${ROSA}" filter="url(#${id}b)" class="neon"/><rect x="0" y="1472" width="${W}" height="8" fill="#ffd1e6"/>`;
+    // palmeras
+    const palm = (px, py, s, cls) => `<g transform="translate(${px},${py}) scale(${s})"><path d="M0,0 C-10,-150 10,-300 30,-450" stroke="#4a2f18" stroke-width="26" fill="none"/><g class="${cls}" transform="translate(30,-450)">${[[-160, 40], [-90, -60], [10, -90], [110, -50], [170, 50], [-40, 90]].map(([dx, dy]) => `<path d="M0,0 Q${dx * 0.5},${dy - 70} ${dx},${dy}" stroke="#1f7a55" stroke-width="34" fill="none" stroke-linecap="round"/>`).join('')}<circle r="16" fill="#5a3a22"/></g></g>`;
+    h += palm(110, 1500, 1.1, 'pl') + palm(980, 1520, 1.25, 'pl') + palm(860, 1330, 0.7, 'pl');
+    h += `<g class="gull">${[0, 1, 2].map(i => `<path class="gw" d="M${i * 60},${i * 20} q14,-14 28,0 q14,-14 28,0" stroke="#101943" stroke-width="5" fill="none"/>`).join('')}</g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.pl').forEach((e, i) => e.setAttribute('transform', `translate(30,-450) rotate(${f(Math.sin(t * 1.1 + i) * 5)})`));
+        Q('.wv').forEach((e, i) => e.setAttribute('transform', `translate(${f(Math.sin(t * 1.3 + i) * 30)},0)`));
+        Q('.neon')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.abs(Math.sin(t * 2))));
+        Q('.gull')[0].setAttribute('transform', `translate(${f(((t * 70) % 1400) - 200)},${f(300 + Math.sin(t) * 30)})`);
+      }
+    };
+  }
+
+  // ---------- habitación de hotel de noche: cama, TV con código, celular y un stick de TV ----------
+  function hotel(o, id) {
+    const r = R(127);
+    let h = `<defs>${lg(id + 'wall', [[0, '#2a2f6b'], [1, '#1b2160']])}${rg(id + 'tv', '#7CFFB2', 0.35)}${rg(id + 'lamp', '#ffd27a', 0.5)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>${[...Array(24)].map((_, i) => `<rect x="${i * 48}" y="0" width="2" height="1300" fill="#353b80" opacity=".6"/>`).join('')}`;
+    // ventana con ciudad de noche
+    h += `<rect x="60" y="180" width="360" height="460" fill="#0b1340"/><svg x="74" y="194" width="332" height="432" viewBox="0 0 332 432"><rect width="332" height="432" fill="#070c2e"/>${stars(r, 15, 150, 0, 332)}${skyline(r, 332, 432, '#141d55', 0.4)}</svg><rect x="236" y="180" width="10" height="460" fill="#0b1340"/><path d="M40,170 L120,170 L100,660 L30,660Z M440,170 L360,170 L380,660 L450,660Z" fill="#8a3a4a"/>`;
+    // TV en la pared con código y el stick conectado
+    h += `<ellipse cx="760" cy="440" rx="330" ry="240" fill="url(#${id}tv)"/><rect x="530" y="250" width="460" height="290" rx="14" fill="#0b0f26"/><rect x="548" y="268" width="424" height="254" fill="#06122e"/><svg x="548" y="268" width="424" height="254" viewBox="0 0 424 254"><g class="cd">${[...Array(22)].map((_, i) => `<rect x="${16 + (i % 3) * 14}" y="${12 + i * 22}" width="${60 + Math.floor(r() * 280)}" height="9" rx="4" fill="${i % 6 === 0 ? C.oro : '#7CFFB2'}" opacity=".85"/>`).join('')}</g></svg><rect x="990" y="470" width="44" height="18" rx="4" fill="#101943" stroke="#3b52b8" stroke-width="3"/><circle class="led" cx="1024" cy="479" r="4" fill="#ff5a5a"/>`;
+    // lámpara y mesa de noche
+    h += `<circle cx="140" cy="860" r="220" fill="url(#${id}lamp)"/><path d="M90,780 L190,780 L170,700 L110,700Z" fill="#f4e3c0"/><rect x="134" y="780" width="12" height="120" fill="#c9a36b"/><rect x="40" y="900" width="220" height="200" fill="#6b4423"/><rect x="60" y="960" width="180" height="10" fill="#4a2f18"/>`;
+    // cama
+    h += `<rect x="300" y="760" width="760" height="140" rx="20" fill="#5a3a22"/><rect x="300" y="880" width="760" height="230" rx="20" fill="#e6eeff"/><rect x="300" y="960" width="760" height="150" fill="${C.navy2}"/><rect x="300" y="955" width="760" height="18" fill="${C.oro}"/><ellipse cx="460" cy="890" rx="110" ry="40" fill="#fff"/><ellipse cx="760" cy="890" rx="110" ry="40" fill="#fff"/>`;
+    // celular sobre la cama iluminado y letrero "No molestar"
+    h += `<g class="ph"><rect x="860" y="1000" width="70" height="40" rx="8" fill="#101943"/><rect x="866" y="1005" width="58" height="30" rx="5" fill="${C.cel}"/></g><g transform="translate(470,190) rotate(6)"><line x1="0" y1="-30" x2="0" y2="0" stroke="#0b0f26" stroke-width="4"/><rect x="-50" y="0" width="100" height="160" rx="12" fill="${C.oro}"/><circle cx="0" cy="30" r="20" fill="none" stroke="#101943" stroke-width="8"/><text x="0" y="95" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="22" fill="#101943">NO</text><text x="0" y="122" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="16" fill="#101943">MOLESTAR</text></g>`;
+    // alfombra / piso
+    h += `<rect x="0" y="1110" width="${W}" height="820" fill="#3a2a4a"/>${[...Array(12)].map((_, i) => `<rect x="0" y="${1130 + i * 66}" width="${W}" height="3" fill="#4a3a5a"/>`).join('')}`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.cd')[0].setAttribute('transform', `translate(0,${f(-((t * 40) % 220))})`);
+        Q('.led')[0].setAttribute('opacity', Math.floor(t * 3) % 2 ? 1 : 0.2);
+        Q('.ph')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.abs(Math.sin(t * 2.5))));
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel,
   };
   let n = 0;
   window.ESCENAS = {
