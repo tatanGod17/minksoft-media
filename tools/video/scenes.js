@@ -439,10 +439,70 @@
     };
   }
 
+  // ---------- observatorio en la montaña de noche (telescopios, astronomía, descubrimientos) ----------
+  function observatorio(o, id) {
+    const r = R(97);
+    let h = `<defs>${lg(id + 'sky', [[0, '#03061c'], [0.6, '#101943'], [1, '#24317a']])}${rg(id + 'mw', '#c9d1e8', 0.35)}${rg(id + 'gl', C.oro, 0.45)}${rg(id + 'lp', '#7CFFB2', 0.35)}${blur(id + 'b', 30)}${lg(id + 'dome', [[0, '#e6eeff'], [1, '#9aa7c7']], 1, 0)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>`;
+    h += `<g transform="rotate(-28 540 700)" filter="url(#${id}b)"><ellipse cx="540" cy="700" rx="900" ry="140" fill="#c9d1e8" opacity=".16"/><ellipse cx="600" cy="690" rx="600" ry="70" fill="#e6eeff" opacity=".16"/><ellipse cx="420" cy="720" rx="260" ry="60" fill="#6a4fc8" opacity=".25"/></g>`;
+    h += stars(r, 220, 1300);
+    h += `<line class="ss" x1="0" y1="0" x2="180" y2="70" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+    h += `<path d="M0,1330 L140,1240 L260,1290 L420,1170 L560,1250 L700,1200 L840,1260 L980,1180 L1080,1230 L1080,1920 L0,1920Z" fill="#0d1440"/>`;
+    h += `<path d="M0,1440 L200,1380 L380,1400 L520,1330 L720,1330 L860,1390 L1080,1360 L1080,1920 L0,1920Z" fill="#0a1035"/>`;
+    // edificio y cúpula
+    h += `<g transform="translate(620,1330)"><rect x="-150" y="-120" width="300" height="130" fill="#c9d1e8"/><rect x="-150" y="-120" width="300" height="14" fill="#9aa7c7"/><rect x="-30" y="-70" width="60" height="80" fill="#24317a"/><circle class="rl" cx="120" cy="-90" r="7" fill="#ff5a5a"/>`;
+    h += `<g class="tel"><rect x="-26" y="-330" width="52" height="210" rx="8" fill="#2c3f99" stroke="#A9C8FF" stroke-width="4"/><rect x="-32" y="-340" width="64" height="30" rx="6" fill="#1b2a6b" stroke="#A9C8FF" stroke-width="4"/></g>`;
+    h += `<path d="M-140,-120 A140,140 0 0 1 140,-120Z" fill="url(#${id}dome)"/><path d="M-28,-258 L28,-258 L34,-120 L-34,-120Z" fill="#0a1035"/><path d="M-140,-120 A140,140 0 0 1 140,-120" fill="none" stroke="#7d8bb0" stroke-width="5"/></g>`;
+    // segundo edificio pequeño
+    h += `<g transform="translate(300,1390)"><rect x="-70" y="-60" width="140" height="70" fill="#9aa7c7"/><path d="M-62,-60 A62,62 0 0 1 62,-60Z" fill="#c9d1e8"/><rect x="-8" y="-118" width="16" height="58" fill="#0a1035"/></g>`;
+    // rayo de luz de la ventana y portátil en primer plano
+    h += `<g transform="translate(150,1650)"><ellipse cx="90" cy="-40" rx="200" ry="110" fill="url(#${id}lp)"/><rect x="0" y="-10" width="190" height="14" rx="6" fill="#c9d1e8"/><path d="M14,-10 L30,-130 L170,-130 L176,-10Z" fill="#c9d1e8"/><path d="M28,-20 L40,-118 L160,-118 L164,-20Z" fill="#06122e"/><svg x="40" y="-114" width="120" height="90" viewBox="0 0 120 90"><g class="scr">${screenText(6, 6, 90, 10, '#7CFFB2')}</g></svg></g>`;
+    h += `<g transform="translate(860,1700)"><rect x="-6" y="-140" width="12" height="140" fill="#24317a"/><path d="M-60,0 L0,-140 L60,0" stroke="#24317a" stroke-width="10" fill="none"/><g transform="translate(0,-150) rotate(-35)"><rect x="-90" y="-22" width="180" height="44" rx="10" fill="#c9d1e8"/><rect x="80" y="-30" width="24" height="60" rx="6" fill="${C.oro}"/></g></g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.tel')[0].setAttribute('transform', `rotate(${f(-18 + Math.sin(t * 0.25) * 14)} 0 -130)`);
+        Q('.rl')[0].setAttribute('opacity', Math.floor(t * 1.5) % 2 ? 1 : 0.2);
+        Q('.scr')[0].setAttribute('transform', `translate(0,${f(-((t * 25) % 110))})`);
+        const q = (t % 4.5) / 1.1; const ss = Q('.ss')[0]; ss.setAttribute('opacity', q < 1 ? f(1 - q) : 0); ss.setAttribute('transform', `translate(${f(700 - q * 520)},${f(160 + q * 200)}) scale(-1,1)`);
+      }
+    };
+  }
+
+  // ---------- confines del sistema solar: Sol lejano, Neptuno y un mundo helado en órbita excéntrica ----------
+  function kuiper(o, id) {
+    const r = R(131);
+    let h = `<defs>${lg(id + 'bg', [[0, '#02041a'], [1, '#0d1440']])}${rg(id + 'sun', '#ffe9a8', 0.95)}${rg(id + 'sg', C.oro, 0.35)}${lg(id + 'nep', [[0, '#7fb4ff'], [1, '#2a52c8']], 1, 1)}${rg(id + 'obj', C.oro, 0.55)}${lg(id + 'ice', [[0, '#f2e6dc'], [1, '#a88f86']], 1, 1)}${rg(id + 'neb', '#6a4fc8', 0.3)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}bg)"/><ellipse cx="820" cy="1500" rx="520" ry="380" fill="url(#${id}neb)"/>${stars(r, 240, H)}`;
+    // Sol lejano a la izquierda y órbitas de los planetas
+    const sx = -120, sy = 950;
+    h += `<circle cx="${sx}" cy="${sy}" r="420" fill="url(#${id}sg)"/><circle cx="${sx}" cy="${sy}" r="200" fill="url(#${id}sun)"/><circle cx="${sx}" cy="${sy}" r="70" fill="#fff4cf"/>`;
+    [260, 360, 480, 640].forEach((rr, i) => { h += `<circle cx="${sx}" cy="${sy}" r="${rr}" fill="none" stroke="${C.cel}" stroke-opacity="${i === 3 ? 0.55 : 0.22}" stroke-width="${i === 3 ? 3 : 2}"/>` });
+    // cinturón de Kuiper (puntos)
+    let belt = ''; for (let i = 0; i < 320; i++) { const a = -1.5 + r() * 3, rr = 700 + r() * 300; belt += `<circle cx="${f(sx + rr * Math.cos(a))}" cy="${f(sy + rr * Math.sin(a))}" r="${f(1.5 + r() * 3)}" fill="#c9d1e8" opacity="${f(0.25 + r() * 0.45)}"/>` }
+    h += `<g class="belt">${belt}</g>`;
+    // órbita excéntrica del candidato
+    h += `<ellipse cx="300" cy="950" rx="820" ry="700" fill="none" stroke="${C.oro}" stroke-width="4" stroke-dasharray="18 16" opacity=".75"/>`;
+    // Neptuno
+    h += `<g class="nep"><circle r="58" fill="url(#${id}nep)"/><ellipse rx="58" ry="9" cy="-12" fill="#fff" opacity=".18"/><ellipse rx="52" ry="6" cy="16" fill="#fff" opacity=".12"/></g>`;
+    // mundo helado con retícula de "descubrimiento"
+    h += `<g class="obj"><circle r="150" fill="url(#${id}obj)"/><circle r="52" fill="url(#${id}ice)"/><circle cx="-16" cy="-12" r="10" fill="#8f7a72" opacity=".6"/><circle cx="18" cy="16" r="8" fill="#8f7a72" opacity=".5"/><g class="ret" fill="none" stroke="#7CFFB2" stroke-width="5"><circle r="90"/><path d="M-125,0 L-100,0 M100,0 L125,0 M0,-125 L0,-100 M0,100 L0,125"/></g></g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        const a = 1.02 + Math.sin(t * 0.05) * 0.12; Q('.nep')[0].setAttribute('transform', `translate(${f(sx + 640 * Math.cos(a))},${f(sy + 640 * Math.sin(a))})`);
+        const b = 0.95 + Math.sin(t * 0.07) * 0.08;
+        Q('.obj')[0].setAttribute('transform', `translate(${f(300 + 820 * Math.cos(b))},${f(950 + 700 * Math.sin(b))})`);
+        Q('.ret')[0].setAttribute('transform', `rotate(${f(t * 30)}) scale(${f(1 + 0.12 * Math.sin(t * 3))})`);
+        Q('.belt')[0].setAttribute('transform', `rotate(${f(t * 0.6)} ${sx} ${sy})`);
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper,
   };
   let n = 0;
   window.ESCENAS = {
