@@ -34,6 +34,7 @@
     espia: { figura: 'mujer', camisa: '#2b2f45', pantalon: '#2b2f45', zapatos: '#101010', gabardina: '#6a7396', panuelo: '#d9433b', sombrero: 'detective', gafas: 'sol', pelo: 'largo', color_pelo: 'negro', expresion: 'serio' },
     policia: { camisa: '#1f2f7a', pantalon: '#101943', zapatos: '#101010', sombrero: 'policia', corbata: '#101943', pelo: 'corto', manga: 'larga', cinturon: '#101010' },
     astronomo: { camisa: '#5b7fd6', pantalon: '#1b2a6b', zapatos: '#3a2a1e', chaqueta: '#24317a', gafas: 'normal', pelo: 'corto', barba: 'corta', objeto: 'catalejo' },
+    inversionista: { camisa: '#4a5068', pantalon: '#3a3f55', zapatos: '#101010', saco: true, corbata: '#c23a3a', gafas: 'grandes', cejas: 'gruesas', pelo: 'corto', color_pelo: 'blanco', piel: 'clara', objeto: 'celular_tapa' },
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -60,6 +61,7 @@
     control: `<g transform="translate(0,-20)"><path d="M-70,-24 Q-70,-44 -48,-44 L48,-44 Q70,-44 70,-24 L78,22 Q82,44 62,44 Q48,44 38,24 L-38,24 Q-48,44 -62,44 Q-82,44 -78,22Z" fill="#2a3352" stroke="#101943" stroke-width="5"/><path d="M-46,-22 v20 M-56,-12 h20" stroke="#e6eeff" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="-22" r="7" fill="${C.oro}"/><circle cx="54" cy="-8" r="7" fill="${C.cel}"/><circle cx="26" cy="-8" r="7" fill="#d9433b"/><circle cx="40" cy="6" r="7" fill="#7CFFB2"/><rect x="-12" y="-30" width="24" height="10" rx="5" fill="${C.cel}" opacity=".8"/></g>`,
     camara: `<g transform="translate(10,-20)"><rect x="-62" y="-40" width="124" height="80" rx="12" fill="#2a3352" stroke="#101943" stroke-width="5"/><rect x="-46" y="-54" width="34" height="16" rx="4" fill="#2a3352"/><rect x="22" y="-32" width="30" height="14" rx="4" fill="#e6eeff"/><circle cx="4" cy="4" r="30" fill="#101943" stroke="#9aa7c7" stroke-width="6"/><circle cx="4" cy="4" r="15" fill="${C.cel}"/><circle cx="-2" cy="-2" r="5" fill="#fff" opacity=".85"/></g>`,
     zapato: `<g transform="translate(0,-20)"><path d="M-70,10 L-66,-40 Q-60,-52 -44,-50 L-20,-46 Q-6,-20 24,-14 L58,-6 Q76,0 76,16 L76,22 L-70,22Z" fill="${C.oro}"/><rect x="-72" y="16" width="150" height="14" rx="7" fill="#f4f6fb"/><path d="M-36,-40 L-4,-20 M-30,-30 L2,-12" stroke="#101943" stroke-width="5" stroke-linecap="round"/></g>`,
+    celular_tapa: `<g transform="translate(0,-10)"><rect x="-20" y="-6" width="40" height="56" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-12" y="4" width="24" height="30" rx="3" fill="#9aa7c7"/><rect x="-20" y="-66" width="40" height="58" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-13" y="-58" width="26" height="34" rx="3" fill="${C.cel}"/><rect x="-22" y="-12" width="44" height="10" rx="4" fill="#2a2f3f"/></g>`,
     corazon: `<path d="M0,20 C-60,-20 -40,-70 0,-45 C40,-70 60,-20 0,20Z" fill="#d9433b"/>`,
   };
 
@@ -131,7 +133,8 @@
     // cara
     const ex = P.expresion || 'feliz';
     head += `<g class="eyes"><ellipse class="eye" cx="-27" cy="-650" rx="8" ry="10" fill="#1d2240"/><ellipse class="eye" cx="27" cy="-650" rx="8" ry="10" fill="#1d2240"/><circle cx="-24" cy="-654" r="2.5" fill="#fff"/><circle cx="30" cy="-654" r="2.5" fill="#fff"/></g>`;
-    head += ex === 'sorpresa' ? `<path d="M-42,-684 Q-28,-696 -14,-686 M14,-686 Q28,-696 42,-684" stroke="${shade(hair, 0.9)}" stroke-width="6" fill="none" stroke-linecap="round"/>` : `<path d="M-40,-676 Q-28,-684 -14,-676 M14,-676 Q28,-684 40,-676" stroke="${shade(hair, 0.9)}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    const cw = P.cejas === 'gruesas' ? 12 : 6, cc = P.cejas === 'gruesas' ? shade(hair, 0.75) : shade(hair, 0.9);
+    head += ex === 'sorpresa' ? `<path d="M-42,-684 Q-28,-696 -14,-686 M14,-686 Q28,-696 42,-684" stroke="${cc}" stroke-width="${cw}" fill="none" stroke-linecap="round"/>` : `<path d="M-40,-676 Q-28,-684 -14,-676 M14,-676 Q28,-684 40,-676" stroke="${cc}" stroke-width="${cw}" fill="none" stroke-linecap="round"/>`;
     head += `<path d="M-4,-640 Q6,-622 -6,-618" stroke="${skinD}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     if (ex !== 'serio') head += `<circle cx="-46" cy="-618" r="11" fill="#ff8a8a" opacity=".3"/><circle cx="46" cy="-618" r="11" fill="#ff8a8a" opacity=".3"/>`;
     if (ex === 'sorpresa' || ex === 'hablar' || P.anim === 'hablar') head += `<ellipse class="mouth" cx="0" cy="-598" rx="13" ry="${ex === 'sorpresa' ? 16 : 9}" fill="#6b2430"/>`;
@@ -148,6 +151,7 @@
     }
     if (P.gafas === 'proteccion') head += `<rect x="-62" y="-700" width="124" height="34" rx="16" fill="${C.cel}" fill-opacity=".6" stroke="#5a6290" stroke-width="5"/>`;
     if (P.gafas === 'sol') head += `<rect x="-52" y="-666" width="44" height="30" rx="12" fill="#101018"/><rect x="8" y="-666" width="44" height="30" rx="12" fill="#101018"/><path d="M-8,-656 L8,-656" stroke="#101018" stroke-width="5"/><rect x="-44" y="-660" width="14" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="16" y="-660" width="14" height="6" rx="3" fill="#fff" opacity=".35"/>`;
+    if (P.gafas === 'grandes') head += `<rect x="-56" y="-676" width="48" height="44" rx="14" fill="${C.cel}" fill-opacity=".18" stroke="#2a2420" stroke-width="7"/><rect x="8" y="-676" width="48" height="44" rx="14" fill="${C.cel}" fill-opacity=".18" stroke="#2a2420" stroke-width="7"/><path d="M-8,-660 L8,-660 M-56,-664 L-76,-660 M56,-664 L76,-660" stroke="#2a2420" stroke-width="6"/>`;
     if (P.gafas === 'normal') head += `<circle cx="-27" cy="-650" r="20" fill="none" stroke="#1d2240" stroke-width="5"/><circle cx="27" cy="-650" r="20" fill="none" stroke="#1d2240" stroke-width="5"/><path d="M-7,-652 L7,-652" stroke="#1d2240" stroke-width="5"/>`;
     if (P.parche) head += `<path d="M-80,-690 L60,-620" stroke="#1f1a17" stroke-width="5"/><ellipse cx="27" cy="-650" rx="20" ry="18" fill="#1f1a17"/>`;
     if (P.audifonos) head += `<path d="M-84,-640 Q-84,-748 0,-748 Q84,-748 84,-640" stroke="#101943" stroke-width="14" fill="none"/><rect x="-100" y="-668" width="30" height="56" rx="12" fill="${C.oro}"/><rect x="70" y="-668" width="30" height="56" rx="12" fill="${C.oro}"/>`;
