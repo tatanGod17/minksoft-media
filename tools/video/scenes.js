@@ -574,8 +574,64 @@
     };
   }
 
+  // ---------- biblioteca de noche: estanterías altas, ventanal con luna, mesa con lámpara, páginas flotando; "biblioteca:scan" agrega un haz que escanea los libros ----------
+  function biblioteca(o, id) {
+    const r = R(131); const scan = /scan/i.test(o.arg || '');
+    const LOM = ['#d9433b', '#3b7bd6', C.oro, '#2f9e6e', '#8a5cc7', '#e07a3a', '#A9C8FF', '#c9d1e8', '#1f6fb8'];
+    let h = `<defs>${lg(id + 'wall', [[0, '#1d2552'], [1, '#121a40']])}${lg(id + 'win', [[0, '#0b1236'], [1, '#2a3a8a']])}${rg(id + 'moon', '#fff6d6', 0.5)}${rg(id + 'lamp', '#ffd27a', 0.55)}${lg(id + 'beam', [[0, '#7cf0ff', 0], [0.5, '#7cf0ff', 0.55], [1, '#7cf0ff', 0]])}${blur(id + 'b', 6)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>`;
+    // ventanal en arco con luna y estrellas
+    h += `<path d="M330,820 L330,330 A210,210 0 0 1 750,330 L750,820Z" fill="url(#${id}win)"/>`;
+    h += `<clipPath id="${id}wc"><path d="M330,820 L330,330 A210,210 0 0 1 750,330 L750,820Z"/></clipPath><g clip-path="url(#${id}wc)">${stars(r, 26, 800, 340, 400)}<circle cx="640" cy="330" r="120" fill="url(#${id}moon)"/><circle cx="640" cy="330" r="52" fill="#fff6d6"/><circle cx="622" cy="318" r="9" fill="#e9dfb8"/><circle cx="655" cy="348" r="6" fill="#e9dfb8"/></g>`;
+    h += `<path d="M330,820 L330,330 A210,210 0 0 1 750,330 L750,820Z" fill="none" stroke="#4a3220" stroke-width="22"/><line x1="540" y1="120" x2="540" y2="820" stroke="#4a3220" stroke-width="12"/><line x1="330" y1="520" x2="750" y2="520" stroke="#4a3220" stroke-width="12"/>`;
+    // estanterías (izquierda y derecha) llenas de libros
+    const shelf = (x0, w) => {
+      let s = `<rect x="${x0}" y="140" width="${w}" height="1250" fill="#4a3220"/><rect x="${x0 + 14}" y="150" width="${w - 28}" height="1230" fill="#2b1c12"/>`;
+      for (let y = 300; y <= 1330; y += 170) {
+        let x = x0 + 18;
+        while (x < x0 + w - 40) {
+          const bw = 18 + r() * 22, bh = 105 + r() * 45, c = LOM[Math.floor(r() * LOM.length)], tilt = r() < 0.08;
+          if (tilt) s += `<rect x="${f(x)}" y="${f(y - bh)}" width="${f(bw)}" height="${f(bh)}" fill="${c}" transform="rotate(-12 ${f(x)} ${y})"/>`;
+          else s += `<rect class="lb" x="${f(x)}" y="${f(y - bh)}" width="${f(bw)}" height="${f(bh)}" fill="${c}"/><rect x="${f(x + 3)}" y="${f(y - bh + 14)}" width="${f(bw - 6)}" height="5" fill="#fff" opacity=".35"/>`;
+          x += bw + 2 + (r() < 0.12 ? 18 : 0);
+        }
+        s += `<rect x="${x0}" y="${y}" width="${w}" height="16" fill="#5c3d26"/>`;
+      }
+      return s;
+    };
+    h += shelf(-20, 330) + shelf(770, 330);
+    // escalera corrediza en la estantería derecha
+    h += `<g opacity=".95"><line x1="820" y1="200" x2="760" y2="1420" stroke="#7a5233" stroke-width="12"/><line x1="900" y1="200" x2="860" y2="1420" stroke="#7a5233" stroke-width="12"/>${[...Array(11)].map((_, i) => { const y = 300 + i * 105, k = (y - 200) / 1220; return `<line x1="${f(820 - 60 * k)}" y1="${y}" x2="${f(900 - 40 * k)}" y2="${y}" stroke="#7a5233" stroke-width="9"/>` }).join('')}</g>`;
+    // piso de madera y alfombra
+    h += `<rect x="0" y="1390" width="${W}" height="530" fill="#3a2616"/>${[...Array(9)].map((_, i) => `<line x1="0" y1="${1420 + i * 58}" x2="${W}" y2="${1420 + i * 58}" stroke="#2b1c10" stroke-width="4"/>`).join('')}`;
+    h += `<ellipse cx="540" cy="1640" rx="430" ry="120" fill="${C.navy2}"/><ellipse cx="540" cy="1640" rx="380" ry="96" fill="none" stroke="${C.oro}" stroke-width="6" opacity=".7"/>`;
+    // mesa con lámpara y libro abierto
+    h += `<circle cx="540" cy="1360" r="260" fill="url(#${id}lamp)"/>`;
+    h += `<rect x="330" y="1400" width="420" height="26" rx="6" fill="#6b4428"/><rect x="360" y="1426" width="22" height="170" fill="#4a3220"/><rect x="698" y="1426" width="22" height="170" fill="#4a3220"/>`;
+    h += `<g><path d="M440,1398 Q490,1370 540,1392 Q590,1370 640,1398 L640,1404 L440,1404Z" fill="#f4efe2"/><line x1="540" y1="1392" x2="540" y2="1404" stroke="#c9bfa5" stroke-width="3"/>${[0, 1, 2].map(i => `<line x1="${455}" y1="${1388 + i * 5}" x2="${525}" y2="${1386 + i * 5}" stroke="#9aa3bf" stroke-width="2"/><line x1="${555}" y1="${1386 + i * 5}" x2="${625}" y2="${1388 + i * 5}" stroke="#9aa3bf" stroke-width="2"/>`).join('')}</g>`;
+    h += `<g><rect x="676" y="1388" width="40" height="12" rx="4" fill="#2f9e6e"/><line x1="696" y1="1388" x2="676" y2="1290" stroke="#2f9e6e" stroke-width="8"/><path class="lp" d="M636,1300 L700,1268 L716,1300Z" fill="#2f9e6e"/><circle cx="676" cy="1304" r="9" fill="#fff1c2"/></g>`;
+    // páginas flotando
+    for (let i = 0; i < 9; i++) h += `<g class="pg" data-x="${f(120 + r() * 840)}" data-y="${f(300 + r() * 900)}" data-s="${f(0.6 + r() * 0.6)}"><rect x="-22" y="-28" width="44" height="56" rx="3" fill="#f4efe2" opacity=".85"/><line x1="-14" y1="-14" x2="14" y2="-14" stroke="#9aa3bf" stroke-width="3"/><line x1="-14" y1="-2" x2="10" y2="-2" stroke="#9aa3bf" stroke-width="3"/><line x1="-14" y1="10" x2="14" y2="10" stroke="#9aa3bf" stroke-width="3"/></g>`;
+    // polvo en la luz de la luna
+    for (let i = 0; i < 22; i++) h += `<circle class="dm" data-x="${f(360 + r() * 360)}" data-y="${f(500 + r() * 800)}" r="${f(1.5 + r() * 2.5)}" fill="#fff6d6" opacity=".5"/>`;
+    // haz de escaneo (robots que copian textos)
+    if (scan) h += `<g class="sb"><rect x="-20" y="-60" width="${W + 40}" height="120" fill="url(#${id}beam)"/><rect x="-20" y="-3" width="${W + 40}" height="6" fill="#7cf0ff" filter="url(#${id}b)"/><rect x="-20" y="-2" width="${W + 40}" height="4" fill="#dffbff"/></g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.pg').forEach((g, i) => { const s = +g.dataset.s; g.setAttribute('transform', `translate(${f(+g.dataset.x + Math.sin(t * 0.5 + i) * 40)},${f(+g.dataset.y + Math.sin(t * 0.7 + i * 1.3) * 30 - ((t * 12) % 60))}) rotate(${f(Math.sin(t * 0.8 + i) * 25)}) scale(${s})`) });
+        Q('.dm').forEach((c, i) => c.setAttribute('transform', `translate(${f(+c.dataset.x + Math.sin(t * 0.3 + i) * 20)},${f(+c.dataset.y + Math.cos(t * 0.25 + i) * 25)})`));
+        if (scan) {
+          const y = 220 + (0.5 - 0.5 * Math.cos(t * 1.4)) * 1150; Q('.sb')[0].setAttribute('transform', `translate(0,${f(y)})`);
+          Q('.lb').forEach(b => { const by = +b.getAttribute('y') + +b.getAttribute('height') / 2; b.setAttribute('opacity', Math.abs(by - y) < 70 ? '0.45' : '1') });
+        }
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
+    biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
     oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio,
   };
