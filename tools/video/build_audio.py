@@ -151,6 +151,9 @@ def chunks(text, maxw=4):
     if cur: out.append(" ".join(cur))
     return out
 
+TRANS_AUTO = ["zoom", "whip", "iris", "flash", "spin", "wipe"]
+if spec.get("mood") == "misterio": TRANS_AUTO = ["zoom", "glitch", "iris", "whip", "flash", "spin"]
+CAMS = ["zoom-in", "pan-der", "zoom-out", "sube", "pan-izq", "orbita"]
 narr, scenes_out, sfx_events = [], [], []
 t = 0.0
 for i, sc in enumerate(spec["scenes"]):
@@ -181,9 +184,20 @@ for i, sc in enumerate(spec["scenes"]):
         for j in range(n):
             ev.append(round(t + pre + 0.25 + j * span / n, 3))
         sfx_events += [("pop", e) for e in ev]
-    if i: sfx_events.append(("whoosh", t))
+    # v3: transición y cámara por defecto (rotan para que cada escena se vea distinta)
+    sc = dict(sc)
+    if i and "trans" not in sc:
+        sc["trans"] = TRANS_AUTO[(i - 1) % len(TRANS_AUTO)]
+    if "cam" not in sc:
+        sc["cam"] = "fijo" if sc.get("type") == "viaje" else ("zoom-in" if i == 0 else CAMS[i % len(CAMS)])
+    if i:
+        tr = sc.get("trans", "")
+        sfx_events.append({"glitch": "glitch", "flash": "shutter", "ninguna": None, "corte": None}.get(tr, "whoosh") and
+                          ({"glitch": "glitch", "flash": "shutter"}.get(tr, "whoosh"), t))
+    if sc.get("riser"): sfx_events.append(("riser_end", t + pre))
+    if sc.get("type") == "viaje" and sc.get("desde"): sfx_events.append(("avion", t + 0.12 * dur, 0.65 * dur))
     if sc.get("sfx"): sfx_events.append((sc["sfx"], t + pre))
-    scenes_out.append({**sc, "start": round(t, 3), "dur": round(dur, 3), "events": ev, "caps": caps})
+    scenes_out.append({**sc, "pre": pre, "start": round(t, 3), "dur": round(dur, 3), "events": ev, "caps": caps})
     t += dur
 
 total = t
@@ -255,9 +269,32 @@ def glitch():
     L = int(0.25*SR)
     sq = np.sign(np.sin(2*np.pi*np.repeat(rng.integers(200, 1200, 10), L//10 + 1)[:L]*np.arange(L)/SR))
     return (sq * 0.15).astype(np.float32)
-lib = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "glitch": glitch}
-for name, at in sfx_events:
-    if name in lib: put(lib[name](), at)
+def shutter():
+    L = int(0.18*SR); x = np.arange(L)/SR
+    n = rng.standard_normal(L).astype(np.float32)
+    return (n * (np.exp(-x*60) + 0.6*np.exp(-np.maximum(0, x-0.07)*70)*(x > 0.07)) * 0.35).astype(np.float32)
+def impact():
+    b = boom(); L = len(b); x = np.arange(L)/SR
+    return (b + rng.standard_normal(L) * np.exp(-x*14) * 0.35).astype(np.float32)
+def riser(D=1.0):
+    from scipy.signal import lfilter
+    L = int(D*SR); x = np.arange(L)/SR
+    n = lfilter([0.25], [1, -0.6], rng.standard_normal(L)).astype(np.float32)
+    tone = np.sin(2*np.pi*(200*x + 400*x*x/D))
+    return ((n*0.5 + tone*0.12) * (x/D)**2 * 0.6).astype(np.float32)
+def avion(D=3.0):
+    from scipy.signal import lfilter
+    L = int(D*SR); x = np.arange(L)/SR
+    n = lfilter([0.08], [1, -0.92], rng.standard_normal(L)).astype(np.float32)
+    env = np.sin(np.pi*x/D)**1.5
+    return (n * env * 0.9 * (1 + 0.3*np.sin(2*np.pi*0.7*x))).astype(np.float32)
+lib = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "glitch": glitch, "shutter": shutter, "impact": impact}
+for ev in sfx_events:
+    if not ev: continue
+    name, at = ev[0], ev[1]
+    if name == "riser_end": put(riser(1.0), max(0, at - 1.0))
+    elif name == "avion": put(avion(max(1.0, ev[2])), at)
+    elif name in lib: put(lib[name](), at)
 sf.write(os.path.join(d, "sfx.wav"), sfx, SR)
 
 json.dump({"total": round(total, 3), "fps": 30, "scenes": scenes_out,

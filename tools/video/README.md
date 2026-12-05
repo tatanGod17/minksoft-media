@@ -75,6 +75,35 @@ Animales y criaturas (`p`): `escarabajo` (`color` para variar; `dorado` = escara
 
 Si hace falta un personaje que no existe (p. ej. un dinosaurio, un faraón, un médico con tapabocas), **agrégalo a `characters.js`**: un preset nuevo en `PRESETS` (combinando las piezas existentes) o una criatura nueva en `bicho()`, y documéntalo aquí. Para revisar: escena `custom` con varios `chars` y `render.js --frames`.
 
+### Estilo dinámico v3 (desde 2026-12-05, pedido del usuario: OBLIGATORIO)
+El usuario quiere videos **mucho más movidos y entretenidos**, no solo animaciones estáticas: zooms, paneos, lugares, representaciones y efectos. Todo esto ya funciona por defecto (si no pones nada, cada escena rota cámara y transición), pero **elige a propósito** la cámara, la transición y los efectos de cada escena según lo que se narra. Ejemplo completo: `ejemplo_dinamico.json` (demo del 2026-12-05).
+
+**Cámara virtual** (`"cam"` por escena; mueve el escenario y los personajes, no el texto ni el logo):
+| cam | efecto | úsalo para |
+|---|---|---|
+| `zoom-in` / `zoom-out` | acercamiento o alejamiento lento | tensión, revelar |
+| `pan-der` / `pan-izq` | paneo lateral por el escenario | recorrer un lugar (bodega, ciudad) |
+| `sube` / `baja` | la cámara sube o baja (tilt) | del suelo al cielo, de la casa a la luna |
+| `orbita` | giro suave | misterio, dinamismo |
+| `{"tipo":"foco","foco":[x,y],"zoom":1.9}` | viaja y se acerca a un punto del escenario (x,y en el lienzo 1080x1920) | **mostrar un detalle o lugar**: la laptop, la puerta, el telescopio |
+| `{"tipo":"revela","foco":[x,y],"zoom":2}` | empieza cerca del detalle y se aleja | "y resulta que…" |
+| `fijo` | casi quieto | escenas con mucho texto |
+Opciones: `"fuerza"` (multiplica el zoom), `"lleg"` (segundos para llegar al foco), `"y"`.
+
+**Transiciones** (`"trans"` al entrar la escena): `zoom` (atraviesa con desenfoque y líneas de velocidad), `whip` (barrido rápido), `iris` (círculo que se abre), `wipe` (cortina diagonal), `spin` (giro), `flash` (destello de cámara), `glitch` (falla digital RGB, ideal para misterio/hackeos), `corte`/`ninguna`. Cada una trae su sonido (whoosh, obturador, glitch). Si no pones `trans`, rotan solas (con `mood:"misterio"` entra `glitch`).
+
+**Golpes de cámara**: el `sfx` de la escena mueve la cámara: `boom`/`impact` = golpe + temblor, `ding` = golpe suave, `glitch` = falla de 0,3 s. Cada aparición (viñetas, barras, notificaciones) da un mini golpe. `"punch":[1.2, 2.0]` agrega golpes en esos segundos de la escena. `"riser":true` = sonido que sube 1 s antes de la escena (úsalo antes del giro o dato fuerte).
+
+**Efectos** (`"fx"`: texto o lista, por escena o global; por defecto según `mood`: tech→polvo, misterio→polvo, epico→chispas; el hook y el end agregan `luz`): `polvo`, `chispas`, `confeti` (celebrar, cierre), `billetes` (dinero, ventas, valor de empresas), `lluvia`, `nieve`, `nubes`, `luz` (destello de luz), `scan` (líneas de monitor, misterio/espías), `velocidad` (líneas de velocidad), `ninguno`.
+
+**Viajes y lugares en el mapa** (`"type":"viaje"`): `{"type":"viaje","desde":"bogota","hasta":"taipei","lugar":"Taiwán","text":"…","say":"…","min_dur":4}`: un avión vuela de una ciudad a otra con la cámara siguiéndolo y cae un pin con la etiqueta. Sin `desde` hace un acercamiento desde el mundo hasta el lugar. Ciudades: bogota, ny, sf, madrid, london, tokio, saopaulo, cdmx, sydney, dubai, lagos, mumbai, miami, medellin, cali, barranquilla, cartagena, lima, santiago, buenosaires, quito, caracas, panama, sanjose, la, seattle, chicago, houston, washington, boston, toronto, vancouver, paris, berlin, roma, barcelona, amsterdam, estocolmo, copenhague, moscu, estambul, cairo, nairobi, ciudaddelcabo, pekin, shanghai, shenzhen, hongkong, taipei, seul, singapur, bangalore, delhi, melbourne, cupertino, reikiavik, ginebra, cambridge, cornualles; o `"lon,lat"` (p. ej. `"-74.07,4.71"`). El texto va arriba; usa frases cortas. Úsalo cuando la historia ocurre en un lugar concreto o hay un traslado (envíos, viajes, espías, empresas de otro país).
+
+**Personajes con entrada**: en `chars`, `"entra":"izq"|"der"|"abajo"|"arriba"` (entran deslizándose; con `"anim":"caminar","vel":0` caminan en el sitio) y `"mueve":[dx,dy]` (recorren la escena).
+
+**Texto cinético**: las escenas `statement` y `viaje` muestran las palabras una a una (desactivar con `"palabras":false`).
+
+Receta para un video viral: hook con `cam:"zoom-in"` + `sfx:"boom"`; al menos 1 `foco` sobre un detalle del escenario, 1 `viaje` si hay un lugar, 1 escena con personaje que `entra`, `riser` + `impact` antes del giro más fuerte, efectos temáticos (`billetes`, `scan`, `confeti`…) y `confeti` o `luz` en el cierre. Revisa los fotogramas: el zoom puede acercar personajes al texto.
+
 ### Personajes en imágenes fijas (posts de Instagram)
 `node tools/video/snap.js pagina.html salida.png 1080 1350` renderiza un HTML propio con `characters.js` y `scenes.js` ya cargados y los logos de `assets/` copiados junto a la página. Ejemplo dentro de la página (después de crear un `<svg id="scene" viewBox="0 0 1080 420">`):
 ```js

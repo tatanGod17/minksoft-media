@@ -1,0 +1,10 @@
+{"voice":"eleven:Alberto Rodríguez","voice_fallback":"piper:es_ES-davefx-medium","speed":1.0,"mood":"tech","bpm":118,"tag":"MinkStore",
+ "scenes":[
+  {"type":"hook","bg":"tienda:ABIERTO 24/7","cam":"zoom-in","sfx":"boom","text":"Son las *3 a. m.*… y tu tienda *sigue vendiendo*","say":"Son las tres de la mañana… y tu tienda sigue vendiendo.","caption":"Son las 3 a. m.… y tu tienda sigue vendiendo."},
+  {"type":"statement","bg":"casa","cam":{"tipo":"foco","foco":[640,1250],"zoom":1.7},"trans":"zoom","text":"Un cliente compra *desde el sofá*","say":"Un cliente compra desde el sofá, con el celular.","chars":[{"p":"mujer","piel":"morena","pelo":"afro","objeto":"telefono","pose":"sostener","x":820,"y":1560,"escala":0.55,"entra":"der"}]},
+  {"type":"notif","bg":"oficina","trans":"glitch","cam":"zoom-in","title":"En segundos","items":[{"app":"Pagos","icon":"✅","text":"Pago confirmado"},{"app":"Inventario","icon":"📦","text":"Inventario al día"},{"app":"Equipo","icon":"🔔","text":"Nuevo pedido para despachar"}],"say":"En segundos, el pago se confirma, el inventario se actualiza y tu equipo recibe el aviso.","sfx":"ding"},
+  {"type":"viaje","desde":"bogota","hasta":"ny","lugar":"Nueva York","trans":"whip","text":"Y otro pedido llega… *desde Nueva York*","say":"Y otro pedido llega… desde Nueva York.","caption":"Y otro pedido llega… desde Nueva York.","min_dur":4.2},
+  {"type":"statement","bg":"bodega","cam":"pan-der","trans":"iris","text":"Sale *directo a despacho*","say":"Y sale directo a despacho.","chars":[{"p":"repartidor","piel":"trigueña","x":300,"y":1600,"escala":0.55,"entra":"izq","anim":"caminar","vel":40}]},
+  {"type":"statement","bg":"barrio","cam":"sube","trans":"spin","riser":true,"sfx":"impact","text":"Tú duermes.<br>*Tu tienda trabaja.*","palabras":true,"say":"Tú duermes. Tu tienda trabaja.","fx":["polvo","chispas"]},
+  {"type":"end","bg":"cielo","trans":"flash","fx":["confeti"],"text":"¿Quieres una tienda así?","sub":"Créala con *MinkSoft*","say":"¿Quieres una tienda así? Escríbenos en minksoft punto co.","caption":"¿Quieres una tienda así? Escríbenos en minksoft.co"}
+ ]}
