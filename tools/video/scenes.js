@@ -629,11 +629,59 @@
     };
   }
 
+  // ---------- capitolio: edificio de gobierno con cúpula de noche, reflectores, bandera y escalinata; con "capitolio:alerta" luces rojas de alerta ----------
+  function capitolio(o, id) {
+    const r = R(337); const alerta = /alerta/i.test(o.arg || '');
+    let h = `<defs>${lg(id + 'sky', [[0, '#050a26'], [0.55, '#14205f'], [1, '#2b3d92']])}${lg(id + 'st', [[0, '#f2f5ff'], [1, '#b4bfdc']])}${lg(id + 'dm', [[0, '#ffffff'], [1, '#c3cce6']], 1, 0)}${lg(id + 'beam', [[0, '#fff6d6', 0.5], [1, '#fff6d6', 0]])}${rg(id + 'gl', '#fff1c2', 0.45)}${rg(id + 'red', '#ff3b3b', 0.7)}${blur(id + 'b', 12)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 60, 700)}`;
+    // reflectores que barren el cielo
+    [[250, 1180], [830, 1180]].forEach((p, i) => { h += `<g class="rf" data-x="${p[0]}" data-y="${p[1]}" data-i="${i}"><path d="M-18,0 L-120,-1100 L120,-1100 L18,0Z" fill="url(#${id}beam)" transform="rotate(180)" opacity=".0"/><path d="M-16,0 L-110,-1050 L110,-1050 L16,0Z" fill="#fff6d6" opacity=".10"/></g>` });
+    h += `${skyline(r, W, 1160, '#121a52', 0.35)}`;
+    // resplandor detrás de la cúpula
+    h += `<ellipse cx="540" cy="700" rx="420" ry="360" fill="url(#${id}gl)"/>`;
+    // cúpula: linterna, estatua, cúpula, tambor con columnas
+    const cx = 540;
+    h += `<rect x="${cx - 4}" y="330" width="8" height="60" fill="#e9eefc"/><circle cx="${cx}" cy="324" r="12" fill="${C.oro}"/>`;
+    h += `<rect x="${cx - 34}" y="390" width="68" height="70" rx="6" fill="url(#${id}st)"/>${[0, 1, 2].map(j => `<rect x="${cx - 24 + j * 20}" y="400" width="8" height="50" rx="3" fill="#ffd98a" opacity=".85"/>`).join('')}<path d="M${cx - 44},392 Q${cx},360 ${cx + 44},392Z" fill="#e9eefc"/>`;
+    h += `<path d="M${cx - 230},700 C${cx - 230},540 ${cx - 110},460 ${cx},460 C${cx + 110},460 ${cx + 230},540 ${cx + 230},700Z" fill="url(#${id}dm)"/>`;
+    for (let k = -3; k <= 3; k++) h += `<path d="M${cx + k * 14},462 Q${cx + k * 62},560 ${cx + k * 66},700" stroke="#a9b6d8" stroke-width="3" fill="none" opacity=".7"/>`;
+    h += `<path d="M${cx - 200},610 Q${cx},585 ${cx + 200},610" stroke="#a9b6d8" stroke-width="4" fill="none"/><rect x="${cx - 250}" y="696" width="500" height="22" fill="#dfe5f6"/>`;
+    h += `<rect x="${cx - 240}" y="718" width="480" height="150" fill="#cfd7ee"/>`;
+    for (let i = 0; i < 12; i++) { const x = cx - 230 + i * 40.9; h += `<rect x="${f(x)}" y="722" width="16" height="142" fill="url(#${id}st)"/>${i < 11 ? `<rect x="${f(x + 20)}" y="740" width="16" height="96" rx="8" fill="#ffd98a" opacity=".75" class="wd"/>` : ''}` }
+    h += `<rect x="${cx - 260}" y="866" width="520" height="24" fill="#e6ebf8"/>`;
+    // cuerpo principal con alas
+    h += `<path d="M${cx - 170},990 L${cx},900 L${cx + 170},990Z" fill="url(#${id}st)"/><path d="M${cx - 130},978 L${cx},914 L${cx + 130},978Z" fill="#c9d1e8"/><circle cx="${cx}" cy="952" r="16" fill="${C.oro}"/>`;
+    h += `<rect x="40" y="890" width="1000" height="34" fill="#e6ebf8"/><rect x="40" y="924" width="1000" height="66" fill="#d5dcf0"/><rect x="40" y="990" width="1000" height="18" fill="#eef2fb"/>`;
+    h += `<rect x="50" y="1008" width="980" height="300" fill="#1c2466"/>`;
+    for (let i = 0; i < 16; i++) { const x = 66 + i * 61; h += `<rect x="${x}" y="1008" width="26" height="300" fill="url(#${id}st)"/>`; if (i < 15) h += `<rect class="wd" x="${x + 33}" y="${1040 + (i % 2) * 0}" width="20" height="${i > 5 && i < 9 ? 250 : 110}" rx="3" fill="#ffd98a" opacity="${f(0.5 + r() * 0.4)}"/>${i > 5 && i < 9 ? '' : `<rect class="wd" x="${x + 33}" y="1180" width="20" height="100" rx="3" fill="#ffd98a" opacity="${f(0.35 + r() * 0.5)}"/>`}` }
+    h += `<rect x="40" y="1306" width="1000" height="22" fill="#e6ebf8"/>`;
+    // escalinata
+    for (let i = 0; i < 7; i++) h += `<rect x="${200 - i * 30}" y="${1328 + i * 22}" width="${680 + i * 60}" height="22" fill="${i % 2 ? '#c3cce6' : '#d7def2'}"/>`;
+    h += `<rect x="0" y="1482" width="${W}" height="438" fill="#232a68"/><rect x="0" y="1482" width="${W}" height="10" fill="#3a4499"/>`;
+    // jardín y camino
+    h += `<path d="M380,1492 L700,1492 L900,1920 L180,1920Z" fill="#2e367c"/><ellipse cx="120" cy="1560" rx="170" ry="40" fill="#1a3d3a"/><ellipse cx="960" cy="1560" rx="170" ry="40" fill="#1a3d3a"/>`;
+    // asta con bandera ondeando
+    h += `<rect x="948" y="1040" width="10" height="450" fill="#dfe5f6"/><circle cx="953" cy="1036" r="9" fill="${C.oro}"/><g class="flg">${[...Array(7)].map((_, i) => `<rect x="958" y="${1050 + i * 14}" width="150" height="14" fill="${i % 2 ? '#f4f6fb' : '#c23a3a'}"/>`).join('')}<rect x="958" y="1050" width="62" height="56" fill="${C.navy2}"/></g>`;
+    // faroles
+    [150, 930].forEach(x => { h += `<rect x="${x - 6}" y="1380" width="12" height="190" fill="#0d133b"/><circle class="lamp" cx="${x}" cy="1372" r="18" fill="#ffd27a"/><circle cx="${x}" cy="1372" r="56" fill="#ffd27a" opacity=".22" filter="url(#${id}b)"/>` });
+    // luces de alerta
+    if (alerta) { h += `<g class="al"><circle cx="${cx}" cy="324" r="140" fill="url(#${id}red)"/><circle cx="60" cy="890" r="120" fill="url(#${id}red)"/><circle cx="1020" cy="890" r="120" fill="url(#${id}red)"/></g><rect class="alv" width="${W}" height="${H}" fill="#ff2a2a" opacity="0"/>` }
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.rf').forEach(g => { const i = +g.dataset.i; g.setAttribute('transform', `translate(${g.dataset.x},${g.dataset.y}) rotate(${f((i ? 1 : -1) * 14 + Math.sin(t * 0.7 + i * 2.1) * 24)})`) });
+        Q('.flg')[0].setAttribute('transform', `skewY(${f(Math.sin(t * 2.2) * 3)})`);
+        Q('.wd').forEach((w, i) => { if (i % 9 === 4) w.setAttribute('opacity', f(0.45 + 0.35 * (Math.sin(t * 0.8 + i) > 0 ? 1 : 0))) });
+        if (alerta) { const k = 0.5 + 0.5 * Math.sin(t * 6); Q('.al')[0].setAttribute('opacity', f(0.25 + 0.75 * k)); Q('.alv')[0].setAttribute('opacity', f(0.05 * k)) }
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio,
   };
   let n = 0;
   window.ESCENAS = {
