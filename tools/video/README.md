@@ -115,6 +115,16 @@ Opciones: `"fuerza"` (multiplica el zoom), `"lleg"` (segundos para llegar al foc
 
 **Texto cinético**: las escenas `statement` y `viaje` muestran las palabras una a una (desactivar con `"palabras":false`).
 
+### Mapa v2 (desde 2026-12-09, pedido del usuario)
+La escena `viaje` usa un mapa de países reales (`assets/paises.json`, Natural Earth 1:50m de dominio público, nombres en español; se regenera con `gen_mapa.js`): océano con retícula, fronteras, el **país de destino resaltado en dorado** con su nombre escrito encima, el país de origen en celeste, nombres de los países vecinos al llegar y un **rótulo con la ciudad y el país** debajo del pin (p. ej. «Sídney · AUSTRALIA»).
+- Ciudad: `{"type":"viaje","desde":"bogota","hasta":"ny","text":"…"}` → rótulo «Nueva York · ESTADOS UNIDOS». `lugar` reemplaza el nombre de la ciudad en el rótulo.
+- **Solo país** (cuando no hay una ciudad concreta): `{"type":"viaje","pais":"AU","text":"…"}` (código ISO de 2 letras o el nombre en español) → acercamiento que encuadra todo el país, resaltado, con el rótulo del país. Con `desde` hace el vuelo hasta el país.
+- Ciudades con nombre en español: las de la lista de abajo (tabla `CIU` en template.html). Para una ciudad nueva, agrégala a `GEO` (lon, lat) y a `CIU` (nombre y país).
+
+### Empresas y marcas (desde 2026-12-09)
+Cuando el video hable de una empresa, muestra su nombre con la insignia `"marca"` en la escena: `"marca":{"n":"Woolworths","pais":"AU"}` (o solo `"marca":"Nvidia"`): tarjeta blanca con borde dorado, el nombre en nuestra tipografía y la bandera del país (emoji). **No se dibujan, recrean ni descargan logos de otras marcas.** Imágenes reales solo si el usuario las sube (nunca fotos de personas reales): cópialas a la carpeta del video y usa `"bg":"img:archivo.jpg"`.
+Una escena con `"captions":false` no muestra subtítulos.
+
 Receta para un video viral: hook con `cam:"zoom-in"` + `sfx:"boom"`; al menos 1 `foco` sobre un detalle del escenario, 1 `viaje` si hay un lugar, 1 escena con personaje que `entra`, `riser` + `impact` antes del giro más fuerte, efectos temáticos (`billetes`, `scan`, `confeti`…) y `confeti` o `luz` en el cierre. Revisa los fotogramas: el zoom puede acercar personajes al texto.
 
 ### Personajes en imágenes fijas (posts de Instagram)

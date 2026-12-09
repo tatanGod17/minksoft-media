@@ -6,6 +6,7 @@ const here = __dirname;
 const tl = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8'));
 for (const f of fs.readdirSync(path.join(here, 'assets'))) fs.copyFileSync(path.join(here, 'assets', f), path.join(dir, f));
 tl.meta._cities = JSON.parse(fs.readFileSync(path.join(here, 'assets', 'worldmap_cities.json'), 'utf8'));
+tl.meta._paises = JSON.parse(fs.readFileSync(path.join(here, 'assets', 'paises.json'), 'utf8'));
 // íconos 3D de Microsoft Fluent Emoji (licencia MIT): nombres en snake_case, p. ej. "floppy_disk"
 const names = new Set([...(tl.meta.floats || [])]);
 for (const sc of tl.scenes) { if (sc.hero && typeof sc.hero === 'string' && !sc.hero.startsWith('char:')) names.add(sc.hero); for (const n of (sc.floats || [])) names.add(n); }

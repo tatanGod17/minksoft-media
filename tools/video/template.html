@@ -104,6 +104,10 @@ body{font-family:Poppins,"Noto Color Emoji",sans-serif;color:#fff;position:relat
 .statement.viaje{justify-content:flex-start;padding-top:10px}
 .viaje .t{font-size:74px}
 .statement .w{display:inline-block;margin:0 10px}
+/* insignia de empresa (nombre en nuestra tipografía; nunca logos de terceros) */
+.marca{display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--navy);border-left:12px solid var(--oro);border-radius:20px;padding:12px 30px 12px 22px;margin-bottom:34px;box-shadow:0 14px 40px rgba(0,0,0,.4);flex:0 0 auto}
+.marca .fl{font-size:52px;line-height:1}
+.marca .mn{font-size:50px;font-weight:800;letter-spacing:1px;line-height:1.1}
 </style></head><body>
 <div id="world"><div id="bg"></div><div id="grid"></div><div id="bgs"></div><div id="dim"></div><div id="glow"></div><div id="dots"></div><div id="chars"></div></div>
 <div id="floats"></div>
@@ -131,6 +135,9 @@ const dots=[];for(let i=0;i<26;i++){const d=document.createElement('div');d.clas
 const rnd=(seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646})(42);
 const NS='http://www.w3.org/2000/svg';
 const CITIES=V.meta._cities||{};
+const PAISES=V.meta._paises||{};
+// ciudades: nombre en español y país (ISO 2)
+const CIU={bogota:['Bogotá','CO'],ny:['Nueva York','US'],sf:['San Francisco','US'],madrid:['Madrid','ES'],london:['Londres','GB'],tokio:['Tokio','JP'],saopaulo:['São Paulo','BR'],cdmx:['Ciudad de México','MX'],sydney:['Sídney','AU'],dubai:['Dubái','AE'],lagos:['Lagos','NG'],mumbai:['Bombay','IN'],miami:['Miami','US'],medellin:['Medellín','CO'],cali:['Cali','CO'],barranquilla:['Barranquilla','CO'],cartagena:['Cartagena','CO'],lima:['Lima','PE'],santiago:['Santiago','CL'],buenosaires:['Buenos Aires','AR'],quito:['Quito','EC'],caracas:['Caracas','VE'],panama:['Ciudad de Panamá','PA'],sanjose:['San José','CR'],la:['Los Ángeles','US'],losangeles:['Los Ángeles','US'],seattle:['Seattle','US'],chicago:['Chicago','US'],houston:['Houston','US'],washington:['Washington','US'],toronto:['Toronto','CA'],vancouver:['Vancouver','CA'],paris:['París','FR'],berlin:['Berlín','DE'],roma:['Roma','IT'],barcelona:['Barcelona','ES'],amsterdam:['Ámsterdam','NL'],estocolmo:['Estocolmo','SE'],moscu:['Moscú','RU'],estambul:['Estambul','TR'],cairo:['El Cairo','EG'],nairobi:['Nairobi','KE'],ciudaddelcabo:['Ciudad del Cabo','ZA'],pekin:['Pekín','CN'],shanghai:['Shanghái','CN'],shenzhen:['Shenzhen','CN'],hongkong:['Hong Kong','HK'],taipei:['Taipéi','TW'],seul:['Seúl','KR'],singapur:['Singapur','SG'],bangalore:['Bangalore','IN'],delhi:['Nueva Delhi','IN'],melbourne:['Melbourne','AU'],helsinki:['Helsinki','FI'],cupertino:['Cupertino','US'],reikiavik:['Reikiavik','IS'],dinamarca:['Dinamarca','DK'],copenhague:['Copenhague','DK'],ginebra:['Ginebra','CH'],cornualles:['Cornualles','GB'],cambridge:['Cambridge','GB'],boston:['Boston','US']};
 // ciudades extra (lon, lat) para viajes en el mapa; también se acepta "lon,lat"
 const GEO={miami:[-80.19,25.76],medellin:[-75.56,6.24],cali:[-76.53,3.45],barranquilla:[-74.8,10.96],cartagena:[-75.51,10.39],lima:[-77.04,-12.05],santiago:[-70.67,-33.45],buenosaires:[-58.38,-34.6],quito:[-78.47,-0.18],caracas:[-66.9,10.48],panama:[-79.52,8.98],sanjose:[-84.09,9.93],la:[-118.24,34.05],losangeles:[-118.24,34.05],seattle:[-122.33,47.61],chicago:[-87.63,41.88],houston:[-95.37,29.76],washington:[-77.04,38.9],toronto:[-79.38,43.65],vancouver:[-123.12,49.28],paris:[2.35,48.86],berlin:[13.4,52.52],roma:[12.5,41.9],barcelona:[2.17,41.39],amsterdam:[4.9,52.37],estocolmo:[18.07,59.33],moscu:[37.62,55.75],estambul:[28.98,41.01],cairo:[31.24,30.04],nairobi:[36.82,-1.29],ciudaddelcabo:[18.42,-33.92],pekin:[116.4,39.9],shanghai:[121.47,31.23],shenzhen:[114.06,22.54],hongkong:[114.17,22.32],taipei:[121.56,25.03],seul:[126.98,37.57],singapur:[103.82,1.35],bangalore:[77.59,12.97],delhi:[77.21,28.61],melbourne:[144.96,-37.81],helsinki:[24.94,60.17],cupertino:[-122.03,37.32],reikiavik:[-21.94,64.15],dinamarca:[12.57,55.68],copenhague:[12.57,55.68],ginebra:[6.14,46.2],cornualles:[-5.05,50.26],cambridge:[0.12,52.2],boston:[-71.06,42.36]};
 function geo(n){n=String(n||'').trim();const P=CITIES.pts||{};const k=n.toLowerCase().normalize('NFD').replace(/[̀-ͯ\s._-]/g,'');
@@ -193,28 +200,72 @@ function buildBg(kind){
     L.innerHTML=`<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0b1240 0%,#2a1b6b 45%,#6b2a7a 62%,#101943 63%)"></div><div class="sun" style="position:absolute;left:290px;top:560px;width:500px;height:500px;border-radius:50%;background:repeating-linear-gradient(180deg,#E8B03A 0 34px,transparent 34px 46px),linear-gradient(#ffd27a,#E8B03A);-webkit-mask:linear-gradient(#000 0 0);clip-path:inset(0 0 52% 0)"></div><div class="floor" style="position:absolute;left:-600px;right:-600px;top:1205px;height:1400px;transform:perspective(500px) rotateX(70deg);transform-origin:top;background-image:linear-gradient(#A9C8FF 3px,transparent 3px),linear-gradient(90deg,#A9C8FF 3px,transparent 3px);background-size:120px 120px;opacity:.55"></div><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px)"></div>`;
     const fl=L.querySelector('.floor');upd=(lt,t)=>{fl.style.backgroundPosition=`0 ${(t*160)%120}px`};
   } else if(kind && kind.startsWith('viaje:')){
-    // viaje animado en el mapa: "viaje:desde>hasta>Etiqueta" (desde vacío = acercamiento desde el mundo a "hasta")
-    const [a,b,lab]=kind.slice(6).split('>');const A=a?geo(a):null,B=geo(b)||[480,450];
+    // MAPA v2 (2026-12-09): países reales (Natural Earth, nombres en español), destino resaltado y rótulo ciudad + país.
+    // clave: "viaje:desde>hasta>Etiqueta>pais"; sin ciudad ("hasta" vacío) y con "pais" = acercamiento al país.
+    const [a,b,lab,pz]=kind.slice(6).split('>');
+    const key=n=>String(n||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ\s._-]/g,'');
+    const cityInfo=n=>n?CIU[key(n)]||null:null;
+    const findPais=p=>{if(!p)return null;const u=String(p).trim();if(PAISES[u.toUpperCase()])return u.toUpperCase();const k=key(u);for(const c in PAISES)if(key(PAISES[c].n)===k)return c;return null};
+    const soloPais=!b&&!!findPais(pz);
+    const dest=findPais(pz)||(cityInfo(b)||[])[1]||null, orig=(cityInfo(a)||[])[1]||null;
+    const A=a?geo(a):null;let B=soloPais?PAISES[dest].c:(geo(b)||(dest?PAISES[dest].c:[480,450]));
+    let zB=3.1;if(soloPais){const bb=PAISES[dest].b;zB=clamp(640/Math.max(bb[2]-bb[0],(bb[3]-bb[1])*1.2,1),1.5,9)}
+    const esc=s=>String(s||'').replace(/[<&>"]/g,'');
+    const main=lab||(soloPais?PAISES[dest].n:((cityInfo(b)||[])[0]||b||''));
+    const second=(!soloPais&&dest&&key(main)!==key(PAISES[dest].n))?PAISES[dest].n.toUpperCase():'';
+    // graticula
+    let gr='';for(let lo=-180;lo<=180;lo+=15){let p=[];for(let la=-80;la<=84;la+=4){const q=geo(lo+','+la);p.push(q[0].toFixed(1)+','+q[1].toFixed(1))}gr+='M'+p.join('L')}
+    for(let la=-75;la<=75;la+=15){let p=[];for(let lo=-180;lo<=180;lo+=5){const q=geo(lo+','+la);p.push(q[0].toFixed(1)+','+q[1].toFixed(1))}gr+='M'+p.join('L')}
+    let paths='';for(const c in PAISES){if(c===dest||c===orig)continue;paths+=`<path d="${PAISES[c].d}"/>`}
+    // nombres de países vecinos (visibles al llegar), como en un mapa
+    const vx=560/zB,vy=900/zB;let vec='';
+    for(const c in PAISES){if(c===dest||c===orig)continue;const P=PAISES[c],bw=P.b[2]-P.b[0];if(bw*zB<150||Math.abs(P.c[0]-B[0])>vx||Math.abs(P.c[1]-B[1])>vy)continue;
+      const fs=Math.min(24,bw*zB/8)/zB;const tw=P.n.length*fs*0.72/2;if(Math.abs(P.c[0]-B[0])+tw>vx*0.95)continue;vec+=`<text x="${P.c[0]}" y="${P.c[1]}" font-size="${fs.toFixed(2)}" letter-spacing="${(fs*0.12).toFixed(2)}">${esc(P.n.toUpperCase())}</text>`}
+    const D=dest?PAISES[dest]:null,O=orig&&orig!==dest?PAISES[orig]:null;
+    let dlx=D?D.c[0]:0,dly=D?D.c[1]:0;if(D&&!soloPais&&Math.hypot(dlx-B[0],dly-B[1])*zB<230){dly=B[1]-125/zB}
+    const dfs=(soloPais?52:34)/zB;
     const w=document.createElement('div');w.className='mapw';w.style.width='1600px';w.style.height='830px';
-    w.innerHTML=`<img src="worldmap.svg" style="opacity:.8"><svg viewBox="0 0 1600 830"><path class="trail0" fill="none" stroke="rgba(232,176,58,.25)" stroke-width="3" stroke-dasharray="6 8"/><path class="trail" fill="none" stroke="#E8B03A" stroke-width="4" stroke-linecap="round"/><circle class="pa" r="6" fill="#A9C8FF"/><g class="rings"></g><g class="pin"><path d="M0,0 C-14,-20 -22,-30 -22,-42 A22,22 0 1 1 22,-42 C22,-30 14,-20 0,0Z" fill="#E8B03A" stroke="#101943" stroke-width="3"/><circle cx="0" cy="-42" r="9" fill="#101943"/></g><g class="plane"><path d="M34,0 L-6,-7 L-20,-30 L-30,-30 L-22,-6 L-36,-5 L-44,-16 L-50,-16 L-45,0 L-50,16 L-44,16 L-36,5 L-22,6 L-30,30 L-20,30 L-6,7Z" fill="#fff" stroke="#101943" stroke-width="3"/></g><g class="lab"><rect rx="22" fill="#101943" stroke="#E8B03A" stroke-width="4"/><text font-family="Poppins" font-weight="800" font-size="40" fill="#fff" text-anchor="middle" dominant-baseline="central">${(lab||'').replace(/[<&]/g,'')}</text></g></svg>`;
-    L.appendChild(w);const Q=s=>w.querySelector(s);const tr=Q('.trail'),tr0=Q('.trail0'),pl=Q('.plane'),pin=Q('.pin'),lb=Q('.lab'),rings=Q('.rings'),pa=Q('.pa');
+    w.innerHTML=`<svg viewBox="0 0 1600 830" style="overflow:visible"><defs><radialGradient id="ocv2" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1a2a6e"/><stop offset="1" stop-color="#0b1236"/></radialGradient></defs>
+      <rect x="-1600" y="-1400" width="4800" height="3630" fill="url(#ocv2)"/>
+      <path class="grat" d="${gr}" fill="none" stroke="rgba(169,200,255,.10)"/>
+      <g class="paises" fill="#24357f" stroke="#5a70cc" stroke-opacity=".7" stroke-linejoin="round">${paths}</g>
+      ${O?`<path class="porig" d="${O.d}" fill="#3f5fb8" stroke="#A9C8FF" stroke-linejoin="round"/>`:''}
+      ${D?`<path class="pglow" d="${D.d}" fill="none" stroke="#E8B03A" stroke-linejoin="round" opacity="0"/><path class="pdest" d="${D.d}" fill="#E8B03A" stroke="#ffd27a" stroke-linejoin="round"/>`:''}
+      <g class="vec" fill="#A9C8FF" font-family="Poppins" font-weight="700" text-anchor="middle" dominant-baseline="central" opacity="0">${vec}</g>
+      ${O&&A?`<text class="lorig" x="${O.c[0]}" y="${O.c[1]}" font-family="Poppins" font-weight="800" font-size="${(26/2.7).toFixed(2)}" letter-spacing="1" fill="#fff" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#101943" stroke-width="${(5/2.7).toFixed(2)}">${esc(O.n.toUpperCase())}</text>`:''}
+      ${D&&!soloPais?`<text class="ldest" x="${dlx}" y="${dly}" font-family="Poppins" font-weight="800" font-size="${dfs.toFixed(2)}" letter-spacing="${(dfs*0.14).toFixed(2)}" fill="#fff" text-anchor="middle" dominant-baseline="central" paint-order="stroke" stroke="#101943" stroke-width="${(6/zB).toFixed(2)}" opacity="0">${esc(D.n.toUpperCase())}</text>`:''}
+      <path class="trail0" fill="none" stroke="rgba(232,176,58,.3)" stroke-dasharray="6 8"/><path class="trail" fill="none" stroke="#E8B03A" stroke-linecap="round"/>
+      <circle class="pa" r="6" fill="#A9C8FF"/><g class="rings"></g>
+      <g class="pin"><path d="M0,0 C-14,-20 -22,-30 -22,-42 A22,22 0 1 1 22,-42 C22,-30 14,-20 0,0Z" fill="#E8B03A" stroke="#101943" stroke-width="3"/><circle cx="0" cy="-42" r="9" fill="#101943"/></g>
+      <g class="plane"><path d="M34,0 L-6,-7 L-20,-30 L-30,-30 L-22,-6 L-36,-5 L-44,-16 L-50,-16 L-45,0 L-50,16 L-44,16 L-36,5 L-22,6 L-30,30 L-20,30 L-6,7Z" fill="#fff" stroke="#101943" stroke-width="3"/></g>
+      <g class="lab"><rect rx="26" fill="#101943" stroke="#E8B03A" stroke-width="4"/><text class="l1" font-family="Poppins" font-weight="800" font-size="44" fill="#fff" text-anchor="middle" dominant-baseline="central">${esc(main)}</text>${second?`<text class="l2" font-family="Poppins" font-weight="700" font-size="24" letter-spacing="4" fill="#A9C8FF" text-anchor="middle" dominant-baseline="central">${esc(second)}</text>`:''}</g></svg>`;
+    L.appendChild(w);const Q=s=>w.querySelector(s);const tr=Q('.trail'),tr0=Q('.trail0'),pl=Q('.plane'),pin=Q('.pin'),lb=Q('.lab'),rings=Q('.rings'),pa=Q('.pa'),gp=Q('.paises'),grat=Q('.grat'),pd=Q('.pdest'),pg=Q('.pglow'),po=Q('.porig'),ld=Q('.ldest'),lo=Q('.lorig'),vg=Q('.vec');
+    if(soloPais)pin.style.display='none';
     let len=0;if(A){const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2-Math.hypot(B[0]-A[0],B[1]-A[1])*0.3;const d=`M${A[0]},${A[1]} Q${mx},${my} ${B[0]},${B[1]}`;tr.setAttribute('d',d);tr0.setAttribute('d',d);len=tr.getTotalLength();pa.setAttribute('cx',A[0]);pa.setAttribute('cy',A[1])}else{pl.style.display='none';pa.style.display='none'}
-    const tx=lb.querySelector('text');let lw=0;
     for(let k=0;k<3;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('fill','none');c.setAttribute('stroke','#E8B03A');rings.appendChild(c)}
     const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-    const dist=A?Math.hypot(B[0]-A[0],B[1]-A[1]):0, zMid=A?Math.max(1.05,Math.min(2.2,760/Math.max(dist,1))):1.25, zA=2.7, zB=3.1;
+    const dist=A?Math.hypot(B[0]-A[0],B[1]-A[1]):0, zMid=A?Math.max(1.05,Math.min(2.2,760/Math.max(dist,1))):1.25, zA=2.7;
+    let lw=0;
     upd=function(lt){const dur=this.dur||5;
       let cx,cy,s,arr;
       if(A){const t0=0.12*dur,t1=0.72*dur;const u=ease(clamp((lt-t0)/(t1-t0)));const P=tr.getPointAtLength(len*u),P2=tr.getPointAtLength(Math.min(len,len*u+2));
         const ang=Math.atan2(P2.y-P.y,P2.x-P.x)*180/Math.PI;s=u<=0?zA:(u>=1?zA+(zB-zA)*eOut((lt-t1)/0.8):zMid+(zA-zMid)*Math.pow(Math.abs(1-2*u),1.6));
         cx=P.x;cy=P.y;tr.style.strokeDasharray=`${len*u} ${len}`;pl.setAttribute('transform',`translate(${P.x},${P.y}) rotate(${ang}) scale(${(1.25/s).toFixed(3)})`);pl.style.opacity=u>=1?clamp(1-(lt-t1)/0.3):1;arr=lt-t1;
-        pa.setAttribute('r',(9/s).toFixed(2))}
+        pa.setAttribute('r',(9/s).toFixed(2));if(lo)lo.setAttribute('opacity',(1-clamp((u-0.15)/0.2)).toFixed(2))}
       else{const e=ease(clamp(lt/(0.7*dur)));s=1.15+(zB-1.15)*e;cx=800+(B[0]-800)*e;cy=415+(B[1]-415)*e;arr=lt-0.7*dur+0.4}
-      // anclar el punto (cx,cy) del mapa en la pantalla (540,1080)
       w.style.transform=`translate(${540-cx*s}px,${1080-cy*s}px) scale(${s})`;
+      gp.setAttribute('stroke-width',(1.3/s).toFixed(3));grat.setAttribute('stroke-width',(1.2/s).toFixed(3));tr.setAttribute('stroke-width',(5/s).toFixed(2));tr0.setAttribute('stroke-width',(3/s).toFixed(2));
+      if(po)po.setAttribute('stroke-width',(2/s).toFixed(3));
+      const hq=clamp((arr+0.2)/0.6);
+      if(pd){pd.setAttribute('fill-opacity',(0.12+0.68*hq).toFixed(2));pd.setAttribute('stroke-width',(2.4/s).toFixed(3));pg.setAttribute('stroke-width',(16/s).toFixed(2));pg.setAttribute('opacity',(0.35*hq*(0.75+0.25*Math.sin(lt*5))).toFixed(2))}
+      if(ld)ld.setAttribute('opacity',clamp((arr-0.1)/0.4).toFixed(2));
+      vg.setAttribute('opacity',(0.5*clamp((arr+0.3)/0.6)).toFixed(2));
       const pq=eBack(arr/0.45);pin.style.opacity=arr>0?1:0;pin.setAttribute('transform',`translate(${B[0]},${B[1]-(1-clamp(arr/0.35))*60/s}) scale(${(Math.max(0,pq)*1.6/s).toFixed(3)})`);
-      [...rings.children].forEach((c,k)=>{const q=((arr-k*0.35)%1.2+1.2)%1.2;c.setAttribute('cx',B[0]);c.setAttribute('cy',B[1]);c.setAttribute('r',(arr>0?q*110/s:0).toFixed(2));c.setAttribute('stroke-width',(5/s).toFixed(2));c.setAttribute('opacity',arr>0?(1-q/1.2).toFixed(2):0)});
-      if(lab){if(!lw){lw=tx.getComputedTextLength()+60}const lq=eBack((arr-0.25)/0.4);lb.style.opacity=clamp((arr-0.25)/0.2);lb.setAttribute('transform',`translate(${B[0]},${B[1]+30/s}) scale(${(Math.max(0,lq)*1.5/s).toFixed(3)})`);const rc=lb.querySelector('rect');rc.setAttribute('x',-lw/2);rc.setAttribute('y',10);rc.setAttribute('width',lw);rc.setAttribute('height',64);tx.setAttribute('y',42)}
+      [...rings.children].forEach((c,k)=>{const q=((arr-k*0.35)%1.2+1.2)%1.2;c.setAttribute('cx',B[0]);c.setAttribute('cy',B[1]);c.setAttribute('r',(arr>0&&!soloPais?q*110/s:0).toFixed(2));c.setAttribute('stroke-width',(5/s).toFixed(2));c.setAttribute('opacity',arr>0?(1-q/1.2).toFixed(2):0)});
+      if(main){const t1=lb.querySelector('.l1'),t2=lb.querySelector('.l2');if(!lw){lw=Math.max(t1.getComputedTextLength(),t2?t2.getComputedTextLength():0)+70}
+        const h=t2?100:70;const lq=eBack((arr-0.25)/0.4);lb.style.opacity=clamp((arr-0.25)/0.2);
+        const ly=soloPais?B[1]+70/s:B[1]+30/s;
+        lb.setAttribute('transform',`translate(${B[0]},${ly}) scale(${(Math.max(0,lq)*1.5/s).toFixed(3)})`);const rc=lb.querySelector('rect');rc.setAttribute('x',-lw/2);rc.setAttribute('y',10);rc.setAttribute('width',lw);rc.setAttribute('height',h);t1.setAttribute('y',t2?48:45);if(t2)t2.setAttribute('y',84)}
     };
   } else if(kind && kind.startsWith('img:')){
     L.innerHTML=`<img src="${kind.slice(4)}" style="position:absolute;left:50%;top:50%;width:1300px;height:2300px;object-fit:cover;transform:translate(-50%,-50%)">`;const im=L.querySelector('img');
@@ -223,7 +274,7 @@ function buildBg(kind){
   $('#bgs').appendChild(L);return {L,upd};
 }
 const bgCache={};
-const bgOf=V.scenes.map(sc=>{const k=(sc.type==='viaje'&&!sc.bg)?`viaje:${sc.desde||''}>${sc.hasta||sc.en||''}>${sc.lugar||''}`:(sc.bg??V.meta.bg??'');if(!k)return null;if(!bgCache[k]){bgCache[k]=buildBg(k);if(String(k).startsWith('viaje:'))bgCache[k].esc=true}return k});
+const bgOf=V.scenes.map(sc=>{const k=(sc.type==='viaje'&&!sc.bg)?`viaje:${sc.desde||''}>${sc.hasta||sc.en||''}>${sc.lugar||''}>${sc.pais||''}`:(sc.bg??V.meta.bg??'');if(!k)return null;if(!bgCache[k]){bgCache[k]=buildBg(k);if(String(k).startsWith('viaje:'))bgCache[k].esc=true}return k});
 // íconos 3D flotantes por escena
 let fltEls=[];
 // construir escenas
@@ -242,6 +293,9 @@ const els = V.scenes.map((sc,i)=>{
   else if(sc.type==='type'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+(sc.style==='terminal'?`<div class="terminal"><span class="tx"></span><span class="caret"></span></div>`:`<div class="search"><span>🔍</span><span><span class="tx"></span><span class="caret"></span></span></div>`)+(sc.sub?`<div class="typed-sub">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='notif'){h=`<div class="phone">${sc.title?`<div class="ptitle">${md(sc.title)}</div>`:''}${sc.items.map(it=>`<div class="nt"><div class="i">${it.icon||'🔔'}</div><div><div class="a">${it.app||''}</div><div class="x">${md(it.text)}</div></div></div>`).join('')}</div>`}
   else if(sc.type==='custom'){h=sc.html}
+  if(sc.marca){const m=typeof sc.marca==='string'?{n:sc.marca}:sc.marca;const cc=String(m.pais||'').toUpperCase();
+    const flag=/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>0x1F1A5+c.charCodeAt(0))):'';
+    h=`<div class="marca">${flag?`<span class="fl">${flag}</span>`:''}<span class="mn">${String(m.n||'').replace(/[<&]/g,'')}</span></div>`+h}
   el.innerHTML=h;$('#stage').appendChild(el);
   if(heroChar){const spec=typeof sc.hero==='object'?sc.hero:{p:sc.hero.slice(5)};const box=PERSONAJES.build(spec).box;const H0=spec.alto||(box[3]>600?460:330);const r=PERSONAJES.heroSvg(spec,Math.round(H0*box[2]/box[3]),H0);el.querySelector('.hero.char').appendChild(r.el);el._heroUpd=r.upd}
   return el;
@@ -362,6 +416,7 @@ function seek(t){
     if(sc.type==='bullets')rev(el.querySelectorAll('.item'));
     if(sc.type==='timeline')rev(el.querySelectorAll('.tli'));
     if(sc.type==='compare'){const c=el.querySelectorAll('.col');rev(c)}
+    {const mk=el.querySelector('.marca');if(mk){const q=i===0?1:eBack((lt-0.08)/0.4);mk.style.opacity=i===0?1:clamp((lt-0.08)/0.12);mk.style.transform=`scale(${Math.max(0,q).toFixed(3)})`}}
     if(el._heroUpd)el._heroUpd(lt,t);
     el.querySelectorAll('.big-emoji,.hero').forEach(b=>{b.style.transform=`translateY(${Math.sin(lt*3)*14}px) rotate(${Math.sin(lt*2)*5}deg) scale(${eBack(lt/0.45)})`});
     if(sc.type==='end'){const l=el.querySelector('.logo');l.style.transform=`scale(${eBack(lt/0.5)})`}
@@ -375,7 +430,7 @@ function seek(t){
   let cur=null,curI=-1;V.scenes.forEach((sc,i)=>{for(const c of (sc.caps||[]))if(t>=c.t&&t<c.t+c.d+0.05){cur=c;curI=i}});
   if(cur&&cur.dup===undefined)cur.dup=capDup(cur,curI);
   const cs=$('#cap span');
-  const hide = V.meta.captions===false || (cur&&cur.dup&&V.meta.dedupe!==false&&V.scenes[curI].captions!==true);
+  const hide = V.meta.captions===false || (curI>=0&&V.scenes[curI].captions===false) || (cur&&cur.dup&&V.meta.dedupe!==false&&V.scenes[curI].captions!==true);
   if(cur&&!hide){if(cs.dataset.k!==String(cur.t)){cs.innerHTML=md(cur.text);cs.dataset.k=String(cur.t)}const q=eBack((t-cur.t)/0.18);cs.style.opacity=1;cs.style.transform=`scale(${0.85+0.15*q})`}
   else{cs.style.opacity=0}
 }
