@@ -240,8 +240,12 @@ for kb in range(int(total / beat) + 1):
     if h0 < N:
         Lh = min(int(0.05*SR), N-h0)
         music[h0:h0+Lh] += (rng.standard_normal(Lh) * np.exp(-np.arange(Lh)/SR*90) * 0.06).astype(np.float32)
-fade = int(SR*1.2); music[-fade:] *= np.linspace(1, 0, fade)
-music[:int(SR*0.3)] *= np.linspace(0, 1, int(SR*0.3))
+LOOP = bool(spec.get("loop") or (spec["scenes"] and spec["scenes"][-1].get("loop")))
+if LOOP:  # final en bucle: sin desvanecer la música para que el salto al inicio no se note
+    fade = int(SR*0.12); music[-fade:] *= np.linspace(1, 0.6, fade); music[:int(SR*0.04)] *= np.linspace(0.6, 1, int(SR*0.04))
+else:
+    fade = int(SR*1.2); music[-fade:] *= np.linspace(1, 0, fade)
+    music[:int(SR*0.3)] *= np.linspace(0, 1, int(SR*0.3))
 music /= max(1e-6, np.abs(music).max()); music *= 0.9
 sf.write(os.path.join(d, "music.wav"), music, SR)
 

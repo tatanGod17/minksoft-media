@@ -88,6 +88,13 @@ Revisión de Metricool (nov-dic 2026): entre el 36 % y el 63 % de la gente se ib
 - **Portada**: mix.sh guarda `<salida>_portada.jpg` (cuadro final del gancho); entrégala para subirla como portada del reel.
 - **Hora sugerida**: publicar hacia las 10 a. m. (Bogotá); segunda opción 6 p. m. (Metricool, mejor hora de la audiencia).
 
+### Retención v5 (desde 2026-12-09, pedido del usuario: OBLIGATORIO)
+- **Serie «Tech en 30 segundos»**: `"serie":"Tech en 30 segundos"` en el JSON global pone un sello dorado encima del gancho (visible desde el cuadro 0 y en la portada). Menciónala en el copy y en el título de Shorts.
+- **Voz 10 % más rápida**: `"speed":1.1` (ElevenLabs acepta hasta 1.2).
+- **Subtítulos karaoke**: automáticos; la palabra que se está diciendo se pinta de dorado (el tiempo se reparte por la longitud de cada palabra del trozo). `"karaoke":false` global los apaga.
+- **Bucle abierto a mitad** (segundo 10-15): una frase que adelante el giro («Pero lo peor vino después…», «Y aquí viene lo raro…»).
+- **Final en bucle**: la última frase termina en un puente que se completa con el gancho («…porque así es como» → «Hackearon los datos…»). En la escena `end` pon `"loop":true`, el mismo `bg` y los mismos `chars` del hook, `"cam":"zoom-out"` y `"post":0.05`: el texto se desvanece en los últimos 0,3 s, la música no se apaga y el salto al inicio casi no se nota. Ejemplo completo: `ejemplo_v5.json` (video de Woolworths v4, 2026-12-09).
+
 ### Estilo dinámico v3 (desde 2026-12-05, pedido del usuario: OBLIGATORIO)
 El usuario quiere videos **mucho más movidos y entretenidos**, no solo animaciones estáticas: zooms, paneos, lugares, representaciones y efectos. Todo esto ya funciona por defecto (si no pones nada, cada escena rota cámara y transición), pero **elige a propósito** la cámara, la transición y los efectos de cada escena según lo que se narra. Ejemplo completo: `ejemplo_dinamico.json` (demo del 2026-12-05).
 

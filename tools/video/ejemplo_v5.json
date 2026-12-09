@@ -1,0 +1,176 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "mood": "misterio",
+ "bpm": 112,
+ "serie": "Tech en 30 segundos",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "tienda:SÚPER",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.6
+   },
+   "sfx": "boom",
+   "pre": 0.0,
+   "text": "Hackearon los datos de *14 millones* de clientes",
+   "say": "Hackearon los datos de catorce millones de clientes… de un súper.",
+   "caption": "Hackearon los datos de 14 millones de clientes… de un súper.",
+   "chars": [
+    {
+     "p": "hacker",
+     "piel": "clara",
+     "x": 190,
+     "y": 1580,
+     "escala": 0.48
+    },
+    {
+     "p": "mujer",
+     "piel": "morena",
+     "pelo": "rizado",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "sorpresa",
+     "x": 800,
+     "y": 1580,
+     "escala": 0.46,
+     "voltear": true
+    }
+   ]
+  },
+  {
+   "type": "viaje",
+   "pais": "AU",
+   "trans": "whip",
+   "marca": {
+    "n": "Woolworths",
+    "pais": "AU"
+   },
+   "text": "Uno de los súper *más grandes* del país",
+   "say": "Woolworths, en Australia.",
+   "captions": false,
+   "min_dur": 2.8
+  },
+  {
+   "type": "statement",
+   "bg": "hotel",
+   "trans": "glitch",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     540,
+     900
+    ],
+    "zoom": 1.6
+   },
+   "sfx": "glitch",
+   "fx": [
+    "scan",
+    "polvo"
+   ],
+   "text": "Y parte ya se vende en la *dark web*",
+   "sub": "Según la ABC de Australia",
+   "say": "Y según la ABC, parte ya se vende en la dark web."
+  },
+  {
+   "type": "statement",
+   "bg": "tienda:CERRADO",
+   "trans": "flash",
+   "cam": {
+    "tipo": "zoom-out",
+    "y": 760
+   },
+   "riser": true,
+   "sfx": "impact",
+   "text": "Días después… *apagaron su tienda en línea*",
+   "sub": "En plena Navidad",
+   "say": "Pero lo peor vino después: apagaron su tienda en línea… en plena Navidad.",
+   "punch": [
+    1.2
+   ]
+  },
+  {
+   "type": "chart",
+   "bg": "capitolio:alerta",
+   "trans": "spin",
+   "cam": "sube",
+   "title": "De hallar una falla… *a atacarla*",
+   "bars": [
+    {
+     "label": "Antes",
+     "value": 912,
+     "display": "2,5 años"
+    },
+    {
+     "label": "Hoy, a veces",
+     "value": 0.02,
+     "display": "31 minutos",
+     "gold": true
+    }
+   ],
+   "sub": "Tony Burke, ministro de Ciberseguridad de Australia",
+   "say": "Antes, atacar una falla tomaba dos años y medio. Hoy, a veces… treinta y un minutos.",
+   "caption": "Antes, atacar una falla tomaba 2,5 años. Hoy, a veces… 31 minutos.",
+   "sfx": "ding"
+  },
+  {
+   "type": "statement",
+   "bg": "oficina",
+   "trans": "iris",
+   "cam": "zoom-out",
+   "text": "Un dato que no guardas… *nadie te lo puede robar*",
+   "say": "Un dato que no guardas… nadie te lo puede robar.",
+   "chars": [
+    {
+     "p": "programador",
+     "figura": "mujer",
+     "piel": "oscura",
+     "pelo": "rizado",
+     "pose": "señalar",
+     "x": 200,
+     "y": 1480,
+     "escala": 0.42,
+     "entra": "izq"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "tienda:SÚPER",
+   "trans": "whip",
+   "cam": "zoom-out",
+   "loop": true,
+   "post": 0.05,
+   "fx": [
+    "luz"
+   ],
+   "text": "¿Tu negocio guarda datos que *no necesita*?",
+   "sub": "Comenta SÍ o NO 👇",
+   "say": "¿Tu negocio guarda datos que no necesita? Comenta sí o no… porque así es como…",
+   "caption": "¿Tu negocio guarda datos que no necesita? Comenta sí o no… porque así es como…",
+   "chars": [
+    {
+     "p": "hacker",
+     "piel": "clara",
+     "x": 190,
+     "y": 1580,
+     "escala": 0.48
+    },
+    {
+     "p": "mujer",
+     "piel": "morena",
+     "pelo": "rizado",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "sorpresa",
+     "x": 800,
+     "y": 1580,
+     "escala": 0.46,
+     "voltear": true
+    }
+   ]
+  }
+ ]
+}
