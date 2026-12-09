@@ -7,4 +7,8 @@ ffmpeg -y -loglevel error -i "$D/narration.wav" -i "$D/music.wav" -i "$D/sfx.wav
  -map "[a]" -ar 48000 -c:a aac -b:a 192k "$D/audio.m4a"
 ffmpeg -y -loglevel error -i "$D/video_noaudio.mp4" -i "$D/audio.m4a" -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart "$OUT.tmp.mp4"
 mv "$OUT.tmp.mp4" "$OUT"
+# portada para Instagram: cuadro del final del gancho (texto completo, sin subtítulo repetido)
+TC=$(python3 -c "import json;s=json.load(open('$D/timeline.json'))['scenes'][0];print(round(max(0.6,s['start']+s['dur']-0.35),2))")
+ffmpeg -y -loglevel error -ss "$TC" -i "$OUT" -frames:v 1 -q:v 2 "${OUT%.mp4}_portada.jpg"
 echo "OK $OUT"
+echo "OK portada ${OUT%.mp4}_portada.jpg (t=${TC}s)"

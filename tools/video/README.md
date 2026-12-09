@@ -77,6 +77,17 @@ Animales y criaturas (`p`): `escarabajo` (`color` para variar; `dorado` = escara
 
 Si hace falta un personaje que no existe (p. ej. un dinosaurio, un faraón, un médico con tapabocas), **agrégalo a `characters.js`**: un preset nuevo en `PRESETS` (combinando las piezas existentes) o una criatura nueva en `bicho()`, y documéntalo aquí. Para revisar: escena `custom` con varios `chars` y `render.js --frames`.
 
+### Reglas v4 por métricas (desde 2026-12-09, OBLIGATORIO)
+Revisión de Metricool (nov-dic 2026): entre el 36 % y el 63 % de la gente se iba en los primeros 3 s, el tiempo promedio visto era de 7-17 s en videos de ~39 s y no hubo comentarios. Los que mejor retuvieron hablaban de algo que la persona usa o conoce, con un giro (Bluetooth: 36 % se fue y el video se vio completo; Buffett/Apple: 42 % y más likes). Reglas:
+- **Gancho legible en el cuadro 0**: el `hook` ya muestra toda la frase desde el primer cuadro con un golpe de escala (antes salía palabra por palabra; para volver a eso, `"palabras":true`). Máximo 6-9 palabras. Personajes del hook sin `entra` (ya están en pantalla en el cuadro 0), idealmente uno reaccionando (`expresion:"sorpresa"`). La voz arranca en 0 (`"pre":0`).
+- **Tema cercano**: algo que el espectador tiene, usa o conoce + un giro. Si la noticia es lejana, cuéntala desde el «tú» (tu súper, tus datos, tu tienda).
+- **25-30 s** (build_audio.py avisa si pasa de 32 s). Menos escenas, frases más cortas.
+- **Sin texto repetido**: los subtítulos se ocultan solos cuando ≥70 % de sus palabras ya están escritas en la escena (`"dedupe":false` global para desactivar, `"captions":true` en una escena para forzarlos). Escribe el texto en pantalla como la idea clave y deja que la voz cuente el resto.
+- **Zona que tapa Instagram**: arriba (nombre de la cuenta y audio, y < ~180), a la derecha (botones, x > ~950 entre y ≈ 1000 y 1700) y abajo (pie, y > ~1550). El logo ahora va en y ≈ 196 y la escena empieza en y = 300 con margen derecho de 110. Personajes de preferencia a la izquierda o al centro-derecha (x ≤ 850). `tag` (etiqueta dorada) opcional: no la uses con escenarios que tienen letrero arriba (`tienda`).
+- **CTA que se pueda responder en 1 palabra**: «Comenta SÍ o NO», «¿1 o 2?», «Comenta TIENDA»; o un «envíaselo a quien…» concreto. Nada de preguntas abiertas largas.
+- **Portada**: mix.sh guarda `<salida>_portada.jpg` (cuadro final del gancho); entrégala para subirla como portada del reel.
+- **Hora sugerida**: publicar hacia las 10 a. m. (Bogotá); segunda opción 6 p. m. (Metricool, mejor hora de la audiencia).
+
 ### Estilo dinámico v3 (desde 2026-12-05, pedido del usuario: OBLIGATORIO)
 El usuario quiere videos **mucho más movidos y entretenidos**, no solo animaciones estáticas: zooms, paneos, lugares, representaciones y efectos. Todo esto ya funciona por defecto (si no pones nada, cada escena rota cámara y transición), pero **elige a propósito** la cámara, la transición y los efectos de cada escena según lo que se narra. Ejemplo completo: `ejemplo_dinamico.json` (demo del 2026-12-05).
 
@@ -125,7 +136,7 @@ o `PERSONAJES.heroSvg(spec, ancho, alto).el` para un `<svg>` listo para insertar
 
 | type | campos |
 |---|---|
-| hook | text, emoji — palabras aparecen una a una |
+| hook | text, emoji — frase completa desde el cuadro 0 (`"palabras":true` = una a una) |
 | statement / emoji | text, sub, emoji |
 | stat | value, prefix, suffix, decimals, label, sub, group, count (años: sin conteo ni separador) |
 | bullets | title, items:[{icon, text}] — aparecen con la voz |
@@ -137,4 +148,4 @@ o `PERSONAJES.heroSvg(spec, ancho, alto).el` para un `<svg>` listo para insertar
 | end | text, sub — logo + minksoft.co |
 | custom | html (usa `var(--p)` progreso 0-1 y `var(--t)` segundos) |
 
-Zona segura: contenido entre y≈270 y 1310; subtítulos en y≈1350; abajo queda libre para la interfaz de Reels.
+Zona segura (v4): logo en y≈196, contenido entre y≈300 y 1310 (margen derecho 110 por los botones de Instagram), subtítulos en y≈1350; abajo queda libre para la interfaz de Reels.
