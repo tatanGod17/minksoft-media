@@ -87,8 +87,8 @@ body{font-family:Poppins,"Noto Color Emoji",sans-serif;color:#fff;position:relat
 #cap{position:absolute;left:60px;right:60px;top:1350px;display:flex;justify-content:center;z-index:15}
 #cap span{display:inline-block;font-size:70px;font-weight:800;line-height:1.15;text-align:center;padding:14px 34px;border-radius:26px;background:rgba(8,12,40,.78);box-shadow:0 10px 40px rgba(0,0,0,.35);max-width:960px}
 #cap b{color:var(--oro)}
-#cap .kw{font-style:normal;display:inline-block;transition:none}
-#cap .kw.on{color:var(--oro);transform:scale(1.08)}
+#cap .kw{font-style:normal;display:inline-block;transition:none;margin:0 .07em}
+#cap .kw.on{color:var(--oro);transform:scale(1.05)}
 /* legibilidad sobre escenarios ilustrados */
 .scene .t,.scene .title,.scene .v,.scene .l,.scene .q,.col h3{text-shadow:0 6px 30px rgba(5,8,30,.85),0 2px 6px rgba(5,8,30,.7)}
 .statement .s,.stat .s,.stat .l,.end .c,.typed-sub,.chart .typed-sub{background:rgba(8,12,40,.74);padding:14px 28px;border-radius:24px}
@@ -106,6 +106,11 @@ body{font-family:Poppins,"Noto Color Emoji",sans-serif;color:#fff;position:relat
 .statement.viaje{justify-content:flex-start;padding-top:10px}
 .viaje .t{font-size:74px}
 .statement .w{display:inline-block;margin:0 10px}
+/* contador de pasos (estructura de 8 piezas) */
+.paso{display:inline-flex;align-items:center;gap:12px;background:rgba(16,25,67,.88);border:3px solid var(--oro);border-radius:40px;padding:10px 26px;margin-bottom:26px;flex:0 0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.paso b{font-size:34px;font-weight:800;letter-spacing:2px;color:var(--oro);margin-right:6px}
+.paso i{display:block;width:44px;height:12px;border-radius:6px;background:rgba(169,200,255,.3)}
+.paso i.on{background:var(--oro)}
 /* sello de la serie (primera escena y portada) */
 .serie{display:inline-flex;align-items:center;gap:12px;background:var(--oro);color:var(--navy);border-radius:40px;padding:10px 30px;margin-bottom:30px;font-size:38px;font-weight:800;letter-spacing:2px;text-transform:uppercase;box-shadow:0 12px 34px rgba(0,0,0,.35);flex:0 0 auto}
 /* insignia de empresa (nombre en nuestra tipografía; nunca logos de terceros) */
@@ -213,7 +218,7 @@ function buildBg(kind){
     const soloPais=!b&&!!findPais(pz);
     const dest=findPais(pz)||(cityInfo(b)||[])[1]||null, orig=(cityInfo(a)||[])[1]||null;
     const A=a?geo(a):null;let B=soloPais?PAISES[dest].c:(geo(b)||(dest?PAISES[dest].c:[480,450]));
-    let zB=3.1;if(soloPais){const bb=PAISES[dest].b;zB=clamp(640/Math.max(bb[2]-bb[0],(bb[3]-bb[1])*1.2,1),1.5,9)}
+    let zB=3.1;if(soloPais){const bb=PAISES[dest].b;zB=clamp(640/Math.max(bb[2]-bb[0],(bb[3]-bb[1])*1.2,1),1.5,50)}
     const esc=s=>String(s||'').replace(/[<&>"]/g,'');
     const main=lab||(soloPais?PAISES[dest].n:((cityInfo(b)||[])[0]||b||''));
     const second=(!soloPais&&dest&&key(main)!==key(PAISES[dest].n))?PAISES[dest].n.toUpperCase():'';
@@ -268,7 +273,7 @@ function buildBg(kind){
       [...rings.children].forEach((c,k)=>{const q=((arr-k*0.35)%1.2+1.2)%1.2;c.setAttribute('cx',B[0]);c.setAttribute('cy',B[1]);c.setAttribute('r',(arr>0&&!soloPais?q*110/s:0).toFixed(2));c.setAttribute('stroke-width',(5/s).toFixed(2));c.setAttribute('opacity',arr>0?(1-q/1.2).toFixed(2):0)});
       if(main){const t1=lb.querySelector('.l1'),t2=lb.querySelector('.l2');if(!lw){lw=Math.max(t1.getComputedTextLength(),t2?t2.getComputedTextLength():0)+70}
         const h=t2?100:70;const lq=eBack((arr-0.25)/0.4);lb.style.opacity=clamp((arr-0.25)/0.2);
-        const ly=soloPais?B[1]+70/s:B[1]+30/s;
+        const ly=soloPais?B[1]+5/s:B[1]+30/s;
         lb.setAttribute('transform',`translate(${B[0]},${ly}) scale(${(Math.max(0,lq)*1.5/s).toFixed(3)})`);const rc=lb.querySelector('rect');rc.setAttribute('x',-lw/2);rc.setAttribute('y',10);rc.setAttribute('width',lw);rc.setAttribute('height',h);t1.setAttribute('y',t2?48:45);if(t2)t2.setAttribute('y',84)}
     };
   } else if(kind && kind.startsWith('img:')){
@@ -286,10 +291,10 @@ const els = V.scenes.map((sc,i)=>{
   const el=document.createElement('div');el.className='scene '+sc.type;let h='';
   const heroChar = sc.hero && (typeof sc.hero==='object' || String(sc.hero).startsWith('char:'));
   const em = heroChar?`<div class="hero char"></div>`:sc.hero?`<div class="hero"><img src="fl_${sc.hero}.png"></div>`:(sc.emoji?`<div class="big-emoji">${sc.emoji}</div>`:'');
-  if(sc.type==='hook'){h=em+`<div class="t">${md(sc.text).split(/(<span.*?<\/span>|\s+)/).filter(x=>x&&x.trim()).map(w=>`<span class="w">${w}</span>`).join('')}</div>`}
+  if(sc.type==='hook'){h=em+`<div class="t">${md(sc.text).split(/(<span.*?<\/span>|\s+)/).filter(x=>x&&x.trim()).reduce((a,w)=>{if(a.length&&/^[.,:;!?…»)\]]+$/.test(w))a[a.length-1]+=w;else a.push(w);return a},[]).map(w=>`<span class="w">${w}</span>`).join('')}</div>`}
   else if(sc.type==='stat'){h=em+`<div class="v" data-v="${sc.value}">0</div><div class="l">${md(sc.label)}</div>`+(sc.sub?`<div class="s">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='bullets'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="items">${sc.items.map(it=>`<div class="item"><div class="e">${it.icon||'✅'}</div><div class="x">${md(it.text)}</div></div>`).join('')}</div>`}
-  else if(sc.type==='statement'||sc.type==='emoji'||sc.type==='viaje'){el.classList.add('statement');const words=sc.palabras!==false;h=em+`<div class="t">${words?md(sc.text).split(/(<span.*?<\/span>|\s+)/).filter(x=>x&&x.trim()).map(w=>`<span class="w">${w}</span>`).join(''):md(sc.text)}</div>`+(sc.sub?`<div class="s">${md(sc.sub)}</div>`:'')}
+  else if(sc.type==='statement'||sc.type==='emoji'||sc.type==='viaje'){el.classList.add('statement');const words=sc.palabras!==false;h=em+`<div class="t">${words?md(sc.text).split(/(<span.*?<\/span>|\s+)/).filter(x=>x&&x.trim()).reduce((a,w)=>{if(a.length&&/^[.,:;!?…»)\]]+$/.test(w))a[a.length-1]+=w;else a.push(w);return a},[]).map(w=>`<span class="w">${w}</span>`).join(''):md(sc.text)}</div>`+(sc.sub?`<div class="s">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='compare'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="cmp" style="position:relative"><div class="col a"><h3>${md(sc.left.title)}</h3>${sc.left.items.map(x=>`<p>${md(x)}</p>`).join('')}</div><div class="col b"><h3>${md(sc.right.title)}</h3>${sc.right.items.map(x=>`<p>${md(x)}</p>`).join('')}</div><div class="vs">VS</div></div>`}
   else if(sc.type==='timeline'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="tl">${sc.items.map(it=>`<div class="tli"><div class="y">${it.year}</div><div class="x">${md(it.text)}</div></div>`).join('')}</div>`}
   else if(sc.type==='end'){h=`<img class="logo" src="logo-pantera-blanco.png"><div class="q">${md(sc.text)}</div>`+(sc.sub?`<div class="c">${md(sc.sub)}</div>`:'')+`<div class="web">minksoft.co</div>`}
@@ -300,6 +305,8 @@ const els = V.scenes.map((sc,i)=>{
   if(sc.marca){const m=typeof sc.marca==='string'?{n:sc.marca}:sc.marca;const cc=String(m.pais||'').toUpperCase();
     const flag=/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>0x1F1A5+c.charCodeAt(0))):'';
     h=`<div class="marca">${flag?`<span class="fl">${flag}</span>`:''}<span class="mn">${String(m.n||'').replace(/[<&]/g,'')}</span></div>`+h}
+  if(sc.paso){const m=String(sc.paso).match(/(\d+)\s*\/\s*(\d+)/);if(m){const k=+m[1],n=+m[2];const lab=(sc.paso_label||V.meta.paso_label||'Dato').toUpperCase();
+    h=`<div class="paso"><b>${lab} ${k}/${n}</b>${Array.from({length:n},(_,j)=>`<i class="${j<k?'on':''}${j===k-1?' cur':''}"></i>`).join('')}</div>`+h}}
   if(i===0&&V.meta.serie){h=`<div class="serie"><span>⏱</span>${String(V.meta.serie).replace(/[<&]/g,'')}</div>`+h}
   el.innerHTML=h;$('#stage').appendChild(el);
   if(heroChar){const spec=typeof sc.hero==='object'?sc.hero:{p:sc.hero.slice(5)};const box=PERSONAJES.build(spec).box;const H0=spec.alto||(box[3]>600?460:330);const r=PERSONAJES.heroSvg(spec,Math.round(H0*box[2]/box[3]),H0);el.querySelector('.hero.char').appendChild(r.el);el._heroUpd=r.upd}
@@ -421,6 +428,7 @@ function seek(t){
     if(sc.type==='bullets')rev(el.querySelectorAll('.item'));
     if(sc.type==='timeline')rev(el.querySelectorAll('.tli'));
     if(sc.type==='compare'){const c=el.querySelectorAll('.col');rev(c)}
+    {const ps=el.querySelector('.paso');if(ps){const q=eBack((lt-0.05)/0.35);ps.style.opacity=clamp((lt-0.05)/0.1);ps.style.transform=`scale(${Math.max(0,q).toFixed(3)})`;const cu=ps.querySelector('i.cur');if(cu)cu.style.transform=`scaleX(${clamp((lt-0.2)/0.4).toFixed(3)})`,cu.style.transformOrigin='left'}}
     {const mk=el.querySelector('.marca');if(mk){const q=i===0?1:eBack((lt-0.08)/0.4);mk.style.opacity=i===0?1:clamp((lt-0.08)/0.12);mk.style.transform=`scale(${Math.max(0,q).toFixed(3)})`}}
     if(el._heroUpd)el._heroUpd(lt,t);
     el.querySelectorAll('.big-emoji,.hero').forEach(b=>{b.style.transform=`translateY(${Math.sin(lt*3)*14}px) rotate(${Math.sin(lt*2)*5}deg) scale(${eBack(lt/0.45)})`});

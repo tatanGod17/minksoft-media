@@ -305,5 +305,5 @@ json.dump({"total": round(total, 3), "fps": 30, "scenes": scenes_out,
            "meta": {k2: v for k2, v in spec.items() if k2 != "scenes"}},
           open(os.path.join(d, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"OK duración total {total:.2f}s, escenas {len(scenes_out)}, voz {USED_VOICE}")
-if total > 32:
-    print(f"AVISO: {total:.1f}s es largo. Meta desde 2026-12-09 (métricas): 25-30 s; recorta frases o escenas.")
+if total > 38:
+    print(f"AVISO: {total:.1f}s es largo. Meta desde 2026-12-09 (estructura de 8 piezas): 30-36 s; recorta frases o escenas.")

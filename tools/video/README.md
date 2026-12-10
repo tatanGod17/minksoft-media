@@ -81,12 +81,24 @@ Si hace falta un personaje que no existe (p. ej. un dinosaurio, un faraón, un m
 Revisión de Metricool (nov-dic 2026): entre el 36 % y el 63 % de la gente se iba en los primeros 3 s, el tiempo promedio visto era de 7-17 s en videos de ~39 s y no hubo comentarios. Los que mejor retuvieron hablaban de algo que la persona usa o conoce, con un giro (Bluetooth: 36 % se fue y el video se vio completo; Buffett/Apple: 42 % y más likes). Reglas:
 - **Gancho legible en el cuadro 0**: el `hook` ya muestra toda la frase desde el primer cuadro con un golpe de escala (antes salía palabra por palabra; para volver a eso, `"palabras":true`). Máximo 6-9 palabras. Personajes del hook sin `entra` (ya están en pantalla en el cuadro 0), idealmente uno reaccionando (`expresion:"sorpresa"`). La voz arranca en 0 (`"pre":0`).
 - **Tema cercano**: algo que el espectador tiene, usa o conoce + un giro. Si la noticia es lejana, cuéntala desde el «tú» (tu súper, tus datos, tu tienda).
-- **25-30 s** (build_audio.py avisa si pasa de 32 s). Menos escenas, frases más cortas.
+- **30-36 s** con la estructura de 8 piezas (build_audio.py avisa si pasa de 38 s). Frases cortas.
 - **Sin texto repetido**: los subtítulos se ocultan solos cuando ≥70 % de sus palabras ya están escritas en la escena (`"dedupe":false` global para desactivar, `"captions":true` en una escena para forzarlos). Escribe el texto en pantalla como la idea clave y deja que la voz cuente el resto.
 - **Zona que tapa Instagram**: arriba (nombre de la cuenta y audio, y < ~180), a la derecha (botones, x > ~950 entre y ≈ 1000 y 1700) y abajo (pie, y > ~1550). El logo ahora va en y ≈ 196 y la escena empieza en y = 300 con margen derecho de 110. Personajes de preferencia a la izquierda o al centro-derecha (x ≤ 850). `tag` (etiqueta dorada) opcional: no la uses con escenarios que tienen letrero arriba (`tienda`).
 - **CTA que se pueda responder en 1 palabra**: «Comenta SÍ o NO», «¿1 o 2?», «Comenta TIENDA»; o un «envíaselo a quien…» concreto. Nada de preguntas abiertas largas.
-- **Portada**: mix.sh guarda `<salida>_portada.jpg` (cuadro final del gancho); entrégala para subirla como portada del reel.
+- **Portada**: mix.sh guarda `<salida>_portada.jpg` (cuadro del inicio del gancho, ya completo y sin subtítulo); entrégala para subirla como portada del reel.
 - **Hora sugerida**: publicar hacia las 10 a. m. (Bogotá); segunda opción 6 p. m. (Metricool, mejor hora de la audiencia).
+
+### Estructura de 8 piezas (desde 2026-12-09, pedido del usuario: OBLIGATORIA)
+Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («Todo video corto que la gente ve hasta el final tiene 8 piezas, siempre en el mismo orden»). Cada video sigue este orden:
+1. **Gancho** (6-9 palabras, completo desde el cuadro 0).
+2. **Introducción con promesa**: qué se lleva quien se quede, y anuncia el recorrido numerado («En 3 datos… y el tercero es para tu negocio»).
+3. **Cuerpo 1** con `"paso":"1/3"`: un dato que no sabían.
+4. **Bucle abierto 1**: «Pero el verdadero ganador no es él…», «Pero lo peor vino después…».
+5. **Cuerpo 2** con `"paso":"2/3"`.
+6. **Bucle abierto 2**: «Y eso no es lo más loco…».
+7. **Cuerpo 3** con `"paso":"3/3"` y la lección.
+8. **Llamada a la acción** que se responda con una palabra u opción, terminada en un puente que empalma con el gancho (final en bucle).
+`"paso":"k/n"` en una escena muestra encima del texto el contador «DATO k/n» con n barritas (la actual se llena); cambia la palabra con `"paso_label"` (por escena o global, p. ej. «Paso»). Ejemplo completo: `ejemplo_8piezas.json` (Spotify Wrapped, 2026-12-09).
 
 ### Retención v5 (desde 2026-12-09, pedido del usuario: OBLIGATORIO)
 - **Serie «Tech en 30 segundos»**: `"serie":"Tech en 30 segundos"` en el JSON global pone un sello dorado encima del gancho (visible desde el cuadro 0 y en la portada). Menciónala en el copy y en el título de Shorts.
@@ -125,7 +137,7 @@ Opciones: `"fuerza"` (multiplica el zoom), `"lleg"` (segundos para llegar al foc
 ### Mapa v2 (desde 2026-12-09, pedido del usuario)
 La escena `viaje` usa un mapa de países reales (`assets/paises.json`, Natural Earth 1:50m de dominio público, nombres en español; se regenera con `gen_mapa.js`): océano con retícula, fronteras, el **país de destino resaltado en dorado** con su nombre escrito encima, el país de origen en celeste, nombres de los países vecinos al llegar y un **rótulo con la ciudad y el país** debajo del pin (p. ej. «Sídney · AUSTRALIA»).
 - Ciudad: `{"type":"viaje","desde":"bogota","hasta":"ny","text":"…"}` → rótulo «Nueva York · ESTADOS UNIDOS». `lugar` reemplaza el nombre de la ciudad en el rótulo.
-- **Solo país** (cuando no hay una ciudad concreta): `{"type":"viaje","pais":"AU","text":"…"}` (código ISO de 2 letras o el nombre en español) → acercamiento que encuadra todo el país, resaltado, con el rótulo del país. Con `desde` hace el vuelo hasta el país.
+- **Solo país** (cuando no hay una ciudad concreta): `{"type":"viaje","pais":"AU","text":"…"}` (código ISO de 2 letras o el nombre en español) → acercamiento que encuadra todo el país, resaltado, con el rótulo del país (también islas pequeñas como Puerto Rico). Con `desde` hace el vuelo hasta el país.
 - Ciudades con nombre en español: las de la lista de abajo (tabla `CIU` en template.html). Para una ciudad nueva, agrégala a `GEO` (lon, lat) y a `CIU` (nombre y país).
 
 ### Empresas y marcas (desde 2026-12-09)

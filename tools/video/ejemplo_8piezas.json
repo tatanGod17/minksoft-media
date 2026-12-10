@@ -1,0 +1,214 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "mood": "tech",
+ "bpm": 118,
+ "serie": "Tech en 30 segundos",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "casa",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.6
+   },
+   "sfx": "boom",
+   "pre": 0.0,
+   "text": "Le haces *publicidad gratis* a Spotify",
+   "say": "Le haces publicidad gratis a Spotify… y ni te das cuenta.",
+   "chars": [
+    {
+     "p": "mujer",
+     "piel": "trigueña",
+     "pelo": "largo",
+     "color_pelo": "castaño",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "feliz",
+     "x": 230,
+     "y": 1590,
+     "escala": 0.47
+    },
+    {
+     "p": "persona",
+     "piel": "oscura",
+     "pelo": "corto",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "sorpresa",
+     "x": 820,
+     "y": 1590,
+     "escala": 0.47,
+     "voltear": true
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "barrio",
+   "trans": "whip",
+   "cam": "zoom-in",
+   "text": "3 datos… y el 3.º es para *tu negocio*",
+   "say": "En tres datos… y el tercero es para tu negocio.",
+   "caption": "En 3 datos… y el tercero es para tu negocio."
+  },
+  {
+   "type": "viaje",
+   "pais": "PR",
+   "trans": "zoom",
+   "paso": "1/3",
+   "text": "*Bad Bunny* fue el más escuchado del mundo… por *5.ª vez*",
+   "sub": "Más de 19.500 millones de reproducciones",
+   "say": "Bad Bunny fue el más escuchado del mundo… por quinta vez. Récord.",
+   "caption": "Bad Bunny fue el más escuchado del mundo… por 5.ª vez. Récord.",
+   "min_dur": 3.6
+  },
+  {
+   "type": "statement",
+   "bg": "bolsa",
+   "trans": "glitch",
+   "cam": "orbita",
+   "riser": true,
+   "sfx": "impact",
+   "text": "Pero el verdadero ganador… *no es él*",
+   "say": "Pero el verdadero ganador no es él."
+  },
+  {
+   "type": "stat",
+   "bg": "espacio",
+   "trans": "flash",
+   "cam": "zoom-out",
+   "paso": "2/3",
+   "marca": {
+    "n": "Spotify",
+    "pais": "SE"
+   },
+   "value": 630,
+   "suffix": "",
+   "label": "*millones* de veces se compartió Wrapped 2025",
+   "sub": "Fuente: Spotify, resultados del 4.º trimestre de 2025",
+   "say": "Wrapped 2025 se compartió más de seiscientos treinta millones de veces. Publicidad gratis.",
+   "caption": "Wrapped 2025 se compartió más de 630 millones de veces. Publicidad gratis.",
+   "fx": [
+    "chispas"
+   ],
+   "sfx": "ding"
+  },
+  {
+   "type": "statement",
+   "bg": "hotel",
+   "trans": "wipe",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     540,
+     800
+    ],
+    "zoom": 1.5
+   },
+   "sfx": "glitch",
+   "text": "Y eso *no es lo más loco*…",
+   "say": "Y eso no es lo más loco…"
+  },
+  {
+   "type": "notif",
+   "bg": "casa",
+   "trans": "iris",
+   "cam": "pan-der",
+   "paso": "3/3",
+   "title": "El anuncio lo armas *tú*",
+   "items": [
+    {
+     "app": "Tu año",
+     "icon": "🎧",
+     "text": "Tu artista n.º 1"
+    },
+    {
+     "app": "Tu año",
+     "icon": "⏱️",
+     "text": "Tus minutos escuchados"
+    },
+    {
+     "app": "Compartir",
+     "icon": "📲",
+     "text": "Publicar en historias"
+    }
+   ],
+   "say": "El anuncio lo armas tú… con tus propios datos."
+  },
+  {
+   "type": "statement",
+   "bg": "tienda:TU NEGOCIO",
+   "trans": "spin",
+   "cam": {
+    "tipo": "revela",
+    "foco": [
+     540,
+     760
+    ],
+    "zoom": 1.8
+   },
+   "paso": "3/3",
+   "text": "Si tu cliente *sale bien en la foto*… él mismo la comparte",
+   "say": "Lección: si tu cliente sale bien en la foto, él mismo la comparte.",
+   "chars": [
+    {
+     "p": "mujer",
+     "piel": "morena",
+     "pelo": "afro",
+     "objeto": "caja",
+     "pose": "sostener",
+     "expresion": "feliz",
+     "x": 190,
+     "y": 1560,
+     "escala": 0.44,
+     "entra": "izq"
+    }
+   ],
+   "fx": [
+    "confeti"
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "casa",
+   "trans": "whip",
+   "cam": "zoom-out",
+   "loop": true,
+   "post": 0.05,
+   "fx": [
+    "luz"
+   ],
+   "text": "¿Tu negocio podría tener *su propio Wrapped*?",
+   "sub": "Comenta SÍ o NO 👇",
+   "say": "¿Tu negocio podría tener su propio Wrapped? Comenta sí o no… porque cada diciembre…",
+   "chars": [
+    {
+     "p": "mujer",
+     "piel": "trigueña",
+     "pelo": "largo",
+     "color_pelo": "castaño",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "feliz",
+     "x": 230,
+     "y": 1590,
+     "escala": 0.47
+    },
+    {
+     "p": "persona",
+     "piel": "oscura",
+     "pelo": "corto",
+     "objeto": "telefono",
+     "pose": "sostener",
+     "expresion": "sorpresa",
+     "x": 820,
+     "y": 1590,
+     "escala": 0.47,
+     "voltear": true
+    }
+   ]
+  }
+ ]
+}
