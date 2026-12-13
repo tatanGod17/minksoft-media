@@ -98,6 +98,8 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 6. **Bucle abierto 2**: «Y eso no es lo más loco…».
 7. **Cuerpo 3** con `"paso":"3/3"` y la lección.
 8. **Llamada a la acción** que se responda con una palabra u opción. **Sin final en bucle** (pedido del usuario el 2026-12-13: ningún video lleva bucle al final; el CTA se queda en pantalla ~3-4 s con `post` 1-1.6).
+**Variar (pedido del usuario el 2026-12-13):** no todos los videos llevan el recorrido numerado («3 datos… y el 3.º es para tu negocio» + contador DATO 1/3): úsalo como máximo en 1 de cada 3 videos. En los demás, cuenta datos curiosos encadenados con bucles abiertos («Pero lo curioso es…», «Y lo más loco…»), sin contadores ni lección de negocio forzada (basta una frase final positiva). Ejemplo: Elden Ring v2.
+**Mapa y personas:** el mapa muestra dónde ocurre algo; nunca pongas a una persona sobre el país de otra (en Elden Ring v1 George R. R. Martin salía sobre Japón): si es de otro lugar, muéstrala en otra escena.
 `"paso":"k/n"` en una escena muestra encima del texto el contador «DATO k/n» con n barritas (la actual se llena); cambia la palabra con `"paso_label"` (por escena o global, p. ej. «Paso»). Ejemplo completo: `ejemplo_8piezas.json` (Spotify Wrapped, 2026-12-09).
 
 ### Retención v5 (desde 2026-12-09, pedido del usuario: OBLIGATORIO)
