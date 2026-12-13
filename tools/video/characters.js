@@ -36,6 +36,8 @@
     astronomo: { camisa: '#5b7fd6', pantalon: '#1b2a6b', zapatos: '#3a2a1e', chaqueta: '#24317a', gafas: 'normal', pelo: 'corto', barba: 'corta', objeto: 'catalejo' },
     inversionista: { camisa: '#4a5068', pantalon: '#3a3f55', zapatos: '#101010', saco: true, corbata: '#c23a3a', gafas: 'grandes', cejas: 'gruesas', pelo: 'corto', color_pelo: 'blanco', piel: 'clara', objeto: 'celular_tapa' },
     guitarrista: { camisa: '#2b2b3a', pantalon: '#2b2b3a', zapatos: '#101010', saco: true, corbata: '#101010', barba: 'larga', color_pelo: 'negro', pelo: 'corto', piel: 'clara', objeto: 'guitarra', pose: 'sostener' },
+    escritor_fantasia: { camisa: '#3a4fb0', pantalon: '#2a2f4a', zapatos: '#3a2a1e', chaleco: true, gafas: 'normal', barba: 'corta', color_pelo: 'blanco', pelo: 'corto', sombrero: 'gorra', color_gorra: '#2a2f4a', piel: 'clara', objeto: 'libro' },
+    director_juegos: { camisa: '#1a1a24', pantalon: '#1a1a24', zapatos: '#101010', saco: true, pelo: 'corto', color_pelo: 'negro', piel: 'clara', objeto: 'ninguno' },
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -238,6 +240,21 @@
       h = `<g class="rb"><rect x="-70" y="-110" width="40" height="110" rx="14" fill="${shade(sc, 0.8)}"/><rect x="30" y="-110" width="40" height="110" rx="14" fill="${shade(sc, 0.8)}"/><rect x="-110" y="-330" width="220" height="230" rx="36" fill="${sc}"/><rect x="-60" y="-290" width="120" height="70" rx="12" fill="#06122e"/>${[0, 1, 2].map(i => `<circle class="lt" cx="${-30 + i * 30}" cy="-255" r="10" fill="${[C.oro, '#7CFFB2', C.cel][i]}"/>`).join('')}<g class="arL"><rect x="-150" y="-310" width="38" height="140" rx="18" fill="${shade(sc, 0.85)}"/><circle cx="-131" cy="-160" r="24" fill="${C.oro}"/></g><g class="arR"><rect x="112" y="-310" width="38" height="140" rx="18" fill="${shade(sc, 0.85)}"/><circle cx="131" cy="-160" r="24" fill="${C.oro}"/></g><rect x="-20" y="-360" width="40" height="34" fill="${shade(sc, 0.8)}"/><rect x="-100" y="-540" width="200" height="180" rx="44" fill="${sc}"/><rect x="-76" y="-512" width="152" height="110" rx="30" fill="#06122e"/><rect class="re" x="-46" y="-480" width="26" height="38" rx="13" fill="${C.cel}"/><rect class="re" x="20" y="-480" width="26" height="38" rx="13" fill="${C.cel}"/><path d="M-24,-428 Q0,-414 24,-428" stroke="${C.cel}" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="0" y1="-540" x2="0" y2="-590" stroke="${shade(sc, 0.7)}" stroke-width="8"/><circle class="ant" cx="0" cy="-598" r="15" fill="${C.oro}"/></g>`;
       box = [-170, -640, 340, 650];
       upd = (Q, lt, t) => { Q('.ant')[0].setAttribute('opacity', Math.floor(t * 3) % 2 ? 1 : 0.3); const bl = (t % 3) < 0.12 ? 0.15 : 1; Q('.re').forEach(e => { e.setAttribute('height', f(38 * bl)); e.setAttribute('y', f(-480 + 19 * (1 - bl))) }); Q('.lt').forEach((e, i) => e.setAttribute('opacity', (Math.floor(t * 4) + i) % 3 ? 1 : 0.25)); Q('.arR')[0].setAttribute('transform', `rotate(${f(s.pose === 'saludar' ? -150 + Math.sin(t * 7) * 20 : Math.sin(t * 2) * 6)} 131 -300)`); Q('.rb')[0].setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 6)})`) };
+    } else if (t0 === 'caballero') {
+      // caballero con armadura genérico (2026-12-13; no es ningún personaje de un juego): espada y escudo. caido:true = tendido en el suelo; anim:"atacar" balancea la espada.
+      const ar = c1 || '#9aa3b8', ad = shade(ar, 0.72), cp = s.capa || '#1b2a6b';
+      h = `<g class="kn"><path d="M-62,-300 L-95,-20 L95,-20 L62,-300Z" fill="${cp}"/>
+        <rect x="-48" y="-120" width="38" height="118" rx="10" fill="${ad}"/><rect x="10" y="-120" width="38" height="118" rx="10" fill="${ad}"/><rect x="-56" y="-14" width="48" height="16" rx="6" fill="#3a3f55"/><rect x="8" y="-14" width="48" height="16" rx="6" fill="#3a3f55"/>
+        <path d="M-70,-310 L70,-310 L60,-110 L-60,-110Z" fill="${ar}" stroke="${ad}" stroke-width="6"/><rect x="-66" y="-140" width="132" height="22" rx="6" fill="${C.oro}"/><path d="M0,-300 L0,-150" stroke="${ad}" stroke-width="6"/>
+        <circle cx="-78" cy="-290" r="30" fill="${ad}"/><circle cx="78" cy="-290" r="30" fill="${ad}"/>
+        <g class="hd"><path d="M-52,-330 Q-56,-440 0,-450 Q56,-440 52,-330Z" fill="${ar}" stroke="${ad}" stroke-width="6"/><rect x="-36" y="-405" width="72" height="12" rx="5" fill="#1a1f3a"/><rect x="-6" y="-405" width="12" height="60" rx="5" fill="#1a1f3a"/><path d="M0,-450 Q30,-500 70,-480 Q40,-470 20,-445Z" fill="#d9433b"/></g>
+        <g class="esp"><rect x="-8" y="-470" width="16" height="250" rx="4" fill="#e6eeff" stroke="#9aa3b8" stroke-width="3" transform="translate(110,0)"/><rect x="80" y="-226" width="60" height="14" rx="5" fill="${C.oro}"/><rect x="104" y="-212" width="12" height="44" rx="5" fill="#5a3a1e"/></g>
+        <g transform="translate(-98,-230)"><path d="M-46,-60 L46,-60 L46,10 Q46,60 0,80 Q-46,60 -46,10Z" fill="#1b2a6b" stroke="${C.oro}" stroke-width="7"/><path d="M0,-50 L0,70 M-38,-5 L38,-5" stroke="${C.oro}" stroke-width="7"/></g></g>`;
+      box = [-200, -520, 400, 530];
+      upd = (Q, lt, t) => { const k = Q('.kn')[0];
+        if (s.caido) { k.setAttribute('transform', 'translate(-230,-72) rotate(90)'); return }
+        k.setAttribute('transform', `translate(0,${f(-Math.abs(Math.sin(t * 2)) * 4)})`);
+        Q('.esp')[0].setAttribute('transform', s.anim === 'atacar' ? `rotate(${f(-30 + Math.sin(t * 6) * 35)} 110 -200)` : 'rotate(-8 110 -200)') };
     } else if (t0 === 'celular') {
       // celular de barra de los 2000, genérico y sin marca (2026-12-13). anim:"sonar" (por defecto) vibra con ondas; anim:"quieto" no. pantalla: texto de la pantalla.
       const sc = c1 || '#2f3a5a', txt = s.pantalla || 'Llamando…';
@@ -258,7 +275,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

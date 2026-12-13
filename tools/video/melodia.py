@@ -2,7 +2,8 @@
 """Agrega una melodía sintetizada al sfx.wav de un video y baja la música de fondo mientras suena.
 Uso: python3 melodia.py <carpeta_video> <inicio_s> <estilo: tono|guitarra|efecto> <notas o efecto>
 Efectos sintetizados (estilo "efecto"): clic (obturador de cámara), bip (lector de caja), notificacion (dos tonos de celular),
-zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computador), moneda (juego retro), error (beep grave doble). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
+zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computador), moneda (juego retro), error (beep grave doble),
+espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
 notas: "E5:1,D5:1,F#4:2,..." (nota:duración en corcheas). Solo para melodías propias o de dominio público.
 Ejemplo (tono de Nokia = «Gran Vals» de Tárrega, 1902, dominio público):
   python3 melodia.py ~/v1 0 tono "E5:1,D5:1,F#4:2,G#4:2,C#5:1,B4:1,D4:2,E4:2,B4:1,A4:1,C#4:2,E4:2,A4:6"
@@ -42,6 +43,10 @@ def efecto(nombre):
     def burst(d, dec): x = t(d); return rng.uniform(-1, 1, len(x)) * np.exp(-x / dec)
     def bp(f, d, dec=1.0): x = t(d); return np.sin(2 * np.pi * f * x) * np.exp(-x / dec)
     def cat(*segs): return np.concatenate(segs)
+    def mix(*ys):
+        L = max(len(y) for y in ys); out = np.zeros(L)
+        for y in ys: out[:len(y)] += y
+        return out
     sil = lambda d: np.zeros(int(sr * d))
     E = {
       'clic': lambda: cat(burst(0.025, 0.006) + bp(2400, 0.025, 0.01) * 0.5, sil(0.06), burst(0.03, 0.008) * 0.8 + bp(1800, 0.03, 0.01) * 0.4),
@@ -51,6 +56,9 @@ def efecto(nombre):
       'tecla': lambda: cat(*[cat(burst(0.02, 0.004), sil(0.09 + 0.04 * (k % 2))) for k in range(6)]),
       'arranque': lambda: sum(bp(f, 2.2, 0.9) for f in (261.6, 329.6, 392.0, 523.3)) / 3,
       'moneda': lambda: cat(np.sign(np.sin(2 * np.pi * 988 * t(0.08))) * 0.5, np.sign(np.sin(2 * np.pi * 1319 * t(0.3))) * 0.5 * np.exp(-t(0.3) / 0.15)),
+      'espada': lambda: mix(burst(0.05, 0.01) * 0.6, sum(bp(f, 1.2, 0.35) * w for f, w in ((1870, 0.5), (2730, 0.35), (4210, 0.25), (5980, 0.15)))) / 1.2,
+      'derrota': lambda: (bp(98, 2.4, 1.1) + bp(196.5, 2.4, 0.8) * 0.5 + bp(311, 2.4, 0.6) * 0.3) * np.minimum(1, t(2.4) / 0.02),
+      'victoria': lambda: cat(*[bp(f, 0.14 if i < 3 else 0.7, 0.12 if i < 3 else 0.5) for i, f in enumerate((523.3, 659.3, 784.0, 1046.5))]),
       'error': lambda: cat(bp(220, 0.18, 10), sil(0.08), bp(220, 0.25, 10)),
     }
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')
