@@ -138,6 +138,7 @@ Opciones: `"fuerza"` (multiplica el zoom), `"lleg"` (segundos para llegar al foc
 La escena `viaje` usa un mapa de países reales (`assets/paises.json`, Natural Earth 1:50m de dominio público, nombres en español; se regenera con `gen_mapa.js`): océano con retícula, fronteras, el **país de destino resaltado en dorado** con su nombre escrito encima, el país de origen en celeste, nombres de los países vecinos al llegar y un **rótulo con la ciudad y el país** debajo del pin (p. ej. «Sídney · AUSTRALIA»).
 - Ciudad: `{"type":"viaje","desde":"bogota","hasta":"ny","text":"…"}` → rótulo «Nueva York · ESTADOS UNIDOS». `lugar` reemplaza el nombre de la ciudad en el rótulo.
 - **Solo país** (cuando no hay una ciudad concreta): `{"type":"viaje","pais":"AU","text":"…"}` (código ISO de 2 letras o el nombre en español) → acercamiento que encuadra todo el país, resaltado, con el rótulo del país (también islas pequeñas como Puerto Rico). Con `desde` hace el vuelo hasta el país.
+- Desde el 2026-12-13 el nombre grande del país de destino ya no se dibuja cuando hay rótulo (el rótulo ya lo dice): en el video del Solitario «ESTADOS UNIDOS» quedaba medio tapado detrás de «Redmond · ESTADOS UNIDOS».
 - Ciudades con nombre en español: las de la lista de abajo (tabla `CIU` en template.html). Para una ciudad nueva, agrégala a `GEO` (lon, lat) y a `CIU` (nombre y país).
 
 ### Empresas y marcas (desde 2026-12-09)
