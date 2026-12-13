@@ -141,7 +141,8 @@ La escena `viaje` usa un mapa de países reales (`assets/paises.json`, Natural E
 - Desde el 2026-12-13 el nombre grande del país de destino ya no se dibuja cuando hay rótulo (el rótulo ya lo dice): en el video del Solitario «ESTADOS UNIDOS» quedaba medio tapado detrás de «Redmond · ESTADOS UNIDOS».
 - Ciudades con nombre en español: las de la lista de abajo (tabla `CIU` en template.html). Para una ciudad nueva, agrégala a `GEO` (lon, lat) y a `CIU` (nombre y país).
 
-### Melodías que suenan (desde 2026-12-13)
+### Melodías y sonidos que suenan (desde 2026-12-13, pedido del usuario: OBLIGATORIO)
+**Regla:** si el video habla de un sonido (el clic de la cámara, el bip de la caja, una notificación, la vibración, un juego, una canción, el arranque de un computador), ese sonido debe escucharse en el momento en que se nombra o se muestra. Efectos: `python3 tools/video/melodia.py <carpeta> <inicio_s> efecto clic|bip|notificacion|zumbido|tecla|arranque|moneda|error [--vol 0.7] [--duck 0.3]`. Melodías:
 `python3 tools/video/melodia.py <carpeta> <inicio_s> tono|guitarra "NOTA:corcheas,..." [--corchea 0.1] [--vol 0.8] [--bajo "E2:2,..."] [--duck 0.15]` agrega una melodía sintetizada a `sfx.wav` (después de build_audio.py) y baja la música de fondo mientras suena. `tono` = timbre de celular de los 2000; `guitarra` = cuerda pulsada (Karplus-Strong). **Solo melodías propias o de dominio público** (p. ej. el «Gran Vals» de Tárrega, 1902, que es el tono de Nokia). Si vuelves a correr build_audio.py, vuelve a correr melodia.py. Con voz encima, deja la melodía unos 8-10 dB por debajo (revisa con RMS). Ejemplo: video del tono de Nokia v2 (tono al inicio con `"pre":1.5` en el hook y el vals en guitarra bajo el dato 1/3).
 
 ### Empresas y marcas (desde 2026-12-09)
