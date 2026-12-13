@@ -238,6 +238,18 @@
       h = `<g class="rb"><rect x="-70" y="-110" width="40" height="110" rx="14" fill="${shade(sc, 0.8)}"/><rect x="30" y="-110" width="40" height="110" rx="14" fill="${shade(sc, 0.8)}"/><rect x="-110" y="-330" width="220" height="230" rx="36" fill="${sc}"/><rect x="-60" y="-290" width="120" height="70" rx="12" fill="#06122e"/>${[0, 1, 2].map(i => `<circle class="lt" cx="${-30 + i * 30}" cy="-255" r="10" fill="${[C.oro, '#7CFFB2', C.cel][i]}"/>`).join('')}<g class="arL"><rect x="-150" y="-310" width="38" height="140" rx="18" fill="${shade(sc, 0.85)}"/><circle cx="-131" cy="-160" r="24" fill="${C.oro}"/></g><g class="arR"><rect x="112" y="-310" width="38" height="140" rx="18" fill="${shade(sc, 0.85)}"/><circle cx="131" cy="-160" r="24" fill="${C.oro}"/></g><rect x="-20" y="-360" width="40" height="34" fill="${shade(sc, 0.8)}"/><rect x="-100" y="-540" width="200" height="180" rx="44" fill="${sc}"/><rect x="-76" y="-512" width="152" height="110" rx="30" fill="#06122e"/><rect class="re" x="-46" y="-480" width="26" height="38" rx="13" fill="${C.cel}"/><rect class="re" x="20" y="-480" width="26" height="38" rx="13" fill="${C.cel}"/><path d="M-24,-428 Q0,-414 24,-428" stroke="${C.cel}" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="0" y1="-540" x2="0" y2="-590" stroke="${shade(sc, 0.7)}" stroke-width="8"/><circle class="ant" cx="0" cy="-598" r="15" fill="${C.oro}"/></g>`;
       box = [-170, -640, 340, 650];
       upd = (Q, lt, t) => { Q('.ant')[0].setAttribute('opacity', Math.floor(t * 3) % 2 ? 1 : 0.3); const bl = (t % 3) < 0.12 ? 0.15 : 1; Q('.re').forEach(e => { e.setAttribute('height', f(38 * bl)); e.setAttribute('y', f(-480 + 19 * (1 - bl))) }); Q('.lt').forEach((e, i) => e.setAttribute('opacity', (Math.floor(t * 4) + i) % 3 ? 1 : 0.25)); Q('.arR')[0].setAttribute('transform', `rotate(${f(s.pose === 'saludar' ? -150 + Math.sin(t * 7) * 20 : Math.sin(t * 2) * 6)} 131 -300)`); Q('.rb')[0].setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 6)})`) };
+    } else if (t0 === 'celular') {
+      // celular de barra de los 2000, genérico y sin marca (2026-12-13). anim:"sonar" (por defecto) vibra con ondas; anim:"quieto" no. pantalla: texto de la pantalla.
+      const sc = c1 || '#2f3a5a', txt = s.pantalla || 'Llamando…';
+      const keys = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) keys.push(`<rect x="${-78 + c * 56}" y="${-250 + r * 46}" width="44" height="30" rx="12" fill="#c9d1e8"/><text x="${-56 + c * 56}" y="${-229 + r * 46}" font-family="Poppins" font-weight="700" font-size="18" fill="#2f3a5a" text-anchor="middle">${['1','2','3','4','5','6','7','8','9','*','0','#'][r * 3 + c]}</text>`);
+      const wave = (k) => `<g class="wv" data-k="${k}" fill="none" stroke="${C.oro}" stroke-width="9" stroke-linecap="round"><path d="M${120 + k * 34},-470 A${70 + k * 34},${70 + k * 34} 0 0 1 ${120 + k * 34},-330"/><path d="M${-120 - k * 34},-470 A${70 + k * 34},${70 + k * 34} 0 0 0 ${-120 - k * 34},-330"/></g>`;
+      h = `${wave(0)}${wave(1)}<g class="cel"><rect x="-120" y="-640" width="240" height="640" rx="70" fill="${sc}" stroke="#1a2038" stroke-width="10"/><rect x="-30" y="-618" width="60" height="10" rx="5" fill="#1a2038"/>
+        <rect x="-92" y="-590" width="184" height="170" rx="16" fill="#1a2038"/><rect x="-80" y="-578" width="160" height="146" rx="8" fill="#9bd06a"/>
+        <text x="0" y="-530" font-family="Poppins" font-weight="800" font-size="46" fill="#2f4a1a" text-anchor="middle">♪ ♫</text><text x="0" y="-470" font-family="Poppins" font-weight="700" font-size="22" fill="#2f4a1a" text-anchor="middle" textLength="${txt.length > 10 ? 140 : ''}">${txt}</text>
+        <rect x="-58" y="-402" width="116" height="34" rx="17" fill="#a9c8ff"/><circle cx="-90" cy="-385" r="16" fill="#4caf6e"/><circle cx="90" cy="-385" r="16" fill="#d9433b"/>${keys.join('')}</g>`;
+      box = [-260, -700, 520, 710];
+      upd = (Q, lt, t) => { const on = s.anim !== 'quieto'; const ring = on && (t % 1.6) < 1.1; Q('.cel')[0].setAttribute('transform', `rotate(${ring ? f(Math.sin(t * 60) * 3) : 0} 0 -320)`);
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) }) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -246,7 +258,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

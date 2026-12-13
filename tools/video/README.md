@@ -73,7 +73,7 @@ Opciones de personas:
 - `pose`: `normal`, `saludar`, `señalar`, `celebrar`, `pensar`, `sostener`, `mostrar`. `expresion`: `feliz`, `sorpresa`, `serio`, `hablar` (boca animada). `anim`: `respirar` (por defecto), `caminar` (+`vel` px/s), `saltar`, `flotar` (astronautas), `hablar`.
 - `objeto` en la mano: `cetro`, `laptop`, `caja`, `telefono`, `libro`, `lupa`, `escudo`, `cuchara`, `matraz`, `bandera`, `taza`, `catalejo`, `casco`, `tarjeta`, `corazon`, `control` (control de videojuegos), `camara` (cámara de fotos con lente), `zapato` (tenis dorado), `celular_tapa` (celular de tapa abierto), `guitarra` (guitarra clásica), `celular_clasico` (celular de barra de los 2000 con pantalla verde y teclado, genérico y sin marca), `ninguno`.
 
-Animales y criaturas (`p`): `escarabajo` (`color` para variar; `dorado` = escarabajo egipcio), `hormiga`, `abeja`, `mariposa`, `perro`, `gato`, `pajaro` (`anim:"volar"`), `robot` (`pose:"saludar"`), `pinguino`. Miran a la derecha; `voltear:true` los gira.
+Animales y criaturas (`p`): `escarabajo` (`color` para variar; `dorado` = escarabajo egipcio), `hormiga`, `abeja`, `mariposa`, `perro`, `gato`, `pajaro` (`anim:"volar"`), `robot` (`pose:"saludar"`), `pinguino`, `celular` (celular de teclas de los 2000, genérico y sin marca, ~640 de alto a escala 1: vibra con ondas doradas como si sonara; `anim:"quieto"` lo detiene y `pantalla:"texto"` cambia lo que dice la pantalla; creado para el video del tono de Nokia, 2026-12-13). Miran a la derecha; `voltear:true` los gira.
 
 Si hace falta un personaje que no existe (p. ej. un dinosaurio, un faraón, un médico con tapabocas), **agrégalo a `characters.js`**: un preset nuevo en `PRESETS` (combinando las piezas existentes) o una criatura nueva en `bicho()`, y documéntalo aquí. Para revisar: escena `custom` con varios `chars` y `render.js --frames`.
 
@@ -97,7 +97,7 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 5. **Cuerpo 2** con `"paso":"2/3"`.
 6. **Bucle abierto 2**: «Y eso no es lo más loco…».
 7. **Cuerpo 3** con `"paso":"3/3"` y la lección.
-8. **Llamada a la acción** que se responda con una palabra u opción, terminada en un puente que empalma con el gancho (final en bucle).
+8. **Llamada a la acción** que se responda con una palabra u opción. **Sin final en bucle** (pedido del usuario el 2026-12-13: ningún video lleva bucle al final; el CTA se queda en pantalla ~3-4 s con `post` 1-1.6).
 `"paso":"k/n"` en una escena muestra encima del texto el contador «DATO k/n» con n barritas (la actual se llena); cambia la palabra con `"paso_label"` (por escena o global, p. ej. «Paso»). Ejemplo completo: `ejemplo_8piezas.json` (Spotify Wrapped, 2026-12-09).
 
 ### Retención v5 (desde 2026-12-09, pedido del usuario: OBLIGATORIO)
@@ -105,7 +105,7 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 - **Voz 10 % más rápida**: `"speed":1.1` (ElevenLabs acepta hasta 1.2).
 - **Subtítulos karaoke**: automáticos; la palabra que se está diciendo se pinta de dorado (el tiempo se reparte por la longitud de cada palabra del trozo). `"karaoke":false` global los apaga.
 - **Bucle abierto a mitad** (segundo 10-15): una frase que adelante el giro («Pero lo peor vino después…», «Y aquí viene lo raro…»).
-- **Final en bucle**: la última frase termina en un puente que se completa con el gancho («…porque así es como» → «Hackearon los datos…»). En la escena `end` pon `"loop":true`, el mismo `bg` y los mismos `chars` del hook, `"cam":"zoom-out"` y `"post":0.05`: el texto se desvanece en los últimos 0,3 s, la música no se apaga y el salto al inicio casi no se nota. Ejemplo completo: `ejemplo_v5.json` (video de Woolworths v4, 2026-12-09).
+- **~~Final en bucle~~ (eliminado el 2026-12-13 a pedido del usuario: ningún video lleva bucle al final).** No uses `"loop":true` ni puentes que empalmen con el gancho; cierra con el CTA quieto unos segundos (`post` 1-1.6) y `confeti` o `luz`.
 
 ### Estilo dinámico v3 (desde 2026-12-05, pedido del usuario: OBLIGATORIO)
 El usuario quiere videos **mucho más movidos y entretenidos**, no solo animaciones estáticas: zooms, paneos, lugares, representaciones y efectos. Todo esto ya funciona por defecto (si no pones nada, cada escena rota cámara y transición), pero **elige a propósito** la cámara, la transición y los efectos de cada escena según lo que se narra. Ejemplo completo: `ejemplo_dinamico.json` (demo del 2026-12-05).
@@ -140,6 +140,9 @@ La escena `viaje` usa un mapa de países reales (`assets/paises.json`, Natural E
 - **Solo país** (cuando no hay una ciudad concreta): `{"type":"viaje","pais":"AU","text":"…"}` (código ISO de 2 letras o el nombre en español) → acercamiento que encuadra todo el país, resaltado, con el rótulo del país (también islas pequeñas como Puerto Rico). Con `desde` hace el vuelo hasta el país.
 - Desde el 2026-12-13 el nombre grande del país de destino ya no se dibuja cuando hay rótulo (el rótulo ya lo dice): en el video del Solitario «ESTADOS UNIDOS» quedaba medio tapado detrás de «Redmond · ESTADOS UNIDOS».
 - Ciudades con nombre en español: las de la lista de abajo (tabla `CIU` en template.html). Para una ciudad nueva, agrégala a `GEO` (lon, lat) y a `CIU` (nombre y país).
+
+### Melodías que suenan (desde 2026-12-13)
+`python3 tools/video/melodia.py <carpeta> <inicio_s> tono|guitarra "NOTA:corcheas,..." [--corchea 0.1] [--vol 0.8] [--bajo "E2:2,..."] [--duck 0.15]` agrega una melodía sintetizada a `sfx.wav` (después de build_audio.py) y baja la música de fondo mientras suena. `tono` = timbre de celular de los 2000; `guitarra` = cuerda pulsada (Karplus-Strong). **Solo melodías propias o de dominio público** (p. ej. el «Gran Vals» de Tárrega, 1902, que es el tono de Nokia). Si vuelves a correr build_audio.py, vuelve a correr melodia.py. Con voz encima, deja la melodía unos 8-10 dB por debajo (revisa con RMS). Ejemplo: video del tono de Nokia v2 (tono al inicio con `"pre":1.5` en el hook y el vals en guitarra bajo el dato 1/3).
 
 ### Empresas y marcas (desde 2026-12-09)
 Cuando el video hable de una empresa, muestra su nombre con la insignia `"marca"` en la escena: `"marca":{"n":"Woolworths","pais":"AU"}` (o solo `"marca":"Nvidia"`): tarjeta blanca con borde dorado, el nombre en nuestra tipografía y la bandera del país (emoji). **No se dibujan, recrean ni descargan logos de otras marcas.** Imágenes reales solo si el usuario las sube (nunca fotos de personas reales): cópialas a la carpeta del video y usa `"bg":"img:archivo.jpg"`.
