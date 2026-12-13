@@ -3,7 +3,7 @@
 Uso: python3 melodia.py <carpeta_video> <inicio_s> <estilo: tono|guitarra|efecto> <notas o efecto>
 Efectos sintetizados (estilo "efecto"): clic (obturador de cámara), bip (lector de caja), notificacion (dos tonos de celular),
 zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computador), moneda (juego retro), error (beep grave doble),
-espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
+espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube), mazo (tres golpes de mazo de juez). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
 notas: "E5:1,D5:1,F#4:2,..." (nota:duración en corcheas). Solo para melodías propias o de dominio público.
 Ejemplo (tono de Nokia = «Gran Vals» de Tárrega, 1902, dominio público):
   python3 melodia.py ~/v1 0 tono "E5:1,D5:1,F#4:2,G#4:2,C#5:1,B4:1,D4:2,E4:2,B4:1,A4:1,C#4:2,E4:2,A4:6"
@@ -59,6 +59,7 @@ def efecto(nombre):
       'espada': lambda: mix(burst(0.05, 0.01) * 0.6, sum(bp(f, 1.2, 0.35) * w for f, w in ((1870, 0.5), (2730, 0.35), (4210, 0.25), (5980, 0.15)))) / 1.2,
       'derrota': lambda: (bp(98, 2.4, 1.1) + bp(196.5, 2.4, 0.8) * 0.5 + bp(311, 2.4, 0.6) * 0.3) * np.minimum(1, t(2.4) / 0.02),
       'victoria': lambda: cat(*[bp(f, 0.14 if i < 3 else 0.7, 0.12 if i < 3 else 0.5) for i, f in enumerate((523.3, 659.3, 784.0, 1046.5))]),
+      'mazo': lambda: cat(*[cat(mix(burst(0.04, 0.008) * 0.7, bp(180, 0.25, 0.05), bp(420, 0.12, 0.03) * 0.5), sil(0.22)) for _ in range(3)]),
       'error': lambda: cat(bp(220, 0.18, 10), sil(0.08), bp(220, 0.25, 10)),
     }
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')
