@@ -29,7 +29,8 @@ html = html.replace('<script>', () => `${extraCss}<script>window.VIDEO=${JSON.st
 fs.writeFileSync(path.join(dir, 'page.html'), html);
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const SS = Math.max(1, Math.min(2, +(tl.meta.ss || 1)));  // "ss":2 = calidad alta: dibuja cada cuadro a 2160x3840 y lo reduce (bordes y letras más nítidos)
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: SS });
   p.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exitCode = 2; });
   await p.goto('file://' + path.join(dir, 'page.html'));
   await p.evaluate(() => document.fonts.ready);
@@ -42,14 +43,17 @@ fs.writeFileSync(path.join(dir, 'page.html'), html);
     }
     await b.close(); return;
   }
-  const fps = tl.fps || 30, n = Math.ceil(tl.total * fps);
-  const tmp = path.join(dir, 'video_noaudio.tmp.mp4');
+  const fps = tl.meta.fps || tl.fps || 30, n = Math.ceil(tl.total * fps);
+  // --tramo k/N: renderiza solo la parte k de N (para no pasar el límite de tiempo de un comando); luego une con unir_tramos.sh
+  const ti = process.argv.indexOf('--tramo'); let i0 = 0, i1 = n, partName = null;
+  if (ti > 0) { const [k, N] = process.argv[ti + 1].split('/').map(Number); i0 = Math.floor(n * (k - 1) / N); i1 = Math.floor(n * k / N); partName = `tramo_${k}.mp4`; }
+  const tmp = path.join(dir, partName ? partName + '.tmp.mp4' : 'video_noaudio.tmp.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    '-vf', (SS > 1 ? 'scale=1080:1920:flags=lanczos,' : '') + 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-tune', 'animation', '-profile:v', 'high', '-level', '4.2',
-    '-maxrate', '20M', '-bufsize', '40M', '-g', '60', '-bf', '2',
+    '-maxrate', '20M', '-bufsize', '40M', '-g', String(fps * 2), '-bf', '2',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let i = 0; i < n; i++) {
+  for (let i = i0; i < i1; i++) {
     await p.evaluate(t => seek(t), i / fps);
     const buf = await p.screenshot({ type: 'jpeg', quality: 100 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
@@ -57,7 +61,7 @@ fs.writeFileSync(path.join(dir, 'page.html'), html);
   }
   ff.stdin.end();
   await new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
-  fs.renameSync(tmp, path.join(dir, 'video_noaudio.mp4'));
+  fs.renameSync(tmp, path.join(dir, partName || 'video_noaudio.mp4'));
   await b.close();
   console.log('OK video sin audio');
 })();

@@ -94,9 +94,9 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 1. **Gancho** (6-9 palabras, completo desde el cuadro 0).
 2. **Introducción con promesa**: qué se lleva quien se quede, y anuncia el recorrido numerado («En 3 datos… y el tercero es para tu negocio»).
 3. **Cuerpo 1** con `"paso":"1/3"`: un dato que no sabían.
-4. **Bucle abierto 1**: «Pero el verdadero ganador no es él…», «Pero lo peor vino después…».
+4. **Bucle abierto 1** (frase distinta en cada video; ver «Variar el patrón»).
 5. **Cuerpo 2** con `"paso":"2/3"`.
-6. **Bucle abierto 2**: «Y eso no es lo más loco…».
+6. **Bucle abierto 2** (o ninguno: dato directo con corte seco; nunca «Y lo más loco…» de cajón).
 7. **Cuerpo 3** con `"paso":"3/3"` y la lección.
 8. **Llamada a la acción** abierta: «¿Qué te pareció? Déjalo en los comentarios» (sin «Comenta 1 o 2», pedido del usuario el 2026-12-13). **Sin final en bucle** (pedido del usuario el 2026-12-13: ningún video lleva bucle al final; el CTA se queda en pantalla ~3-4 s con `post` 1-1.6).
 **Variar (pedido del usuario el 2026-12-13):** no todos los videos llevan el recorrido numerado («3 datos… y el 3.º es para tu negocio» + contador DATO 1/3): úsalo como máximo en 1 de cada 3 videos. En los demás, cuenta datos curiosos encadenados con bucles abiertos («Pero lo curioso es…», «Y lo más loco…»), sin contadores ni lección de negocio forzada (basta una frase final positiva). Ejemplo: Elden Ring v2.
@@ -109,6 +109,15 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 - **Subtítulos karaoke**: automáticos; la palabra que se está diciendo se pinta de dorado (el tiempo se reparte por la longitud de cada palabra del trozo). `"karaoke":false` global los apaga.
 - **Bucle abierto a mitad** (segundo 10-15): una frase que adelante el giro («Pero lo peor vino después…», «Y aquí viene lo raro…»).
 - **~~Final en bucle~~ (eliminado el 2026-12-13 a pedido del usuario: ningún video lleva bucle al final).** No uses `"loop":true` ni puentes que empalmen con el gancho; cierra con el CTA quieto unos segundos (`post` 1-1.6) y `confeti` o `luz`.
+
+### Variar el patrón (desde 2026-12-14, pedido del usuario: OBLIGATORIO)
+El usuario notó que la pieza 6 siempre decía «Y lo más loco es…» y que casi todos los videos arrancaban diciendo dónde pasó (mapa en la pieza 2): «si seguimos siempre el mismo patrón la gente se nos va a aburrir». Reglas:
+- **Puentes (bucles abiertos) sin fórmula fija.** Prohibido repetir la frase puente de cualquiera de los 3 videos anteriores (revisa el historial del kit). Rota entre giros distintos: «Pero hay un detalle…», «Nadie lo vio venir…», «Aquí se torció todo…», «Ahora viene la parte que nadie cuenta…», «Y la respuesta no te va a gustar…», «¿Por qué?», «Pero un experto advierte…», o una pregunta al espectador. **En 1 de cada 3 videos, sin puentes**: el dato entra directo con un corte seco + sonido (`trans:"corte"` o `glitch` y un `sfx`).
+- **Apertura variada.** No siempre «nació en / pasó en» en la pieza 2. Alterna: en plena acción (lo que está pasando), la cifra que sorprende, una pregunta, el objeto que suena, o el dato más fuerte primero. El mapa (`viaje`) va donde la historia lo pida (a mitad o al final) o no va.
+- **CTA abierto, también variado**: «¿Tú qué opinas?», «¿Tú tuviste uno?», «¿Genialidad o peligro?», siempre «Déjalo en los comentarios» (nada de opciones numeradas).
+
+### Calidad alta (desde 2026-12-14, pedido del usuario)
+En el JSON global: `"fps":60` (zooms y paneos más suaves; Instagram acepta hasta 60 fps) y `"ss":2` (supermuestreo: cada cuadro se dibuja a 2160x3840 y se reduce con lanczos → bordes y letras más nítidos). El MP4 sigue siendo 1080x1920 H.264 (la resolución máxima de los Reels). **Usa solo `"fps":60`**: el render tarda unos 10 min para 37 s (un proceso en segundo plano se cortó sin error en el cuadro 600, así que mejor por tramos en primer plano: `node render.js ~/v1 --tramo 1/3`, `--tramo 2/3`, `--tramo 3/3` (~4 min cada uno) y luego `bash unir_tramos.sh ~/v1` antes de `mix.sh`). **No uses `"ss":2`** en la nube: probado el 2026-12-14, tarda ~4 s por cuadro (más de 2 horas por video). Sin estos campos todo queda como antes (30 fps, 1x).
 
 ### Estilo dinámico v3 (desde 2026-12-05, pedido del usuario: OBLIGATORIO)
 El usuario quiere videos **mucho más movidos y entretenidos**, no solo animaciones estáticas: zooms, paneos, lugares, representaciones y efectos. Todo esto ya funciona por defecto (si no pones nada, cada escena rota cámara y transición), pero **elige a propósito** la cámara, la transición y los efectos de cada escena según lo que se narra. Ejemplo completo: `ejemplo_dinamico.json` (demo del 2026-12-05).
