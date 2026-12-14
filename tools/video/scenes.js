@@ -677,11 +677,41 @@
     };
   }
 
+  // ---------- colegio: salón de clases de día: ventana con sol, pizarra verde con tiza, reloj, pupitres (2026-12-14); "colegio:TEXTO" escribe TEXTO en la pizarra ----------
+  function colegio(o, id) {
+    const r = R(419); const txt = (o.arg || '').trim();
+    let h = `<defs>${lg(id + 'wall', [[0, '#2a3a8c'], [1, '#1b2a6b']])}${lg(id + 'sky', [[0, '#7fb2ff'], [1, '#cfe2ff']])}${lg(id + 'bd', [[0, '#2f6b4f'], [1, '#22513b']])}${rg(id + 'sun', '#fff1c2', 0.6)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>`;
+    for (let x = 0; x < W; x += 120) h += `<rect x="${x}" y="0" width="2" height="1280" fill="#33449a" opacity=".6"/>`;
+    // ventana con sol y nubes (izquierda)
+    h += `<rect x="30" y="250" width="250" height="560" rx="10" fill="#0e1645"/><svg x="44" y="264" width="222" height="532" viewBox="0 0 222 532"><rect width="222" height="532" fill="url(#${id}sky)"/><circle cx="150" cy="110" r="90" fill="url(#${id}sun)"/><circle cx="150" cy="110" r="38" fill="#ffe08a"/><g class="nb"><ellipse cx="60" cy="260" rx="60" ry="22" fill="#fff" opacity=".9"/><ellipse cx="90" cy="248" rx="40" ry="22" fill="#fff" opacity=".9"/><ellipse cx="170" cy="380" rx="55" ry="18" fill="#fff" opacity=".8"/></g><rect y="440" width="222" height="92" fill="#4caf6e"/></svg><rect x="148" y="264" width="12" height="532" fill="#0e1645"/><rect x="44" y="522" width="222" height="12" fill="#0e1645"/><rect x="18" y="806" width="274" height="20" rx="5" fill="#3a4fb0"/>`;
+    // pizarra
+    h += `<rect x="318" y="300" width="730" height="520" rx="16" fill="#7a5233"/><rect x="336" y="318" width="694" height="484" rx="8" fill="url(#${id}bd)"/>`;
+    h += `<g stroke="#e9f3ea" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"><path d="M380,380 l30,0 m-15,-15 l0,30 M440,380 l30,0 M500,368 l26,0 m-26,22 l26,0"/><path d="M390,720 q40,-60 80,0 t80,0"/><circle cx="960" cy="720" r="34"/><path d="M930,380 l60,0 l-30,-50z"/></g>`;
+    if (txt) h += `<text x="683" y="${txt.length > 12 ? 590 : 600}" font-family="Poppins" font-weight="800" font-size="${txt.length > 12 ? 64 : 84}" fill="#f4f7ef" text-anchor="middle" opacity=".92" letter-spacing="3">${esc(txt)}</text><path d="M470,640 L900,640" stroke="#f4f7ef" stroke-width="6" opacity=".7" stroke-linecap="round"/>`;
+    h += `<rect x="336" y="802" width="694" height="22" fill="#5a3a22"/><rect x="420" y="796" width="40" height="10" rx="3" fill="#fff"/><rect x="480" y="797" width="34" height="9" rx="3" fill="${C.oro}"/>`;
+    // reloj
+    h += `<g transform="translate(683,210)"><circle r="62" fill="#0e1645"/><circle r="52" fill="#eef3ff"/>${[...Array(12)].map((_, i) => `<rect x="-2" y="-48" width="4" height="${i % 3 ? 7 : 13}" fill="${C.navy}" transform="rotate(${i * 30})"/>`).join('')}<rect class="hh" x="-4" y="-28" width="8" height="30" rx="4" fill="${C.navy}"/><rect class="mh" x="-2" y="-42" width="4" height="44" rx="2" fill="${C.oro}"/><circle r="6" fill="${C.navy}"/></g>`;
+    // piso y zócalo
+    h += `<rect x="0" y="1280" width="${W}" height="30" fill="#3a4fb0"/><rect x="0" y="1310" width="${W}" height="610" fill="#8a6440"/>${[...Array(10)].map((_, i) => `<line x1="0" y1="${1340 + i * 60}" x2="${W}" y2="${1340 + i * 60}" stroke="#6e4f31" stroke-width="4"/>`).join('')}`;
+    // escritorio del profesor con manzana y libros
+    h += `<rect x="760" y="1080" width="300" height="34" rx="6" fill="#6b4428"/><rect x="780" y="1114" width="260" height="170" fill="#5a3a22"/><circle cx="820" cy="1060" r="22" fill="#d9433b"/><rect x="817" y="1030" width="6" height="12" fill="#3b2a1a"/><rect x="900" y="1046" width="120" height="16" rx="3" fill="${C.oro}"/><rect x="910" y="1030" width="100" height="16" rx="3" fill="${C.cel}"/>`;
+    // pupitres (dos filas)
+    const desk = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-120" y="-20" width="240" height="26" rx="6" fill="#c98a4b"/><rect x="-110" y="6" width="14" height="150" fill="#2f3a5a"/><rect x="96" y="6" width="14" height="150" fill="#2f3a5a"/><rect x="-60" y="-36" width="70" height="16" rx="3" fill="${['#5b7fd6', '#d9433b', '#3fbf8a', C.oro][Math.floor(r() * 4)]}"/></g>`;
+    h += desk(200, 1440, 0.85) + desk(540, 1440, 0.85) + desk(880, 1440, 0.85) + desk(140, 1660, 1.1) + desk(560, 1660, 1.1) + desk(980, 1660, 1.1);
+    return {
+      svg: h, upd(Q, lt, t) {
+        Q('.nb')[0].setAttribute('transform', `translate(${f(Math.sin(t * 0.3) * 30)},0)`);
+        Q('.mh')[0].setAttribute('transform', `rotate(${f(t * 30)})`); Q('.hh')[0].setAttribute('transform', `rotate(${f(t * 2.5 + 250)})`);
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio,
   };
   let n = 0;
   window.ESCENAS = {

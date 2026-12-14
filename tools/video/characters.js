@@ -49,6 +49,7 @@
 
   // ---------- objetos en la mano (orientación del mundo, centrados en la mano) ----------
   const ITEMS = {
+    mascota_virtual: `<g transform="translate(0,-26)"><path d="M0,-62 C24,-62 34,-32 34,-20 C34,-4 20,6 0,6 C-20,6 -34,-4 -34,-20 C-34,-32 -24,-62 0,-62Z" fill="${C.cel}" stroke="#101943" stroke-width="4"/><rect x="-17" y="-46" width="34" height="28" rx="5" fill="#101943"/><rect x="-13" y="-42" width="26" height="20" rx="2" fill="#c8d6a6"/><rect x="-5" y="-37" width="10" height="10" fill="#26301c"/><circle cx="-11" cy="-8" r="4" fill="${C.oro}"/><circle cx="0" cy="-5" r="4" fill="${C.oro}"/><circle cx="11" cy="-8" r="4" fill="${C.oro}"/></g>`,
     cetro: `<rect x="-6" y="-170" width="12" height="230" rx="6" fill="${C.oro}"/><circle cy="-180" r="22" fill="${C.oro}"/><circle cy="-180" r="10" fill="#d9433b"/>`,
     laptop: `<g transform="translate(-10,10)"><rect x="-80" y="-10" width="160" height="16" rx="4" fill="#c9d1e8"/><path d="M-70,-10 L-60,-110 L60,-110 L70,-10Z" fill="#d8deef"/><path d="M-58,-18 L-50,-100 L50,-100 L58,-18Z" fill="#06122e"/><circle cx="0" cy="-60" r="9" fill="${C.oro}"/></g>`,
     caja: `<g transform="translate(-20,-30)"><rect x="-70" y="-60" width="140" height="110" fill="#c98a4b"/><rect x="-12" y="-60" width="24" height="110" fill="#e8c48a"/><rect x="-55" y="-10" width="45" height="26" fill="#f4f1e8"/></g>`,
@@ -271,6 +272,30 @@
       box = [-260, -700, 520, 710];
       upd = (Q, lt, t) => { const on = s.anim !== 'quieto'; const ring = on && (t % 1.6) < 1.1; Q('.cel')[0].setAttribute('transform', `rotate(${ring ? f(Math.sin(t * 60) * 3) : 0} 0 -320)`);
         Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) }) };
+    } else if (t0 === 'mascota_virtual') {
+      // mascota virtual de bolsillo de los 90 (huevito con pantalla LCD y 3 botones), genérica y sin marca (2026-12-14). La criatura de la pantalla es propia.
+      // estado: "feliz" (salta), "llama" (pide atención: "!" y vibra con ondas), "muerto" (lápida pixelada). ~650 de alto a escala 1.
+      const sc = c1 || C.cel, sd = shade(sc, 0.72), st = s.estado || 'feliz', px = 17;
+      const SPR = {
+        feliz: ['....#.....', '.....##...', '..######..', '.########.', '##..##..##', '##..##..##', '##########', '###.##.###', '####..####', '.########.', '..##..##..'],
+        muerto: ['...####...', '..#....#..', '.#..##..#.', '.#.####.#.', '.#..##..#.', '.#..##..#.', '.#......#.', '.#......#.', '.#......#.', '##########', '##########'] };
+      const spr = (rows) => rows.map((r, y) => [...r].map((ch, x) => ch === '#' ? `<rect x="${-85 + x * px}" y="${-446 + y * px}" width="${px - 1}" height="${px - 1}" fill="#26301c"/>` : '').join('')).join('');
+      const wave = (k) => `<g class="wv" data-k="${k}" fill="none" stroke="${C.oro}" stroke-width="9" stroke-linecap="round"><path d="M${250 + k * 34},-420 A${80 + k * 34},${80 + k * 34} 0 0 1 ${250 + k * 34},-260"/><path d="M${-250 - k * 34},-420 A${80 + k * 34},${80 + k * 34} 0 0 0 ${-250 - k * 34},-260"/></g>`;
+      h = `${st === 'llama' ? wave(0) + wave(1) : ''}<g class="mv">
+        <circle cx="0" cy="-640" r="34" fill="none" stroke="#c9d1e8" stroke-width="12"/>${[0, 1, 2].map(i => `<ellipse cx="0" cy="${-700 - i * 44}" rx="13" ry="22" fill="none" stroke="#c9d1e8" stroke-width="9"/>`).join('')}
+        <path d="M0,-622 C175,-622 240,-340 240,-235 C240,-85 135,8 0,8 C-135,8 -240,-85 -240,-235 C-240,-340 -175,-622 0,-622Z" fill="${sc}" stroke="${C.navy}" stroke-width="12"/>
+        <path d="M-150,-470 C-120,-560 -60,-590 -10,-596" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/>
+        ${[[-170, -300], [170, -300], [-150, -120], [150, -120], [0, -560], [-110, -520], [110, -520]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${sd}" opacity=".7"/>`).join('')}
+        <rect x="-140" y="-480" width="280" height="270" rx="34" fill="${C.navy}"/><rect x="-118" y="-458" width="236" height="226" rx="14" fill="#c8d6a6"/>
+        <g class="spr">${spr(st === 'muerto' ? SPR.muerto : SPR.feliz)}</g>
+        ${st === 'llama' ? `<g class="exc"><rect x="70" y="-452" width="16" height="44" fill="#26301c"/><rect x="70" y="-400" width="16" height="16" fill="#26301c"/></g>` : ''}
+        ${[[-80, -150], [0, -118], [80, -150]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="27" fill="${C.oro}" stroke="${C.navy}" stroke-width="7"/>`).join('')}</g>`;
+      box = [-330, -800, 660, 820];
+      upd = (Q, lt, t) => { const ring = st === 'llama' && (t % 1.6) < 1.1;
+        Q('.mv')[0].setAttribute('transform', `rotate(${ring ? f(Math.sin(t * 60) * 3) : f(Math.sin(t * 1.5) * 2)} 0 -300)`);
+        if (st === 'feliz') Q('.spr')[0].setAttribute('transform', `translate(${Math.floor(t * 2) % 2 ? 17 : -17},${Math.floor(t * 4) % 2 ? -8 : 0})`);
+        if (st === 'llama') Q('.exc')[0].setAttribute('opacity', Math.floor(t * 4) % 2 ? 1 : 0);
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) }) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -279,7 +304,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
