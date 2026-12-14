@@ -35,6 +35,7 @@
     policia: { camisa: '#1f2f7a', pantalon: '#101943', zapatos: '#101010', sombrero: 'policia', corbata: '#101943', pelo: 'corto', manga: 'larga', cinturon: '#101010' },
     astronomo: { camisa: '#5b7fd6', pantalon: '#1b2a6b', zapatos: '#3a2a1e', chaqueta: '#24317a', gafas: 'normal', pelo: 'corto', barba: 'corta', objeto: 'catalejo' },
     inversionista: { camisa: '#4a5068', pantalon: '#3a3f55', zapatos: '#101010', saco: true, corbata: '#c23a3a', gafas: 'grandes', cejas: 'gruesas', pelo: 'corto', color_pelo: 'blanco', piel: 'clara', objeto: 'celular_tapa' },
+    julio_verne: { camisa: '#2b2b3a', pantalon: '#2b2b3a', zapatos: '#101010', saco: true, corbata: '#101010', barba: 'larga', color_pelo: 'blanco', pelo: 'corto', cejas: 'gruesas', piel: 'clara', objeto: 'libro', pose: 'sostener' },
     guitarrista: { camisa: '#2b2b3a', pantalon: '#2b2b3a', zapatos: '#101010', saco: true, corbata: '#101010', barba: 'larga', color_pelo: 'negro', pelo: 'corto', piel: 'clara', objeto: 'guitarra', pose: 'sostener' },
     escritor_fantasia: { camisa: '#3a4fb0', pantalon: '#2a2f4a', zapatos: '#3a2a1e', chaleco: true, gafas: 'normal', barba: 'corta', color_pelo: 'blanco', pelo: 'corto', sombrero: 'gorra', color_gorra: '#2a2f4a', piel: 'clara', objeto: 'libro' },
     director_juegos: { camisa: '#1a1a24', pantalon: '#1a1a24', zapatos: '#101010', saco: true, pelo: 'corto', color_pelo: 'negro', piel: 'clara', objeto: 'ninguno' },

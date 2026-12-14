@@ -5,7 +5,7 @@ Efectos sintetizados (estilo "efecto"): clic (obturador de cámara), bip (lector
 zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computador), moneda (juego retro), error (beep grave doble),
 espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube), mazo (tres golpes de mazo de juez),
 mascota (pi-pi-pi agudo de mascota virtual de bolsillo pidiendo atención, dos veces),
-senal (bip-bip de señal de radio / telemetría de una nave), estatica (ruido de radio que se corta). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
+senal (bip-bip de señal de radio / telemetría de una nave), estatica (ruido de radio que se corta), canon (cañonazo grave con estruendo). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
 notas: "E5:1,D5:1,F#4:2,..." (nota:duración en corcheas). Solo para melodías propias o de dominio público.
 Ejemplo (tono de Nokia = «Gran Vals» de Tárrega, 1902, dominio público):
   python3 melodia.py ~/v1 0 tono "E5:1,D5:1,F#4:2,G#4:2,C#5:1,B4:1,D4:2,E4:2,B4:1,A4:1,C#4:2,E4:2,A4:6"
@@ -65,6 +65,7 @@ def efecto(nombre):
       'mascota': lambda: cat(*[cat(np.sign(np.sin(2 * np.pi * (2900 if k % 3 < 2 else 3400) * t(0.07))) * 0.45, sil(0.05 if k % 3 < 2 else 0.22)) for k in range(6)]),
       'senal': lambda: cat(*[cat(bp(1180 if k % 2 == 0 else 1580, 0.12, 2) * 0.6 + burst(0.12, 0.2) * 0.04, sil(0.1 if k % 2 == 0 else 0.3)) for k in range(4)]),
       'estatica': lambda: burst(1.0, 0.35) * 0.5 * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 9 * t(1.0)))),
+      'canon': lambda: mix(burst(1.6, 0.35) * 0.9, bp(48, 1.6, 0.5) * 1.2, bp(70, 1.2, 0.3) * 0.8) / 1.6,
       'error': lambda: cat(bp(220, 0.18, 10), sil(0.08), bp(220, 0.25, 10)),
     }
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')

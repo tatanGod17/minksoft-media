@@ -707,11 +707,62 @@
     };
   }
 
+  // ---------- columbiad: el cañón lunar de Julio Verne (1865): noche con Luna enorme, campo, cañón gigante enterrado apuntando al cielo, humo y proyectil que sube (2026-12-14) ----------
+  function columbiad(o, id) {
+    const r = R(1865);
+    let h = `<defs>${lg(id + 'sky', [[0, '#040a12'], [0.6, '#0e2230'], [1, '#1d3a3a']])}${rg(id + 'moon', '#f4ecd0', 0.55)}${rg(id + 'fl', '#ffd27a', 0.9)}${blur(id + 'b', 18)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 90, 1100)}`;
+    h += `<circle cx="760" cy="420" r="330" fill="url(#${id}moon)"/><circle cx="760" cy="420" r="190" fill="#efe6c6"/>${[[700, 360, 34], [820, 470, 24], [760, 520, 16], [690, 470, 14], [830, 350, 18]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#d6caa4"/>`).join('')}`;
+    h += `<path d="M0,1250 Q270,1190 540,1230 T1080,1210 L1080,1920 L0,1920Z" fill="#14261f"/><path d="M0,1330 Q300,1290 600,1320 T1080,1300 L1080,1920 L0,1920Z" fill="#0d1b16"/>`;
+    // cañón: boca y tubo inclinado hacia la Luna
+    h += `<g transform="translate(420,1420) rotate(-28)"><rect x="-90" y="-760" width="180" height="780" rx="20" fill="#6a7080"/><rect x="-90" y="-760" width="40" height="780" fill="#5a6070" opacity=".6"/>${[-600, -400, -200].map(y => `<rect x="-100" y="${y}" width="200" height="34" rx="8" fill="#2a2e35"/>`).join('')}<ellipse cx="0" cy="-760" rx="100" ry="34" fill="#1a1d22" stroke="#5a6070" stroke-width="10"/></g>`;
+    h += `<ellipse cx="420" cy="1440" rx="260" ry="70" fill="#0a1410"/><rect x="200" y="1400" width="440" height="60" rx="20" fill="#2a2e35"/>`;
+    // humo y destello en la boca del cañón
+    for (let i = 0; i < 8; i++) h += `<circle class="hm" data-i="${i}" r="${f(50 + r() * 60)}" fill="#c9c3b0" opacity=".0"/>`;
+    h += `<circle class="fl" cx="62" cy="760" r="120" fill="url(#${id}fl)" opacity="0"/>`;
+    // proyectil que sube hacia la Luna
+    h += `<g class="pr"><path d="M0,-60 Q22,-40 22,0 L22,40 L-22,40 L-22,0 Q-22,-40 0,-60Z" fill="#cfd5e2" stroke="#7a8094" stroke-width="5"/><rect x="-22" y="30" width="44" height="12" fill="#e8b03a"/><circle cx="0" cy="-8" r="8" fill="#0e2230"/></g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        const k = (lt % 4) / 4, mx = 420 + Math.sin(28 * Math.PI / 180) * 760, my = 1420 - Math.cos(28 * Math.PI / 180) * 760;
+        const px = mx + (760 - mx) * k, py = my + (420 - my) * k;
+        Q('.pr')[0].setAttribute('transform', `translate(${f(px)},${f(py)}) rotate(28) scale(${f(1.4 - k)})`);
+        Q('.pr')[0].setAttribute('opacity', f(k < 0.95 ? 1 : 0));
+        Q('.fl')[0].setAttribute('transform', `translate(${f(mx - 62)},${f(my - 760)})`); Q('.fl')[0].setAttribute('opacity', f(Math.max(0, 1 - k * 6)));
+        Q('.hm').forEach((c, i) => { const q = ((lt * 0.35 + i / 8) % 1); c.setAttribute('cx', f(mx + Math.sin(i * 2.1) * 140 * q)); c.setAttribute('cy', f(my + 60 - q * 180)); c.setAttribute('opacity', f(0.35 * (1 - q))) });
+      }
+    };
+  }
+
+  // ---------- abismo: oscuridad del fondo del mar / del cosmos con tentáculos que se mecen desde abajo, un ojo enorme que se abre y polvo verde (estilo cuentos de horror cósmico, diseño propio; 2026-12-14) ----------
+  function abismo(o, id) {
+    const r = R(1928);
+    let h = `<defs>${lg(id + 'sky', [[0, '#020806'], [0.55, '#06160f'], [1, '#0b2a1d']])}${rg(id + 'gl', '#5dffb0', 0.35)}${rg(id + 'eye', '#d9ff6a', 1)}${blur(id + 'b', 14)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 40, 900)}`;
+    // ojo gigante en la oscuridad
+    h += `<g class="ojo" transform="translate(540,470)"><ellipse rx="420" ry="230" fill="url(#${id}gl)"/><ellipse class="pa" rx="230" ry="105" fill="#2f6a3e" stroke="#7fd08f" stroke-width="7"/><ellipse class="ir" rx="70" ry="88" fill="url(#${id}eye)"/><ellipse class="pu" rx="14" ry="80" fill="#020806"/></g>`;
+    // tentáculos
+    for (let i = 0; i < 7; i++) { const x = 60 + i * 160 + (r() - 0.5) * 60, w = 46 + r() * 30; h += `<g class="tt" data-x="${f(x)}" data-i="${i}"><path d="M${-w},0 C${-w * 1.4},-260 ${w * 2.6},-420 ${w * 1.6},-${f(650 + r() * 260)} Q${w * 0.9},-${f(760 + r() * 120)} ${w * 0.3},-640 C${w * 1.5},-430 ${w * 0.6},-250 ${w},0Z" fill="${i % 2 ? '#2a5c46' : '#22503c'}" stroke="#5fae86" stroke-width="6"/>${[...Array(6)].map((_, j) => `<circle cx="${f(w * 0.35 - j * 4)}" cy="${-80 - j * 95}" r="${f(13 - j * 1.6)}" fill="#8fdcb2"/>`).join('')}</g>` }
+    h += `<rect x="0" y="1700" width="${W}" height="220" fill="#020806" opacity=".85"/>`;
+    for (let i = 0; i < 24; i++) h += `<circle class="dm" data-x="${f(r() * W)}" data-y="${f(r() * H)}" r="${f(1.5 + r() * 3)}" fill="#7dffbf" opacity=".45"/>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        const open = Math.min(1, 0.25 + lt / 1.2) * (((t % 5) < 4.85) ? 1 : 0.1);
+        Q('.pa')[0].setAttribute('ry', f(105 * open)); Q('.ir')[0].setAttribute('ry', f(88 * open)); Q('.pu')[0].setAttribute('ry', f(80 * open));
+        Q('.ir')[0].setAttribute('cx', f(Math.sin(t * 0.6) * 60)); Q('.pu')[0].setAttribute('cx', f(Math.sin(t * 0.6) * 60));
+        Q('.tt').forEach(g => { const i = +g.dataset.i; g.setAttribute('transform', `translate(${g.dataset.x},1780) rotate(${f(Math.sin(t * 0.8 + i * 1.3) * 9)}) scale(1,${f(0.92 + 0.08 * Math.sin(t * 0.6 + i))})`) });
+        Q('.dm').forEach((c, i) => c.setAttribute('transform', `translate(${f(+c.dataset.x + Math.sin(t * 0.3 + i) * 30)},${f((+c.dataset.y - t * 25) % H + (t * 25 > +c.dataset.y ? H : 0))})`));
+      }
+    };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo,
   };
   let n = 0;
   window.ESCENAS = {

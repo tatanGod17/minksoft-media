@@ -117,6 +117,20 @@ body{font-family:Poppins,"Noto Color Emoji",sans-serif;color:#fff;position:relat
 .marca{display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--navy);border-left:12px solid var(--oro);border-radius:20px;padding:12px 30px 12px 22px;margin-bottom:34px;box-shadow:0 14px 40px rgba(0,0,0,.4);flex:0 0 auto}
 .marca .fl{font-size:52px;line-height:1}
 .marca .mn{font-size:50px;font-weight:800;letter-spacing:1px;line-height:1.1}
+
+/* modo canal propio y estilo lovecraft (2026-12-14) */
+@font-face{font-family:Cinzel;font-weight:700;src:url(cinzel-700.woff2) format('woff2')}
+@font-face{font-family:Cinzel;font-weight:900;src:url(cinzel-900.woff2) format('woff2')}
+@font-face{font-family:Playfair;font-weight:800;src:url(playfair-800.woff2) format('woff2')}
+.wmtxt{position:absolute;left:60px;top:200px;z-index:20;white-space:nowrap;font-family:Cinzel,serif;font-weight:900;font-size:32px;letter-spacing:6px;color:#e9dcb8;opacity:.85;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.end .logo.canal{width:auto;font-family:Cinzel,serif;font-weight:900;font-size:64px;letter-spacing:8px;color:#e9dcb8;text-shadow:0 0 40px rgba(120,255,190,.35)}
+body.lovecraft{--oro:#d9b45a;--cel:#bfe8cf}
+body.lovecraft #bgs,body.lovecraft #chars{filter:sepia(.3) hue-rotate(50deg) saturate(.85) contrast(1.08) brightness(.95)}
+body.lovecraft #vig{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 38%,rgba(2,10,6,.6) 100%)!important}
+body.lovecraft #stage{font-family:Playfair,serif}
+body.lovecraft #stage b,body.lovecraft #stage em{color:var(--oro)}
+body.lovecraft .serie{font-family:Cinzel,serif;background:#0d1f17;color:#e9dcb8;border:3px solid var(--oro)}
+body.lovecraft::after{content:"";position:absolute;inset:0;z-index:16;pointer-events:none;opacity:.10;background-image:repeating-radial-gradient(circle at 17% 32%,rgba(255,255,255,.5) 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 64%,rgba(0,0,0,.6) 0 1px,transparent 1px 4px)}
 </style></head><body>
 <div id="world"><div id="bg"></div><div id="grid"></div><div id="bgs"></div><div id="dim"></div><div id="glow"></div><div id="dots"></div><div id="chars"></div></div>
 <div id="floats"></div>
@@ -130,6 +144,10 @@ body{font-family:Poppins,"Noto Color Emoji",sans-serif;color:#fff;position:relat
 <div id="flash"></div>
 <script>
 const V = window.VIDEO;
+// Modo canal propio (2026-12-14): "canal":"Nombre" en el JSON global cambia la marca MinkSoft por el nombre del canal (marca de agua de texto y cierre sin minksoft.co);
+// "estilo":"lovecraft" aplica el look de misterio (tinte verde-sepia, viñeta pesada, grano, tipografía Cinzel y dorado viejo).
+if (V.meta.canal) { const w = document.getElementById('wm'); const d = document.createElement('div'); d.id = 'wm'; d.className = 'wmtxt'; d.textContent = V.meta.canal; w.replaceWith(d); }
+if (V.meta.estilo === 'lovecraft') document.body.classList.add('lovecraft');
 const $ = s => document.querySelector(s);
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eOut = x=>1-Math.pow(1-clamp(x),3);
@@ -297,7 +315,7 @@ const els = V.scenes.map((sc,i)=>{
   else if(sc.type==='statement'||sc.type==='emoji'||sc.type==='viaje'){el.classList.add('statement');const words=sc.palabras!==false;h=em+`<div class="t">${words?md(sc.text).split(/(<span.*?<\/span>|\s+)/).filter(x=>x&&x.trim()).reduce((a,w)=>{if(a.length&&/^[.,:;!?…»)\]]+$/.test(w))a[a.length-1]+=w;else a.push(w);return a},[]).map(w=>`<span class="w">${w}</span>`).join(''):md(sc.text)}</div>`+(sc.sub?`<div class="s">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='compare'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="cmp" style="position:relative"><div class="col a"><h3>${md(sc.left.title)}</h3>${sc.left.items.map(x=>`<p>${md(x)}</p>`).join('')}</div><div class="col b"><h3>${md(sc.right.title)}</h3>${sc.right.items.map(x=>`<p>${md(x)}</p>`).join('')}</div><div class="vs">VS</div></div>`}
   else if(sc.type==='timeline'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="tl">${sc.items.map(it=>`<div class="tli"><div class="y">${it.year}</div><div class="x">${md(it.text)}</div></div>`).join('')}</div>`}
-  else if(sc.type==='end'){h=`<img class="logo" src="logo-pantera-blanco.png"><div class="q">${md(sc.text)}</div>`+(sc.sub?`<div class="c">${md(sc.sub)}</div>`:'')+`<div class="web">minksoft.co</div>`}
+  else if(sc.type==='end'){h=(V.meta.canal?`<div class="logo canal">${String(V.meta.canal).replace(/[<&]/g,'')}</div>`:`<img class="logo" src="logo-pantera-blanco.png">`)+`<div class="q">${md(sc.text)}</div>`+(sc.sub?`<div class="c">${md(sc.sub)}</div>`:'')+(V.meta.canal?(V.meta.canal_cta?`<div class="web">${String(V.meta.canal_cta).replace(/[<&]/g,'')}</div>`:''):`<div class="web">minksoft.co</div>`)}
   else if(sc.type==='chart'){const mx=Math.max(...sc.bars.map(b=>b.value));h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+`<div class="chartbox">${sc.bars.map(b=>`<div class="bar ${b.gold?'g':''}"><div class="n">${b.display??b.value}</div><div class="f" style="height:${Math.max(4,82*b.value/mx)}%"></div></div>`).join('')}</div><div class="blab">${sc.bars.map(b=>`<div>${md(b.label)}</div>`).join('')}</div>`+(sc.sub?`<div class="typed-sub">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='type'){h=(sc.title?`<div class="title">${md(sc.title)}</div>`:'')+(sc.style==='terminal'?`<div class="terminal"><span class="tx"></span><span class="caret"></span></div>`:`<div class="search"><span>🔍</span><span><span class="tx"></span><span class="caret"></span></span></div>`)+(sc.sub?`<div class="typed-sub">${md(sc.sub)}</div>`:'')}
   else if(sc.type==='notif'){h=`<div class="phone">${sc.title?`<div class="ptitle">${md(sc.title)}</div>`:''}${sc.items.map(it=>`<div class="nt"><div class="i">${it.icon||'🔔'}</div><div><div class="a">${it.app||''}</div><div class="x">${md(it.text)}</div></div></div>`).join('')}</div>`}
