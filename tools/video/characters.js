@@ -296,6 +296,25 @@
         if (st === 'feliz') Q('.spr')[0].setAttribute('transform', `translate(${Math.floor(t * 2) % 2 ? 17 : -17},${Math.floor(t * 4) % 2 ? -8 : 0})`);
         if (st === 'llama') Q('.exc')[0].setAttribute('opacity', Math.floor(t * 4) % 2 ? 1 : 0);
         Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) }) };
+    } else if (t0 === 'sonda') {
+      // sonda espacial de exploración profunda (estilo Voyager, NASA 1977; diseño de dominio público, 2026-12-14): antena parabólica blanca, cuerpo de 10 lados con el disco de oro,
+      // brazo con 3 generadores (RTG), brazo de cámaras y el magnetómetro largo. senal:true = ondas doradas que salen de la antena; muda:true = sin ondas y luz roja. ~620 de alto a escala 1.
+      const on = s.senal !== false && !s.muda;
+      const wave = (k) => `<path class="wv" data-k="${k}" d="M${-150 - k * 60},${-640 - k * 30} Q0,${-720 - k * 60} ${150 + k * 60},${-640 - k * 30}" fill="none" stroke="${C.oro}" stroke-width="10" stroke-linecap="round"/>`;
+      h = `${on ? wave(0) + wave(1) + wave(2) : ''}<g class="sd">
+        <line x1="60" y1="-200" x2="420" y2="-120" stroke="#c9d1e8" stroke-width="7"/><circle cx="420" cy="-120" r="12" fill="#c9d1e8"/>
+        <line x1="-60" y1="-210" x2="-300" y2="-90" stroke="#9aa3b8" stroke-width="12"/>${[0, 1, 2].map(i => `<rect x="${-230 - i * 34}" y="${-150 + i * 17}" width="30" height="54" rx="6" fill="#5a6070" stroke="#2a2f3f" stroke-width="4" transform="rotate(-27 ${-215 - i * 34} ${-123 + i * 17})"/>`).join('')}
+        <line x1="40" y1="-160" x2="250" y2="-30" stroke="#9aa3b8" stroke-width="12"/><rect x="230" y="-60" width="80" height="60" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><circle cx="292" cy="-30" r="14" fill="#06122e" stroke="${C.cel}" stroke-width="4"/>
+        <path d="M-90,-250 L-50,-290 L50,-290 L90,-250 L90,-150 L50,-110 L-50,-110 L-90,-150Z" fill="#c9a24a" stroke="#7a5a1e" stroke-width="6"/><path d="M-90,-250 L90,-250 M-90,-150 L90,-150" stroke="#7a5a1e" stroke-width="4"/>
+        <circle cx="0" cy="-200" r="38" fill="#e8b03a" stroke="#fff1c2" stroke-width="5"/><circle cx="0" cy="-200" r="22" fill="none" stroke="#b98a1e" stroke-width="3"/><circle cx="0" cy="-200" r="6" fill="#7a5a1e"/>
+        <rect x="-14" y="-320" width="28" height="36" fill="#9aa3b8"/>
+        <ellipse cx="0" cy="-420" rx="250" ry="110" fill="#f4f6fb" stroke="#9aa3b8" stroke-width="8"/><ellipse cx="0" cy="-424" rx="190" ry="80" fill="none" stroke="#d5dcf0" stroke-width="5"/><ellipse cx="0" cy="-428" rx="120" ry="50" fill="none" stroke="#d5dcf0" stroke-width="5"/>
+        <path d="M-150,-470 L0,-560 L150,-470" fill="none" stroke="#9aa3b8" stroke-width="5"/><rect x="-14" y="-580" width="28" height="40" rx="6" fill="#9aa3b8"/>
+        <circle class="lz" cx="70" cy="-130" r="10" fill="${s.muda ? '#ff4b4b' : '#7CFFB2'}"/></g>`;
+      box = [-460, -760, 920, 780];
+      upd = (Q, lt, t) => { Q('.sd')[0].setAttribute('transform', `translate(0,${f(Math.sin(t * 0.9) * 10)}) rotate(${f(Math.sin(t * 0.5) * 2)} 0 -300)`);
+        Q('.lz')[0].setAttribute('opacity', Math.floor(t * 2) % 2 ? 1 : 0.25);
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 0.9 + k / 3) % 1); e.setAttribute('opacity', f(1 - q)); e.setAttribute('transform', `translate(0,${f(-q * 90)})`) }) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -304,7 +323,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
