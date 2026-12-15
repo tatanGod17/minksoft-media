@@ -1023,6 +1023,69 @@
    "fecha": "2026-12-14",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_montana",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "montana",
+    "cine",
+    "antiguo",
+    "religión"
+   ],
+   "descripcion": "monte en tormenta de noche con luces que descienden hacia la cumbre y relámpagos (p. ej. el Hermón)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_montana\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_gigante",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "gigante",
+    "cine",
+    "antiguo",
+    "religión"
+   ],
+   "descripcion": "silueta colosal y encorvada caminando entre la niebla, con antorchas diminutas de una aldea a sus pies",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_gigante\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_cueva",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "cueva",
+    "cine",
+    "antiguo",
+    "religión"
+   ],
+   "descripcion": "cueva del desierto con haz de luz, vasijas de barro y un rollo antiguo (p. ej. Qumrán)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_cueva\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }

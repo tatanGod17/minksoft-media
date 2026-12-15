@@ -38,8 +38,9 @@
   function pintaEstrellas(g, E, t, alfa = 1, dx = 0) { g.fillStyle = '#E5DED0'; for (const s of E) { g.globalAlpha = alfa * (0.35 + 0.65 * Math.abs(Math.sin(t * s.v + s.f))); g.beginPath(); g.arc((s.x + dx + W) % W, s.y, s.r, 0, 7); g.fill() } g.globalAlpha = 1 }
   function halo(g, x, y, r, col, a) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace('A', a)); gr.addColorStop(1, col.replace('A', 0)); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2) }
   // niebla: textura de ruido suave que se desplaza
-  const NIEBLA = (() => textura(270, 240, 3, 5, 77, v => { const a = Math.max(0, v - 0.42) * 2.2; return [229, 222, 208, Math.min(255, a * 150)] }))();
-  function niebla(g, t, y, alto, alfa, vel = 14) { g.globalAlpha = alfa; const off = (t * vel) % W; g.drawImage(NIEBLA, -off, y, W, alto); g.drawImage(NIEBLA, W - off, y, W, alto); g.globalAlpha = 1 }
+  // niebla: textura suave con bordes difuminados (arriba/abajo y a los lados) para que nunca se vean rectángulos; copias superpuestas que se desplazan
+  const NIEBLA = (() => textura(270, 240, 3, 5, 77, (v, x, y) => { const fy = Math.sin(Math.PI * y / 240), fx = Math.sin(Math.PI * x / 270); const a = Math.max(0, v - 0.42) * 2.2 * fy * fy * fx; return [229, 222, 208, Math.min(255, a * 150)] }))();
+  function niebla(g, t, y, alto, alfa, vel = 14) { g.globalAlpha = alfa * 0.75; const paso = W * 0.6, off = (t * vel) % paso; for (let x = -paso - off; x < W; x += paso) g.drawImage(NIEBLA, x, y, W, alto); g.globalAlpha = 1 }
   function vineta(g, k = 0.85) { const gr = g.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.45, H * 0.75); gr.addColorStop(0, 'rgba(4,4,7,0)'); gr.addColorStop(1, `rgba(4,4,7,${k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H) }
 
   // ---------- cine_estudio: estudio del siglo XIX de noche; vela, luz de luna por la ventana, estanterías en sombra y un escritor en silueta a contraluz (arg "vacio" = sin persona) ----------
@@ -355,6 +356,68 @@
       g.globalAlpha = ap * 0.8; g.lineWidth = 3; g.beginPath(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; g.lineTo(Math.cos(a) * 330, Math.sin(a) * 330) } g.closePath(); g.stroke();
       g.globalAlpha = ap * 0.45; g.lineWidth = 1.6; g.beginPath(); let a = 0, rr2 = 4; g.moveTo(0, 0); for (let i = 0; i < 260; i++) { a += 0.06; rr2 *= 1.0185; g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) } g.stroke(); g.restore();
       halo(g, cx, cy, 260, 'rgba(183,154,98,A)', 0.14 * ap); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- cine_montana: monte en tormenta de noche (p. ej. el Hermón del Libro de Enoc) con luces que descienden del cielo hacia la cumbre y relámpagos ----------
+  reg('cine_montana', (o, g) => {
+    const nubes = textura(270, 300, 3, 6, 141, v => { const a = Math.max(0, v - 0.32) * 1.7; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
+    const roca = textura(270, 300, 9, 6, 143, v => mezcla([12, 11, 15], [52, 48, 58], v * v));
+    const r = R(200), luces = Array.from({ length: 34 }, () => ({ x: 200 + r() * 680, v: 0.6 + r() * 0.8, f: r(), s: 2 + r() * 3 }));
+    const cresta = []; for (let x = -20; x <= W + 20; x += 20) { const d = Math.abs(x - 560) / 560; cresta.push([x, 760 + d * d * 520 + (hh(x, 1, 3) - 0.5) * 60]) }
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.drawImage(nubes, -((t * 6) % 40), 0, W + 40, 1300);
+      const rl = (t % 5.7) < 0.15 ? 1 - (t % 5.7) / 0.15 : ((t % 5.7) > 0.24 && (t % 5.7) < 0.31 ? 0.5 : 0);
+      if (rl) { g.globalCompositeOperation = 'screen'; halo(g, 700, 380, 800, 'rgba(210,200,240,A)', 0.4 * rl); g.globalCompositeOperation = 'source-over' }
+      g.globalCompositeOperation = 'screen'; for (const L of luces) { const q = ((lt * 0.12 * L.v + L.f) % 1); const x = L.x + (560 - L.x) * q * 0.85, y = -40 + q * 760; g.strokeStyle = `rgba(229,222,208,${0.5 * (1 - q * 0.5)})`; g.lineWidth = L.s * 0.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x - (560 - L.x) * 0.05, y - 70); g.stroke(); halo(g, x, y, 14 + L.s * 4, 'rgba(229,222,208,A)', 0.8) } g.globalCompositeOperation = 'source-over';
+      halo(g, 560, 760, 260, 'rgba(183,154,98,A)', 0.12 + 0.05 * Math.sin(t * 2));
+      g.save(); g.beginPath(); g.moveTo(-20, H); cresta.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W + 20, H); g.closePath(); g.clip(); g.drawImage(roca, 0, 700, W, 1220);
+      const sh = g.createLinearGradient(0, 760, 0, H); sh.addColorStop(0, `rgba(0,0,0,${0.25 - rl * 0.2})`); sh.addColorStop(1, 'rgba(0,0,0,0.9)'); g.fillStyle = sh; g.fillRect(0, 700, W, 1220); g.restore();
+      g.strokeStyle = `rgba(229,222,208,${0.25 + rl * 0.5})`; g.lineWidth = 2; g.beginPath(); cresta.slice(14, 44).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+      niebla(g, t, 1150, 500, 0.4, 12); vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- cine_gigante: una silueta colosal camina entre la niebla al anochecer, con la cabeza en las nubes y antorchas diminutas de una aldea a sus pies (escala, no caricatura) ----------
+  reg('cine_gigante', (o, g) => {
+    const cielo = textura(270, 300, 3, 6, 151, v => mezcla([14, 12, 18], [70, 52, 58], Math.min(1, v * 1.1)));
+    const r = R(151), antorchas = Array.from({ length: 22 }, () => ({ x: 80 + r() * 920, y: 1560 + r() * 120, f: r() * 6 }));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.drawImage(cielo, 0, 0, W, 1500);
+      halo(g, 760, 1180, 700, 'rgba(183,120,80,A)', 0.22);
+      niebla(g, t * 0.6, 500, 700, 0.35, 8);
+      // gigante: silueta orgánica, alta y encorvada, de brazos largos, con borde de luz; avanza muy despacio entre la niebla
+      const gx = 520 + lt * 6, sw = Math.sin(t * 0.8); g.save(); g.translate(gx, 1640);
+      const cuerpo = new Path2D('M-62,0 C-70,-200 -88,-420 -108,-620 C-150,-820 -172,-950 -152,-1060 C-122,-1112 -62,-1132 -30,-1142 L30,-1142 C62,-1132 122,-1112 152,-1060 C172,-950 150,-820 110,-620 C90,-420 72,-200 62,0 L22,0 C16,-200 6,-400 0,-560 C-6,-400 -16,-200 -22,0 Z');
+      const bi = new Path2D(`M-140,-1050 C-200,-930 -222,-800 ${-214 + sw * 10},-620 C${-210 + sw * 12},-520 ${-200 + sw * 14},-460 ${-188 + sw * 16},-420 L${-160 + sw * 16},-430 C${-172 + sw * 12},-520 -178,-640 -176,-780 C-170,-900 -140,-990 -112,-1040 Z`);
+      const bd = new Path2D(`M140,-1050 C200,-930 222,-800 ${214 - sw * 10},-620 C${210 - sw * 12},-520 ${200 - sw * 14},-460 ${188 - sw * 16},-420 L${160 - sw * 16},-430 C${172 - sw * 12},-520 178,-640 176,-780 C170,-900 140,-990 112,-1040 Z`);
+      const cabeza = new Path2D('M-50,-1150 C-62,-1230 -40,-1300 8,-1302 C58,-1300 72,-1236 58,-1170 C48,-1140 -36,-1130 -50,-1150 Z');
+      g.fillStyle = '#060509'; [cuerpo, bi, bd, cabeza].forEach(pth => g.fill(pth));
+      g.strokeStyle = 'rgba(214,170,120,0.35)'; g.lineWidth = 4; g.shadowColor = 'rgba(214,150,90,0.6)'; g.shadowBlur = 18; [cabeza, bd].forEach(pth => g.stroke(pth)); g.shadowBlur = 0;
+      const oj = 0.4 + 0.3 * Math.sin(t * 0.6); g.globalCompositeOperation = 'screen'; halo(g, -14, -1225, 16, 'rgba(183,154,98,A)', oj); halo(g, 24, -1225, 16, 'rgba(183,154,98,A)', oj); g.globalCompositeOperation = 'source-over'; g.restore();
+      niebla(g, t * 0.8, 820, 600, 0.55, 10);
+      // suelo y aldea
+      const sg = g.createLinearGradient(0, 1480, 0, H); sg.addColorStop(0, '#0d0b10'); sg.addColorStop(1, '#030305'); g.fillStyle = sg; g.fillRect(0, 1480, W, H - 1480);
+      g.globalCompositeOperation = 'screen'; for (const a of antorchas) { const k = 0.6 + 0.4 * Math.sin(t * 9 + a.f); halo(g, a.x, a.y, 26 * k, 'rgba(255,170,80,A)', 0.8); g.fillStyle = '#ffd79a'; g.fillRect(a.x - 1.5, a.y - 3, 3, 6) } g.globalCompositeOperation = 'source-over';
+      niebla(g, t * 1.2, 1350, 400, 0.45, 18); vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- cine_cueva: cueva del desierto con un haz de luz que entra por la abertura, vasijas de barro y un rollo antiguo (p. ej. las cuevas de Qumrán) ----------
+  reg('cine_cueva', (o, g) => {
+    const roca = textura(270, 480, 7, 6, 161, v => mezcla([18, 14, 12], [92, 72, 54], v * v));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.drawImage(roca, 0, 0, W, H);
+      // abertura con cielo del desierto
+      g.save(); g.beginPath(); g.ellipse(700, 520, 210, 260, -0.2, 0, 7); g.clip(); const sk = g.createLinearGradient(0, 260, 0, 780); sk.addColorStop(0, '#d9c39a'); sk.addColorStop(1, '#8a6a48'); g.fillStyle = sk; g.fillRect(480, 250, 440, 540); g.restore();
+      // haz de luz con polvo
+      g.globalCompositeOperation = 'screen'; const bm = g.createLinearGradient(700, 520, 420, 1500); bm.addColorStop(0, 'rgba(240,210,160,0.32)'); bm.addColorStop(1, 'rgba(240,210,160,0)'); g.fillStyle = bm; g.beginPath(); g.moveTo(560, 380); g.lineTo(860, 640); g.lineTo(640, 1650); g.lineTo(160, 1500); g.closePath(); g.fill();
+      for (let i = 0; i < 50; i++) { const x = 300 + hh(i, 1, 6) * 500 + Math.sin(t * 0.3 + i) * 20, y = 600 + ((hh(i, 2, 6) * 1000 - t * 10) % 1000 + 1000) % 1000; g.globalAlpha = 0.25 + 0.4 * Math.abs(Math.sin(t + i)); g.fillStyle = '#f2e3c4'; g.beginPath(); g.arc(x, y, 1.2 + hh(i, 3, 6) * 2, 0, 7); g.fill() } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      // suelo, vasijas y rollo
+      const sg = g.createLinearGradient(0, 1400, 0, H); sg.addColorStop(0, '#2a2018'); sg.addColorStop(1, '#0a0806'); g.fillStyle = sg; g.fillRect(0, 1420, W, 500);
+      [[300, 1500, 1], [430, 1520, 0.85], [720, 1490, 0.95]].forEach(([x, y, k]) => { const jg = g.createLinearGradient(x - 60 * k, 0, x + 60 * k, 0); jg.addColorStop(0, '#2a1d12'); jg.addColorStop(0.4, '#9c7a52'); jg.addColorStop(1, '#1e150d'); g.fillStyle = jg; g.beginPath(); g.moveTo(x - 50 * k, y); g.quadraticCurveTo(x - 75 * k, y - 160 * k, x - 45 * k, y - 230 * k); g.lineTo(x + 45 * k, y - 230 * k); g.quadraticCurveTo(x + 75 * k, y - 160 * k, x + 50 * k, y); g.closePath(); g.fill(); g.fillStyle = '#5a4430'; g.beginPath(); g.ellipse(x, y - 236 * k, 52 * k, 14 * k, 0, 0, 7); g.fill() });
+      g.save(); g.translate(560, 1560); g.rotate(-0.08); g.fillStyle = '#c9b48c'; g.fillRect(-90, -18, 180, 36); g.fillStyle = '#8a7350'; g.beginPath(); g.ellipse(-90, 0, 14, 22, 0, 0, 7); g.ellipse(90, 0, 14, 22, 0, 0, 7); g.fill(); g.restore();
+      const vg = g.createRadialGradient(560, 900, 300, 560, 900, 1200); vg.addColorStop(0, 'rgba(4,4,7,0)'); vg.addColorStop(1, 'rgba(4,4,7,0.92)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
     } };
   });
 
