@@ -1,0 +1,183 @@
+{
+ "marca": "ganondark",
+ "serie": "Expediente Abismo · 003",
+ "speed": 1.07,
+ "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px} #bgs{filter:brightness(1.22) contrast(1.05)}",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "mosaico:cine_faro:barco|cine_percha|cine_reloj:anda|cine_ola",
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "sfx": "golpe_grave",
+   "text": "Tres hombres cuidaban este faro. *¿Dónde están?*",
+   "say": "Medianoche en el Atlántico. Un barco busca la luz de un faro…",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_faro:barco",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "El faro está *apagado*",
+   "say": "Pero los tres hombres que debían encenderla… ya no están.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_carta",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Islas *Flannan*",
+   "sub": "15 de diciembre de 1900",
+   "say": "Quince de diciembre de mil novecientos. Islas Flannan, frente a Escocia.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_faro:tres",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.3
+   },
+   "text": "Tres fareros. *Nadie más.*",
+   "say": "Tres fareros son los únicos habitantes de la roca.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_desembarco",
+   "trans": "negro",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.3
+   },
+   "text": "Nadie *responde*",
+   "sub": "26 de diciembre",
+   "say": "Once días después llega el relevo. Suena la sirena… y nadie responde.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_camarote",
+   "trans": "foco",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "text": "Camas *vacías*",
+   "say": "Adentro, camas vacías. La lámpara, limpia y lista.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_reloj:1.1",
+   "trans": "fundido",
+   "cam": "fijo",
+   "min_dur": 2.6,
+   "text": "El reloj… *detenido*",
+   "say": "El reloj… detenido.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_percha",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Un abrigo que *nadie se llevó*",
+   "say": "Y queda un abrigo. Uno de ellos, al parecer, salió al invierno sin él.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_diario:…lloraba…/…rezando…/…la tormenta…",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
+   },
+   "text": "Un diario *escalofriante*",
+   "say": "Quizá conozcas su diario: hombres que lloran, que rezan… y una tormenta sin fin.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_diario:…lloraba…/…rezando…/…la tormenta…|borra",
+   "trans": "destello",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
+   },
+   "revelacion": true,
+   "text": "Es *falso*",
+   "say": "Es falso. Esas páginas surgieron décadas después.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pizarra:15 dic. · 9 a. m./Barómetro/Termómetro/Viento",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
+   },
+   "text": "La *última* anotación real",
+   "say": "Lo último que anotaron de verdad… fue el clima de las nueve de la mañana.",
+   "captions": false
+  },
+  {
+   "type": "stat",
+   "bg": "cine_muelle",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
+   },
+   "value": 33,
+   "suffix": " m",
+   "label": "sobre el nivel del mar",
+   "say": "Pero afuera, a treinta y tres metros sobre el mar… el agua había arrancado un salvavidas.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_ola",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "percusion": true,
+   "text": "Ningún cuerpo *apareció jamás*",
+   "say": "La investigación culpó a una ola inmensa. Es lo más probable… pero nunca apareció un cuerpo.",
+   "captions": false,
+   "sub": "Hipótesis oficial: una ola"
+  },
+  {
+   "type": "end",
+   "bg": "cine_faro:cosmos",
+   "trans": "negro",
+   "cam": "fijo",
+   "post": 1.8,
+   "text": "¿Qué hizo salir al tercer hombre *sin su abrigo*?",
+   "sub": "Cuéntanos tu teoría",
+   "cta": "Sigue el expediente",
+   "say": "¿Qué hizo salir al tercer hombre… sin su abrigo?",
+   "captions": false
+  }
+ ],
+ "niebla_fuerza": 0.3
+}

@@ -6,7 +6,7 @@ zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computad
 espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube), mazo (tres golpes de mazo de juez),
 mascota (pi-pi-pi agudo de mascota virtual de bolsillo pidiendo atención, dos veces),
 senal (bip-bip de señal de radio / telemetría de una nave), estatica (ruido de radio que se corta), canon (cañonazo grave con estruendo),
-reloj (tic-tac, 3 s), papel (hoja de papel antiguo que se pasa), viento (ráfaga de viento, 3 s). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
+reloj (tic-tac, 3 s), reloj_para (tic-tac que se detiene a 1 s), sirena (bocina de barco de vapor, 3 s), ola (ola que rompe, 4,5 s; pico a 1,5 s), tiza (escritura con tiza, 2 s), papel (hoja de papel antiguo que se pasa), viento (ráfaga de viento, 3 s). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
 notas: "E5:1,D5:1,F#4:2,..." (nota:duración en corcheas). Solo para melodías propias o de dominio público.
 Ejemplo (tono de Nokia = «Gran Vals» de Tárrega, 1902, dominio público):
   python3 melodia.py ~/v1 0 tono "E5:1,D5:1,F#4:2,G#4:2,C#5:1,B4:1,D4:2,E4:2,B4:1,A4:1,C#4:2,E4:2,A4:6"
@@ -70,6 +70,10 @@ def efecto(nombre):
       'reloj': lambda: cat(*[cat(mix(burst(0.012, 0.003) * 0.6, bp(2600 if k % 2 == 0 else 2200, 0.05, 0.012) * 0.5), sil(0.49)) for k in range(6)]),
       'papel': lambda: (lambda n: n / (np.abs(n).max() + 1e-9))(np.convolve(burst(0.7, 0.25), np.ones(6) / 6, 'same') * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 7 * t(0.7))))) * 0.5,
       'viento': lambda: (lambda n: n / (np.abs(n).max() + 1e-9))(np.convolve(rng.uniform(-1, 1, int(sr * 3.0)), np.ones(220) / 220, 'same')) * (0.5 + 0.5 * np.sin(np.pi * t(3.0) / 3.0)) * 0.6,
+      'reloj_para': lambda: cat(*[cat(mix(burst(0.012, 0.003) * 0.6, bp(2600 if k % 2 == 0 else 2200, 0.05, 0.012) * 0.5), sil(0.45)) for k in range(2)], mix(burst(0.012, 0.003) * 0.6, bp(2600, 0.05, 0.012) * 0.5), sil(0.05), mix(burst(0.03, 0.006) * 0.35, bp(170, 0.5, 0.09) * 0.7, bp(1240, 0.9, 0.22) * 0.12)),
+      'sirena': lambda: (lambda x, d: (sum(np.sin(2 * np.pi * f * x + 0.25 * np.sin(2 * np.pi * 4.1 * x)) * w for f, w in ((98, 1), (147.5, 0.7), (196.4, 0.55), (295, 0.3), (393, 0.18), (590, 0.07))) + np.convolve(rng.uniform(-1, 1, len(x)), np.ones(9) / 9, 'same') * 0.25) * np.minimum(1, x / 0.18) * np.where(x < 1.5, 1, np.exp(-(x - 1.5) / 0.42)))(t(3.2), 3.2),
+      'ola': lambda: (lambda x: (lambda n, m: n / np.abs(n).max() * np.exp(-((x - 1.5) / 0.85) ** 2) + 0.5 * m / np.abs(m).max() * np.exp(-((x - 2.3) / 0.9) ** 2) + 0.35 * np.sin(2 * np.pi * 46 * x) * np.exp(-((x - 1.45) / 0.4) ** 2))(np.convolve(rng.uniform(-1, 1, len(x)), np.hanning(60), 'same'), np.convolve(rng.uniform(-1, 1, len(x)), np.ones(4) / 4, 'same')) * np.minimum(1, x / 0.3) * np.clip((4.5 - x) / 0.6, 0, 1))(t(4.5)),
+      'tiza': lambda: cat(*[cat((lambda x: np.diff(rng.uniform(-1, 1, len(x) + 1)) * 0.5 * np.abs(np.sin(np.pi * x / x[-1])) ** 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * x)))(t(d)), sil(p)) for d, p in ((0.16, 0.05), (0.1, 0.06), (0.2, 0.09), (0.09, 0.04), (0.14, 0.12), (0.18, 0.05), (0.11, 0.05), (0.16, 0.08), (0.1, 0.05), (0.2, 0.05))]),
       'error': lambda: cat(bp(220, 0.18, 10), sil(0.08), bp(220, 0.25, 10)),
     }
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')
