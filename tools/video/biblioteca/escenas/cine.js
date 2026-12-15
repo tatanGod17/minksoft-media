@@ -101,10 +101,17 @@
       g.save(); g.translate(W / 2, H / 2); g.rotate(-0.04); g.drawImage(papel, -560, -900, 1120, 1800); g.restore();
       // manchas
       g.globalAlpha = 0.18; for (let i = 0; i < 6; i++) halo(g, 150 + hh(i, 1, 4) * 800, 300 + hh(i, 2, 4) * 1300, 60 + hh(i, 3, 4) * 140, 'rgba(70,45,20,A)', 0.8); g.globalAlpha = 1;
-      if (tit) { g.fillStyle = 'rgba(28,18,10,0.92)'; g.font = 'italic 700 64px Playfair, "Playfair Display", GTitulo, serif'; g.textAlign = 'center'; g.fillText(tit, W / 2, 520) }
+      if (/calculos/.test(o.arg || '')) { // diagrama de trayectoria Tierra → Luna dibujado a tinta, que se traza con el tiempo
+        const q = Math.min(1, lt / 3.5); g.strokeStyle = 'rgba(30,20,12,0.85)'; g.lineWidth = 3; g.fillStyle = 'rgba(30,20,12,0.85)';
+        g.beginPath(); g.arc(250, 1260, 90, 0, 7); g.stroke(); g.beginPath(); g.arc(820, 700, 50, 0, 7); g.stroke();
+        g.font = 'italic 700 34px GTitulo, serif'; g.textAlign = 'center'; g.fillText('Terre', 250, 1400); g.fillText('Lune', 820, 800);
+        g.setLineDash([10, 10]); g.beginPath(); for (let i = 0; i <= 60 * q; i++) { const u = i / 60, x = 250 + (820 - 250) * u, y = 1260 + (700 - 1260) * u - Math.sin(u * Math.PI) * 320; i ? g.lineTo(x, y) : g.moveTo(x, y) } g.stroke(); g.setLineDash([]);
+        for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(250, 1260, 120 + i * 70, -1.2, -0.5); g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1 }
+      }
+      if (tit && !/calculos/.test(tit)) { g.fillStyle = 'rgba(28,18,10,0.92)'; g.font = 'italic 700 64px Playfair, "Playfair Display", GTitulo, serif'; g.textAlign = 'center'; g.fillText(tit, W / 2, 520) }
       // letra manuscrita que avanza con el tiempo
       const k = Math.min(1, lt / 4.5); g.strokeStyle = 'rgba(30,20,12,0.85)'; g.lineWidth = 3.2; g.lineCap = 'round';
-      lineas.forEach((L, i) => { const p = Math.max(0, Math.min(1, k * lineas.length - i)); if (p <= 0) return; g.beginPath(); const x0 = (W - L.w) / 2; const n = Math.floor(L.seg.length * p);
+      if (!/calculos/.test(o.arg || '')) lineas.forEach((L, i) => { const p = Math.max(0, Math.min(1, k * lineas.length - i)); if (p <= 0) return; g.beginPath(); const x0 = (W - L.w) / 2; const n = Math.floor(L.seg.length * p);
         for (let j = 0; j < n; j++) { const x = x0 + j / L.seg.length * L.w, a = L.seg[j]; if (a < 0.12) { g.moveTo(x + 14, L.y); continue } g.moveTo(x, L.y); g.bezierCurveTo(x + 4, L.y - 22 * a, x + 10, L.y + 8, x + 16, L.y - 6 * a) } g.stroke() });
       // luz de vela por la izquierda y oscuridad
       const fl = 0.9 + 0.1 * Math.sin(t * 11) * Math.sin(t * 6.1);
@@ -224,7 +231,7 @@
       for (let y = 1160; y < H; y += 8 + (y - 1150) * 0.03) { const k = (y - 1150) / 770; g.strokeStyle = `rgba(150,140,170,${0.06 + 0.1 * (1 - k)})`; g.lineWidth = 1 + k * 3; g.beginPath(); for (let xx = 0; xx <= W; xx += 20) g.lineTo(xx, y + Math.sin(xx * 0.012 * (1 + k) + t * (1 + k) + y) * (2 + k * 10)); g.stroke() }
       // reflejo de la luna (destellos)
       g.globalCompositeOperation = 'screen'; for (let i = 0; i < 160; i++) { const y = 1160 + hh(i, 1, 5) * 760, k = (y - 1150) / 770, xx = 640 + (hh(i, 2, 5) - 0.5) * (80 + k * 520); g.globalAlpha = Math.max(0, Math.sin(t * (2 + hh(i, 3, 5) * 4) + i)) * 0.7; g.fillStyle = '#efe8d6'; g.fillRect(xx, y, 6 + k * 30, 2 + k * 3) } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      if (cap) { const y = 380 + Math.min(1, lt / 6) * 520; g.save(); g.translate(560, y);
+      if (cap) { const y = 1190 + Math.min(1, lt / 6) * 170; g.save(); g.translate(560, y);
         [[-150, -260], [0, -300], [150, -260]].forEach(([dx, dy]) => { g.strokeStyle = 'rgba(229,222,208,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(dx - 80, dy + 40); g.moveTo(0, 0); g.lineTo(dx + 80, dy + 40); g.stroke(); const pg = g.createLinearGradient(0, dy - 80, 0, dy + 40); pg.addColorStop(0, '#d9cfbd'); pg.addColorStop(1, '#6a5f55'); g.fillStyle = pg; g.beginPath(); g.ellipse(dx, dy + 30, 95, 70, 0, Math.PI, 0); g.fill() });
         const cg = g.createLinearGradient(-40, 0, 40, 0); cg.addColorStop(0, '#1a1814'); cg.addColorStop(0.5, '#9d9486'); cg.addColorStop(1, '#1a1814'); g.fillStyle = cg; g.beginPath(); g.moveTo(-50, 70); g.lineTo(-18, 0); g.lineTo(18, 0); g.lineTo(50, 70); g.closePath(); g.fill(); g.restore() }
       niebla(g, t, 1000, 380, 0.25, 16); vineta(g, 0.8);
@@ -276,4 +283,78 @@
       niebla(g, t * 1.4, 1250, 400, 0.4, 20); vineta(g, 0.9);
     } };
   });
+  // ---------- cine_cosmos: campo profundo de galaxias con parallax en tres planos, una galaxia espiral que gira y bruma violeta; la cámara avanza hacia la inmensidad ----------
+  ESCENAS.registrar('cine_cosmos', (o, g) => {
+    const neb = textura(270, 480, 2.5, 6, 101, v => { const a = Math.max(0, v - 0.45) * 2.2; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
+    const r = R(2024), gal = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * H, z: 0.3 + r() * 1.7, a: r() * Math.PI, e: 0.3 + r() * 0.7, s: 4 + r() * 14, c: r() < 0.25 ? [183, 154, 98] : [229, 222, 208] }));
+    const E = estrellas(31, 320);
+    const espiral = cv(700, 700), e = espiral.getContext('2d'), rr = R(9);
+    for (let i = 0; i < 9000; i++) { const brazo = i % 2, t2 = rr() * 4.2, ang = t2 * 2.4 + brazo * Math.PI + (rr() - 0.5) * 0.5, rad = 18 + t2 * 75 + (rr() - 0.5) * 30; e.globalAlpha = 0.15 + rr() * 0.5 * (1 - t2 / 4.2); e.fillStyle = rr() < 0.15 ? '#B79A62' : '#E5DED0'; e.fillRect(350 + Math.cos(ang) * rad, 350 + Math.sin(ang) * rad * 0.55, 1.6, 1.6) }
+    const gcore = e.createRadialGradient(350, 350, 0, 350, 350, 90); gcore.addColorStop(0, 'rgba(255,240,210,0.9)'); gcore.addColorStop(1, 'rgba(255,240,210,0)'); e.globalAlpha = 1; e.fillStyle = gcore; e.fillRect(0, 0, 700, 700);
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#09090D'; g.fillRect(0, 0, W, H);
+      const zz = 1 + lt * 0.035; g.save(); g.translate(W / 2, H / 2); g.scale(1.2 * zz, 1.2 * zz); g.drawImage(neb, -W / 2, -H / 2, W, H); g.restore();
+      g.globalCompositeOperation = 'screen';
+      pintaEstrellas(g, E, t, 0.6);
+      for (const q of gal) { const k = 1 + lt * 0.05 * q.z, x = W / 2 + (q.x - W / 2) * k, y = H / 2 + (q.y - H / 2) * k; if (x < -40 || x > W + 40 || y < -40 || y > H + 40) continue; g.save(); g.translate(x, y); g.rotate(q.a); g.scale(1, q.e); halo(g, 0, 0, q.s * q.z * k * 1.3, `rgba(${q.c},A)`, 0.8); g.restore() }
+      g.save(); g.translate(W / 2, 1230); g.rotate(-0.35 + t * 0.01); const sc = 1.35 + lt * 0.035; g.scale(sc, sc); g.globalAlpha = 1; g.drawImage(espiral, -350, -350); g.drawImage(espiral, -350, -350); g.restore(); halo(g, W / 2, 1230, 520, 'rgba(183,154,98,A)', 0.16);
+      g.globalCompositeOperation = 'source-over'; vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- cine_capsula: la cápsula-proyectil victoriana (latón, remaches, ventanillas encendidas) atravesando el espacio, con la Tierra detrás y estrellas en estela ----------
+  ESCENAS.registrar('cine_capsula', (o, g) => {
+    const E = estrellas(41, 260); const metal = textura(120, 240, 8, 4, 111, v => mezcla([70, 52, 30], [196, 160, 98], v));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#07070a'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = '#E5DED0'; for (const s2 of E) { const L = 3 + s2.r * 7; g.globalAlpha = 0.2 + 0.35 * s2.r / 3; g.lineWidth = s2.r * 0.9; const x = (s2.x - t * 40 * s2.r + W * 3) % W, y = (s2.y + t * 70 * s2.r) % H; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L * 0.6, y - L); g.stroke() } g.globalAlpha = 1;
+      // la Tierra, lejos, abajo a la izquierda
+      const ex = 200, ey = 1700 + lt * 8; const eg = g.createRadialGradient(ex + 60, ey - 60, 20, ex, ey, 260); eg.addColorStop(0, '#9fb3c4'); eg.addColorStop(0.6, '#3b4a5c'); eg.addColorStop(1, '#0b0e14'); g.fillStyle = eg; g.beginPath(); g.arc(ex, ey, 260, 0, 7); g.fill();
+      g.globalCompositeOperation = 'screen'; halo(g, ex, ey, 330, 'rgba(160,190,220,A)', 0.18); g.globalCompositeOperation = 'source-over';
+      // cápsula
+      const cx = 700 + Math.sin(lt * 0.4) * 20 - lt * 8, cy = 1380 - lt * 10; g.save(); g.translate(cx, cy); g.scale(0.85, 0.85); g.rotate(-0.55 + Math.sin(t * 0.3) * 0.03);
+      const body = new Path2D('M-120,260 L-120,-140 Q-120,-330 0,-420 Q120,-330 120,-140 L120,260 Z');
+      g.save(); g.clip(body); g.drawImage(metal, -120, -420, 240, 680); const sh = g.createLinearGradient(-120, 0, 120, 0); sh.addColorStop(0, 'rgba(0,0,0,0.8)'); sh.addColorStop(0.45, 'rgba(255,230,180,0.15)'); sh.addColorStop(1, 'rgba(0,0,0,0.85)'); g.fillStyle = sh; g.fillRect(-120, -420, 240, 680); g.restore();
+      g.strokeStyle = '#2a1d10'; g.lineWidth = 4; g.stroke(body); for (const y of [-160, 40, 220]) { g.fillStyle = '#3a2814'; g.fillRect(-122, y, 244, 12); for (let x = -105; x <= 105; x += 21) { g.fillStyle = '#d8b878'; g.beginPath(); g.arc(x, y + 6, 2.6, 0, 7); g.fill() } }
+      for (const [wx, wy] of [[0, -60], [0, 130]]) { g.fillStyle = '#2a1d10'; g.beginPath(); g.arc(wx, wy, 34, 0, 7); g.fill(); const wg = g.createRadialGradient(wx, wy, 2, wx, wy, 28); wg.addColorStop(0, '#fff1c8'); wg.addColorStop(1, '#c2803a'); g.fillStyle = wg; g.beginPath(); g.arc(wx, wy, 26, 0, 7); g.fill() }
+      g.globalCompositeOperation = 'screen'; halo(g, 0, -60, 120, 'rgba(255,190,110,A)', 0.35); halo(g, 0, 130, 120, 'rgba(255,190,110,A)', 0.35); g.restore(); g.globalCompositeOperation = 'source-over';
+      vineta(g, 0.8);
+    } };
+  });
+
+  // ---------- cine_tierra: la Tierra saliendo sobre el horizonte de la Luna (recreación original), en silencio y a oscuras ----------
+  ESCENAS.registrar('cine_tierra', (o, g) => {
+    const suelo = textura(270, 160, 10, 6, 121, v => mezcla([28, 27, 30], [132, 128, 122], v * v));
+    const nubes = textura(200, 200, 5, 5, 123, v => { const a = Math.max(0, v - 0.5) * 2.5; return [235, 235, 240, Math.min(255, a * 255)] });
+    const E = estrellas(51, 200, 1300);
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#050508'; g.fillRect(0, 0, W, H); pintaEstrellas(g, E, t, 0.5);
+      const ey = 1230 - lt * 9, ex = 640, Rr = 200;
+      g.save(); g.beginPath(); g.arc(ex, ey, Rr, 0, 7); g.clip();
+      const oc = g.createRadialGradient(ex - 60, ey - 60, 10, ex, ey, Rr); oc.addColorStop(0, '#6f8aa3'); oc.addColorStop(1, '#1d2a3a'); g.fillStyle = oc; g.fillRect(ex - Rr, ey - Rr, Rr * 2, Rr * 2);
+      g.globalAlpha = 0.85; g.drawImage(nubes, ex - Rr - (t * 4 % 40), ey - Rr, Rr * 2 + 40, Rr * 2); g.globalAlpha = 1;
+      const sh = g.createLinearGradient(ex - Rr, 0, ex + Rr, 0); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.55, 'rgba(0,0,0,0.15)'); sh.addColorStop(0.75, 'rgba(0,0,0,0.92)'); g.fillStyle = sh; g.fillRect(ex - Rr, ey - Rr, Rr * 2, Rr * 2); g.restore();
+      g.globalCompositeOperation = 'screen'; halo(g, ex - 40, ey, 300, 'rgba(150,180,215,A)', 0.16); g.globalCompositeOperation = 'source-over';
+      // horizonte lunar
+      g.save(); g.beginPath(); g.moveTo(0, 1180); for (let x = 0; x <= W; x += 30) g.lineTo(x, 1180 + Math.sin(x * 0.006) * 40 + Math.sin(x * 0.03) * 8); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.clip();
+      g.drawImage(suelo, 0, 1120, W, 800); const lg = g.createLinearGradient(0, 1150, 0, H); lg.addColorStop(0, 'rgba(0,0,0,0.1)'); lg.addColorStop(1, 'rgba(0,0,0,0.85)'); g.fillStyle = lg; g.fillRect(0, 1120, W, 800); g.restore();
+      vineta(g, 0.8);
+    } };
+  });
+
+  // ---------- cine_portal: geometría sagrada dorada (triángulo, círculos en razón áurea y espiral) que gira lentamente sobre una nebulosa; firma de cierre ----------
+  ESCENAS.registrar('cine_portal', (o, g) => {
+    const neb = textura(270, 480, 2.4, 6, 131, v => { const a = Math.max(0, v - 0.42) * 2.4; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
+    const E = estrellas(61, 240); const PHI = 1.618;
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#09090D'; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, H / 2); g.rotate(t * 0.006); g.scale(1.3, 1.3); g.drawImage(neb, -W / 2, -H / 2, W, H); g.restore();
+      g.globalCompositeOperation = 'screen'; pintaEstrellas(g, E, t, 0.55);
+      const cx = W / 2, cy = 820, ap = Math.min(1, lt / 2.5); g.save(); g.translate(cx, cy); g.rotate(t * 0.04); g.strokeStyle = 'rgba(183,154,98,0.75)';
+      for (let k = 0; k < 5; k++) { g.globalAlpha = ap * (0.55 - k * 0.08); g.lineWidth = 2.2; g.beginPath(); g.arc(0, 0, 330 / Math.pow(PHI, k), 0, 7); g.stroke() }
+      g.globalAlpha = ap * 0.8; g.lineWidth = 3; g.beginPath(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; g.lineTo(Math.cos(a) * 330, Math.sin(a) * 330) } g.closePath(); g.stroke();
+      g.globalAlpha = ap * 0.45; g.lineWidth = 1.6; g.beginPath(); let a = 0, rr2 = 4; g.moveTo(0, 0); for (let i = 0; i < 260; i++) { a += 0.06; rr2 *= 1.0185; g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) } g.stroke(); g.restore();
+      halo(g, cx, cy, 260, 'rgba(183,154,98,A)', 0.14 * ap); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; vineta(g, 0.85);
+    } };
+  });
+
 })();

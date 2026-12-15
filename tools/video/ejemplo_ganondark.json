@@ -1,39 +1,46 @@
 {
  "marca": "ganondark",
- "voice": "eleven:Alberto Rodríguez",
- "voice_fallback": "piper:es_ES-davefx-medium",
- "speed": 1.05,
- "serie": "Expediente 001",
- "fps": 60,
+ "serie": "Expediente Abismo · 001",
  "scenes": [
   {
    "type": "hook",
-   "bg": "cine_estudio",
+   "bg": "cine_cosmos",
+   "pre": 0.2,
    "cam": {
     "tipo": "zoom-in",
     "fuerza": 0.35
    },
    "sfx": "golpe_grave",
-   "pre": 0,
-   "text": "En 1865 describió el viaje a la Luna… *y acertó*",
-   "say": "En 1865, un hombre describió el viaje a la Luna… y acertó.",
+   "text": "Viajó a la Luna… *sin salir de su escritorio*",
+   "say": "En 1865, un hombre viajó a la Luna… sin salir nunca de su escritorio.",
    "captions": false
   },
   {
    "type": "statement",
-   "bg": "cine_pergamino:De la Terre à la Lune",
+   "bg": "cine_luna",
    "trans": "fundido",
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.35
+   },
+   "text": "Faltaban *104 años* para que alguien la pisara",
+   "rotulo": "La Luna · 384.400 km",
+   "say": "Faltaban ciento cuatro años para que alguien la pisara. Pero Julio Verne ya había imaginado el viaje… con números.",
+   "caption": "Faltaban 104 años para que alguien la pisara. Pero Julio Verne ya había imaginado el viaje… con números."
+  },
+  {
+   "type": "capitulo",
+   "bg": "cine_pergamino:calculos",
+   "trans": "foco",
    "cam": {
     "tipo": "zoom-in",
     "fuerza": 0.3
    },
-   "text": "Se llamaba *Julio Verne*",
-   "rotulo": "Escritor francés · 1828-1905",
-   "say": "Se llamaba Julio Verne. Faltaban 38 años para que volara el primer avión.",
-   "fx": [
-    "polvo",
-    "brasas"
-   ]
+   "numero": "Capítulo I",
+   "text": "La novela",
+   "sub": "«De la Tierra a la Luna» · 1865",
+   "say": "En su novela, un club de artilleros decide disparar un proyectil… hacia la Luna.",
+   "captions": false
   },
   {
    "type": "statement",
@@ -41,75 +48,73 @@
    "trans": "negro",
    "cam": {
     "tipo": "sube",
-    "fuerza": 0.4
+    "fuerza": 0.35
    },
-   "text": "Tres viajeros… *disparados* desde Florida",
-   "rotulo": "«De la Tierra a la Luna» · 1865",
-   "say": "En su novela, tres hombres despegan desde Florida… dentro de una bala gigante, disparada por un cañón: el Columbiad.",
+   "text": "Un cañón gigante… *fundido en la tierra*",
+   "rotulo": "Florida · según la novela",
+   "say": "Para lograrlo, funden un cañón gigante dentro de la tierra, en Florida, apuntando al cielo.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_capsula",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "percusion": true,
+   "text": "Tres viajeros dentro de una *bala de aluminio*",
+   "say": "Tres hombres suben a una cápsula de aluminio… y el cañón dispara.",
    "captions": false
   },
   {
    "type": "statement",
    "bg": "cine_nebulosa",
-   "trans": "foco",
+   "trans": "destello",
    "cam": {
     "tipo": "zoom-out",
-    "fuerza": 0.4
+    "fuerza": 0.35
    },
-   "text": "*104 años* después…",
-   "say": "Ciento cuatro años después…",
+   "riser": true,
+   "text": "Ciencia ficción… ¿o un *mapa* del futuro?",
+   "say": "Era ciencia ficción. Pero un siglo después, la realidad empezó a parecerse demasiado.",
    "captions": false
   },
   {
    "type": "statement",
    "bg": "cine_cohete",
-   "trans": "destello",
+   "trans": "negro",
    "cam": {
     "tipo": "sube",
-    "fuerza": 0.35
+    "fuerza": 0.3
    },
-   "text": "Tres astronautas… y una nave llamada *Columbia*",
+   "text": "Tres astronautas. Una nave: *Columbia*",
    "rotulo": "Florida · julio de 1969",
-   "say": "Tres astronautas despegan desde Florida rumbo a la Luna. ¿El nombre de su nave? Columbia.",
+   "say": "En 1969, tres astronautas despegan desde Florida… en una nave llamada Columbia.",
    "captions": false
   },
   {
-   "type": "compare",
-   "bg": "cine_luna",
+   "type": "statement",
+   "bg": "cine_oceano:capsula",
    "trans": "fundido",
-   "cam": "fijo",
-   "title": "La novela y la realidad",
-   "left": {
-    "title": "1865",
-    "items": [
-     "Florida",
-     "3 viajeros",
-     "Columbiad",
-     "Cae en el Pacífico",
-     "Marina de EE. UU."
-    ]
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
    },
-   "right": {
-    "title": "1969",
-    "items": [
-     "Florida",
-     "3 astronautas",
-     "Columbia",
-     "Cae en el Pacífico",
-     "Marina de EE. UU."
-    ]
-   },
-   "say": "Al volver, los viajeros de Verne caen en el océano Pacífico… y los rescata la Marina de Estados Unidos. El Apolo 11… también.",
+   "text": "Y regresan cayendo en el *Pacífico*",
+   "say": "Y al volver… caen en el océano Pacífico, igual que los viajeros de Verne.",
    "captions": false
   },
   {
    "type": "cita",
-   "bg": "cine_transmision",
-   "trans": "negro",
+   "bg": "cine_tierra",
+   "trans": "foco",
    "cam": {
     "tipo": "zoom-in",
-    "fuerza": 0.3
+    "fuerza": 0.25
    },
+   "revelacion": true,
    "text": "Hace cien años, *Julio Verne* escribió un libro sobre un viaje a la Luna",
    "autor": "Neil Armstrong · Apolo 11 · 1969",
    "say": "Y en el regreso, Neil Armstrong lo dijo en vivo: «Hace cien años, Julio Verne escribió un libro sobre un viaje a la Luna».",
@@ -117,27 +122,26 @@
   },
   {
    "type": "statement",
-   "bg": "cine_abismo",
-   "trans": "foco",
+   "bg": "cine_portal",
+   "trans": "negro",
    "cam": {
     "tipo": "zoom-in",
-    "fuerza": 0.35
+    "fuerza": 0.3
    },
-   "riser": true,
-   "text": "¿Coincidencia… o *profecía*?",
-   "say": "Verne no tenía cohetes… solo papel, tinta y cálculos. ¿Coincidencia… o profecía?",
+   "text": "¿Imaginación… o el *primer paso* hacia las estrellas?",
+   "say": "Tal vez la imaginación no predice el futuro… tal vez es el primer paso para llegar a él.",
    "captions": false
   },
   {
    "type": "end",
-   "bg": "cine_abismo",
+   "bg": "cine_cosmos",
    "trans": "fundido",
    "cam": "fijo",
-   "post": 1.6,
+   "post": 1.8,
    "text": "¿Tú qué *crees*?",
    "sub": "Déjalo en los comentarios",
    "cta": "Sigue el expediente",
-   "say": "¿Tú qué crees? Déjalo en los comentarios… y sigue el expediente."
+   "say": "¿Tú qué crees? Déjalo en los comentarios."
   }
  ]
 }

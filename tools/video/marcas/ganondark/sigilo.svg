@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220" width="220" height="220">
+ <!-- Sigilo de GANONDARK (diseño propio, 2026-12-14): triángulo con proporción áurea, círculos en razón φ y ojo de Horus central (símbolo egipcio antiguo, dominio público).
+      No reproduce la Trifuerza de Nintendo (no usa los tres triángulos con el hueco invertido). -->
+ <g fill="none" stroke="#B79A62" stroke-linecap="round" stroke-linejoin="round">
+  <circle r="100" stroke-width="2" opacity=".55"/>
+  <circle r="61.8" stroke-width="1.6" opacity=".45"/>
+  <circle r="38.2" stroke-width="1.2" opacity=".35"/>
+  <path d="M0,-96 L83.1,48 L-83.1,48 Z" stroke-width="5"/>
+  <path d="M0,-96 L0,-80 M83.1,48 L69.3,40 M-83.1,48 L-69.3,40" stroke-width="3" opacity=".8"/>
+  <path d="M-32,6 Q0,-22 32,6 Q0,26 -32,6 Z" stroke-width="4"/>
+  <circle cx="0" cy="6" r="9" fill="#B79A62" stroke="none"/>
+  <path d="M-34,-6 Q0,-30 36,-8" stroke-width="3.2"/>
+  <path d="M-8,18 L-12,38 M8,20 Q22,40 34,30 Q40,24 34,20" stroke-width="3.2"/>
+ </g>
+</svg>

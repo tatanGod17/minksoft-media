@@ -53,6 +53,7 @@ def _eleven(voice_ref):
                 except Exception as e: print("AVISO al agregar la voz:", e, file=sys.stderr)
         model = spec.get("eleven_model", "eleven_multilingual_v2")
         vs = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": speed}
+        vs.update(spec.get("eleven_settings", {}))  # el perfil de marca puede ajustar estabilidad, estilo, etc.
         def _raw(text):
             body = json.dumps({"text": text, "model_id": model, "language_code": "es", "voice_settings": vs}).encode()
             req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=pcm_24000", data=body, headers=H, method="POST")
@@ -145,7 +146,8 @@ CACHE = os.path.expanduser("~/.cache/minksoft_tts")
 def _cached_raw(text):
     """Caché de la voz por (voz, velocidad, modelo, texto): repetir un render no vuelve a gastar caracteres de ElevenLabs."""
     if not voice.startswith("eleven:") or spec.get("narration_file"): return _raw(text)
-    key = hashlib.sha1(f"{voice}|{speed}|{spec.get('eleven_model', 'eleven_multilingual_v2')}|{text}".encode()).hexdigest()
+    ajustes = (json.dumps(spec["eleven_settings"], sort_keys=True) + "|") if spec.get("eleven_settings") else ""
+    key = hashlib.sha1(f"{voice}|{speed}|{spec.get('eleven_model', 'eleven_multilingual_v2')}|{ajustes}{text}".encode()).hexdigest()
     f = os.path.join(CACHE, key + ".npy")
     if os.path.exists(f): return np.load(f), SR
     a, sr = _raw(text); os.makedirs(CACHE, exist_ok=True); np.save(f, a.astype(np.float32)); return a, sr
@@ -257,9 +259,90 @@ def musica_cine(total):
         k = int(dly * SR); out[k:] += out[:-k] * g
     return out
 
+
+def musica_epica(total, escenas):
+    """Banda sonora épica y oscura (marca Ganondark, 2026-12-14): inspirada en el TONO de las bandas sonoras de fantasía oscura tipo Elden Ring,
+    con composición propia (no copia melodías): coro sintetizado en re menor (i–VI–iv–V), cuerdas graves, arpa, campanas, timbales solo en los
+    momentos marcados ("revelacion" o "percusion" en la escena) y destellos de «nebulosa» con reverberación larga. Acompaña a la voz, no compite."""
+    from scipy.signal import fftconvolve
+    N = int(SR * (total + 0.5)); x = np.arange(N) / SR; out = np.zeros(N, np.float32)
+    rng2 = np.random.default_rng(11)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    # intensidad por tiempo: sube hasta la escena "revelacion" y baja en el cierre
+    rev = next((e["start"] for e in escenas if e.get("revelacion")), total * 0.72)
+    inten = np.clip(0.3 + 0.7 * (x / max(rev, 1)) ** 1.4, 0, 1); inten[x > rev + 6] = np.clip(1 - (x[x > rev + 6] - rev - 6) / 8, 0.45, 1)
+    for e in escenas:
+        if "intensidad" in e: m = (x >= e["start"]) & (x < e["start"] + e["dur"]); inten[m] = float(e["intensidad"])
+    from scipy.ndimage import uniform_filter1d
+    inten = uniform_filter1d(inten, int(SR * 1.5)).astype(np.float32)
+    def formante(f):  # vocal «ah»
+        return np.exp(-((f - 700) / 260) ** 2) + 0.7 * np.exp(-((f - 1150) / 300) ** 2) + 0.25 * np.exp(-((f - 2800) / 500) ** 2) + 0.15
+    def voz_coro(m, seg, dur):
+        f0 = hz(m); y = np.zeros(len(seg))
+        for det in (-0.006, 0.0, 0.0055):
+            vib = 1 + 0.004 * np.sin(2 * np.pi * (5 + det * 200) * seg)
+            for k in range(1, 14):
+                fk = f0 * k
+                if fk > 5000: break
+                y += np.sin(2 * np.pi * fk * (1 + det) * seg * vib) * formante(fk) / k
+        env = np.clip(seg / 1.4, 0, 1) * np.clip((dur - seg) / 1.6, 0, 1)
+        return y * env
+    def cuerda(m, seg, dur):
+        f0 = hz(m); y = sum(np.sin(2 * np.pi * f0 * k * seg) * (0.8 / k) * np.exp(-k * 0.18) for k in range(1, 9))
+        return y * np.clip(seg / 2.0, 0, 1) * np.clip((dur - seg) / 2.0, 0, 1)
+    def arpa(m, L):
+        t2 = np.arange(L) / SR; f0 = hz(m)
+        return sum(np.sin(2 * np.pi * f0 * k * t2) * np.exp(-t2 * (1.8 + k * 1.3)) / k for k in range(1, 8))
+    def campana(m, L):
+        t2 = np.arange(L) / SR; f0 = hz(m)
+        return sum(a * np.sin(2 * np.pi * f0 * r * t2) * np.exp(-t2 / d) for r, a, d in ((0.56, 0.5, 3.5), (0.92, 0.4, 2.5), (1.19, 0.3, 2.0), (1.71, 0.25, 1.5), (2.0, 0.35, 1.8), (2.74, 0.2, 1.0), (3.0, 0.15, 0.9), (4.07, 0.1, 0.6)))
+    def timbal(L):
+        t2 = np.arange(L) / SR
+        return np.sin(2 * np.pi * (46 + 40 * np.exp(-t2 * 6)) * t2) * np.exp(-t2 * 2.2) + rng2.standard_normal(L) * np.exp(-t2 * 25) * 0.15
+    prog = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]]   # Rem · Sib · Solm · La (re menor)
+    motivo = [62, 65, 64, 62, 57, 60, 58, 57, 62, 65, 67, 69, 67, 65, 64, 62]  # motivo propio, una nota por pulso (60 ppm)
+    bar = 4.0
+    for b in range(int(total / bar) + 2):
+        a0 = b * bar; ch = prog[b % 4]
+        i0 = int(a0 * SR); i1 = min(N, int((a0 + bar + 2.0) * SR))
+        if i0 >= N: break
+        seg = x[i0:i1] - a0; d = bar + 2.0; g = inten[i0:i1]
+        out[i0:i1] += (sum(voz_coro(m, seg, d) for m in ch) * 0.05 * (0.4 + 0.6 * g)).astype(np.float32)
+        out[i0:i1] += (cuerda(ch[0] - 12, seg, d) * 0.10 + cuerda(ch[0] - 24, seg, d) * 0.08).astype(np.float32)
+        # arpa: arpegio suave cada medio pulso en los compases pares
+        if b % 2 == 0:
+            for j, m in enumerate([ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24]):
+                k0 = int((a0 + j * 0.5) * SR); L = min(int(2.5 * SR), N - k0)
+                if L > 0: out[k0:k0 + L] += (arpa(m, L) * 0.045).astype(np.float32)
+        # melodía del motivo (coro solista) cuando la intensidad es alta
+        for j in range(4):
+            k0 = int((a0 + j) * SR); L = min(int(1.6 * SR), N - k0)
+            if L <= 0 or inten[k0] < 0.6: continue
+            sg = np.arange(L) / SR; out[k0:k0 + L] += (voz_coro(motivo[(b * 4 + j) % 16], sg, 1.6) * 0.035 * inten[k0]).astype(np.float32)
+        if b % 4 == 0:  # campana grave al empezar cada frase
+            k0 = i0; L = min(int(4 * SR), N - k0); out[k0:k0 + L] += (campana(38, L) * 0.05).astype(np.float32)
+    # timbales solo donde la narrativa lo pide
+    for e in escenas:
+        if e.get("revelacion") or e.get("percusion"):
+            for dt in ((0.0, 0.55, 1.1) if e.get("revelacion") else (0.0,)):
+                k0 = int((e["start"] + dt) * SR); L = min(int(1.6 * SR), N - k0)
+                if L > 0: out[k0:k0 + L] += (timbal(L) * 0.35).astype(np.float32)
+    # destellos de nebulosa (granos agudos en pentatónica menor)
+    for k in range(int(total * 3)):
+        if rng2.random() > 0.35: continue
+        k0 = int(k / 3 * SR); L = min(int(1.8 * SR), N - k0)
+        if L <= 0: continue
+        t2 = np.arange(L) / SR; m = rng2.choice([86, 89, 91, 93, 96, 98])
+        out[k0:k0 + L] += (np.sin(2 * np.pi * hz(m) * t2) * np.sin(np.pi * t2 / (L / SR)) ** 2 * 0.012).astype(np.float32)
+    out += (np.sin(2 * np.pi * 36.7 * x) * 0.06 * (0.5 + 0.5 * inten)).astype(np.float32)  # pedal grave de re
+    # reverberación de catedral (respuesta al impulso sintética de 3,5 s)
+    L = int(3.5 * SR); ir = rng2.standard_normal(L) * np.exp(-np.arange(L) / SR * 2.0); ir[0] = 1.0; ir /= np.abs(ir).sum() / 6
+    wet = fftconvolve(out, ir)[:N].astype(np.float32)
+    return (out * 0.55 + wet * 0.45).astype(np.float32)
+
 prog = {"tech": [[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
         "misterio": [[57,60,64],[57,60,65],[53,57,60],[52,56,59]],
-        "epico": [[50,53,57],[46,50,53],[48,52,55],[45,49,52]], "cine": [[57,60,64]]*4}[mood]
+        "epico": [[50,53,57],[46,50,53],[48,52,55],[45,49,52]], "cine": [[57,60,64]]*4, "cine_epico": [[57,60,64]]*4}[mood]
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 bar = beat * 4
 def lp(x, a):
@@ -267,7 +350,7 @@ def lp(x, a):
     # filtro de un polo (vectorizado por bloques sencillos)
     from scipy.signal import lfilter
     return lfilter([1-a], [1, -a], x).astype(np.float32)
-for b in (range(0) if mood == "cine" else range(int(total / bar) + 2)):
+for b in (range(0) if mood in ("cine", "cine_epico") else range(int(total / bar) + 2)):
     ch = prog[b % 4]; s0 = int(b * bar * SR); s1 = min(N, int((b+1) * bar * SR))
     if s0 >= N: break
     seg = tt[s0:s1] - b*bar
@@ -278,7 +361,8 @@ for b in (range(0) if mood == "cine" else range(int(total / bar) + 2)):
     music[s0:s1] += bass.astype(np.float32)
 music = lp(music, 0.85)
 if mood == "cine": music = musica_cine(total)[:N]
-for kb in (range(0) if mood == "cine" else range(int(total / beat) + 1)):
+if mood == "cine_epico": music = musica_epica(total, scenes_out)[:N]
+for kb in (range(0) if mood in ("cine", "cine_epico") else range(int(total / beat) + 1)):
     s0 = int(kb * beat * SR)
     if s0 >= N: break
     L = min(int(0.25*SR), N - s0); x = np.arange(L)/SR

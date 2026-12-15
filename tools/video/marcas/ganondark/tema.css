@@ -53,3 +53,9 @@ body{font-family:GTexto,"Noto Color Emoji",sans-serif;color:var(--hueso);font-va
 .end .web{background:none;color:var(--hueso);border:2px solid rgba(183,154,98,.7);border-radius:0;font-family:GTexto,sans-serif;font-weight:600;font-size:32px;letter-spacing:6px;text-transform:uppercase;padding:16px 40px}
 /* imágenes de la biblioteca (fotos, grabados): gradación oscura propia de la marca */
 .marca-ganondark #bgs .bgl:not(.esc) img{filter:grayscale(.35) sepia(.25) contrast(1.15) brightness(.72)}
+
+/* sigilo de la marca (discreto en la marca de agua, protagonista solo en el cierre) */
+.wmtxt{display:flex;align-items:center;gap:14px}
+.wmtxt img{width:44px;height:44px;opacity:.9}
+.end .logo.canal{display:flex;flex-direction:column;align-items:center}
+.end .logo.canal img{width:230px;height:230px;margin-bottom:26px;filter:drop-shadow(0 0 30px rgba(183,154,98,.35))}

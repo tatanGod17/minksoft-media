@@ -490,7 +490,7 @@
     "niebla",
     "luz volumétrica"
    ],
-   "descripcion": "papel antiguo con letra manuscrita que se escribe (arg = título)",
+   "descripcion": "papel antiguo con letra manuscrita (arg = título) o diagrama de la trayectoria Tierra → Luna (arg calculos)",
    "archivo": "escenas/cine.js",
    "uso": "\"bg\":\"cine_pergamino\"",
    "fuente": "generado por código (biblioteca compartida)",
@@ -811,25 +811,25 @@
    "tipo": "sonido_codigo",
    "categoria": "efectos de sonido sintetizados",
    "etiquetas": [
-    "clic",
-    "bip",
-    "notificacion",
-    "zumbido",
-    "tecla",
     "arranque",
-    "moneda",
+    "bip",
+    "canon",
+    "clic",
+    "derrota",
     "error",
     "espada",
-    "derrota",
-    "victoria",
-    "mazo",
-    "mascota",
-    "senal",
     "estatica",
-    "canon",
-    "reloj",
+    "mascota",
+    "mazo",
+    "moneda",
+    "notificacion",
     "papel",
-    "viento"
+    "reloj",
+    "senal",
+    "tecla",
+    "victoria",
+    "viento",
+    "zumbido"
    ],
    "archivo": "../melodia.py",
    "uso": "python3 melodia.py <carpeta> <inicio_s> efecto <nombre>",
@@ -858,6 +858,129 @@
    "fecha": "2026-11-08",
    "formato": "PNG",
    "resolucion": "256x256"
+  },
+  {
+   "id": "cine_cosmos",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "cosmos",
+    "cine",
+    "espacio"
+   ],
+   "descripcion": "campo profundo de galaxias con parallax y una galaxia espiral que gira (inmensidad del universo)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_cosmos\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_capsula",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "capsula",
+    "cine",
+    "espacio"
+   ],
+   "descripcion": "cápsula-proyectil victoriana de latón atravesando el espacio con la Tierra detrás",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_capsula\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_tierra",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "tierra",
+    "cine",
+    "espacio"
+   ],
+   "descripcion": "la Tierra saliendo sobre el horizonte lunar (recreación original)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_tierra\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_portal",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "portal",
+    "cine",
+    "espacio"
+   ],
+   "descripcion": "geometría sagrada dorada (triángulo, círculos áureos, espiral) sobre nebulosa; firma de cierre",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_portal\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "musica_cine_epico",
+   "tipo": "musica_codigo",
+   "categoria": "banda sonora generada",
+   "etiquetas": [
+    "épica",
+    "oscura",
+    "coro",
+    "cuerdas",
+    "arpa",
+    "campanas",
+    "timbales",
+    "nebulosa"
+   ],
+   "archivo": "../build_audio.py",
+   "uso": "\"mood\":\"cine_epico\" (escenas con \"revelacion\":true o \"percusion\":true activan los timbales)",
+   "fuente": "composición propia por código (inspirada en el tono de la fantasía oscura, sin melodías de terceros)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "WAV generado",
+   "resolucion": "24 kHz"
+  },
+  {
+   "id": "musica_cine",
+   "tipo": "musica_codigo",
+   "categoria": "atmósfera generada",
+   "etiquetas": [
+    "drones",
+    "pads",
+    "viento"
+   ],
+   "archivo": "../build_audio.py",
+   "uso": "\"mood\":\"cine\"",
+   "fuente": "composición propia por código",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "WAV generado",
+   "resolucion": "24 kHz"
   }
  ]
 }
