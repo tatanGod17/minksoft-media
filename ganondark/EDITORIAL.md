@@ -1,0 +1,98 @@
+# Ganondark · Estándar editorial: títulos, ganchos, retención y aprendizaje
+Pedido del usuario (2026-12-15). Solo aplica a Ganondark. No cambia el motor compartido, el perfil visual, la voz GANONDARK ni nada de MinkSoft. Complementa «Marca Ganondark» y «Narrativa Ganondark» de `tools/video/README.md`; si algo se contradice, manda este archivo.
+
+**Objetivo:** que la persona se detenga, quiera descubrir la historia y siga explorando Ganondark.
+
+## 1. Flujo de cada video
+1. **Investigar** el tema y revisar `HISTORIAL.md` y `python3 resultados.py informe`.
+2. **Proponer**: la propuesta completa (sección 5), guardada en `propuestas/NNN.md`.
+3. **Esperar la aprobación del usuario.** Antes de su respuesta no se genera la voz (gasta créditos), no se crean escenarios y no se renderiza nada.
+4. **Producir** lo aprobado, con los cambios que haya pedido.
+5. **Entregar** video, portada y textos para las cuatro plataformas.
+6. **Registrar** los resultados cuando el usuario los comparta.
+
+## 2. Títulos
+Cinco candidatos por video, con cinco enfoques distintos:
+
+| Código | Enfoque |
+|---|---|
+| `creencia` | Pregunta que desafía algo que la gente da por hecho |
+| `misterio` | Misterio histórico concreto |
+| `dato` | Dato sorprendente |
+| `contradiccion` | Dos hechos ciertos que parecen incompatibles |
+| `humano` | Pregunta sobre la naturaleza humana o el universo |
+
+Referencia del usuario: «¿Por qué no tenemos pruebas de gigantes?» (Expediente 002). Funciona como modelo porque plantea una pregunta concreta que uno quiere resolver y el video la contesta. Es un punto de partida, no una plantilla.
+
+Cada título debe:
+- Nombrar algo específico de esta historia. Si sirve para otro video, se descarta.
+- Abrir una pregunta o una tensión; no limitarse a describir el contenido.
+- Entenderse sin contexto. Meta: 60 caracteres o menos (YouTube admite 100).
+- Ser verdad. No dar por demostrado lo que es hipótesis.
+- Tener respuesta en el video: anotar **en qué escena y segundo** se contesta. Si lo honesto es «no se sabe», el video dice qué se sabe y cuál es la explicación más probable.
+
+Evitar: «nadie puede explicarlo», «la verdad oculta», «lo que no quieren que sepas», mayúsculas sostenidas, y repetir la misma fórmula («¿Por qué…?», «¿Y si…?», «¿Qué pasó…?») del título usado en cualquiera de los dos videos anteriores.
+
+El título va limpio. «Expediente Abismo · NNN» va en la descripción y en el sello del video.
+
+## 3. Coherencia entre título, gancho y video
+- Tres alternativas de gancho visual por video: el texto grande del cuadro 0 (máximo 9 palabras) con la primera frase de la voz.
+- Título, texto de apertura y primera frase tratan **la misma pregunta**, sin repetir las mismas palabras: el título la abre y el gancho le pone imagen.
+- La pregunta del título se aborda desde el comienzo y la revelación la contesta.
+- Si el usuario cambia el título al aprobar, se vuelve a comprobar el gancho y la revelación antes de producir.
+
+## 4. Narración y retención
+La historia se cuenta como una investigación: pregunta → primera pista → lo que parece → lo que dicen las pruebas → lo que queda abierto. Voz profunda, pausada y misteriosa, con información real.
+
+Lista que se revisa antes de presentar el guion:
+- [ ] Los primeros 3 segundos plantean la pregunta; no hay saludo ni introducción.
+- [ ] Cada escena aporta un dato nuevo. Si se quita y la historia se entiende igual, sobra.
+- [ ] Hay un elemento nuevo de curiosidad cada 10-15 s (pista, contradicción, giro), con una frase distinta a las del historial.
+- [ ] Ninguna idea se repite para alargar.
+- [ ] Un plano por acción y ninguno quieto más de ~5 s.
+- [ ] La revelación responde al título.
+- [ ] La pregunta final nace de la historia y no se parece a las anteriores.
+- [ ] Lo que es hecho, hipótesis, leyenda o ficción queda dicho en la narración.
+
+## 5. Propuesta para aprobación (`propuestas/NNN.md`)
+1. Tema y enfoque editorial.
+2. Cinco títulos candidatos (enfoque y segundo en que se responde).
+3. Título recomendado y por qué.
+4. Tres alternativas de gancho inicial, con la recomendada marcada.
+5. Narración completa, por fases, con pausas y énfasis.
+6. Distribución de escenas con tiempos estimados.
+7. Descripción visual de cada escena.
+8. Textos en pantalla.
+9. Música y efectos de sonido.
+10. Pregunta final.
+11. Descripción para YouTube (y textos para las otras plataformas).
+12. Fuentes verificables con enlace, y qué es hecho, hipótesis, leyenda o ficción.
+
+## 6. Plataformas
+El video es el mismo; cambia el texto que lo acompaña.
+
+| Plataforma | Qué se prepara |
+|---|---|
+| YouTube Shorts | Título recomendado y descripción: 2-3 frases que amplían la pregunta, «Expediente Abismo · NNN» y 3-5 hashtags |
+| Instagram Reels | Primera línea = gancho; 2-4 líneas de historia; pregunta final; 5-8 hashtags de nicho |
+| TikTok | Una o dos frases directas con las palabras que la gente buscaría; 4-6 hashtags |
+| Facebook Reels | Texto algo más narrativo, que se entienda sin conocer el canal, con una pregunta para conversar; 2-3 hashtags |
+
+#Ganondark y #ExpedienteAbismo siempre.
+
+## 7. Aprender con las estadísticas
+Los resultados viven en `resultados.csv` (una fila por video, plataforma y fecha de medición). Se registran con `resultados.py`; los datos que falten quedan vacíos, nunca en cero ni inventados.
+
+```bash
+python3 resultados.py registrar --num 002 --tema "Libro de Enoc" --categoria "textos religiosos" \
+  --titulo "¿Por qué no tenemos pruebas de gigantes?" --tipo_titulo creencia --plataforma youtube \
+  --publicado AAAA-MM-DD --vistas N --me_gusta N --comentarios N --compartidos N --suscriptores N --retencion N   # omite lo que no se sepa
+python3 resultados.py informe
+```
+
+Cómo leerlos:
+- Un título no es un éxito solo por las visualizaciones. Se miran juntas tres cosas: **visualizaciones** (¿llegó?), **retención** (¿cumplió lo que prometía?) e **interacción** (¿importó?).
+- Muchas vistas y poca retención: el título atrae, pero el video no cumple o arranca lento. Pocas vistas y buena retención: la historia sirve; falla el título o el gancho.
+- Comparar dentro de la misma plataforma y con una edad parecida (por ejemplo, a los 7 días).
+- Con menos de 5 videos medidos en una plataforma solo hay pistas, no conclusiones. Decirlo así.
+- Cada propuesta nueva dice qué aprendizaje aplica, o que todavía no hay datos suficientes.
