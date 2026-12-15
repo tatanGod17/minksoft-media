@@ -59,3 +59,7 @@ body{font-family:GTexto,"Noto Color Emoji",sans-serif;color:var(--hueso);font-va
 .wmtxt img{width:44px;height:44px;opacity:.9}
 .end .logo.canal{display:flex;flex-direction:column;align-items:center}
 .end .logo.canal img{width:230px;height:230px;margin-bottom:26px;filter:drop-shadow(0 0 30px rgba(183,154,98,.35))}
+
+/* sombra suave tras el subtítulo: mantiene el contraste sobre fondos claros (2026-12-15, aprobado por el usuario) */
+#cap span{position:relative}
+#cap span::before{content:"";position:absolute;inset:-2px -22px;z-index:-1;border-radius:44px;background:rgba(5,4,9,.7);filter:blur(24px)}

@@ -55,7 +55,8 @@ fs.writeFileSync(path.join(dir, 'page.html'), html);
   const tmp = path.join(dir, partName ? partName + '.tmp.mp4' : 'video_noaudio.tmp.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-vf', (SS > 1 ? 'scale=1080:1920:flags=lanczos,' : '') + 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-tune', 'animation', '-profile:v', 'high', '-level', '4.2',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(tl.meta.crf || 14),  // "crf" opcional por video o marca (14 si no se indica)
+    '-tune', 'animation', '-profile:v', 'high', '-level', '4.2',
     '-maxrate', '20M', '-bufsize', '40M', '-g', String(fps * 2), '-bf', '2',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = i0; i < i1; i++) {

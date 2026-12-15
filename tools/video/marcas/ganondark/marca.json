@@ -16,7 +16,8 @@
    "style": 0.15
   },
   "serie": "Expediente Abismo",
-  "musica_volumen": 0.3
+  "musica_volumen": 0.3,
+  "crf": 21
  },
  "audio": {
   "trans_auto": [

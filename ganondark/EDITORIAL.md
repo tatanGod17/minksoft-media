@@ -102,5 +102,5 @@ Cómo leerlos:
 - `"captions":true` en cada escena menos el cierre: si no, el motor oculta los subtítulos que se parecen al título y las frases quedan cortadas.
 - Escenas con `"trans":"negro"`: `"pre":0.45`. Si no, el primer subtítulo nace oscuro y el golpe grave tapa la primera palabra.
 - Planos de menos de ~1,5 s: sin texto grande (no alcanza a aparecer); basta el subtítulo.
-- Nada claro (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
+- El perfil ya pone una sombra suave tras cada subtítulo. Aun así, conviene no dejar objetos claros (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
 - Los efectos deben quedar al menos 8 dB por debajo de la voz, medido palabra por palabra. Ejemplo completo: `004_timeline.json`.

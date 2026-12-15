@@ -158,6 +158,8 @@ El usuario notó que la pieza 6 siempre decía «Y lo más loco es…» y que ca
 - **CTA abierto, también variado**: «¿Tú qué opinas?», «¿Tú tuviste uno?», «¿Genialidad o peligro?», siempre «Déjalo en los comentarios» (nada de opciones numeradas).
 
 ### Calidad alta (desde 2026-12-14, pedido del usuario)
+`"crf"` (opcional, por video o en `defaults` de la marca; 14 si no se indica) controla la compresión. Ganondark usa 21 porque el grano disparaba el peso: de 159 a 59 MB en el expediente 004 sin diferencia visible. MinkSoft no lo define y sale idéntico (2026-12-15).
+
 En el JSON global: `"fps":60` (zooms y paneos más suaves; Instagram acepta hasta 60 fps) y `"ss":2` (supermuestreo: cada cuadro se dibuja a 2160x3840 y se reduce con lanczos → bordes y letras más nítidos). El MP4 sigue siendo 1080x1920 H.264 (la resolución máxima de los Reels). **Usa solo `"fps":60`**: el render tarda unos 10 min para 37 s (un proceso en segundo plano se cortó sin error en el cuadro 600, así que mejor por tramos en primer plano: `node render.js ~/v1 --tramo 1/3`, `--tramo 2/3`, `--tramo 3/3` (~4 min cada uno) y luego `bash unir_tramos.sh ~/v1` antes de `mix.sh`). **No uses `"ss":2`** en la nube: probado el 2026-12-14, tarda ~4 s por cuadro (más de 2 horas por video). Sin estos campos todo queda como antes (30 fps, 1x).
 
 
