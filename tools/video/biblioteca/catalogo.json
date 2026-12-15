@@ -1,0 +1,863 @@
+{
+ "descripcion": "Catálogo de la BIBLIOTECA COMPARTIDA (todas las marcas pueden usar cualquier asset; cada perfil de marca aplica su propio estilo). Campos: id, tipo, categoria, etiquetas, archivo (relativo a biblioteca/), fuente, url, licencia, atribucion, fecha, formato, resolucion. Agrega assets con biblioteca/agregar.py.",
+ "assets": [
+  {
+   "id": "escena_abismo",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "abismo",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"abismo\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_barrio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "barrio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"barrio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_biblioteca",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "biblioteca",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"biblioteca\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_bodega",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "bodega",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"bodega\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_bolsa",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "bolsa",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"bolsa\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_boveda",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "boveda",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"boveda\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_capitolio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "capitolio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"capitolio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_casa",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "casa",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"casa\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_cielo",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "cielo",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"cielo\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_colegio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "colegio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"colegio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_columbiad",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "columbiad",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"columbiad\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_espacio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "espacio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"espacio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_galpon",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "galpon",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"galpon\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_garaje",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "garaje",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"garaje\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_hotel",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "hotel",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"hotel\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_kuiper",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "kuiper",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"kuiper\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_miami",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "miami",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"miami\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_montanas",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "montanas",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"montanas\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_navidad",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "navidad",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"navidad\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_observatorio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "observatorio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"observatorio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_oceano",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "oceano",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"oceano\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_oficina",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "oficina",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"oficina\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_tienda",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "tienda",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"tienda\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_vikingo",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "vikingo",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"vikingo\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "cine_estudio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "estudio",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "estudio del siglo XIX de noche: vela, luz de luna, estanterías, escritor en silueta (arg vacio)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_estudio\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_pergamino",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "pergamino",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "papel antiguo con letra manuscrita que se escribe (arg = título)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_pergamino\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_grabado",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "grabado",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "recreación en estilo grabado del cañón lunar de Julio Verne",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_grabado\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_nebulosa",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "nebulosa",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "espacio profundo con nebulosa violeta y dorada",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_nebulosa\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_cohete",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "cohete",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "lanzamiento nocturno de un cohete genérico con humo y llama",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_cohete\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_luna",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "luna",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "la Luna de cerca con cráteres y terminador",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_luna\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_oceano",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "oceano",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "océano nocturno con luna; arg capsula = cápsula con paracaídas",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_oceano\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_transmision",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "transmision",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "televisor antiguo encendido con estática en una habitación oscura",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_transmision\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_abismo",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "abismo",
+    "cine",
+    "oscuro",
+    "niebla",
+    "luz volumétrica"
+   ],
+   "descripcion": "mar en tormenta, niebla y silueta colosal (horror cósmico)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_abismo\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D generado en el navegador",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "personajes_vectoriales",
+   "tipo": "personajes_codigo",
+   "categoria": "personajes y objetos ilustrados (vector plano)",
+   "etiquetas": [
+    "personas",
+    "oficios",
+    "animales",
+    "objetos"
+   ],
+   "archivo": "personajes/vectoriales.js",
+   "uso": "\"chars\":[{\"p\":\"...\"}] o \"hero\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/personajes",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-26",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "vectorial"
+  },
+  {
+   "id": "fuente_cinzel-700",
+   "tipo": "fuente",
+   "categoria": "tipografía",
+   "etiquetas": [
+    "cinzel"
+   ],
+   "archivo": "fuentes/cinzel-700.woff2",
+   "fuente": "Cinzel 700 vía Fontsource (npm)",
+   "url": "https://fonts.google.com/specimen/Cinzel",
+   "licencia": "SIL OFL 1.1",
+   "atribucion": "incluir el aviso OFL al redistribuir (archivo *-OFL.txt)",
+   "fecha": "2026-12-14",
+   "formato": "woff2",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "fuente_cinzel-900",
+   "tipo": "fuente",
+   "categoria": "tipografía",
+   "etiquetas": [
+    "cinzel"
+   ],
+   "archivo": "fuentes/cinzel-900.woff2",
+   "fuente": "Cinzel 900 vía Fontsource (npm)",
+   "url": "https://fonts.google.com/specimen/Cinzel",
+   "licencia": "SIL OFL 1.1",
+   "atribucion": "incluir el aviso OFL al redistribuir (archivo *-OFL.txt)",
+   "fecha": "2026-12-14",
+   "formato": "woff2",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "fuente_playfair-800",
+   "tipo": "fuente",
+   "categoria": "tipografía",
+   "etiquetas": [
+    "playfair"
+   ],
+   "archivo": "fuentes/playfair-800.woff2",
+   "fuente": "Playfair Display (se usa para dígitos) vía Fontsource (npm)",
+   "url": "https://fonts.google.com/specimen/Playfair+Display",
+   "licencia": "SIL OFL 1.1",
+   "atribucion": "incluir el aviso OFL al redistribuir (archivo *-OFL.txt)",
+   "fecha": "2026-12-14",
+   "formato": "woff2",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "fuente_inter-600",
+   "tipo": "fuente",
+   "categoria": "tipografía",
+   "etiquetas": [
+    "inter"
+   ],
+   "archivo": "fuentes/inter-600.woff2",
+   "fuente": "Inter 600 vía Fontsource (npm)",
+   "url": "https://fonts.google.com/specimen/Inter",
+   "licencia": "SIL OFL 1.1",
+   "atribucion": "incluir el aviso OFL al redistribuir (archivo *-OFL.txt)",
+   "fecha": "2026-12-14",
+   "formato": "woff2",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "fuente_inter-800",
+   "tipo": "fuente",
+   "categoria": "tipografía",
+   "etiquetas": [
+    "inter"
+   ],
+   "archivo": "fuentes/inter-800.woff2",
+   "fuente": "Inter 800 vía Fontsource (npm)",
+   "url": "https://fonts.google.com/specimen/Inter",
+   "licencia": "SIL OFL 1.1",
+   "atribucion": "incluir el aviso OFL al redistribuir (archivo *-OFL.txt)",
+   "fecha": "2026-12-14",
+   "formato": "woff2",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "datos_paises",
+   "tipo": "datos",
+   "categoria": "mapa de países",
+   "etiquetas": [
+    "mapa",
+    "países",
+    "geografía"
+   ],
+   "archivo": "datos/paises.json",
+   "fuente": "Natural Earth 1:50m vía world-atlas",
+   "url": "https://www.naturalearthdata.com/",
+   "licencia": "dominio público",
+   "atribucion": "no requiere (se agradece «Made with Natural Earth»)",
+   "fecha": "2026-12-09",
+   "formato": "JSON",
+   "resolucion": "1:50m"
+  },
+  {
+   "id": "datos_ciudades",
+   "tipo": "datos",
+   "categoria": "coordenadas de ciudades",
+   "etiquetas": [
+    "mapa",
+    "ciudades"
+   ],
+   "archivo": "datos/worldmap_cities.json",
+   "fuente": "MinkSoft",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-05",
+   "formato": "JSON",
+   "resolucion": "n/a"
+  },
+  {
+   "id": "datos_mapamundi",
+   "tipo": "datos",
+   "categoria": "mapamundi",
+   "etiquetas": [
+    "mapa"
+   ],
+   "archivo": "datos/worldmap.svg",
+   "fuente": "MinkSoft",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-11-20",
+   "formato": "SVG",
+   "resolucion": "vectorial"
+  },
+  {
+   "id": "sonidos_sintetizados",
+   "tipo": "sonido_codigo",
+   "categoria": "efectos de sonido sintetizados",
+   "etiquetas": [
+    "clic",
+    "bip",
+    "notificacion",
+    "zumbido",
+    "tecla",
+    "arranque",
+    "moneda",
+    "error",
+    "espada",
+    "derrota",
+    "victoria",
+    "mazo",
+    "mascota",
+    "senal",
+    "estatica",
+    "canon",
+    "reloj",
+    "papel",
+    "viento"
+   ],
+   "archivo": "../melodia.py",
+   "uso": "python3 melodia.py <carpeta> <inicio_s> efecto <nombre>",
+   "fuente": "MinkSoft (síntesis por código)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "WAV generado",
+   "resolucion": "24 kHz"
+  },
+  {
+   "id": "iconos_fluent",
+   "tipo": "icono_remoto",
+   "categoria": "íconos 3D",
+   "etiquetas": [
+    "íconos",
+    "emoji 3D"
+   ],
+   "archivo": null,
+   "uso": "\"hero\":\"nombre\" / \"floats\"",
+   "fuente": "Microsoft Fluent Emoji (se descargan bajo demanda desde GitHub)",
+   "url": "https://github.com/microsoft/fluentui-emoji",
+   "licencia": "MIT",
+   "atribucion": "no requiere en el video",
+   "fecha": "2026-11-08",
+   "formato": "PNG",
+   "resolucion": "256x256"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// Genera assets/paises.json: países del mundo (Natural Earth 1:50m, dominio público, vía world-atlas)
+// Genera biblioteca/datos/paises.json: países del mundo (Natural Earth 1:50m, dominio público, vía world-atlas)
 // proyectados con la MISMA proyección del mapa de viajes (lienzo 1600x830), con nombre en español,
 // punto para el rótulo y caja del polígono principal.
 // Uso (solo si hay que regenerarlo): npm i world-atlas@2.0.2 topojson-client@3.1.0 i18n-iso-countries@7.11.3 d3-polygon@3.0.1
@@ -41,6 +41,6 @@ for (const f of fc.features) {
   out[a2] = { n, d: (prev ? prev.d : '') + d, c: [Math.round(c[0] * 10) / 10, Math.round(c[1] * 10) / 10], b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], _A: bestA };
 }
 for (const k in out) delete out[k]._A;
-const dest = path.join(__dirname, 'assets', 'paises.json');
+const dest = path.join(__dirname, 'biblioteca', 'datos', 'paises.json');
 fs.writeFileSync(dest, JSON.stringify(out));
 console.log('OK', Object.keys(out).length, 'países →', dest, (fs.statSync(dest).size / 1024).toFixed(0) + ' KB');

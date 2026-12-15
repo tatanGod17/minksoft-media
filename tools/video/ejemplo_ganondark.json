@@ -1,0 +1,143 @@
+{
+ "marca": "ganondark",
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.05,
+ "serie": "Expediente 001",
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_estudio",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.35
+   },
+   "sfx": "golpe_grave",
+   "pre": 0,
+   "text": "En 1865 describió el viaje a la Luna… *y acertó*",
+   "say": "En 1865, un hombre describió el viaje a la Luna… y acertó.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pergamino:De la Terre à la Lune",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Se llamaba *Julio Verne*",
+   "rotulo": "Escritor francés · 1828-1905",
+   "say": "Se llamaba Julio Verne. Faltaban 38 años para que volara el primer avión.",
+   "fx": [
+    "polvo",
+    "brasas"
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_grabado",
+   "trans": "negro",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.4
+   },
+   "text": "Tres viajeros… *disparados* desde Florida",
+   "rotulo": "«De la Tierra a la Luna» · 1865",
+   "say": "En su novela, tres hombres despegan desde Florida… dentro de una bala gigante, disparada por un cañón: el Columbiad.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_nebulosa",
+   "trans": "foco",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.4
+   },
+   "text": "*104 años* después…",
+   "say": "Ciento cuatro años después…",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cohete",
+   "trans": "destello",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.35
+   },
+   "text": "Tres astronautas… y una nave llamada *Columbia*",
+   "rotulo": "Florida · julio de 1969",
+   "say": "Tres astronautas despegan desde Florida rumbo a la Luna. ¿El nombre de su nave? Columbia.",
+   "captions": false
+  },
+  {
+   "type": "compare",
+   "bg": "cine_luna",
+   "trans": "fundido",
+   "cam": "fijo",
+   "title": "La novela y la realidad",
+   "left": {
+    "title": "1865",
+    "items": [
+     "Florida",
+     "3 viajeros",
+     "Columbiad",
+     "Cae en el Pacífico",
+     "Marina de EE. UU."
+    ]
+   },
+   "right": {
+    "title": "1969",
+    "items": [
+     "Florida",
+     "3 astronautas",
+     "Columbia",
+     "Cae en el Pacífico",
+     "Marina de EE. UU."
+    ]
+   },
+   "say": "Al volver, los viajeros de Verne caen en el océano Pacífico… y los rescata la Marina de Estados Unidos. El Apolo 11… también.",
+   "captions": false
+  },
+  {
+   "type": "cita",
+   "bg": "cine_transmision",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Hace cien años, *Julio Verne* escribió un libro sobre un viaje a la Luna",
+   "autor": "Neil Armstrong · Apolo 11 · 1969",
+   "say": "Y en el regreso, Neil Armstrong lo dijo en vivo: «Hace cien años, Julio Verne escribió un libro sobre un viaje a la Luna».",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abismo",
+   "trans": "foco",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.35
+   },
+   "riser": true,
+   "text": "¿Coincidencia… o *profecía*?",
+   "say": "Verne no tenía cohetes… solo papel, tinta y cálculos. ¿Coincidencia… o profecía?",
+   "captions": false
+  },
+  {
+   "type": "end",
+   "bg": "cine_abismo",
+   "trans": "fundido",
+   "cam": "fijo",
+   "post": 1.6,
+   "text": "¿Tú qué *crees*?",
+   "sub": "Déjalo en los comentarios",
+   "cta": "Sigue el expediente",
+   "say": "¿Tú qué crees? Déjalo en los comentarios… y sigue el expediente."
+  }
+ ]
+}

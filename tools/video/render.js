@@ -4,9 +4,14 @@ const { chromium } = require('playwright');
 const dir = path.resolve(process.argv[2]);
 const here = __dirname;
 const tl = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8'));
-for (const f of fs.readdirSync(path.join(here, 'assets'))) fs.copyFileSync(path.join(here, 'assets', f), path.join(dir, f));
-tl.meta._cities = JSON.parse(fs.readFileSync(path.join(here, 'assets', 'worldmap_cities.json'), 'utf8'));
-tl.meta._paises = JSON.parse(fs.readFileSync(path.join(here, 'assets', 'paises.json'), 'utf8'));
+const BIB = require('./biblioteca.js');
+const MARCA = tl.meta.marca || 'minksoft', PERFIL = BIB.perfil(MARCA);
+BIB.copiar(dir, MARCA);
+tl.meta._marca = Object.assign({ nombre: MARCA }, PERFIL.visual || {});
+for (const sc of tl.scenes) for (const k of ['bg']) if (typeof sc[k] === 'string' && sc[k].startsWith('img:')) sc[k] = 'img:' + BIB.resolverImagen(sc[k].slice(4), dir);
+if (typeof tl.meta.bg === 'string' && tl.meta.bg.startsWith('img:')) tl.meta.bg = 'img:' + BIB.resolverImagen(tl.meta.bg.slice(4), dir);
+tl.meta._cities = JSON.parse(fs.readFileSync(path.join(BIB.LIB, 'datos', 'worldmap_cities.json'), 'utf8'));
+tl.meta._paises = JSON.parse(fs.readFileSync(path.join(BIB.LIB, 'datos', 'paises.json'), 'utf8'));
 // íconos 3D de Microsoft Fluent Emoji (licencia MIT): nombres en snake_case, p. ej. "floppy_disk"
 const names = new Set([...(tl.meta.floats || [])]);
 for (const sc of tl.scenes) { if (sc.hero && typeof sc.hero === 'string' && !sc.hero.startsWith('char:')) names.add(sc.hero); for (const n of (sc.floats || [])) names.add(n); }
@@ -23,8 +28,8 @@ for (const n of names) {
   fs.copyFileSync(f, path.join(dir, 'fl_' + n + '.png'));
 }
 let html = fs.readFileSync(path.join(here, 'template.html'), 'utf8');
-const extraCss = tl.meta.css ? `<style>${tl.meta.css}</style>` : '';
-const scenesJs = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8') + '\n' + fs.readFileSync(path.join(here, 'characters.js'), 'utf8');
+const extraCss = `<style>${PERFIL.css}</style>` + (tl.meta.css ? `<style>${tl.meta.css}</style>` : '');
+const scenesJs = BIB.codigo();
 html = html.replace('<script>', () => `${extraCss}<script>window.VIDEO=${JSON.stringify(tl)};</script>\n<script>${scenesJs}</script>\n<script>`);
 fs.writeFileSync(path.join(dir, 'page.html'), html);
 (async () => {

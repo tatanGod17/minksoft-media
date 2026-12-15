@@ -1,0 +1,18 @@
+{
+ "nombre": "minksoft",
+ "descripcion": "Identidad de MinkSoft (empresa de software): ilustración plana, azul marino y dorado, Poppins, tarjetas, transiciones dinámicas y música tech. Es el perfil por defecto: un video.json sin \"marca\" sale igual que siempre.",
+ "defaults": {},
+ "audio": {
+  "trans_auto": ["zoom", "whip", "iris", "flash", "spin", "wipe"],
+  "trans_auto_misterio": ["zoom", "glitch", "iris", "whip", "flash", "spin"],
+  "cams": ["zoom-in", "pan-der", "zoom-out", "sube", "pan-izq", "orbita"],
+  "sonido_transiciones": {"glitch": "glitch", "flash": "shutter", "ninguna": null, "corte": null, "*": "whoosh"},
+  "duracion_max": 38
+ },
+ "visual": {
+  "marca_agua": {"imagen": "logo-pantera-blanco.png"},
+  "cierre": {"logo": "logo-pantera-blanco.png", "web": "minksoft.co"},
+  "texto": "dinamico",
+  "flash": true
+ }
+}

@@ -4,8 +4,8 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const [src, out, w = 1080, h = 1350] = process.argv.slice(2);
 const here = __dirname; const dir = path.dirname(path.resolve(src));
-for (const f of fs.readdirSync(path.join(here, 'assets'))) if (f.endsWith('.png')) fs.copyFileSync(path.join(here, 'assets', f), path.join(dir, f));
-const libs = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8') + '\n' + fs.readFileSync(path.join(here, 'characters.js'), 'utf8');
+const BIB = require('./biblioteca.js'); BIB.copiar(dir, process.env.MARCA || 'minksoft');  // MARCA=ganondark node snap.js … para otra marca
+const libs = BIB.codigo();
 let html = fs.readFileSync(src, 'utf8'); html = html.replace(/<head>/i, () => `<head><script>${libs}</script>`);
 const tmp = path.join(dir, '.snap.html'); fs.writeFileSync(tmp, html);
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('pageerror', e => { console.error('PAGE ERROR', e.message); process.exitCode = 2 });

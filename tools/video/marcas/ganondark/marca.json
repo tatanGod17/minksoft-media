@@ -1,0 +1,29 @@
+{
+ "nombre": "ganondark",
+ "descripcion": "Ganondark (canal de misterios, enigmas, historia, ciencia, literatura y universo): documental cinematográfico oscuro, horror cósmico lovecraftiano, dark academia. Paleta obsidiana/carbón/dorado antiguo/violeta oscuro/blanco hueso; Cinzel en títulos e Inter en subtítulos; fundidos lentos; música ambiental; sin personajes caricatura ni tarjetas.",
+ "defaults": {
+  "voice": "eleven:Alberto Rodríguez",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "speed": 1.0,
+  "mood": "cine",
+  "fps": 60,
+  "fx": ["polvo"],
+  "karaoke": false
+ },
+ "audio": {
+  "trans_auto": ["fundido", "negro", "fundido", "foco", "fundido", "destello"],
+  "cams": ["zoom-in", "zoom-out", "pan-der", "sube", "pan-izq", "baja"],
+  "cam_fuerza": 0.45,
+  "sonido_transiciones": {"negro": "golpe_grave", "destello": "swell", "*": null},
+  "duracion_max": 66
+ },
+ "visual": {
+  "marca_agua": {"texto": "GANONDARK"},
+  "cierre": {"nombre": "GANONDARK", "web": ""},
+  "texto": "cine",
+  "flash": false,
+  "fx_auto": false,
+  "fx_siempre": ["niebla", "grano"],
+  "serie_icono": ""
+ }
+}

@@ -764,12 +764,20 @@
     vikingo: (o, id) => mountains(o, id, true),
     oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo,
   };
-  let n = 0;
+  let n = 0; const EXTRA = {};
   window.ESCENAS = {
-    has: k => !!LIST[String(k).split(':')[0]],
-    names: Object.keys(LIST),
+    has: k => { const b = String(k).split(':')[0]; return !!(LIST[b] || EXTRA[b]) },
+    get names() { return Object.keys(LIST).concat(Object.keys(EXTRA)) },
+    // otros archivos de la biblioteca (p. ej. cine.js) registran escenarios de canvas: fn({arg}, ctx2d, id) → {draw(lt, t)}
+    registrar(nombre, fn) { EXTRA[nombre] = fn },
     build(kind) {
       const [name, ...rest] = String(kind).split(':'); const id = 'esc' + (n++) + '_';
+      if (EXTRA[name]) {
+        const L = document.createElement('div'); L.className = 'bgl esc cine';
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = `position:absolute;inset:0;width:${W}px;height:${H}px`; L.appendChild(cv);
+        const sc = EXTRA[name]({ arg: rest.join(':') }, cv.getContext('2d'), id);
+        return { L, upd: (lt, t) => sc.draw(lt, t) };
+      }
       const sc = LIST[name]({ arg: rest.join(':') }, id);
       const L = document.createElement('div'); L.className = 'bgl esc';
       L.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="position:absolute;inset:0;width:${W}px;height:${H}px" xmlns="http://www.w3.org/2000/svg"><g class="cam">${sc.svg}</g></svg>`;

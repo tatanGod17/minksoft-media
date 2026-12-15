@@ -14,6 +14,14 @@ import soundfile as sf
 SR = 24000
 d = sys.argv[1]
 spec = json.load(open(os.path.join(d, "video.json"), encoding="utf-8"))
+# PERFIL DE MARCA (marcas/<marca>/marca.json): valores por defecto, transiciones, cámaras, sonido de transiciones y duración máxima.
+HERE = os.path.dirname(os.path.abspath(__file__))
+MARCA = spec.get("marca", "minksoft")
+_pf = os.path.join(HERE, "marcas", MARCA, "marca.json")
+if not os.path.exists(_pf): sys.exit(f"marca desconocida: {MARCA} (ver tools/video/marcas/)")
+PERFIL = json.load(open(_pf, encoding="utf-8"))
+for _k, _v in PERFIL.get("defaults", {}).items(): spec.setdefault(_k, _v)
+AUD = PERFIL.get("audio", {})
 KDIR = os.environ.get("KOKORO_DIR", os.path.expanduser("~/kokoro"))
 
 voice = spec.get("voice", "piper:es_ES-davefx-medium")
@@ -132,8 +140,18 @@ if spec.get("narration_file"):
         return next(_segs), SR
     USED_VOICE = "archivo " + spec["narration_file"] + (f" (tempo {tempo})" if tempo != 1 else "")
 
+import hashlib
+CACHE = os.path.expanduser("~/.cache/minksoft_tts")
+def _cached_raw(text):
+    """Caché de la voz por (voz, velocidad, modelo, texto): repetir un render no vuelve a gastar caracteres de ElevenLabs."""
+    if not voice.startswith("eleven:") or spec.get("narration_file"): return _raw(text)
+    key = hashlib.sha1(f"{voice}|{speed}|{spec.get('eleven_model', 'eleven_multilingual_v2')}|{text}".encode()).hexdigest()
+    f = os.path.join(CACHE, key + ".npy")
+    if os.path.exists(f): return np.load(f), SR
+    a, sr = _raw(text); os.makedirs(CACHE, exist_ok=True); np.save(f, a.astype(np.float32)); return a, sr
+
 def tts(text):
-    s, sr = _raw(text)
+    s, sr = _cached_raw(text)
     assert sr == SR
     # recorta silencios de los extremos
     a = np.abs(s); idx = np.where(a > 0.01)[0]
@@ -151,9 +169,10 @@ def chunks(text, maxw=4):
     if cur: out.append(" ".join(cur))
     return out
 
-TRANS_AUTO = ["zoom", "whip", "iris", "flash", "spin", "wipe"]
-if spec.get("mood") == "misterio": TRANS_AUTO = ["zoom", "glitch", "iris", "whip", "flash", "spin"]
-CAMS = ["zoom-in", "pan-der", "zoom-out", "sube", "pan-izq", "orbita"]
+TRANS_AUTO = AUD.get("trans_auto", ["zoom", "whip", "iris", "flash", "spin", "wipe"])
+if spec.get("mood") == "misterio" and AUD.get("trans_auto_misterio"): TRANS_AUTO = AUD["trans_auto_misterio"]
+CAMS = AUD.get("cams", ["zoom-in", "pan-der", "zoom-out", "sube", "pan-izq", "orbita"])
+TSND = AUD.get("sonido_transiciones", {"glitch": "glitch", "flash": "shutter", "ninguna": None, "corte": None, "*": "whoosh"})
 narr, scenes_out, sfx_events = [], [], []
 t = 0.0
 for i, sc in enumerate(spec["scenes"]):
@@ -190,10 +209,11 @@ for i, sc in enumerate(spec["scenes"]):
         sc["trans"] = TRANS_AUTO[(i - 1) % len(TRANS_AUTO)]
     if "cam" not in sc:
         sc["cam"] = "fijo" if sc.get("type") == "viaje" else ("zoom-in" if i == 0 else CAMS[i % len(CAMS)])
+        if AUD.get("cam_fuerza") and sc["cam"] != "fijo": sc["cam"] = {"tipo": sc["cam"], "fuerza": AUD["cam_fuerza"]}
     if i:
         tr = sc.get("trans", "")
-        sfx_events.append({"glitch": "glitch", "flash": "shutter", "ninguna": None, "corte": None}.get(tr, "whoosh") and
-                          ({"glitch": "glitch", "flash": "shutter"}.get(tr, "whoosh"), t))
+        snd = TSND.get(tr, TSND.get("*"))
+        if snd: sfx_events.append((snd, t))
     if sc.get("riser"): sfx_events.append(("riser_end", t + pre))
     if sc.get("type") == "viaje" and sc.get("desde"): sfx_events.append(("avion", t + 0.12 * dur, 0.65 * dur))
     if sc.get("sfx"): sfx_events.append((sc["sfx"], t + pre))
@@ -210,9 +230,36 @@ bpm = float(spec.get("bpm", 112)); beat = 60 / bpm
 N = int(SR * (total + 0.5)); tt = np.arange(N) / SR
 music = np.zeros(N, np.float32)
 mood = spec.get("mood", "tech")  # tech | misterio | epico
+def musica_cine(total):
+    """Atmósfera cinematográfica (marca Ganondark): drones graves, pads que respiran, brillo lejano y viento; sin percusión."""
+    from scipy.signal import lfilter
+    N = int(SR * (total + 0.5)); x = np.arange(N) / SR; out = np.zeros(N, np.float32)
+    acordes = [[38, 45, 50, 53], [34, 41, 46, 50], [31, 38, 43, 46], [33, 40, 45, 49]]  # Rem · Sib · Solm · La
+    dur = 9.0
+    for k in range(int(total / dur) + 2):
+        a0 = k * dur - 2.0; ch = acordes[k % 4]
+        i0 = max(0, int(a0 * SR)); i1 = min(N, int((a0 + dur + 4.0) * SR))
+        if i0 >= N: break
+        seg = x[i0:i1] - a0; env = np.clip(seg / 3.0, 0, 1) * np.clip((dur + 4.0 - seg) / 3.0, 0, 1)
+        sig = np.zeros(len(seg))
+        for j, m in enumerate(ch):
+            fr = 440 * 2 ** ((m - 69) / 12)
+            det = 1 + 0.003 * (j - 1.5)
+            sig += (np.sin(2 * np.pi * fr * det * seg) + 0.35 * np.sin(2 * np.pi * fr * 2.003 * seg) + 0.12 * np.sin(2 * np.pi * fr * 3 * seg)) * (0.55 if j == 0 else 0.3)
+        sig *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * seg + k)
+        out[i0:i1] += (sig * env * 0.08).astype(np.float32)
+    sub = np.sin(2 * np.pi * 36.7 * x) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.05 * x)) * 0.10
+    brillo = (np.sin(2 * np.pi * 880 * x) + np.sin(2 * np.pi * 1318.5 * x)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.031 * x)) ** 4 * 0.012
+    viento = lfilter([0.02], [1, -0.985], np.random.default_rng(3).standard_normal(N)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.09 * x)) * 0.5
+    out += (sub + brillo + viento).astype(np.float32)
+    # eco largo (sensación de sala grande)
+    for dly, g in ((0.37, 0.35), (0.71, 0.22), (1.13, 0.14)):
+        k = int(dly * SR); out[k:] += out[:-k] * g
+    return out
+
 prog = {"tech": [[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
         "misterio": [[57,60,64],[57,60,65],[53,57,60],[52,56,59]],
-        "epico": [[50,53,57],[46,50,53],[48,52,55],[45,49,52]]}[mood]
+        "epico": [[50,53,57],[46,50,53],[48,52,55],[45,49,52]], "cine": [[57,60,64]]*4}[mood]
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 bar = beat * 4
 def lp(x, a):
@@ -220,7 +267,7 @@ def lp(x, a):
     # filtro de un polo (vectorizado por bloques sencillos)
     from scipy.signal import lfilter
     return lfilter([1-a], [1, -a], x).astype(np.float32)
-for b in range(int(total / bar) + 2):
+for b in (range(0) if mood == "cine" else range(int(total / bar) + 2)):
     ch = prog[b % 4]; s0 = int(b * bar * SR); s1 = min(N, int((b+1) * bar * SR))
     if s0 >= N: break
     seg = tt[s0:s1] - b*bar
@@ -230,7 +277,8 @@ for b in range(int(total / bar) + 2):
     bass = np.sin(2*np.pi*f(ch[0]-12)*seg) * 0.22 * (np.exp(-(seg % (beat*2))*3))
     music[s0:s1] += bass.astype(np.float32)
 music = lp(music, 0.85)
-for kb in range(int(total / beat) + 1):
+if mood == "cine": music = musica_cine(total)[:N]
+for kb in (range(0) if mood == "cine" else range(int(total / beat) + 1)):
     s0 = int(kb * beat * SR)
     if s0 >= N: break
     L = min(int(0.25*SR), N - s0); x = np.arange(L)/SR
@@ -292,7 +340,15 @@ def avion(D=3.0):
     n = lfilter([0.08], [1, -0.92], rng.standard_normal(L)).astype(np.float32)
     env = np.sin(np.pi*x/D)**1.5
     return (n * env * 0.9 * (1 + 0.3*np.sin(2*np.pi*0.7*x))).astype(np.float32)
-lib = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "glitch": glitch, "shutter": shutter, "impact": impact}
+def golpe_grave():
+    L = int(2.2*SR); x = np.arange(L)/SR
+    return (np.sin(2*np.pi*(32 + 25*np.exp(-x*3))*x) * np.exp(-x*1.6) * 0.8 + rng.standard_normal(L) * np.exp(-x*6) * 0.05).astype(np.float32)
+def swell():
+    from scipy.signal import lfilter
+    L = int(1.2*SR); x = np.arange(L)/SR
+    n = lfilter([0.15], [1, -0.85], rng.standard_normal(L)).astype(np.float32)
+    return (n * (x/1.2)**2.5 * np.exp(-np.maximum(0, x-1.05)*30) * 0.7).astype(np.float32)
+lib = {"golpe_grave": golpe_grave, "swell": swell, "whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "glitch": glitch, "shutter": shutter, "impact": impact}
 for ev in sfx_events:
     if not ev: continue
     name, at = ev[0], ev[1]
@@ -301,9 +357,9 @@ for ev in sfx_events:
     elif name in lib: put(lib[name](), at)
 sf.write(os.path.join(d, "sfx.wav"), sfx, SR)
 
-json.dump({"total": round(total, 3), "fps": 30, "scenes": scenes_out,
+json.dump({"total": round(total, 3), "fps": int(spec.get("fps", 30)), "scenes": scenes_out,
            "meta": {k2: v for k2, v in spec.items() if k2 != "scenes"}},
           open(os.path.join(d, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"OK duración total {total:.2f}s, escenas {len(scenes_out)}, voz {USED_VOICE}")
-if total > 38:
-    print(f"AVISO: {total:.1f}s es largo. Meta desde 2026-12-09 (estructura de 8 piezas): 30-36 s; recorta frases o escenas.")
+if total > AUD.get("duracion_max", 38):
+    print(f"AVISO: {total:.1f}s es largo para la marca {MARCA} (máximo {AUD.get('duracion_max', 38)} s); recorta frases o escenas.")

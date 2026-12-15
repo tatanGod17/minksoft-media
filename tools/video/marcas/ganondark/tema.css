@@ -1,0 +1,55 @@
+/* GANONDARK · documental cinematográfico oscuro (2026-12-14). Sobrescribe la apariencia base del motor. */
+@font-face{font-family:GTitulo;font-weight:700;src:url(cinzel-700.woff2) format('woff2')}
+@font-face{font-family:GTitulo;font-weight:900;src:url(cinzel-900.woff2) format('woff2')}
+/* los números de Cinzel («1» parece «I»): los dígitos se toman de Playfair Display con cifras de caja alta */
+@font-face{font-family:GNum;font-weight:700 900;src:url(playfair-800.woff2) format('woff2');unicode-range:U+0030-0039}
+@font-face{font-family:GTexto;font-weight:600;src:url(inter-600.woff2) format('woff2')}
+@font-face{font-family:GTexto;font-weight:800;src:url(inter-800.woff2) format('woff2')}
+:root{--obsidiana:#09090D;--carbon:#191820;--oro:#B79A62;--violeta:#382342;--hueso:#E5DED0;--navy:#09090D;--cel:#E5DED0;--fx-polvo:#E5DED0}
+html,body{background:var(--obsidiana)}
+body{font-family:GTexto,"Noto Color Emoji",sans-serif;color:var(--hueso);font-variant-numeric:lining-nums}
+#bg{background:radial-gradient(1100px 900px at 50% 35%,#191820 0%,#0d0c12 60%,#09090D 100%)}
+#grid,#dots,#glow{display:none}
+#dim{background:radial-gradient(800px 700px at 50% 38%,rgba(9,9,13,.55),rgba(9,9,13,.10) 75%,rgba(9,9,13,.35))}
+#vig{background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(4,4,7,.85) 100%)}
+#bar{height:4px;background:var(--oro);opacity:.7}
+.wmtxt{position:absolute;left:62px;top:204px;z-index:20;white-space:nowrap;font-family:GNum,GTitulo,serif;font-weight:900;font-size:30px;letter-spacing:9px;color:var(--hueso);opacity:.78;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+#stage .scene{font-family:GNum,GTitulo,serif}
+.hook .t{font-family:GNum,GTitulo,serif;font-weight:900;font-size:96px;line-height:1.12;letter-spacing:1px;text-shadow:0 4px 40px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8)}
+.statement .t{font-family:GNum,GTitulo,serif;font-weight:700;font-size:78px;line-height:1.18;letter-spacing:.5px;text-shadow:0 4px 34px rgba(0,0,0,.95)}
+.hl{color:var(--oro)} .cel{color:var(--hueso);opacity:.85}
+/* sin recuadros corporativos: subtítulos de escena como rótulo fino con filetes dorados */
+.statement .s,.stat .s,.stat .l,.end .c,.typed-sub{background:none!important;padding:0!important;border-radius:0!important}
+.statement .s,.stat .s{font-family:GTexto,sans-serif;font-weight:600;font-size:34px;letter-spacing:5px;text-transform:uppercase;color:var(--oro);margin-top:38px;line-height:1.4;padding-top:22px!important;border-top:2px solid rgba(183,154,98,.55)!important;text-shadow:0 2px 18px rgba(0,0,0,.95)}
+.stat .v{font-family:GNum,GTitulo,serif;font-weight:900;font-size:200px;letter-spacing:0;color:var(--hueso);text-shadow:0 0 60px rgba(183,154,98,.35),0 6px 40px rgba(0,0,0,.9)}
+.stat .l{font-family:GNum,GTitulo,serif;font-weight:700;font-size:56px;color:var(--oro);letter-spacing:3px}
+.title{font-family:GNum,GTitulo,serif;font-weight:700;font-size:62px;letter-spacing:2px;color:var(--hueso);text-shadow:0 4px 30px rgba(0,0,0,.9)}
+/* comparación como columnas de texto separadas por un filete dorado */
+.cmp{gap:0}
+.col,.col.a,.col.b{background:none!important;border:none!important;color:var(--hueso);border-radius:0;padding:10px 30px;gap:26px}
+.col.a{border-right:2px solid rgba(183,154,98,.6)!important}
+.col h3{font-family:GNum,GTitulo,serif;font-weight:900;font-size:48px;color:var(--oro);letter-spacing:2px;padding-bottom:14px;border-bottom:1px solid rgba(183,154,98,.4)}
+.col p{font-family:GTexto,sans-serif;font-weight:600;font-size:38px;line-height:1.25;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.vs{display:none}
+/* capítulo y cita */
+.cap-n{font-family:GNum,GTitulo,serif;font-weight:900;font-size:64px;color:var(--oro);letter-spacing:12px;margin-bottom:26px}
+.capitulo .t{font-family:GNum,GTitulo,serif;font-weight:700;font-size:92px;line-height:1.1;text-shadow:0 4px 40px rgba(0,0,0,.95)}
+.capitulo .s{font-family:GTexto,sans-serif;font-weight:600;font-size:32px;letter-spacing:6px;text-transform:uppercase;color:var(--oro);margin-top:34px}
+.cita{font-family:GNum,GTitulo,serif;font-weight:700;font-size:70px;line-height:1.25;font-style:normal;text-shadow:0 4px 34px rgba(0,0,0,.95)}
+.autor{font-family:GTexto,sans-serif;font-weight:600;font-size:32px;letter-spacing:5px;text-transform:uppercase;color:var(--oro);margin-top:40px;padding-top:22px;border-top:2px solid rgba(183,154,98,.55)}
+.rotulo{font-family:GTexto,sans-serif;color:var(--hueso);font-size:30px;letter-spacing:7px;text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.rotulo:before{content:"";display:block;width:90px;height:2px;background:var(--oro);margin:0 auto 18px}
+/* sello de serie */
+.serie{font-family:GNum,GTitulo,serif;background:none;color:var(--oro);border:2px solid rgba(183,154,98,.7);border-radius:0;padding:10px 34px;font-size:30px;letter-spacing:8px;box-shadow:none}
+.marca{background:none;color:var(--hueso);border:none;border-left:3px solid var(--oro);border-radius:0;box-shadow:none;padding:6px 22px}
+.marca .mn{font-family:GTexto,sans-serif;font-weight:600;font-size:34px;letter-spacing:5px;text-transform:uppercase}
+/* subtítulos: sans limpia, sin recuadro */
+#cap span{font-family:GTexto,sans-serif;font-weight:800;font-size:58px;background:none;box-shadow:none;color:var(--hueso);text-shadow:0 3px 18px rgba(0,0,0,1),0 0 4px rgba(0,0,0,.9);letter-spacing:.5px}
+#cap .kw.on{color:var(--oro);transform:none}
+/* cierre */
+.end .logo.canal{width:auto;font-family:GNum,GTitulo,serif;font-weight:900;font-size:76px;letter-spacing:14px;color:var(--hueso);margin-bottom:46px;text-shadow:0 0 50px rgba(183,154,98,.35)}
+.end .q{font-family:GNum,GTitulo,serif;font-weight:700;font-size:72px;line-height:1.15;text-shadow:0 4px 30px rgba(0,0,0,.95)}
+.end .c{font-family:GTexto,sans-serif;font-weight:600;font-size:34px;letter-spacing:5px;text-transform:uppercase;color:var(--oro)}
+.end .web{background:none;color:var(--hueso);border:2px solid rgba(183,154,98,.7);border-radius:0;font-family:GTexto,sans-serif;font-weight:600;font-size:32px;letter-spacing:6px;text-transform:uppercase;padding:16px 40px}
+/* imágenes de la biblioteca (fotos, grabados): gradación oscura propia de la marca */
+.marca-ganondark #bgs .bgl:not(.esc) img{filter:grayscale(.35) sepia(.25) contrast(1.15) brightness(.72)}
