@@ -1311,6 +1311,90 @@
    "fecha": "2026-12-15",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_forja",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "forja",
+    "cine",
+    "antiguo",
+    "mito"
+   ],
+   "descripcion": "forja antigua: un Vigilante alado enseña a un herrero que martilla una espada al rojo; chispas en cada golpe",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_forja\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-15",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_astrologo",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "astrologo",
+    "cine",
+    "antiguo",
+    "mito"
+   ],
+   "descripcion": "colina de noche: un Vigilante alado señala el cielo y las constelaciones se trazan en dorado",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_astrologo\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-15",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_cosecha",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "cosecha",
+    "cine",
+    "antiguo",
+    "mito"
+   ],
+   "descripcion": "trigal al anochecer: pasan las piernas de un gigante y su sombra seca el trigo",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_cosecha\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-15",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_aldea",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "aldea",
+    "cine",
+    "antiguo",
+    "mito"
+   ],
+   "descripcion": "aldea antigua de noche: personas que huyen mientras una mano colosal desciende y las ventanas se apagan (sin violencia explícita)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_aldea\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-15",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }

@@ -718,6 +718,109 @@
     } };
   });
 
+  // silueta alada (un Vigilante) a contraluz: alas grandes, túnica larga; reutilizable
+  function vigilante(g, x, y, k, t, brazo = 0) {
+    g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = '#060509';
+    const al = Math.sin(t * 0.8) * 0.04;
+    [-1, 1].forEach(sd => { g.save(); g.scale(sd, 1); g.rotate(al); g.beginPath(); g.moveTo(20, -560); g.bezierCurveTo(160, -760, 360, -760, 420, -620); g.bezierCurveTo(330, -600, 300, -540, 340, -470); g.bezierCurveTo(260, -480, 220, -420, 250, -350); g.bezierCurveTo(170, -380, 120, -330, 120, -260); g.bezierCurveTo(70, -330, 40, -420, 20, -480); g.closePath(); g.fill(); g.restore() });
+    g.beginPath(); g.moveTo(-90, 0); g.bezierCurveTo(-80, -200, -70, -400, -50, -560); g.lineTo(50, -560); g.bezierCurveTo(70, -400, 80, -200, 90, 0); g.closePath(); g.fill();
+    g.beginPath(); g.ellipse(0, -610, 38, 50, 0, 0, 7); g.fill();
+    g.save(); g.translate(40, -520); g.rotate(-1.2 + brazo); g.fillRect(-12, 0, 24, 220); g.restore();
+    g.restore();
+  }
+  function personaSil(g, x, y, k, pose = 0, t = 0) { // figura humana sencilla a contraluz (pose 0 de pie, 1 corriendo, 2 martillando)
+    g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = '#050407';
+    const c = pose === 1 ? Math.sin(t * 10) * 0.5 : 0;
+    g.beginPath(); g.ellipse(0, -170, 16, 20, 0, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(-26, -150); g.lineTo(26, -150); g.lineTo(22, -70); g.lineTo(-22, -70); g.closePath(); g.fill();
+    [[-10, c], [10, -c]].forEach(([dx, a]) => { g.save(); g.translate(dx, -72); g.rotate(a); g.fillRect(-7, 0, 14, 72); g.restore() });
+    if (pose === 2) { const m = Math.max(0, Math.sin(t * 5)) * 1.6; g.save(); g.translate(18, -140); g.rotate(-2.2 + m); g.fillRect(-6, 0, 12, 70); g.fillRect(-18, 62, 36, 18); g.restore() }
+    else [[-24, c], [24, -c]].forEach(([dx, a]) => { g.save(); g.translate(dx, -146); g.rotate(a * 1.4 + (pose === 1 ? 0.3 : 0)); g.fillRect(-6, 0, 12, 66); g.restore() });
+    g.restore();
+  }
+
+  // ---------- cine_forja: forja antigua; un Vigilante alado enseña a un herrero que martilla una espada al rojo; chispas en cada golpe ----------
+  reg('cine_forja', (o, g) => {
+    const pared = textura(270, 480, 7, 5, 171, v => mezcla([14, 10, 9], [58, 40, 30], v * v));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.drawImage(pared, 0, 0, W, H);
+      const fl = 0.85 + 0.15 * Math.sin(t * 17) * Math.sin(t * 7.7);
+      g.globalCompositeOperation = 'screen'; halo(g, 820, 1260, 900 * fl, 'rgba(255,120,40,A)', 0.45); halo(g, 820, 1300, 260, 'rgba(255,200,120,A)', 0.7); g.globalCompositeOperation = 'source-over';
+      // horno
+      g.fillStyle = '#120c09'; g.beginPath(); g.moveTo(640, 1500); g.lineTo(640, 1180); g.quadraticCurveTo(820, 1000, 1000, 1180); g.lineTo(1000, 1500); g.fill();
+      const hg = g.createRadialGradient(820, 1320, 10, 820, 1320, 150); hg.addColorStop(0, '#fff1c0'); hg.addColorStop(0.4, '#ff9a3a'); hg.addColorStop(1, 'rgba(120,30,0,0.2)'); g.fillStyle = hg; g.beginPath(); g.ellipse(820, 1330, 130, 110 * fl, 0, 0, 7); g.fill();
+      vigilante(g, 300, 1560, 1.05, t, 0.4 + Math.sin(t * 0.7) * 0.1);
+      // yunque, herrero y espada al rojo
+      g.fillStyle = '#0a0708'; g.beginPath(); g.moveTo(460, 1460); g.lineTo(700, 1460); g.lineTo(660, 1500); g.lineTo(620, 1500); g.lineTo(620, 1600); g.lineTo(540, 1600); g.lineTo(540, 1500); g.lineTo(500, 1500); g.closePath(); g.fill();
+      g.strokeStyle = '#ff8a3a'; g.lineWidth = 8; g.shadowColor = '#ffb060'; g.shadowBlur = 24; g.beginPath(); g.moveTo(500, 1452); g.lineTo(690, 1440); g.stroke(); g.shadowBlur = 0;
+      personaSil(g, 600, 1660, 1.7, 2, t);
+      // chispas en cada golpe
+      const fase = (t * 5 / (2 * Math.PI)) % 1, golpe = fase > 0.25 && fase < 0.55 ? 1 - (fase - 0.25) / 0.3 : 0;
+      if (golpe > 0) { g.globalCompositeOperation = 'screen'; for (let i = 0; i < 40; i++) { const a = -Math.PI * (0.1 + hh(i, 1, Math.floor(t * 0.8)) * 0.8), v = 120 + hh(i, 2, 7) * 380, q = 1 - golpe; const x = 600 + Math.cos(a) * v * q, y = 1445 + Math.sin(a) * v * q + 300 * q * q; g.fillStyle = '#ffd28a'; g.globalAlpha = golpe; g.fillRect(x, y, 4, 4) } g.globalAlpha = 1; halo(g, 600, 1445, 180, 'rgba(255,200,120,A)', 0.6 * golpe); g.globalCompositeOperation = 'source-over' }
+      niebla(g, t, 1100, 500, 0.15, 10); vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- cine_astrologo: colina de noche; un Vigilante alado señala el cielo junto a un humano y las constelaciones se van trazando en dorado ----------
+  reg('cine_astrologo', (o, g) => {
+    const E = estrellas(181, 260, 1300), r = R(181);
+    const cons = Array.from({ length: 4 }, (_, k) => Array.from({ length: 5 }, () => [120 + k * 230 + r() * 160, 220 + r() * 760]));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; const sk = g.createLinearGradient(0, 0, 0, 1500); sk.addColorStop(0, '#07060c'); sk.addColorStop(1, '#241a30'); g.fillStyle = sk; g.fillRect(0, 0, W, H);
+      pintaEstrellas(g, E, t, 0.8);
+      g.globalCompositeOperation = 'screen'; const q = Math.min(1, lt / 1.1);
+      cons.forEach((c, k) => { const n = Math.floor((q * 1.2 - k * 0.15) * 5 * 1.0); g.strokeStyle = 'rgba(214,180,110,0.95)'; g.lineWidth = 3.4; g.beginPath(); c.slice(0, Math.max(0, Math.min(5, n))).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); c.forEach(([x, y], i) => { if (i < n) halo(g, x, y, 22, 'rgba(229,222,208,A)', 0.9) }) });
+      g.strokeStyle = 'rgba(183,154,98,0.18)'; g.lineWidth = 2; g.beginPath(); g.arc(540, 640, 420, 0, 7); g.stroke(); g.beginPath(); g.arc(540, 640, 260, 0, 7); g.stroke(); g.globalCompositeOperation = 'source-over';
+      g.fillStyle = '#060509'; g.beginPath(); g.moveTo(0, 1560); g.quadraticCurveTo(540, 1380, W, 1560); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+      vigilante(g, 360, 1500, 0.95, t, 0.2); personaSil(g, 660, 1490, 1.3, 0, t);
+      niebla(g, t, 1350, 400, 0.25, 8); vineta(g, 0.8);
+    } };
+  });
+
+  // ---------- cine_cosecha: trigal al anochecer; pasan las piernas de un gigante entre la niebla y su sombra seca y arrasa el trigo ----------
+  reg('cine_cosecha', (o, g) => {
+    const cielo = textura(270, 300, 3, 6, 191, v => mezcla([30, 20, 18], [120, 80, 50], Math.min(1, v * 1.1)));
+    const r = R(191), tallos = Array.from({ length: 520 }, () => ({ x: r() * W, y: 1280 + r() * 640, h: 170 + r() * 240, f: r() * 6 })).sort((a, b) => a.y - b.y);
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.drawImage(cielo, 0, 0, W, 1400); halo(g, 540, 1250, 700, 'rgba(200,120,60,A)', 0.25);
+      // piernas del gigante que cruzan en la niebla
+      const px = -560 + lt * 230; g.fillStyle = 'rgba(8,6,10,0.92)';
+      [0, 1].forEach(k => { const zx = px + k * 220 + Math.sin(t * 1.2 + k * Math.PI) * 60; g.beginPath(); g.moveTo(zx - 60, 1360); g.bezierCurveTo(zx - 70, 900, zx - 40, 400, zx - 10, -50); g.lineTo(zx + 70, -50); g.bezierCurveTo(zx + 60, 400, zx + 60, 900, zx + 50, 1360); g.closePath(); g.fill() });
+      niebla(g, t, 900, 600, 0.5, 10);
+      const sombra = px + 320;
+      g.fillStyle = '#120d0a'; g.fillRect(0, 1320, W, 600);
+      for (const s of tallos) { const seco = s.x < sombra; const sw = Math.sin(t * 2 + s.f) * (seco ? 2 : 8); const h = seco ? s.h * (0.35 + 0.2 * hh(s.x | 0, 1, 2)) : s.h;
+        g.strokeStyle = seco ? '#4a3f35' : '#d4a85c'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(s.x, s.y); g.quadraticCurveTo(s.x + sw * 0.5, s.y - h * 0.6, s.x + sw, s.y - h); g.stroke();
+        if (!seco) { g.fillStyle = '#f0c878'; g.beginPath(); g.ellipse(s.x + sw, s.y - h - 14, 8, 22, 0.2, 0, 7); g.fill() } }
+      // granos y polvo que se lleva el viento detrás de la sombra
+      g.globalCompositeOperation = 'screen'; for (let i = 0; i < 70; i++) { const x = (sombra - hh(i, 1, 4) * 500 + t * 60 * hh(i, 2, 4)) % W, y = 1250 + hh(i, 3, 4) * 500 - (t * 30 % 200); if (x > sombra || x < 0) continue; g.fillStyle = '#d8b070'; g.globalAlpha = 0.5; g.fillRect(x, y, 3, 3) } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      const sg = g.createLinearGradient(sombra - 400, 0, sombra, 0); sg.addColorStop(0, 'rgba(4,3,6,0.55)'); sg.addColorStop(1, 'rgba(4,3,6,0)'); g.fillStyle = sg; g.fillRect(0, 1250, Math.max(0, sombra), 670);
+      vineta(g, 0.8);
+    } };
+  });
+
+  // ---------- cine_aldea: aldea antigua de noche; las personas huyen mientras una sombra colosal la cubre y las ventanas se apagan (sin violencia explícita) ----------
+  reg('cine_aldea', (o, g) => {
+    const r = R(201), casas = Array.from({ length: 9 }, (_, i) => ({ x: 40 + i * 118 + r() * 30, w: 90 + r() * 50, h: 120 + r() * 90, v: r() }));
+    const gente = Array.from({ length: 7 }, () => ({ x: 200 + r() * 800, v: 80 + r() * 90, k: 0.95 + r() * 0.35, f: r() * 6 }));
+    const E = estrellas(203, 120, 900);
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; const sk = g.createLinearGradient(0, 0, 0, 1450); sk.addColorStop(0, '#0a080e'); sk.addColorStop(0.6, '#2c1c26'); sk.addColorStop(1, '#6a3a24'); g.fillStyle = sk; g.fillRect(0, 0, W, H); pintaEstrellas(g, E, t, 0.6); g.globalCompositeOperation = 'screen'; halo(g, 540, 1420, 760, 'rgba(255,130,50,A)', 0.45 + 0.08 * Math.sin(t * 7)); g.globalCompositeOperation = 'source-over';
+      // sombra colosal (mano) que desciende sobre la aldea
+      const d = Math.min(1, lt / 3.2), hy = -500 + d * 900; g.fillStyle = 'rgba(4,3,6,0.96)';
+      g.beginPath(); g.moveTo(180, hy - 600); g.lineTo(900, hy - 600); g.bezierCurveTo(920, hy, 860, hy + 120, 780, hy + 180);
+      for (let k = 0; k < 4; k++) { const fx = 760 - k * 150; g.lineTo(fx, hy + 180); g.quadraticCurveTo(fx - 20, hy + 420, fx - 55, hy + 430); g.quadraticCurveTo(fx - 90, hy + 420, fx - 95, hy + 200) }
+      g.bezierCurveTo(220, hy + 120, 160, hy, 180, hy - 600); g.fill(); g.strokeStyle = 'rgba(255,160,90,0.45)'; g.lineWidth = 4; g.shadowColor = 'rgba(255,140,60,0.8)'; g.shadowBlur = 20; g.stroke(); g.shadowBlur = 0;
+      g.globalCompositeOperation = 'screen'; halo(g, 540, 1350, 600, 'rgba(255,150,70,A)', 0.25 * (1 - d * 0.6)); g.globalCompositeOperation = 'source-over';
+      // casas y ventanas que se apagan
+      const sue = g.createLinearGradient(0, 1420, 0, H); sue.addColorStop(0, '#3a2418'); sue.addColorStop(1, '#0a070a'); g.fillStyle = sue; g.fillRect(0, 1420, W, 500);
+      for (const c of casas) { const y = 1430; g.fillStyle = '#0d0a0e'; g.fillRect(c.x, y - c.h, c.w, c.h); g.beginPath(); g.moveTo(c.x - 10, y - c.h); g.lineTo(c.x + c.w / 2, y - c.h - 60); g.lineTo(c.x + c.w + 10, y - c.h); g.fill();
+        const on = c.v > d * 1.1; if (on) { g.fillStyle = '#ffb860'; g.fillRect(c.x + c.w * 0.3, y - c.h * 0.6, 18, 24); g.globalCompositeOperation = 'screen'; halo(g, c.x + c.w * 0.3 + 9, y - c.h * 0.6 + 12, 50, 'rgba(255,170,90,A)', 0.6); g.globalCompositeOperation = 'source-over' } }
+      for (const p of gente) personaSil(g, ((p.x - lt * p.v) % W + W) % W, 1500 + p.k * 40, p.k, 1, t + p.f);
+      niebla(g, t, 1250, 500, 0.35, 16); vineta(g, 0.9);
+    } };
+  });
+
   // ---------- COMPOSICIONES (2026-12-14): combinan escenarios de canvas en una sola pantalla, estilo reels de misterio ----------
   // "mosaico:A|B|C|D" → cuadrícula 2×2 (cada cuadro es un 9:16 completo a la mitad); "dividida:A|B|Etiqueta A|Etiqueta B" → mitad superior e inferior.
   const sub = spec => { const [n, ...a] = spec.split(':'); const c = cv(W, H), x = c.getContext('2d'); if (!REG[n]) throw new Error('escenario de canvas desconocido en composición: ' + n); return { c, s: REG[n]({ arg: a.join(':') }, x) } };

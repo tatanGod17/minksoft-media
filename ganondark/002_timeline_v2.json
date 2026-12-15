@@ -1,0 +1,279 @@
+{
+ "total": 66.098,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "mosaico:cine_pergamino:Libro de Enoc|cine_montana|cine_gigante|cine_nebulosa",
+   "pre": 0.2,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "sfx": "golpe_grave",
+   "text": "¿Por qué este libro quedó *fuera de la Biblia*?",
+   "say": "Doscientos ángeles descienden sobre una montaña… y de ellos nacen gigantes.",
+   "captions": false,
+   "start": 0.0,
+   "dur": 5.615,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pergamino:Libro de Enoc",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "El *Libro de Enoc*",
+   "rotulo": "Escrito hace más de 2.200 años",
+   "say": "Así lo cuenta el Libro de Enoc, un texto judío de hace más de dos mil años.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 5.615,
+   "dur": 4.69,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_montana",
+   "trans": "foco",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "200 Vigilantes en el monte *Hermón*",
+   "rotulo": "Libro de los Vigilantes · capítulo 6",
+   "say": "Según el texto, unos ángeles, los Vigilantes, juraron juntos en el monte Hermón… y bajaron a la Tierra.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 10.305,
+   "dur": 6.955,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_forja",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "text": "Enseñaron a forjar *espadas*",
+   "say": "Enseñaron a forjar espadas y a leer las estrellas. Y sus hijos, los gigantes… lo devoraron todo. Primero, las cosechas. Después… a los hombres.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 17.26,
+   "dur": 1.79,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_astrologo",
+   "trans": "corte",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.25
+   },
+   "text": "…y a leer las *estrellas*",
+   "say": "",
+   "captions": false,
+   "pre": 0.15,
+   "start": 19.05,
+   "dur": 1.7,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_gigante",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.2
+   },
+   "text": "Sus hijos: *los gigantes*",
+   "say": "",
+   "captions": false,
+   "pre": 0.15,
+   "start": 20.75,
+   "dur": 2.8,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosecha",
+   "trans": "corte",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.25
+   },
+   "text": "Primero… *las cosechas*",
+   "say": "",
+   "captions": false,
+   "pre": 0.15,
+   "start": 23.55,
+   "dur": 4.4,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_aldea",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "text": "Después… *a los hombres*",
+   "say": "",
+   "captions": false,
+   "pre": 0.15,
+   "start": 27.95,
+   "dur": 3.034,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abismo",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "percusion": true,
+   "text": "Y entonces… *el Diluvio*",
+   "say": "Según el libro, por eso llegó el Diluvio.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 30.984,
+   "dur": 2.719,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "dividida:cine_pergamino|cine_cueva|Etiopía · completo en ge'ez|Qumrán · fragmentos en arameo",
+   "trans": "destello",
+   "cam": "fijo",
+   "revelacion": true,
+   "text": "Casi desaparece… pero *sobrevivió*",
+   "say": "Casi todas las iglesias lo dejaron fuera. Pero Etiopía lo conservó completo… y junto al mar Muerto aparecieron fragmentos en arameo.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 33.703,
+   "dur": 10.073,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_estudio:vacio",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Y la Biblia lo *cita*",
+   "rotulo": "Carta de Judas · versículos 14 y 15",
+   "say": "Y la Biblia sí lo cita: la carta de Judas repite una de sus profecías.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 43.776,
+   "dur": 4.657,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_transmision",
+   "trans": "negro",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "text": "Las fotos de esqueletos gigantes son *montajes*",
+   "say": "¿Y los gigantes? No hay un solo hueso que lo pruebe: las fotos de esqueletos colosales… son montajes.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 48.434,
+   "dur": 7.279,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "statement",
+   "bg": "cine_portal",
+   "trans": "foco",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "text": "Griegos, nórdicos, hebreos…",
+   "say": "Pero griegos, nórdicos, hebreos… casi todos los pueblos antiguos hablaron de ellos.",
+   "captions": false,
+   "pre": 0.15,
+   "start": 55.713,
+   "dur": 4.996,
+   "events": [],
+   "caps": []
+  },
+  {
+   "type": "end",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "post": 1.7,
+   "text": "¿Por qué la humanidad nunca dejó de soñar con *gigantes*?",
+   "sub": "Escríbelo en los comentarios",
+   "cta": "Sigue el expediente",
+   "say": "¿Por qué la humanidad… nunca dejó de soñar con gigantes?",
+   "pre": 0.15,
+   "start": 60.708,
+   "dur": 5.39,
+   "events": [],
+   "caps": [
+    {
+     "t": 60.858,
+     "d": 1.405,
+     "text": "¿Por qué la humanidad…"
+    },
+    {
+     "t": 62.263,
+     "d": 1.236,
+     "text": "nunca dejó de soñar"
+    },
+    {
+     "t": 63.499,
+     "d": 0.899,
+     "text": "con gigantes?"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 002",
+  "speed": 1.07,
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fps": 60,
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3
+ }
+}
