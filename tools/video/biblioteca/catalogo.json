@@ -981,6 +981,48 @@
    "fecha": "2026-12-14",
    "formato": "WAV generado",
    "resolucion": "24 kHz"
+  },
+  {
+   "id": "mosaico",
+   "tipo": "composicion_codigo",
+   "categoria": "composición cinematográfica",
+   "etiquetas": [
+    "mosaico",
+    "mosaico",
+    "pantalla dividida",
+    "viral"
+   ],
+   "descripcion": "composición 2×2 de cuatro escenarios de canvas con líneas finas (estilo reels virales de misterio)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"mosaico:cine_cosmos|cine_luna|cine_grabado|cine_capsula\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "dividida",
+   "tipo": "composicion_codigo",
+   "categoria": "composición cinematográfica",
+   "etiquetas": [
+    "dividida",
+    "mosaico",
+    "pantalla dividida",
+    "viral"
+   ],
+   "descripcion": "pantalla dividida arriba/abajo con dos escenarios y etiquetas (p. ej. 1865 · Novela / 1969 · Apolo 11)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"dividida:cine_grabado|cine_cohete|1865 · Novela|1969 · Apolo 11\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-14",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }

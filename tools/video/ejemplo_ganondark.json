@@ -4,94 +4,90 @@
  "scenes": [
   {
    "type": "hook",
-   "bg": "cine_cosmos",
+   "bg": "mosaico:cine_cosmos|cine_luna|cine_grabado|cine_capsula",
    "pre": 0.2,
    "cam": {
     "tipo": "zoom-in",
-    "fuerza": 0.35
+    "fuerza": 0.25
    },
    "sfx": "golpe_grave",
-   "text": "Viajó a la Luna… *sin salir de su escritorio*",
-   "say": "En 1865, un hombre viajó a la Luna… sin salir nunca de su escritorio.",
+   "text": "¿Cómo llegas a la Luna si *nadie ha volado jamás*?",
+   "say": "Faltaban treinta y ocho años para el primer avión… y alguien ya había enviado a tres hombres a la Luna.",
    "captions": false
   },
   {
-   "type": "statement",
+   "type": "stat",
    "bg": "cine_luna",
-   "trans": "fundido",
+   "trans": "negro",
    "cam": {
     "tipo": "pan-izq",
     "fuerza": 0.35
    },
-   "text": "Faltaban *104 años* para que alguien la pisara",
-   "rotulo": "La Luna · 384.400 km",
-   "say": "Faltaban ciento cuatro años para que alguien la pisara. Pero Julio Verne ya había imaginado el viaje… con números.",
-   "caption": "Faltaban 104 años para que alguien la pisara. Pero Julio Verne ya había imaginado el viaje… con números."
+   "say": "Es 1865. La Luna es un lugar que nadie puede tocar.",
+   "captions": false,
+   "value": 1865,
+   "label": "Ni aviones. Ni cohetes."
   },
   {
-   "type": "capitulo",
-   "bg": "cine_pergamino:calculos",
-   "trans": "foco",
+   "type": "statement",
+   "bg": "cine_estudio",
+   "trans": "fundido",
    "cam": {
     "tipo": "zoom-in",
     "fuerza": 0.3
    },
-   "numero": "Capítulo I",
-   "text": "La novela",
-   "sub": "«De la Tierra a la Luna» · 1865",
-   "say": "En su novela, un club de artilleros decide disparar un proyectil… hacia la Luna.",
+   "text": "Alguien se atreve a *calcular* el viaje",
+   "rotulo": "Julio Verne · Francia",
+   "say": "En Francia, Julio Verne mira hacia arriba… y se atreve a calcular el viaje.",
    "captions": false
   },
   {
    "type": "statement",
    "bg": "cine_grabado",
-   "trans": "negro",
+   "trans": "foco",
    "cam": {
     "tipo": "sube",
     "fuerza": 0.35
    },
-   "text": "Un cañón gigante… *fundido en la tierra*",
-   "rotulo": "Florida · según la novela",
-   "say": "Para lograrlo, funden un cañón gigante dentro de la tierra, en Florida, apuntando al cielo.",
+   "text": "Un cañón… apuntando a la *Luna*",
+   "rotulo": "«De la Tierra a la Luna» · 1865",
+   "say": "En su novela, un club de artilleros excava un pozo inmenso en Florida… para construir un cañón que dispare a tres viajeros hacia la Luna.",
+   "captions": false
+  },
+  {
+   "type": "stat",
+   "bg": "cine_pergamino:calculos",
+   "trans": "fundido",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "value": 11,
+   "suffix": " km/s",
+   "label": "la velocidad que calculó Verne",
+   "say": "Calculó que la nave debía salir a casi once kilómetros por segundo… muy cerca de la velocidad real que hoy se necesita para dejar atrás la Tierra.",
    "captions": false
   },
   {
    "type": "statement",
    "bg": "cine_capsula",
-   "trans": "fundido",
+   "trans": "negro",
    "cam": {
     "tipo": "zoom-in",
     "fuerza": 0.3
    },
    "percusion": true,
-   "text": "Tres viajeros dentro de una *bala de aluminio*",
-   "say": "Tres hombres suben a una cápsula de aluminio… y el cañón dispara.",
+   "text": "Un disparo así… habría sido *mortal*",
+   "say": "Aunque un disparo así… habría aplastado a sus pasajeros en un instante.",
    "captions": false
   },
   {
    "type": "statement",
-   "bg": "cine_nebulosa",
+   "bg": "dividida:cine_grabado|cine_cohete|1865 · Novela|1969 · Apolo 11",
    "trans": "destello",
-   "cam": {
-    "tipo": "zoom-out",
-    "fuerza": 0.35
-   },
-   "riser": true,
-   "text": "Ciencia ficción… ¿o un *mapa* del futuro?",
-   "say": "Era ciencia ficción. Pero un siglo después, la realidad empezó a parecerse demasiado.",
-   "captions": false
-  },
-  {
-   "type": "statement",
-   "bg": "cine_cohete",
-   "trans": "negro",
-   "cam": {
-    "tipo": "sube",
-    "fuerza": 0.3
-   },
-   "text": "Tres astronautas. Una nave: *Columbia*",
-   "rotulo": "Florida · julio de 1969",
-   "say": "En 1969, tres astronautas despegan desde Florida… en una nave llamada Columbia.",
+   "cam": "fijo",
+   "text": "*104 años* después",
+   "say": "Ciento cuatro años después… tres astronautas despegan desde Florida, en una nave llamada Columbia.",
    "captions": false
   },
   {
@@ -102,8 +98,9 @@
     "tipo": "zoom-in",
     "fuerza": 0.2
    },
-   "text": "Y regresan cayendo en el *Pacífico*",
-   "say": "Y al volver… caen en el océano Pacífico, igual que los viajeros de Verne.",
+   "text": "Y al volver… caen en el *Pacífico*",
+   "rotulo": "24 de julio de 1969",
+   "say": "Y al volver… caen en el Pacífico.",
    "captions": false
   },
   {
@@ -115,9 +112,10 @@
     "fuerza": 0.25
    },
    "revelacion": true,
+   "min_dur": 6.3,
    "text": "Hace cien años, *Julio Verne* escribió un libro sobre un viaje a la Luna",
    "autor": "Neil Armstrong · Apolo 11 · 1969",
-   "say": "Y en el regreso, Neil Armstrong lo dijo en vivo: «Hace cien años, Julio Verne escribió un libro sobre un viaje a la Luna».",
+   "say": "Desde el espacio, Neil Armstrong lo recordó en vivo.",
    "captions": false
   },
   {
@@ -128,8 +126,8 @@
     "tipo": "zoom-in",
     "fuerza": 0.3
    },
-   "text": "¿Imaginación… o el *primer paso* hacia las estrellas?",
-   "say": "Tal vez la imaginación no predice el futuro… tal vez es el primer paso para llegar a él.",
+   "text": "Una idea que esperó *un siglo*",
+   "say": "No fue una profecía. Fue algo más extraño: una idea que esperó un siglo… a que la ciencia la alcanzara.",
    "captions": false
   },
   {
@@ -137,11 +135,12 @@
    "bg": "cine_cosmos",
    "trans": "fundido",
    "cam": "fijo",
-   "post": 1.8,
-   "text": "¿Tú qué *crees*?",
-   "sub": "Déjalo en los comentarios",
+   "post": 1.7,
+   "text": "¿Qué idea de hoy está *esperando su turno*?",
+   "sub": "Escríbela en los comentarios",
    "cta": "Sigue el expediente",
-   "say": "¿Tú qué crees? Déjalo en los comentarios."
+   "say": "¿Qué idea de hoy… estará esperando su turno?"
   }
- ]
+ ],
+ "speed": 1.07
 }

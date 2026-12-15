@@ -4,6 +4,7 @@
 // Estilo: luz volumétrica, niebla, texturas (piedra, papel, metal), siluetas a contraluz; nada de caricatura. (2026-12-14)
 (function () {
   if (!window.ESCENAS || !ESCENAS.registrar) return;
+  const REG = {}; const reg = (n, fn) => { REG[n] = fn; ESCENAS.registrar(n, fn) };
   const W = 1080, H = 1920;
   const R = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646 };
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
@@ -42,7 +43,7 @@
   function vineta(g, k = 0.85) { const gr = g.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.45, H * 0.75); gr.addColorStop(0, 'rgba(4,4,7,0)'); gr.addColorStop(1, `rgba(4,4,7,${k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H) }
 
   // ---------- cine_estudio: estudio del siglo XIX de noche; vela, luz de luna por la ventana, estanterías en sombra y un escritor en silueta a contraluz (arg "vacio" = sin persona) ----------
-  ESCENAS.registrar('cine_estudio', (o, g) => {
+  reg('cine_estudio', (o, g) => {
     const vacio = /vacio/.test(o.arg || ''), r = R(1865);
     const pared = textura(270, 480, 6, 5, 11, v => mezcla([12, 11, 16], [34, 30, 38], v * v));
     const madera = textura(270, 120, 18, 4, 5, (v, x) => mezcla([22, 14, 10], [58, 38, 24], (Math.sin(x * 0.25 + v * 9) * 0.5 + 0.5) * 0.6 + v * 0.4));
@@ -92,7 +93,7 @@
   });
 
   // ---------- cine_pergamino: papel antiguo a la luz de una vela, con letra manuscrita que se va escribiendo (arg = título, p. ej. "De la Terre à la Lune · 1865") ----------
-  ESCENAS.registrar('cine_pergamino', (o, g) => {
+  reg('cine_pergamino', (o, g) => {
     const tit = o.arg || '';
     const papel = textura(270, 480, 5, 6, 21, (v, x, y) => { const e = Math.min(x, 270 - x, y, 480 - y) / 60; const q = Math.min(1, e); return mezcla([60, 44, 26], [214, 196, 158], (0.55 + v * 0.45) * (0.35 + 0.65 * q)) });
     const r = R(7), lineas = Array.from({ length: 13 }, (_, i) => ({ y: 640 + i * 66, w: 560 + r() * 260, seg: Array.from({ length: 34 }, () => r()) }));
@@ -103,10 +104,10 @@
       g.globalAlpha = 0.18; for (let i = 0; i < 6; i++) halo(g, 150 + hh(i, 1, 4) * 800, 300 + hh(i, 2, 4) * 1300, 60 + hh(i, 3, 4) * 140, 'rgba(70,45,20,A)', 0.8); g.globalAlpha = 1;
       if (/calculos/.test(o.arg || '')) { // diagrama de trayectoria Tierra → Luna dibujado a tinta, que se traza con el tiempo
         const q = Math.min(1, lt / 3.5); g.strokeStyle = 'rgba(30,20,12,0.85)'; g.lineWidth = 3; g.fillStyle = 'rgba(30,20,12,0.85)';
-        g.beginPath(); g.arc(250, 1260, 90, 0, 7); g.stroke(); g.beginPath(); g.arc(820, 700, 50, 0, 7); g.stroke();
-        g.font = 'italic 700 34px GTitulo, serif'; g.textAlign = 'center'; g.fillText('Terre', 250, 1400); g.fillText('Lune', 820, 800);
-        g.setLineDash([10, 10]); g.beginPath(); for (let i = 0; i <= 60 * q; i++) { const u = i / 60, x = 250 + (820 - 250) * u, y = 1260 + (700 - 1260) * u - Math.sin(u * Math.PI) * 320; i ? g.lineTo(x, y) : g.moveTo(x, y) } g.stroke(); g.setLineDash([]);
-        for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(250, 1260, 120 + i * 70, -1.2, -0.5); g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1 }
+        g.beginPath(); g.arc(250, 1420, 90, 0, 7); g.stroke(); g.beginPath(); g.arc(820, 980, 50, 0, 7); g.stroke();
+        g.font = 'italic 700 34px GTitulo, serif'; g.textAlign = 'center'; g.fillText('Terre', 250, 1560); g.fillText('Lune', 820, 1075);
+        g.setLineDash([10, 10]); g.beginPath(); for (let i = 0; i <= 60 * q; i++) { const u = i / 60, x = 250 + (820 - 250) * u, y = 1420 + (980 - 1420) * u - Math.sin(u * Math.PI) * 260; i ? g.lineTo(x, y) : g.moveTo(x, y) } g.stroke(); g.setLineDash([]);
+        for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(250, 1420, 120 + i * 70, -1.2, -0.5); g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1 }
       }
       if (tit && !/calculos/.test(tit)) { g.fillStyle = 'rgba(28,18,10,0.92)'; g.font = 'italic 700 64px Playfair, "Playfair Display", GTitulo, serif'; g.textAlign = 'center'; g.fillText(tit, W / 2, 520) }
       // letra manuscrita que avanza con el tiempo
@@ -121,7 +122,7 @@
   });
 
   // ---------- cine_grabado: recreación en estilo grabado del siglo XIX del cañón lunar de Julio Verne (Columbiad) con la Luna, el humo y la multitud ----------
-  ESCENAS.registrar('cine_grabado', (o, g) => {
+  reg('cine_grabado', (o, g) => {
     const base = cv(W, H), b = base.getContext('2d'), r = R(1865);
     b.fillStyle = '#2a2318'; b.fillRect(0, 0, W, H);
     const pap = textura(270, 480, 7, 5, 31, v => mezcla([30, 25, 17], [92, 78, 54], v)); b.globalAlpha = 0.9; b.drawImage(pap, 0, 0, W, H); b.globalAlpha = 1;
@@ -152,7 +153,7 @@
   });
 
   // ---------- cine_nebulosa: espacio profundo con nebulosa violeta y dorada, polvo y estrellas en tres profundidades ----------
-  ESCENAS.registrar('cine_nebulosa', (o, g) => {
+  reg('cine_nebulosa', (o, g) => {
     const neb = textura(360, 640, 2.2, 6, 41, (v, x, y) => { const w = Math.max(0, v - 0.38) * 2.4; const c = mezcla([9, 9, 13], [56, 35, 66], Math.min(1, w)); const gold = Math.max(0, v - 0.66) * 3; return mezcla(c, [183, 154, 98], Math.min(0.8, gold)) });
     const neb2 = textura(270, 480, 4, 5, 43, v => { const a = Math.max(0, v - 0.5) * 2; return [120, 80, 140, Math.min(255, a * 120)] });
     const E1 = estrellas(5, 260), E2 = estrellas(6, 90), E3 = estrellas(7, 25);
@@ -168,7 +169,7 @@
   });
 
   // ---------- cine_cohete: lanzamiento nocturno de un cohete genérico (sin logos) junto a su torre, con llama, nubes de humo y resplandor ----------
-  ESCENAS.registrar('cine_cohete', (o, g) => {
+  reg('cine_cohete', (o, g) => {
     const humo = textura(270, 240, 4, 5, 51, v => { const a = Math.max(0, v - 0.35) * 1.8; return [210, 196, 176, Math.min(255, a * 255)] });
     const E = estrellas(9, 120, 900);
     return { draw(lt, t) {
@@ -200,7 +201,7 @@
   });
 
   // ---------- cine_luna: la Luna de cerca, con cráteres, terminador y estrellas; se desplaza lentamente ----------
-  ESCENAS.registrar('cine_luna', (o, g) => {
+  reg('cine_luna', (o, g) => {
     const S = 900, tex = cv(S, S), x = tex.getContext('2d'), n = fbm(225, 225, 5, 6, 61), d = x.createImageData(225, 225), rr = R(61);
     const cr = Array.from({ length: 60 }, () => ({ x: rr() * 225, y: rr() * 225, r: 2 + rr() * rr() * 26 }));
     for (let j = 0; j < 225; j++) for (let i = 0; i < 225; i++) { let v = 0.45 + n[j * 225 + i] * 0.5; for (const c of cr) { const dd = Math.hypot(i - c.x, j - c.y) / c.r; if (dd < 1) v -= 0.18 * (1 - dd); else if (dd < 1.25) v += 0.1 * (1.25 - dd) * 4 } const k = Math.max(0, Math.min(1, v)); const p = (j * 225 + i) * 4; d.data[p] = 120 + k * 120; d.data[p + 1] = 116 + k * 114; d.data[p + 2] = 108 + k * 104; d.data[p + 3] = 255 }
@@ -217,7 +218,7 @@
   });
 
   // ---------- cine_oceano: océano de noche con luna entre nubes, reflejo y olas; arg "capsula" = una cápsula baja con tres paracaídas ----------
-  ESCENAS.registrar('cine_oceano', (o, g) => {
+  reg('cine_oceano', (o, g) => {
     const cap = /capsula/.test(o.arg || '');
     const nubes = textura(270, 240, 3, 5, 71, v => { const a = Math.max(0, v - 0.45) * 2; return [40, 36, 50, Math.min(255, a * 255)] });
     const E = estrellas(17, 80, 800);
@@ -239,7 +240,7 @@
   });
 
   // ---------- cine_transmision: habitación oscura con un televisor antiguo encendido (imagen granulada de la Tierra), líneas de barrido y estática ----------
-  ESCENAS.registrar('cine_transmision', (o, g) => {
+  reg('cine_transmision', (o, g) => {
     const est = [0, 1, 2, 3].map(k => textura(120, 90, 30, 1, 90 + k, v => [v * 255, v * 255, v * 255]));
     return { draw(lt, t) {
       g.globalCompositeOperation = 'source-over'; g.fillStyle = '#060608'; g.fillRect(0, 0, W, H);
@@ -263,7 +264,7 @@
   });
 
   // ---------- cine_abismo: mar negro en tormenta, niebla y una silueta colosal que se insinúa entre la bruma, con relámpagos (horror cósmico; diseño propio) ----------
-  ESCENAS.registrar('cine_abismo', (o, g) => {
+  reg('cine_abismo', (o, g) => {
     const nubes = textura(270, 300, 3, 6, 81, v => { const a = Math.max(0, v - 0.3) * 1.6; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
     return { draw(lt, t) {
       g.globalCompositeOperation = 'source-over'; g.drawImage(nubes, 0, 0, W, 1300);
@@ -284,7 +285,7 @@
     } };
   });
   // ---------- cine_cosmos: campo profundo de galaxias con parallax en tres planos, una galaxia espiral que gira y bruma violeta; la cámara avanza hacia la inmensidad ----------
-  ESCENAS.registrar('cine_cosmos', (o, g) => {
+  reg('cine_cosmos', (o, g) => {
     const neb = textura(270, 480, 2.5, 6, 101, v => { const a = Math.max(0, v - 0.45) * 2.2; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
     const r = R(2024), gal = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * H, z: 0.3 + r() * 1.7, a: r() * Math.PI, e: 0.3 + r() * 0.7, s: 4 + r() * 14, c: r() < 0.25 ? [183, 154, 98] : [229, 222, 208] }));
     const E = estrellas(31, 320);
@@ -303,7 +304,7 @@
   });
 
   // ---------- cine_capsula: la cápsula-proyectil victoriana (latón, remaches, ventanillas encendidas) atravesando el espacio, con la Tierra detrás y estrellas en estela ----------
-  ESCENAS.registrar('cine_capsula', (o, g) => {
+  reg('cine_capsula', (o, g) => {
     const E = estrellas(41, 260); const metal = textura(120, 240, 8, 4, 111, v => mezcla([70, 52, 30], [196, 160, 98], v));
     return { draw(lt, t) {
       g.globalCompositeOperation = 'source-over'; g.fillStyle = '#07070a'; g.fillRect(0, 0, W, H);
@@ -323,7 +324,7 @@
   });
 
   // ---------- cine_tierra: la Tierra saliendo sobre el horizonte de la Luna (recreación original), en silencio y a oscuras ----------
-  ESCENAS.registrar('cine_tierra', (o, g) => {
+  reg('cine_tierra', (o, g) => {
     const suelo = textura(270, 160, 10, 6, 121, v => mezcla([28, 27, 30], [132, 128, 122], v * v));
     const nubes = textura(200, 200, 5, 5, 123, v => { const a = Math.max(0, v - 0.5) * 2.5; return [235, 235, 240, Math.min(255, a * 255)] });
     const E = estrellas(51, 200, 1300);
@@ -343,7 +344,7 @@
   });
 
   // ---------- cine_portal: geometría sagrada dorada (triángulo, círculos en razón áurea y espiral) que gira lentamente sobre una nebulosa; firma de cierre ----------
-  ESCENAS.registrar('cine_portal', (o, g) => {
+  reg('cine_portal', (o, g) => {
     const neb = textura(270, 480, 2.4, 6, 131, v => { const a = Math.max(0, v - 0.42) * 2.4; return mezcla([9, 9, 13], [56, 35, 66], Math.min(1, a)) });
     const E = estrellas(61, 240); const PHI = 1.618;
     return { draw(lt, t) {
@@ -354,6 +355,30 @@
       g.globalAlpha = ap * 0.8; g.lineWidth = 3; g.beginPath(); for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * 2 * Math.PI / 3; g.lineTo(Math.cos(a) * 330, Math.sin(a) * 330) } g.closePath(); g.stroke();
       g.globalAlpha = ap * 0.45; g.lineWidth = 1.6; g.beginPath(); let a = 0, rr2 = 4; g.moveTo(0, 0); for (let i = 0; i < 260; i++) { a += 0.06; rr2 *= 1.0185; g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) } g.stroke(); g.restore();
       halo(g, cx, cy, 260, 'rgba(183,154,98,A)', 0.14 * ap); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; vineta(g, 0.85);
+    } };
+  });
+
+  // ---------- COMPOSICIONES (2026-12-14): combinan escenarios de canvas en una sola pantalla, estilo reels de misterio ----------
+  // "mosaico:A|B|C|D" → cuadrícula 2×2 (cada cuadro es un 9:16 completo a la mitad); "dividida:A|B|Etiqueta A|Etiqueta B" → mitad superior e inferior.
+  const sub = spec => { const [n, ...a] = spec.split(':'); const c = cv(W, H), x = c.getContext('2d'); if (!REG[n]) throw new Error('escenario de canvas desconocido en composición: ' + n); return { c, s: REG[n]({ arg: a.join(':') }, x) } };
+  function linea(g, x0, y0, x1, y1) { g.strokeStyle = '#050507'; g.lineWidth = 14; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(183,154,98,0.8)'; g.lineWidth = 3; g.stroke() }
+  reg('mosaico', (o, g) => {
+    const S = (o.arg || 'cine_cosmos|cine_luna|cine_nebulosa|cine_tierra').split('|').slice(0, 4).map(sub);
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = '#09090D'; g.fillRect(0, 0, W, H);
+      S.forEach((q, i) => { q.s.draw(lt + i * 0.7, t + i * 3.1); const x = (i % 2) * W / 2, y = Math.floor(i / 2) * H / 2, z = 1.06 + 0.02 * Math.sin(t * 0.3 + i);
+        g.save(); g.beginPath(); g.rect(x, y, W / 2, H / 2); g.clip(); g.translate(x + W / 4, y + H / 4); g.scale(z, z); g.drawImage(q.c, -W / 4, -H / 4, W / 2, H / 2); g.restore() });
+      linea(g, W / 2, 0, W / 2, H); linea(g, 0, H / 2, W, H / 2);
+      const d = g.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 700); d.addColorStop(0, 'rgba(4,4,7,0.55)'); d.addColorStop(1, 'rgba(4,4,7,0)'); g.fillStyle = d; g.fillRect(0, 0, W, H);
+    } };
+  });
+  reg('dividida', (o, g) => {
+    const p = (o.arg || 'cine_grabado|cine_cohete').split('|'); const A = sub(p[0]), B = sub(p[1]); const la = p[2] || '', lb = p[3] || '';
+    const rot = (txt, y) => { if (!txt) return; g.font = '800 36px GTexto, Inter, sans-serif'; txt = txt.toUpperCase(); g.textAlign = 'left'; g.fillStyle = 'rgba(9,9,13,0.6)'; const w = g.measureText(txt).width; g.fillRect(52, y - 46, w + 40, 64); g.fillStyle = '#E5DED0'; g.fillText(txt, 72, y); g.fillStyle = '#B79A62'; g.fillRect(52, y - 46, 4, 64) };
+    return { draw(lt, t) {
+      A.s.draw(lt, t); B.s.draw(lt, t + 2);
+      g.globalCompositeOperation = 'source-over'; g.drawImage(A.c, 0, 480, W, 960, 0, 0, W, 960); g.drawImage(B.c, 0, 480, W, 960, 0, 960, W, 960);
+      linea(g, 0, 960, W, 960); rot(la, 330); rot(lb, 1260);
     } };
   });
 
