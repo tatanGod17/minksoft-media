@@ -96,3 +96,11 @@ Cómo leerlos:
 - Comparar dentro de la misma plataforma y con una edad parecida (por ejemplo, a los 7 días).
 - Con menos de 5 videos medidos en una plataforma solo hay pistas, no conclusiones. Decirlo así.
 - Cada propuesta nueva dice qué aprendizaje aplica, o que todavía no hay datos suficientes.
+
+## 8. Subtítulos y ajustes de producción (aprendido en el expediente 004; sin tocar el motor)
+- Subtítulos activados. Después de `build_audio.py`: `ELEVENLABS_API_KEY=… python3 subtitulos.py alinear <carpeta>` y `python3 subtitulos.py corregir <carpeta>`: usan el tiempo real de cada palabra. Nunca escribir la clave en archivos.
+- `"captions":true` en cada escena menos el cierre: si no, el motor oculta los subtítulos que se parecen al título y las frases quedan cortadas.
+- Escenas con `"trans":"negro"`: `"pre":0.45`. Si no, el primer subtítulo nace oscuro y el golpe grave tapa la primera palabra.
+- Planos de menos de ~1,5 s: sin texto grande (no alcanza a aparecer); basta el subtítulo.
+- Nada claro (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
+- Los efectos deben quedar al menos 8 dB por debajo de la voz, medido palabra por palabra. Ejemplo completo: `004_timeline.json`.
