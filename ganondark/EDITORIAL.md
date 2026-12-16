@@ -4,6 +4,7 @@ Pedido del usuario (2026-12-15). Solo aplica a Ganondark. No cambia el motor com
 **Objetivo:** que la persona se detenga, quiera descubrir la historia y siga explorando Ganondark.
 
 ## 1. Flujo de cada video
+**Antes de empezar:** si `HISTORIAL.md` ya tiene un video entregado con la fecha de hoy (hora de Bogotá), el usuario lo adelantó. No produzcas otro ni envíes avisos: termina ahí.
 1. **Investigar** el tema y revisar `HISTORIAL.md` y `python3 resultados.py informe`.
 2. **Decidir** título, gancho y guion sin consultar, con las listas de las secciones 2 a 4. La ficha queda en `propuestas/NNN.md` (registro interno).
 3. **Producir** el video completo.
@@ -102,6 +103,8 @@ Cómo leerlos:
 - Subtítulos activados. Después de `build_audio.py`: `ELEVENLABS_API_KEY=… python3 subtitulos.py alinear <carpeta>` y `python3 subtitulos.py corregir <carpeta>`: usan el tiempo real de cada palabra. Nunca escribir la clave en archivos.
 - `"captions":true` en cada escena menos el cierre: si no, el motor oculta los subtítulos que se parecen al título y las frases quedan cortadas.
 - Escenas con `"trans":"negro"`: `"pre":0.45`. Si no, el primer subtítulo nace oscuro y el golpe grave tapa la primera palabra.
+- Planos de menos de ~2 s: entran con `"trans":"corte"`; el fundido dura 1 s y los taparía.
+- Escenarios nuevos: empezar cada cuadro pintando el lienzo completo. Si queda una zona sin cubrir, la luz se acumula y se quema, y en los fotogramas sueltos no se nota: mirar también cuadros del video ya renderizado.
 - Planos de menos de ~1,5 s: sin texto grande (no alcanza a aparecer); basta el subtítulo.
 - El perfil ya pone una sombra suave tras cada subtítulo. Aun así, conviene no dejar objetos claros (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
 - Los efectos deben quedar al menos 8 dB por debajo de la voz, medido palabra por palabra. Ejemplo completo: `004_timeline.json`.
