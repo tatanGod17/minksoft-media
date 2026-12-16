@@ -17,10 +17,10 @@ goteo=cv2.GaussianBlur(goteo,(0,0),3); mancha=np.clip(d1*1.35+d2*1.1*(F*1.3)+got
 amb=np.clip((fract(n,n,.6)-.62)*3,0,1)*.45
 pap=np.zeros((n,n,3),np.float32)+np.array([.34,.27,.12]); u=X/n*8*2*np.pi; v=Y/n*8*2*np.pi; pat=(np.cos(u)*np.cos(v)+.5*np.cos(2*u+np.sin(v))*np.cos(2*v)); pat=np.clip(pat*2,-1,1)[:,:,None]; pap*=1+.14*pat; pap*=(.72+.45*G)[:,:,None]
 def papel(k):
-    q=np.clip(amb+mancha*k,0,1)[:,:,None]; c=pap*(1-q*.97)+np.array([.020,.012,.003])*q; c-=borde[:,:,None]*k*np.array([.05,.05,.04]); cv2.imwrite(f'/root/rey/b/papel{k}.png',np.clip(c,0,1)[:,:,::-1]**(1/2.2)*255); cv2.imwrite(f'/root/rey/b/papelr{k}.png',np.clip(.92-q[:,:,0]*.22,0,1)*255)
+    q=np.clip(amb+mancha*k,0,1)[:,:,None]; c=pap*(1-q*.97)+np.array([.020,.012,.003])*q; c-=borde[:,:,None]*k*np.array([.05,.05,.04]); cv2.imwrite(TMP+f'papel{k}.png',np.clip(c,0,1)[:,:,::-1]**(1/2.2)*255); cv2.imwrite(TMP+f'papelr{k}.png',np.clip(.92-q[:,:,0]*.22,0,1)*255)
 k=float(ARG.get('k',1)); papel(k); papel(0.0)
 def mp(k,esp=False):
-    m=bpy.data.materials.new('papel'); m.use_nodes=True; nt=m.node_tree; p=nt.nodes['Principled BSDF']; a=imagen(nt,f'/root/rey/b/papel{k}.png',ext='REPEAT'); b=imagen(nt,f'/root/rey/b/papelr{k}.png','Non-Color',ext='REPEAT'); nt.links.new(a.outputs[0],p.inputs['Base Color']); nt.links.new(b.outputs[0],p.inputs['Roughness']); return m
+    m=bpy.data.materials.new('papel'); m.use_nodes=True; nt=m.node_tree; p=nt.nodes['Principled BSDF']; a=imagen(nt,TMP+f'papel{k}.png',ext='REPEAT'); b=imagen(nt,TMP+f'papelr{k}.png','Non-Color',ext='REPEAT'); nt.links.new(a.outputs[0],p.inputs['Base Color']); nt.links.new(b.outputs[0],p.inputs['Roughness']); return m
 nueva((0,0,0),0); W=1.05; H=2.55; pa=mp(0.0) ; pm=mp(k); zo=mat('zocalo',(.10,.05,.026),(.04,.018,.01),rug=.38,rug2=.7,esc=6,bump=.3,estira=(1,1,.2),dist=.004); al=mat('moqueta',(.15,.035,.022),(.05,.012,.010),rug=.97,esc=70,bump=.7,dist=.006); te=mat('cielor',(.30,.27,.20),(.16,.13,.09),rug=.95,esc=1.6,bump=.4,dist=.01); oro=mat('laton',(.6,.4,.15),rug=.3,metal=1,bump=0)
 Lg=70
 rejilla('suelo',2,2,lambda u,w:(-W+2*W*u,-3+Lg*w,0),al); rejilla('techo',2,2,lambda u,w:(-W+2*W*u,-3+Lg*w,H),te)

@@ -1,6 +1,6 @@
 from figuras import *
 import cv2
-B='/root/rey/b/'; r=R(77); n=2048
+B=TMP; r=R(77); n=2048
 def fr(h,w,b=.6,k=9,s=2):
     a=np.zeros((h,w),np.float32)
     for i in range(1,k): a+=cv2.resize(r.normal(size=(s**i+1,s**i+1)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*b**i

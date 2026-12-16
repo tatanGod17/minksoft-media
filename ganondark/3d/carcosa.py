@@ -1,5 +1,5 @@
 from lago import *
-r=R(int(ARG.get('sem',12))); nueva((.42,.25,.07),.16); a=np.load('/root/rey/b/cielo.npy'); rng=R(5); a=a[:,::-1]*1.0
+r=R(int(ARG.get('sem',12))); nueva((.42,.25,.07),.16); a=np.load(TMP+'cielo.npy') if os.path.exists(TMP+'cielo.npy') else cielo_tex(); rng=R(5); a=a[:,::-1]*1.0
 # este cielo no lleva el Signo: se tapan las estrellas de esa zona con nube limpia
 h,w=a.shape[:2]; c0=w-1-1212; z=a[1240:1560,c0-170:c0+170]; a[1240:1560,c0-170:c0+170]=cv2.resize(cv2.resize(a[820:1140,c0-600:c0-260],(10,10),interpolation=cv2.INTER_AREA),(340,320),interpolation=cv2.INTER_CUBIC)*(z.mean()/a[820:1140,c0-600:c0-260].mean())
 cielo_obj(np.ascontiguousarray(a),y=420,w=1150,z0=-60,f=1.25)

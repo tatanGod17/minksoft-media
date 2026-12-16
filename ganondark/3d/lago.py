@@ -15,7 +15,7 @@ def cielo_tex():
     for P,wd in signo.trazos():
         L=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; m=max(4,int(L[-1]/.26))
         for q in np.linspace(0,L[-1],m): i=min(len(P)-1,np.searchsorted(L,q)); estrella(cx+P[i,0]*e+r.normal(0,2.5),cy-P[i,1]*e+r.normal(0,2.5),1.5+26*wd[i]*r.uniform(.65,1.15))
-    x,yy,_=signo.PUNTO; estrella(cx+x*e,cy-yy*e,4); np.save('/root/rey/b/cielo.npy',base.astype(np.float32)); return base.astype(np.float32)
+    x,yy,_=signo.PUNTO; estrella(cx+x*e,cy-yy*e,4); np.save(TMP+'cielo.npy',base.astype(np.float32)); return base.astype(np.float32)
 def cielo_obj(a,y=240,w=420,z0=-6,f=1.0):
     h=w*a.shape[0]/a.shape[1]; im=bpy.data.images.new('cielo',a.shape[1],a.shape[0],float_buffer=True); im.colorspace_settings.name='Non-Color'; b=np.ones((*a.shape[:2],4),np.float32); b[:,:,:3]=a[::-1]; im.pixels.foreach_set(b.ravel()); im.pack(); m=emis('cielo',(1,1,1),f); nt=m.node_tree; t=N(nt,'TexImage'); t.image=im; e=[n for n in nt.nodes if n.type=='EMISSION'][0]; nt.links.new(t.outputs[0],e.inputs[0]); return malla('cielo',[(-w/2,y,z0),(w/2,y,z0),(w/2,y,z0+h),(-w/2,y,z0+h)],[(0,1,2,3)],m,[(0,0),(1,0),(1,1),(0,1)])
 def torre(x,y,h,w,m,r,ar):

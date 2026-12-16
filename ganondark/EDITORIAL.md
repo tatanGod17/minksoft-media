@@ -118,5 +118,27 @@ Creada por el usuario con El Rey de Amarillo. Reglas propias, distintas a «Expe
 - Es **ficción**: terror psicológico, no documental. El misterio queda abierto a propósito (aquí no aplica «ningún cabo suelto»), pero el video lleva al cierre un crédito que dice que es ficción y en qué obra se inspira. Solo obras de dominio público.
 - El guion se envía antes **solo si el usuario lo pide** para ese video.
 - Nada de sustos baratos ni criaturas explícitas: lo que no se ve da más miedo. Silencios antes de cada giro.
-- Imagen 3D realista con montaje propio: `archivos/001/LEEME.md` (reutilizable; tarda unas 2 h de render).
+- Imagen 3D realista con el taller `3d/LEEME.md`.
+- Frecuencia: uno cada 1 o 2 semanas. La tarea programada lo hace solo un domingo y solo si han pasado 10 días o más desde la última fila `A00N`.
 - Numeración aparte: `Archivos del Abismo · 00N`, fila `A00N` en el historial.
+
+## Presupuesto por video (usuario, 2026-12-16: gastar menos tokens y tiempo)
+El objetivo es publicar varios videos por semana. Se conserva la calidad de la historia y se ahorra en todo lo demás.
+
+| | Expediente Abismo | Archivos del Abismo (3D) |
+|---|---|---|
+| Escenarios nuevos | máximo 4 | máximo 5 |
+| Resto de las tomas | biblioteca (`catalogo.json`), con otra luz o encuadre | `3d/placas` y variaciones |
+| Imágenes 3D calculadas | 0 a 2 | máximo 10 |
+| Hojas de revisión vistas | 2 antes del render y 1 del video final | igual |
+| Búsquedas y páginas web | máximo 8 | máximo 4 |
+| Render completo | una sola vez | una sola vez |
+
+- **No leer archivos largos completos** (`cine.js`, `README.md`, timelines): buscar con `grep` la parte necesaria y recortar la salida. Del historial bastan las últimas 8 filas.
+- **Pocas llamadas y completas:** agrupar comandos, no imprimir registros largos y esperar los renders con una sola espera larga.
+- Hojas de revisión de 2000 px de ancho como máximo; nada de abrir cuadros sueltos si la hoja ya lo muestra.
+- Lo nuevo se guarda en la biblioteca con nombre claro, para que el siguiente video lo tenga gratis.
+- Si se llega al límite, se simplifica el plano; no se rebaja el guion, la exactitud ni los subtítulos.
+- La regla de variedad sigue: un mismo escenario no aparece en dos videos seguidos.
+- Cada video pedido a mano conviene hacerlo en un chat nuevo: todo lo necesario está en el repositorio.
+

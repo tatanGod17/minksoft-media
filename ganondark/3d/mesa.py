@@ -2,7 +2,7 @@ from figuras import *
 from comun import _guarda,_aux
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import cv2
-B='/root/rey/b/'; v=ARG['v']; r=R(17)
+B=TMP; v=ARG['v']; r=R(17)
 def fr(h,w,b=.6,k=9,s=2,rr=r):
     a=np.zeros((h,w),np.float32)
     for i in range(1,k): a+=cv2.resize(rr.normal(size=(s**i+1,s**i+1)).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*b**i
@@ -48,7 +48,7 @@ if v=='paginas':
     m=emis('_uv',(1,1,1),1); nt=m.node_tree; tc=N(nt,'TexCoord'); e=[n for n in nt.nodes if n.type=='EMISSION'][0]; oi=N(nt,'ObjectInfo'); cx=N(nt,'SeparateXYZ'); cc=N(nt,'CombineXYZ'); nt.links.new(tc.outputs['UV'],cx.inputs[0]); nt.links.new(cx.outputs[0],cc.inputs[0]); nt.links.new(cx.outputs[1],cc.inputs[1]); nt.links.new(oi.outputs['Object Index'],cc.inputs[2]); nt.links.new(cc.outputs[0],e.inputs[0])
     for o in bpy.data.objects: o.pass_index=0
     P[1].pass_index=1; P[0].pass_index=2
-    def pr(vl): vl.material_override=m; bpy.context.scene.cycles.samples=1; _guarda('paginas_uv')
+    def pr(vl): vl.material_override=m; bpy.context.scene.cycles.samples=1; _guarda(ARG.get('n','paginas')+'_uv')
     _aux(pr)
 if v=='lacre':
     k=float(ARG.get('k',1)); n=900; m=signo.mascara(n,rug=1); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),7); Z=fr(n,n,.6)
@@ -67,7 +67,7 @@ if v=='lacre':
     vela(-.085,.082,.42,.085); luz('AREA',(.11,.12,.045),(0,0,.012),.11,(1,.74,.42),.03); luz('AREA',(.3,-.2,.2),(0,0,0),.25,(.4,.55,1),.12)
     camara((.030,-.118,.150),(.0015,.0035,.010),50,(0,0,.013),3.6,4); saca('lacre%d'%round(k*100),prof=k==1)
 if v=='mano':
-    nueva((.02,.018,.016),.05); mesa(); bpy.ops.import_scene.gltf(filepath='/root/rey/mod/package/dist/profiles/generic-hand/left.glb'); ob=[o for o in bpy.data.objects if o.type=='MESH' and len(o.data.vertices)>300][-1]; print('HAND',ob.name,len(ob.data.vertices),[tuple(round(q,3) for q in ob.matrix_world@Vector(c)) for c in ob.bound_box][::6],[b.name for b in (bpy.data.objects[ob.parent.name].pose.bones if ob.parent and ob.parent.type=='ARMATURE' else [])][:30])
+    nueva((.02,.018,.016),.05); mesa(); bpy.ops.import_scene.gltf(filepath=G3D+'/mod/package/dist/profiles/generic-hand/left.glb'); ob=[o for o in bpy.data.objects if o.type=='MESH' and len(o.data.vertices)>300][-1]; print('HAND',ob.name,len(ob.data.vertices),[tuple(round(q,3) for q in ob.matrix_world@Vector(c)) for c in ob.bound_box][::6],[b.name for b in (bpy.data.objects[ob.parent.name].pose.bones if ob.parent and ob.parent.type=='ARMATURE' else [])][:30])
     if ARG.get('i'): sys.exit()
     # palma hacia arriba, sobre la mesa; tinta fresca
     ar=bpy.data.objects[ob.parent.name] if ob.parent else None; bw=lambda n: (ar.matrix_world@ar.pose.bones[n].head) if ar else None

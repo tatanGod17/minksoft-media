@@ -1,0 +1,11 @@
+{"fin": 12.0, "serie": "Archivos del Abismo · 000", "timeline": "timeline.json", "portada": 0.6,
+ "gancho": {"hasta": 1.9, "lineas": [["No leas", 136], ["esto", 190, "amarillo"]]},
+ "sin_subtitulo": ["No leas esto."],
+ "tomas": [
+  {"t": 0,    "img": "cripta", "zoom": [1.04, 1.14], "foco": [0.5, 0.5], "avance": [0, -50], "ev": 1.5, "parpadeo": 0.1, "bruma": 0.5},
+  {"t": 2.19, "img": "bosque", "entra": "negro:0.12", "zoom": [1.0, 1.08], "avance": [0, -60], "ev": 1.2, "tinte": "luna", "bruma": 0.8, "bruma_color": [0.03, 0.04, 0.05]},
+  {"t": 5.48, "img": "teatro_telon", "entra": "negro:0.12", "respira": {"mascara": "teatro_telon_m_tela", "fuerza": 1.2}, "ev": 1.0},
+  {"t": 8.83, "img": "libro_blanco", "entra": "fundido:0.3", "escribe": {"uv": "libro_blanco_uv", "lineas": ["Cada frase aparece", "escrita a mano."], "de": 9.0, "a": 10.6}, "luz": [0.5, 0.45, 0.6, 0.4, 0.4]}],
+ "textos": [{"de": 11.0, "a": 11.9, "lineas": ["Texto final", "sin voz."], "color": "amarillo"}],
+ "sonido": {"cama": [[0, 0.6], [5.2, 0.8], [5.4, 0], [6, 0.4], [12, 0.6]], "silencios": [[8.6, 8.83]],
+  "efectos": [["latido", 0.1], ["pasos", 2.4, 1, 0.2, 2.5], ["viento", 2.2, 1, -0.3, 3], ["respiro", 5.7], ["pluma", 9.0, 1, 0.1, 1.6], ["golpe", 10.9]]}}

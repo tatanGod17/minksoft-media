@@ -1,9 +1,13 @@
 import bpy,bmesh,math,sys,os,time,numpy as np
 from mathutils import Vector,Matrix,noise
-sys.path.insert(0,'/root/rey/b'); import signo
-OUT='/root/rey/out/'; R=np.random.default_rng
+AQUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQUI); import signo
+G3D=os.path.expanduser(os.environ.get('G3D','~/g3d')); TMP=G3D+'/tmp/'; OUT=G3D+'/out/'; [os.makedirs(q,exist_ok=True) for q in (TMP,OUT)]; R=np.random.default_rng
 ARG=dict(a.split('=') for a in sys.argv[1:] if '=' in a); PCT=float(ARG.get('p',25)); MU=int(ARG.get('s',24))
+# variaciones que valen para CUALQUIER escenario, sin tocar su código (ver LEEME.md)
+TONOS=dict(normal=(1,1,1),frio=(.55,.78,1.25),luna=(.40,.58,1.0),rojo=(1.3,.30,.18),verde=(.55,1.05,.62),sepia=(1.15,.92,.62),gris=(.85,.85,.85)); TONO=TONOS[ARG.get('tono','normal')]; KLUZ=float(ARG.get('luz',1)); KNIE=float(ARG.get('niebla',1))
+def _xyz(k): return tuple(float(q) for q in ARG[k].split(',')) if k in ARG else None
 def nueva(cielo=(0,0,0),fuerza=0):
+    cielo=tuple(a*b for a,b in zip(cielo,TONO)); fuerza*=KLUZ
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=MU; c.use_denoising=True; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.max_bounces=6; c.diffuse_bounces=3; c.glossy_bounces=3; c.transparent_max_bounces=12; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
     s.render.resolution_x=1188; s.render.resolution_y=2112; s.render.resolution_percentage=int(PCT); s.render.use_persistent_data=True; s.view_settings.view_transform='Raw'; s.render.image_settings.file_format='OPEN_EXR'; s.render.image_settings.color_depth='16'
     w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=w.node_tree.nodes['Background']; b.inputs[0].default_value=(*cielo,1); b.inputs[1].default_value=fuerza; return s
@@ -88,7 +92,7 @@ def tubo(nom,P,radio,m=None,r=None,res=6):
     c.use_fill_caps=True; o=bpy.data.objects.new(nom,c); bpy.context.collection.objects.link(o); c.materials.append(m) if m else None; return o
 def mira(o,a): o.rotation_euler=(Vector(a)-Vector(o.location)+Vector((1e-4,1e-4,0))).to_track_quat('-Z','Y').to_euler()
 def luz(t,c,a,e,col=(1,1,1),tam=1,cono=60,mezcla=.5,ty=None):
-    d=bpy.data.lights.new('l',t); d.energy=e; d.color=col
+    d=bpy.data.lights.new('l',t); d.energy=e*KLUZ; d.color=tuple(min(1,a*b) for a,b in zip(col,TONO))
     if t=='AREA':
         d.size=tam
         if ty: d.shape='RECTANGLE'; d.size_y=ty
@@ -96,18 +100,20 @@ def luz(t,c,a,e,col=(1,1,1),tam=1,cono=60,mezcla=.5,ty=None):
     else: d.shadow_soft_size=tam
     o=bpy.data.objects.new('l',d); bpy.context.collection.objects.link(o); o.location=c; mira(o,a) if a else None; return o
 def camara(c,a,lente=35,foco=None,f=2.8,giro=0):
+    c=_xyz('cam') or c; a=_xyz('mira') or a; lente=float(ARG.get('lente',lente)); giro=float(ARG.get('giro',giro)); foco=_xyz('foco') or (foco if 'cam' not in ARG else None)
     d=bpy.data.cameras.new('c'); d.sensor_fit='VERTICAL'; d.sensor_height=36; d.lens=lente; o=bpy.data.objects.new('c',d); bpy.context.collection.objects.link(o); o.location=c; mira(o,a); o.rotation_euler.rotate_axis('Z',math.radians(giro)); bpy.context.scene.camera=o; d.clip_end=2000; d.clip_start=.005
     if foco: d.dof.use_dof=True; d.dof.focus_distance=(Vector(foco)-Vector(c)).length if hasattr(foco,'__len__') else foco; d.dof.aperture_fstop=f
     return o
 def humo(dens=.02,col=(1,1,1),c=(0,0,0),d=(50,50,50),an=.3):
-    o=caja(c,d); m=bpy.data.materials.new('h'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); v=N(nt,'VolumeScatter'); v.inputs['Density'].default_value=dens; v.inputs['Color'].default_value=(*col,1); v.inputs['Anisotropy'].default_value=an; q=N(nt,'OutputMaterial'); nt.links.new(v.outputs[0],q.inputs['Volume']); pon(o,m); return o
+    o=caja(c,d); m=bpy.data.materials.new('h'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); v=N(nt,'VolumeScatter'); v.inputs['Density'].default_value=dens*KNIE; v.inputs['Color'].default_value=(*col,1); v.inputs['Anisotropy'].default_value=an; q=N(nt,'OutputMaterial'); nt.links.new(v.outputs[0],q.inputs['Volume']); pon(o,m); return o
 def _guarda(nom):
     s=bpy.context.scene; r=OUT+nom+'.exr'; s.render.filepath=r; t=time.time(); bpy.ops.render.render(write_still=True); im=bpy.data.images.load(r); im.colorspace_settings.name='Non-Color'; a=np.empty(len(im.pixels),np.float32); im.pixels.foreach_get(a); w,h=im.size; a=a.reshape(h,w,-1)[::-1,:,:3]; bpy.data.images.remove(im); os.remove(r); np.save(OUT+nom+'.npy',a.astype(np.float16)); print(nom,a.shape,'%.0f s'%(time.time()-t),flush=True); return a
 def _aux(fn):
     s=bpy.context.scene; c=s.cycles; vl=bpy.context.view_layer; v=(c.samples,c.use_denoising,c.use_adaptive_sampling); c.samples=4; c.use_denoising=False; c.use_adaptive_sampling=False; dof=s.camera.data.dof.use_dof; s.camera.data.dof.use_dof=False; w=s.world.node_tree.nodes['Background'].inputs[1]; f=w.default_value; lk=list(w.links); w.default_value=0; fn(vl); vl.material_override=None; w.default_value=f; s.camera.data.dof.use_dof=dof; c.samples,c.use_denoising,c.use_adaptive_sampling=v
 
 def saca(nom,prof=True,mas={}):
-    """color lineal + profundidad (distancia a cámara) + máscaras"""
+    """color lineal + profundidad (distancia a cámara) + máscaras. n=otro_nombre para no pisar el original"""
+    nom=ARG.get('n',nom)
     a=_guarda(nom); hid=[o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('h') and not o.hide_render and len(o.data.polygons)==6 and o.data.materials[0].node_tree.nodes.get('Volume Scatter')]
     for o in hid: o.hide_render=True
     def pr(vl):

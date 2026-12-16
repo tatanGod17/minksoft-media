@@ -1,4 +1,5 @@
 # Archivos del Abismo 001 · «El libro que jamás debiste leer» (cómo se hizo)
+**Para videos nuevos usa `../../3d/LEEME.md`**, que convirtió esto en piezas reutilizables. Los escenarios se mudaron allí; aquí quedan el montaje y el sonido originales, solo como registro.
 No usa el motor compartido para la imagen: cada toma es un escenario 3D (Blender/Cycles en CPU) y el montaje es propio.
 1. **Voz:** `voz.py` → `tools/video/build_audio.py` + `ganondark/subtitulos.py alinear|corregir` (voz GANONDARK, velocidad 0,92).
 2. **Tomas:** `python3 -m venv ~/bl && ~/bl/bin/pip install bpy opencv-python-headless pillow scipy`. Rutas esperadas: guiones en `~/rey/b`, salida en `~/rey/out`, voz en `~/rey/v`. `cola.sh` + `cola2.sh` hacen las 23 imágenes (~2 h con 2 núcleos). Para probar: `p=30 s=32` (menos de 1 min por toma). Cada toma guarda color lineal, profundidad y máscaras.
