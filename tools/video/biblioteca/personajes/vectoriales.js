@@ -41,6 +41,8 @@
     director_juegos: { camisa: '#1a1a24', pantalon: '#1a1a24', zapatos: '#101010', saco: true, pelo: 'corto', color_pelo: 'negro', piel: 'clara', objeto: 'ninguno' },
     guerrero_vasija: { camisa: '#e0ac83', pantalon: '#5a3a1e', zapatos: '#e0ac83', manga: 'corta', sombrero: 'vasija', pelo: 'calvo', piel: 'media', objeto: 'ninguno' },
     juez: { camisa: '#f4f6fb', pantalon: '#15151f', zapatos: '#101010', gabardina: '#15151f', corbata: '#15151f', gafas: 'normal', pelo: 'corto', color_pelo: 'canoso', piel: 'clara', objeto: 'mazo', pose: 'sostener', expresion: 'serio' },
+    nino: { camisa: '#d9433b', pantalon: '#24317a', zapatos: '#f4f6fb', manga: 'corta', pelo: 'corto', cabeza: 1.38, objeto: 'ninguno' },
+    nina: { figura: 'mujer', camisa: C.oro, pantalon: '#5b7fd6', zapatos: '#f4f6fb', manga: 'corta', pelo: 'coleta', cabeza: 1.38, inferior: 'falda', objeto: 'ninguno' },
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -200,7 +202,7 @@
         else if (an === 'flotar') { bob = Math.sin(t * 1.4) * 22; rot = Math.sin(t * 0.9) * 5 }
         else bob = Math.sin(t * 2) * 3;
         Q('.pbody')[0].setAttribute('transform', `translate(0,${f(bob)}) rotate(${f(rot)} 0 -400)`);
-        Q('.ph')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 1.3) * 2.5)} 0 -560)`);
+        Q('.ph')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 1.3) * 2.5)} 0 -560)` + (P.cabeza ? ` translate(0,-560) scale(${P.cabeza}) translate(0,560)` : ''));
       }
     };
   }
@@ -316,6 +318,35 @@
       upd = (Q, lt, t) => { Q('.sd')[0].setAttribute('transform', `translate(0,${f(Math.sin(t * 0.9) * 10)}) rotate(${f(Math.sin(t * 0.5) * 2)} 0 -300)`);
         Q('.lz')[0].setAttribute('opacity', Math.floor(t * 2) % 2 ? 1 : 0.25);
         Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 0.9 + k / 3) % 1); e.setAttribute('opacity', f(1 - q)); e.setAttribute('transform', `translate(0,${f(-q * 90)})`) }) };
+    } else if (t0 === 'consola' || t0 === 'consola_cubo' || t0 === 'sensor_movimiento') {
+      // consolas y sensor de movimiento genéricos, con carita, sin marca ni logos (2026-12-16). estado: "feliz" | "triste" (lágrima) | "sorpresa" | "apagado"; corona:true.
+      // consola = torre (~560 de alto a escala 1; color para variar) · consola_cubo = cubito con cámara (~480) · sensor_movimiento = barra con cámaras sobre un pie (~300); fantasma:true = flota semitransparente.
+      const st = s.estado || 'feliz', cubo = t0 === 'consola_cubo', sen = t0 === 'sensor_movimiento';
+      const sc = c1 || (cubo ? C.cel : sen ? '#39415e' : '#343b57'), sd = shade(sc, 0.7), claro = parseInt(sc.slice(1, 3), 16) > 150, tin = claro ? C.navy : '#fff';
+      const face = (y, g, r) => { // ojos separados g, radio r
+        const ojo = x => st === 'apagado' ? `<path d="M${x - r},${y - r} l${2 * r},${2 * r} M${x + r},${y - r} l${-2 * r},${2 * r}" stroke="${tin}" stroke-width="9" stroke-linecap="round"/>`
+          : `<ellipse class="oj" data-r="${r}" cx="${x}" cy="${y}" rx="${r}" ry="${r}" fill="#fff" stroke="${C.navy}" stroke-width="5"/><circle class="pu" cx="${x}" cy="${y + (st === 'triste' ? 6 : 0)}" r="${f(r * 0.5)}" fill="#1d2240"/>`;
+        const my = y + r * 2.1, b = st === 'feliz' ? `<path d="M${-r * 1.5},${my - 6} Q0,${my + r * 1.5} ${r * 1.5},${my - 6}Z" fill="#6b2430" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round"/>`
+          : st === 'sorpresa' ? `<ellipse cx="0" cy="${my + 4}" rx="${r * 0.6}" ry="${r * 0.85}" fill="#6b2430" stroke="${C.navy}" stroke-width="5"/>`
+          : `<path d="M${-r * 1.3},${my + r * 0.7} Q0,${my - r * 0.7} ${r * 1.3},${my + r * 0.7}" fill="none" stroke="${tin}" stroke-width="10" stroke-linecap="round"/>`;
+        const cj = st === 'triste' ? `<path d="M${-g - r},${y - r - 14} L${-g + r},${y - r - 34} M${g + r},${y - r - 14} L${g - r},${y - r - 34}" stroke="${tin}" stroke-width="9" stroke-linecap="round"/><path class="lag" d="M${g + r * 0.4},${y + r} q-16,26 0,34 q16,-8 0,-34Z" fill="#6fd0ff"/>` : '';
+        return ojo(-g) + ojo(g) + b + cj };
+      const crown = y => s.corona ? `<g transform="translate(0,${y})"><path d="M-80,0 L-92,-92 L-44,-48 L0,-112 L44,-48 L92,-92 L80,0Z" fill="${C.oro}" stroke="${shade(C.oro, 0.7)}" stroke-width="6" stroke-linejoin="round"/><rect x="-82" y="-14" width="164" height="22" rx="6" fill="${shade(C.oro, 0.85)}"/><circle cx="0" cy="-34" r="11" fill="#d9433b"/></g>` : '';
+      const pata = x => `<rect x="${x - 17}" y="-62" width="34" height="54" fill="${sd}"/><ellipse cx="${x}" cy="-8" rx="36" ry="15" fill="${C.navy}"/>`;
+      const brazo = (x, k, y) => `<g class="br" data-k="${k}" data-x="${x}" data-y="${y}"><path d="M${x},${y} q${k * 46},30 ${k * 58},${st === 'triste' ? 110 : -70}" fill="none" stroke="${sd}" stroke-width="24" stroke-linecap="round"/><circle cx="${x + k * 58}" cy="${y + (st === 'triste' ? 110 : -70)}" r="22" fill="#fff" stroke="${C.navy}" stroke-width="5"/></g>`;
+      if (cubo) h = `${pata(-70)}${pata(70)}${brazo(-160, -1, -220)}${brazo(160, 1, -220)}<path d="M-170,-390 L-120,-450 L210,-450 L170,-390Z" fill="${shade(sc, 1.12)}" stroke="${C.navy}" stroke-width="8" stroke-linejoin="round"/><path d="M170,-390 L210,-450 L210,-120 L170,-56Z" fill="${sd}" stroke="${C.navy}" stroke-width="8" stroke-linejoin="round"/><rect x="-170" y="-392" width="340" height="340" rx="34" fill="${sc}" stroke="${C.navy}" stroke-width="10"/>
+        <circle cx="0" cy="-322" r="46" fill="${C.navy}"/><circle cx="0" cy="-322" r="31" fill="#24378a"/><circle class="lz" cx="0" cy="-322" r="15" fill="#7CFFB2"/><circle cx="-12" cy="-336" r="8" fill="#fff" opacity=".8"/>${face(-212, 64, 34)}${crown(-446)}`;
+      else if (sen) h = `<rect x="-36" y="-110" width="72" height="80" fill="${sd}"/><rect x="-120" y="-40" width="240" height="38" rx="14" fill="${shade(sc, 0.55)}"/><rect x="-310" y="-260" width="620" height="158" rx="46" fill="${sc}" stroke="${C.navy}" stroke-width="10"/><rect x="-286" y="-244" width="572" height="126" rx="34" fill="#151a33"/>
+        ${[-222, 222].map(x => `<circle cx="${x}" cy="-181" r="40" fill="#39415e"/><circle cx="${x}" cy="-181" r="26" fill="#0a0e24"/><circle class="lz" cx="${x}" cy="-181" r="11" fill="${st === 'apagado' ? '#5a6070' : '#7CFFB2'}"/>`).join('')}<g>${(() => { const o = face(-196, 66, 25); return claro ? o : o })()}</g>${crown(-256)}`;
+      else h = `${pata(-72)}${pata(72)}${brazo(-150, -1, -270)}${brazo(150, 1, -270)}<rect x="-160" y="-560" width="320" height="508" rx="36" fill="${sc}" stroke="${C.navy}" stroke-width="10"/><rect x="-134" y="-536" width="268" height="60" rx="14" fill="${shade(sc, 0.8)}"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${-112 + i * 35}" y="-524" width="14" height="36" rx="6" fill="${shade(sc, 0.5)}"/>`).join('')}
+        <rect x="-106" y="-132" width="150" height="12" rx="6" fill="${shade(sc, 0.45)}"/><circle class="lz" cx="96" cy="-126" r="13" fill="${st === 'triste' ? '#ff4b4b' : '#7CFFB2'}"/>${face(-360, 62, 36)}${crown(-556)}`;
+      h = `<g class="cn"${s.fantasma ? ' opacity=".62"' : ''}>${h}</g>`;
+      box = sen ? [-330, -380, 660, 390] : [-260, -690, 520, 700];
+      upd = (Q, lt, t) => { const bl = ((t + 1.2) % 3.4) < 0.12 ? 0.15 : 1; Q('.oj').forEach(e => e.setAttribute('ry', f(+e.dataset.r * bl))); Q('.pu').forEach(e => e.setAttribute('opacity', bl < 1 ? 0 : 1));
+        Q('.lz').forEach(e => e.setAttribute('opacity', st === 'apagado' ? 0.5 : f(0.65 + 0.35 * Math.sin(t * 5))));
+        Q('.br').forEach(e => e.setAttribute('transform', `rotate(${f(st === 'triste' ? Math.sin(t * 2) * 3 : Math.sin(t * 8 + (+e.dataset.k)) * 12)} ${e.dataset.x} ${e.dataset.y})`));
+        const l = Q('.lag')[0]; if (l) { const q = (t * 0.7) % 1; l.setAttribute('transform', `translate(0,${f(q * 90)})`); l.setAttribute('opacity', f(1 - q)) }
+        Q('.cn')[0].setAttribute('transform', s.fantasma ? `translate(${f(Math.sin(t * 1.1) * 18)},${f(Math.sin(t * 1.6) * 22 - 30)})` : st === 'feliz' && s.anim !== 'quieto' ? `translate(0,${f(-Math.abs(Math.sin(t * 4.2)) * 26)})` : `rotate(${f(Math.sin(t * 1.4) * 1.5)} 0 0)`) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -324,7 +355,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

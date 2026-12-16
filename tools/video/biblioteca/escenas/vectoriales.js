@@ -758,11 +758,65 @@
     };
   }
 
+  // ---------- sala_juegos[:cubo|sensor]: sala de día con TV gigante; en la pantalla un muñeco imita los movimientos (juego con cámara) y el aparato genérico va sobre el mueble (2026-12-16) ----------
+  function sala_juegos(o, id) {
+    const r = R(77); const dev = (o.arg || 'cubo').trim();
+    let h = `<defs>${lg(id + 'wall', [[0, '#31449f'], [1, '#22307a']])}${lg(id + 'tv', [[0, '#1d7a6b'], [1, '#0f3f52']])}${rg(id + 'gl', '#8fe3ff', 0.45)}${lg(id + 'haz', [[0, '#7CFFB2'], [1, '#7CFFB2']])}</defs><rect width="${W}" height="${H}" fill="url(#${id}wall)"/>`;
+    for (let x = 60; x < W; x += 120) h += `<rect x="${x}" y="0" width="60" height="1240" fill="#fff" opacity=".025"/>`;
+    h += `<path d="M0,60 Q270,190 540,80 T1080,70" stroke="#0e1645" stroke-width="6" fill="none"/>${[...Array(12)].map((_, i) => { const u = i / 11, x = 30 + u * 1020, y = 78 + Math.sin(u * Math.PI * 2) * 42; return `<circle class="bo" cx="${f(x)}" cy="${f(y + 22)}" r="17" fill="${[C.oro, C.cel, '#d9433b', '#7CFFB2'][i % 4]}"/>` }).join('')}`;
+    h += `<ellipse cx="540" cy="880" rx="620" ry="360" fill="url(#${id}gl)"/><rect x="170" y="670" width="740" height="430" rx="20" fill="#0a0e24"/><svg x="188" y="688" width="704" height="394" viewBox="0 0 704 394"><rect width="704" height="394" fill="url(#${id}tv)"/><g class="cl"><ellipse cx="120" cy="70" rx="70" ry="20" fill="#fff" opacity=".5"/><ellipse cx="520" cy="50" rx="90" ry="22" fill="#fff" opacity=".45"/></g><rect y="300" width="704" height="94" fill="#3fbf8a"/><rect y="300" width="704" height="10" fill="#7CFFB2"/>${[0, 1, 2, 3, 4].map(i => `<g class="mo" data-i="${i}"><circle r="24" fill="${C.oro}" stroke="#b98a2a" stroke-width="5"/><rect x="-5" y="-12" width="10" height="24" rx="4" fill="#b98a2a"/></g>`).join('')}<g class="mu"><rect x="-24" y="-112" width="48" height="66" rx="18" fill="#d9433b"/><circle cy="-140" r="32" fill="#f6d2b8"/><path d="M-33,-142 Q-34,-176 0,-176 Q34,-176 33,-142 Q18,-160 -6,-158 Q-24,-156 -33,-142Z" fill="#5a3a22"/><circle cx="-11" cy="-142" r="5" fill="#1d2240"/><circle cx="11" cy="-142" r="5" fill="#1d2240"/><path d="M-12,-128 Q0,-114 12,-128" stroke="#6b2430" stroke-width="5" fill="none"/><path class="b1" d="M-20,-100 L-62,-140" stroke="#f6d2b8" stroke-width="15" stroke-linecap="round"/><path class="b2" d="M20,-100 L62,-140" stroke="#f6d2b8" stroke-width="15" stroke-linecap="round"/><path d="M-13,-50 L-18,0 M13,-50 L18,0" stroke="#24317a" stroke-width="18" stroke-linecap="round"/></g></svg>`;
+    h += `<rect x="500" y="1100" width="80" height="30" fill="#0a0e24"/><rect x="120" y="1150" width="840" height="130" rx="14" fill="#c98a4b"/><rect x="120" y="1150" width="840" height="16" rx="8" fill="#e0a765"/><rect x="150" y="1180" width="250" height="80" rx="8" fill="#a56c35"/><rect x="680" y="1180" width="250" height="80" rx="8" fill="#a56c35"/><circle cx="275" cy="1220" r="9" fill="#3a2a1e"/><circle cx="805" cy="1220" r="9" fill="#3a2a1e"/>`;
+    h += dev === 'sensor' ? `<g transform="translate(540,1150)"><rect x="-14" y="-20" width="28" height="20" fill="#2a2f3f"/><rect x="-110" y="-62" width="220" height="46" rx="16" fill="#151a33" stroke="#5a6290" stroke-width="5"/>${[-72, -10, 60].map(x => `<circle cx="${x}" cy="-39" r="13" fill="#39415e"/><circle class="lz" cx="${x}" cy="-39" r="6" fill="#7CFFB2"/>`).join('')}</g>`
+      : `<g transform="translate(540,1150)"><path d="M-46,-92 L-32,-110 L60,-110 L46,-92Z" fill="#cfe0ff"/><path d="M46,-92 L60,-110 L60,-18 L46,0Z" fill="#6f93d8"/><rect x="-46" y="-92" width="92" height="92" rx="10" fill="${C.cel}"/><circle cy="-48" r="24" fill="${C.navy}"/><circle class="lz" cy="-48" r="9" fill="#7CFFB2"/></g>`;
+    h += `<path class="hz" d="M540,1105 L120,1640 L960,1640Z" fill="#7CFFB2" opacity=".12"/>`;
+    h += `<rect x="0" y="1280" width="${W}" height="640" fill="#8a6440"/>${[...Array(11)].map((_, i) => `<rect x="0" y="${1310 + i * 58}" width="${W}" height="4" fill="#6e4f31"/>`).join('')}<ellipse cx="540" cy="1600" rx="520" ry="150" fill="#d9433b"/><ellipse cx="540" cy="1600" rx="440" ry="118" fill="${C.oro}" opacity=".85"/><ellipse cx="540" cy="1600" rx="350" ry="86" fill="#d9433b"/><path class="hz" d="M540,1110 L110,1620 Q540,1760 970,1620Z" fill="#7CFFB2" opacity=".14"/>`;
+    return { svg: h, upd(Q, lt, t) {
+      Q('.lz').forEach(e => e.setAttribute('opacity', f(0.6 + 0.4 * Math.sin(t * 6)))); Q('.bo').forEach((e, i) => e.setAttribute('opacity', f(0.55 + 0.45 * Math.sin(t * 3 + i * 1.7)))); Q('.hz').forEach(e => e.setAttribute('opacity', f(0.1 + 0.06 * Math.sin(t * 4))));
+      Q('.cl')[0].setAttribute('transform', `translate(${f(Math.sin(t * 0.5) * 40)},0)`);
+      const x = 352 + Math.sin(t * 1.3) * 190, y = 306 - Math.abs(Math.sin(t * 4.5)) * 90; Q('.mu')[0].setAttribute('transform', `translate(${f(x)},${f(y)})`);
+      Q('.b1')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 9) * 22)} -20 -100)`); Q('.b2')[0].setAttribute('transform', `rotate(${f(-Math.sin(t * 9) * 22)} 20 -100)`);
+      Q('.mo').forEach((e, i) => { const cx = ((i * 160 + 720 - t * 120) % 800 + 800) % 800 - 40; e.setAttribute('transform', `translate(${f(cx)},${f(130 + 26 * Math.sin(t * 3 + i))}) scale(${f(Math.cos(t * 4 + i) * 0.9)},1)`) });
+    } };
+  }
+
+  // ---------- podio:Nombre=dato[=rótulo]|Nombre=dato|... (rótulo opcional en vez de «4.º», si el puesto no está confirmado) : escalera de premios de 4 puestos con reflectores y confeti de papel (2026-12-16). Cima de cada puesto: x = 190, 410, 630, 850; y = 860, 1010, 1150, 1330 ----------
+  function podio(o, id) {
+    const r = R(31); const it = (o.arg || '').split('|').map(x => x.split('='));
+    let h = `<defs>${lg(id + 'bg', [[0, '#0d1340'], [0.7, '#2a3a8c'], [1, '#3a4fb0']])}${lg(id + 'or', [[0, '#f3c65c'], [1, '#b98a2a']])}${lg(id + 'az', [[0, '#5b7fd6'], [1, '#24317a']])}${lg(id + 'gr', [[0, '#6a7396'], [1, '#2f3a5a']])}${lg(id + 'lz', [[0, '#fff1c2'], [1, '#fff1c2']])}</defs><rect width="${W}" height="${H}" fill="url(#${id}bg)"/>${stars(r, 50, 800)}`;
+    h += [150, 540, 930].map((x, i) => `<g class="rf" data-i="${i}" data-x="${x}"><path d="M${x - 16},0 L${x + 16},0 L${x + 170},1500 L${x - 170},1500Z" fill="#fff1c2" opacity=".1"/></g><rect x="${x - 34}" y="-6" width="68" height="46" rx="10" fill="#0a0e24"/>`).join('');
+    h += `<rect x="0" y="1500" width="${W}" height="420" fill="#1b2a6b"/><ellipse cx="520" cy="1530" rx="560" ry="60" fill="#101943"/>`;
+    const top = [860, 1010, 1150, 1330], g = ['or', 'az', 'az', 'gr'];
+    for (let i = 0; i < 4; i++) { const x = 85 + i * 220, y = top[i], a = it[i] || ['', '']; const fs = Math.min(42, 360 / Math.max(6, (a[0] || '').length) * 0.86);
+      h += `<rect x="${x}" y="${y}" width="212" height="${1530 - y}" rx="10" fill="url(#${id}${g[i]})"/><rect x="${x - 4}" y="${y}" width="220" height="20" rx="8" fill="#fff" opacity=".28"/><text x="${x + 106}" y="${y + 74}" font-family="Poppins" font-weight="800" font-size="50" fill="${i ? '#fff' : C.navy}" text-anchor="middle">${esc(a[2] || (i + 1) + '.º')}</text><text x="${x + 106}" y="${y + 120}" font-family="Poppins" font-weight="700" font-size="${f(fs)}" fill="${i ? '#fff' : C.navy}" text-anchor="middle">${esc(a[0] || '')}</text>${a[1] ? `<text x="${x + 106}" y="${y + 174}" font-family="Poppins" font-weight="800" font-size="48" fill="${i ? C.oro : C.navy}" text-anchor="middle">${esc(a[1])}</text>` : ''}` }
+    for (let i = 0; i < 34; i++) h += `<rect class="cf" data-x="${f(r() * W)}" data-y="${f(r() * 1500)}" data-v="${f(60 + r() * 90)}" width="12" height="20" rx="3" fill="${[C.oro, C.cel, '#d9433b', '#7CFFB2'][i % 4]}" opacity=".85"/>`;
+    return { svg: h, upd(Q, lt, t) { twinkle(Q, t); Q('.rf').forEach((e, i) => e.setAttribute('transform', `rotate(${f(Math.sin(t * 0.9 + i * 2) * 12)} ${e.dataset.x} 0)`));
+      Q('.cf').forEach((e, i) => e.setAttribute('transform', `translate(${f(+e.dataset.x + Math.sin(t * 2 + i) * 20)},${f((+e.dataset.y + t * +e.dataset.v) % 1500)}) rotate(${f(t * 160 + i * 40)})`)) } };
+  }
+
+  // ---------- cementerio:NOMBRE|años : noche de luna con niebla y una lápida grande con el nombre de un producto que ya no existe (2026-12-16). Lápida centrada en x=540, y 800-1440 ----------
+  function cementerio(o, id) {
+    const r = R(13); const [n, a] = (o.arg || 'R. I. P.').split('|');
+    let h = `<defs>${lg(id + 'sky', [[0, '#080c2b'], [0.6, '#24317a'], [1, '#46589f']])}${rg(id + 'mo', '#e6eeff', 0.5)}${lg(id + 'st', [[0, '#b4bdd4'], [1, '#7a86a8']])}${blur(id + 'b', 26)}</defs><rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 70, 900)}<circle cx="905" cy="290" r="260" fill="url(#${id}mo)"/><circle cx="905" cy="290" r="120" fill="#f1ecd6"/><circle cx="865" cy="260" r="20" fill="#d8d2b8"/><circle cx="943" cy="322" r="28" fill="#d8d2b8"/>`;
+    h += `<path d="M0,1180 Q260,1090 560,1160 T1080,1120 L1080,1920 L0,1920Z" fill="#1a2a5c"/>`;
+    const arbol = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})" stroke="#0a0f30" fill="none" stroke-linecap="round"><path d="M0,0 Q-10,-180 10,-340" stroke-width="40"/><path d="M4,-230 Q70,-300 130,-400 M8,-300 Q-60,-370 -110,-470 M10,-340 Q20,-430 70,-520 M80,-320 Q130,-330 170,-310 M-60,-390 Q-110,-390 -150,-360" stroke-width="18"/></g>`;
+    h += arbol(90, 1300, 1.25) + arbol(1010, 1280, 0.9);
+    const lap = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-80,0 L-80,-150 Q-80,-230 0,-230 Q80,-230 80,-150 L80,0Z" fill="#5f6c93"/><path d="M-44,-150 h88 M-44,-116 h60" stroke="#46527a" stroke-width="12" stroke-linecap="round"/></g>`;
+    h += lap(170, 1290, 0.75) + lap(930, 1270, 0.65);
+    h += `<path d="M0,1330 Q300,1280 620,1320 T1080,1300 L1080,1920 L0,1920Z" fill="#101c45"/><ellipse cx="540" cy="1470" rx="400" ry="50" fill="#0a1233"/>`;
+    h += `<path d="M280,1450 L280,1010 Q280,790 540,790 Q800,790 800,1010 L800,1450Z" fill="#5f6c93" transform="translate(22,0)"/><path d="M270,1450 L270,1010 Q270,790 530,790 Q790,790 790,1010 L790,1450Z" fill="url(#${id}st)" stroke="#e3e9f7" stroke-width="6"/><path d="M316,1420 L316,1020 Q316,836 530,836 Q744,836 744,1020 L744,1420" fill="none" stroke="#68759a" stroke-width="6"/><path d="M660,800 L630,880 L668,930 L640,980" stroke="#56628a" stroke-width="6" fill="none"/>`;
+    const fs = Math.min(96, 620 / Math.max(5, n.length));
+    h += `<text x="530" y="1130" font-family="Poppins" font-weight="800" font-size="${f(fs)}" fill="${C.navy}" text-anchor="middle">${esc(n)}</text>${a ? `<text x="530" y="1225" font-family="Poppins" font-weight="700" font-size="62" fill="#2a3768" text-anchor="middle">${esc(a)}</text>` : ''}<rect x="230" y="1440" width="600" height="46" rx="12" fill="#56628a"/>`;
+    for (let i = 0; i < 16; i++) { const x = 40 + i * 68; h += `<path d="M${x},1510 l-10,-44 M${x + 8},1510 l4,-54 M${x + 16},1510 l14,-40" stroke="#2c5a52" stroke-width="7" stroke-linecap="round"/>` }
+    h += `<g class="fl" transform="translate(690,1440)"><path d="M0,0 Q-10,-60 6,-110" stroke="#3fbf8a" stroke-width="9" fill="none"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${f(6 + Math.cos(i * 1.257) * 22)}" cy="${f(-120 + Math.sin(i * 1.257) * 22)}" r="17" fill="${C.oro}"/>`).join('')}<circle cx="6" cy="-120" r="14" fill="#d9433b"/></g>`;
+    for (let i = 0; i < 5; i++) h += `<ellipse class="nb" data-i="${i}" cx="${f(i * 270)}" cy="${f(1480 + (i % 3) * 60)}" rx="320" ry="60" fill="#cdd9ff" opacity=".17" filter="url(#${id}b)"/>`;
+    return { svg: h, upd(Q, lt, t) { twinkle(Q, t); Q('.nb').forEach((e, i) => e.setAttribute('transform', `translate(${f(Math.sin(t * 0.35 + i) * 110)},0)`)) } };
+  }
+
   const LIST = {
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo, sala_juegos, podio, cementerio,
   };
   let n = 0; const EXTRA = {};
   window.ESCENAS = {

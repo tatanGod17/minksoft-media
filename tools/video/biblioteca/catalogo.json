@@ -192,6 +192,63 @@
    "resolucion": "1080x1920 (vectorial)"
   },
   {
+   "id": "escena_sala_juegos",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "sala_juegos",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"sala_juegos\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-16",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_podio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "podio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"podio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-16",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
+   "id": "escena_cementerio",
+   "tipo": "escena_codigo",
+   "categoria": "escenario ilustrado (vector plano)",
+   "etiquetas": [
+    "cementerio",
+    "ilustración",
+    "vector"
+   ],
+   "archivo": "escenas/vectoriales.js",
+   "uso": "\"bg\":\"cementerio\"",
+   "fuente": "MinkSoft (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-16",
+   "formato": "SVG generado en el navegador",
+   "resolucion": "1080x1920 (vectorial)"
+  },
+  {
    "id": "escena_columbiad",
    "tipo": "escena_codigo",
    "categoria": "escenario ilustrado (vector plano)",

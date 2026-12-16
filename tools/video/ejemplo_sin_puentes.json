@@ -1,0 +1,328 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "fps": 60,
+ "mood": "tech",
+ "bpm": 116,
+ "serie": "Tech en 30 segundos",
+ "css": ".scene.statement,.scene.bullets,.scene.compare{justify-content:flex-start;padding-top:40px}.scene.compare{padding-top:210px}.scene.stat .v{font-size:185px;letter-spacing:-4px;line-height:1.02}.scene.compare .col p{font-size:66px!important;font-weight:800}.scene.compare .col h3{min-height:104px}",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "tienda:BLACK FRIDAY",
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.5
+   },
+   "sfx": "boom",
+   "text": "Xbox perdió contra una consola *para niños*",
+   "say": "Xbox perdió contra una consola… para niños.",
+   "chars": [
+    {
+     "p": "consola",
+     "estado": "triste",
+     "x": 290,
+     "y": 1550,
+     "escala": 0.72
+    },
+    {
+     "p": "consola_cubo",
+     "corona": true,
+     "x": 735,
+     "y": 1550,
+     "escala": 0.74
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "podio:Switch 2=45 %|PS5=21 %|Nex=13 %|Xbox=< 13 %=😢",
+   "trans": "whip",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.25
+   },
+   "text": "Este cubito vendió *más que Xbox*",
+   "sub": "EE. UU. · 2.º año seguido",
+   "say": "En el Black Friday de Estados Unidos, este cubito vendió más. Por segundo año.",
+   "captions": false,
+   "punch": [
+    2.2
+   ],
+   "chars": [
+    {
+     "p": "consola",
+     "color": "#d9433b",
+     "x": 190,
+     "y": 862,
+     "escala": 0.3
+    },
+    {
+     "p": "consola",
+     "color": "#e6eeff",
+     "x": 410,
+     "y": 1012,
+     "escala": 0.3
+    },
+    {
+     "p": "consola_cubo",
+     "corona": true,
+     "x": 625,
+     "y": 1152,
+     "escala": 0.36
+    },
+    {
+     "p": "consola",
+     "estado": "triste",
+     "x": 850,
+     "y": 1332,
+     "escala": 0.34
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "sala_juegos:cubo",
+   "trans": "iris",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     540,
+     600
+    ],
+    "zoom": 1.1
+   },
+   "marca": {
+    "n": "Nex Playground",
+    "pais": "US"
+   },
+   "text": "*Tú* eres el control",
+   "say": "No trae control: una cámara te sigue… y tú eres el control.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "nino",
+     "piel": "morena",
+     "pelo": "rizado",
+     "pose": "celebrar",
+     "anim": "saltar",
+     "x": 270,
+     "y": 1600,
+     "escala": 0.56
+    },
+    {
+     "p": "nina",
+     "piel": "clara",
+     "color_pelo": "castaño",
+     "pose": "celebrar",
+     "anim": "saltar",
+     "x": 790,
+     "y": 1600,
+     "escala": 0.56
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "sala_juegos:sensor",
+   "trans": "corte",
+   "cam": {
+    "tipo": "revela",
+    "foco": [
+     540,
+     700
+    ],
+    "zoom": 1.25
+   },
+   "sfx": "impact",
+   "marca": {
+    "n": "Kinect",
+    "pais": "US"
+   },
+   "text": "¡Xbox ya tenía *esa idea!*",
+   "say": "¿Te suena? Xbox ya tenía esa idea: el Kinect.",
+   "captions": false,
+   "fx": "velocidad",
+   "chars": [
+    {
+     "p": "sensor_movimiento",
+     "estado": "sorpresa",
+     "x": 520,
+     "y": 1560,
+     "escala": 1.05,
+     "entra": "abajo"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "bg": "bodega",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.6
+   },
+   "value": 8,
+   "suffix": " millones",
+   "label": "en solo 60 días",
+   "sub": "Récord Guinness · 2010",
+   "say": "Vendió ocho millones en sesenta días. Récord Guinness.",
+   "caption": "Vendió 8 millones en 60 días. Récord Guinness.",
+   "sfx": "ding",
+   "fx": "confeti",
+   "css_": "",
+   "chars": [
+    {
+     "p": "sensor_movimiento",
+     "corona": true,
+     "x": 500,
+     "y": 1500,
+     "escala": 0.85
+    }
+   ],
+   "captions": false
+  },
+  {
+   "type": "compare",
+   "bg": "tienda:OFERTA",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.5
+   },
+   "title": "2013: *a la fuerza*",
+   "left": {
+    "title": "Xbox One + Kinect",
+    "items": [
+     "US$ 499"
+    ]
+   },
+   "right": {
+    "title": "PlayStation 4",
+    "items": [
+     "US$ 399"
+    ]
+   },
+   "say": "Luego lo amarraron a la Xbox One: cien dólares más cara que la PlayStation.",
+   "caption": "Luego lo amarraron a la Xbox One: 100 dólares más cara que la PlayStation.",
+   "sfx": "glitch",
+   "chars": [
+    {
+     "p": "consola",
+     "estado": "triste",
+     "x": 290,
+     "y": 1600,
+     "escala": 0.62
+    },
+    {
+     "p": "consola",
+     "color": "#e6eeff",
+     "x": 770,
+     "y": 1600,
+     "escala": 0.62
+    }
+   ],
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "cementerio:KINECT|2010 – 2017",
+   "trans": "corte",
+   "riser": true,
+   "sfx": "impact",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     530,
+     860
+    ],
+    "zoom": 1.1
+   },
+   "text": "En 2017, *lo enterraron*",
+   "say": "Y en dos mil diecisiete, lo enterraron.",
+   "captions": false,
+   "post": 0.7,
+   "fx": "niebla",
+   "chars": [
+    {
+     "p": "sensor_movimiento",
+     "estado": "triste",
+     "fantasma": true,
+     "x": 530,
+     "y": 840,
+     "escala": 0.5
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "barrio",
+   "trans": "flash",
+   "cam": "sube",
+   "text": "La idea *no era mala*",
+   "sub": "Le faltaba su público: los niños",
+   "say": "La idea no era mala. Le faltaba su público: los niños.",
+   "captions": false,
+   "fx": "luz",
+   "chars": [
+    {
+     "p": "nina",
+     "piel": "morena",
+     "pelo": "afro",
+     "pose": "celebrar",
+     "x": 230,
+     "y": 1600,
+     "escala": 0.55
+    },
+    {
+     "p": "consola_cubo",
+     "corona": true,
+     "x": 515,
+     "y": 1600,
+     "escala": 0.8
+    },
+    {
+     "p": "nino",
+     "piel": "clara",
+     "color_pelo": "rubio",
+     "camisa": "#3fbf8a",
+     "pose": "celebrar",
+     "x": 800,
+     "y": 1600,
+     "escala": 0.55
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "navidad",
+   "trans": "zoom",
+   "cam": "zoom-out",
+   "text": "¿Se equivocó Xbox al matar el Kinect?",
+   "sub": "Déjalo en los comentarios",
+   "say": "¿Se equivocó Xbox al matarlo? Déjalo en los comentarios.",
+   "fx": "confeti",
+   "post": 1.4,
+   "chars": [
+    {
+     "p": "sensor_movimiento",
+     "fantasma": true,
+     "estado": "triste",
+     "x": 290,
+     "y": 1640,
+     "escala": 0.6
+    },
+    {
+     "p": "consola_cubo",
+     "corona": true,
+     "x": 740,
+     "y": 1640,
+     "escala": 0.6
+    }
+   ],
+   "captions": false
+  }
+ ]
+}
