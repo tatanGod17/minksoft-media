@@ -6,7 +6,7 @@ zumbido (vibración), tecla (teclado), arranque (acorde de encendido de computad
 espada (choque metálico), derrota (campana grave de «moriste»), victoria (arpegio que sube), mazo (tres golpes de mazo de juez),
 mascota (pi-pi-pi agudo de mascota virtual de bolsillo pidiendo atención, dos veces),
 senal (bip-bip de señal de radio / telemetría de una nave), estatica (ruido de radio que se corta), canon (cañonazo grave con estruendo),
-reloj (tic-tac, 3 s), reloj_para (tic-tac que se detiene a 1 s), pasos (cinco pasos con eco de pasillo), interruptor, crujido (madera, 0,7 s), murmullo (voz grave sin palabras, 1,3 s), cristal (vibración de vidrio), campanada, pulso (cinco notas que suben), choque (dos notas que desafinan y golpe a 1,6 s), zapateo (pasos de una persona que baila, 3,4 s), gentio (muchos pies a la vez), danza (tamboril y flauta, melodía propia, 3,8 s), burbujas, martillo (seis golpes en madera), carreta, gotas, soplo (vela que se apaga), caida (cuerpo al suelo), sirena (bocina de barco de vapor, 3 s), ola (ola que rompe, 4,5 s; pico a 1,5 s), tiza (escritura con tiza, 2 s), papel (hoja de papel antiguo que se pasa), viento (ráfaga de viento, 3 s). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
+reloj (tic-tac, 3 s), reloj_para (tic-tac que se detiene a 1 s), pasos (cinco pasos con eco de pasillo), interruptor, crujido (madera, 0,7 s), murmullo (voz grave sin palabras, 1,3 s), cristal (vibración de vidrio), campanada, pulso (cinco notas que suben), choque (dos notas que desafinan y golpe a 1,6 s), zapateo (pasos de una persona que baila, 3,4 s), gentio (muchos pies a la vez), danza (tamboril y flauta, melodía propia, 3,8 s), burbujas, martillo (seis golpes en madera), carreta, gotas, soplo (vela que se apaga), caida (cuerpo al suelo), sirena (bocina de barco de vapor, 3 s), ola (ola que rompe, 4,5 s; pico a 1,5 s), tiza (escritura con tiza, 2 s), papel (hoja de papel antiguo que se pasa), viento (ráfaga de viento, 3 s), flauta (flauta dulce con eco de calle, melodía propia, 4 s), flauta_adios (la misma flauta, despedida lenta, 6 s), flauta_corta (cuatro notas), ratas (chillidos y patitas, 2,6 s), moneda (cae y rebota), pasitos (muchos niños caminando, 4 s), derrumbe (2,4 s). [--corchea 0.1] [--vol 0.8] [--bajo "E2:6,A2:6"]
 notas: "E5:1,D5:1,F#4:2,..." (nota:duración en corcheas). Solo para melodías propias o de dominio público.
 Ejemplo (tono de Nokia = «Gran Vals» de Tárrega, 1902, dominio público):
   python3 melodia.py ~/v1 0 tono "E5:1,D5:1,F#4:2,G#4:2,C#5:1,B4:1,D4:2,E4:2,B4:1,A4:1,C#4:2,E4:2,A4:6"
@@ -93,6 +93,21 @@ def efecto(nombre):
       'tiza': lambda: cat(*[cat((lambda x: np.diff(rng.uniform(-1, 1, len(x) + 1)) * 0.5 * np.abs(np.sin(np.pi * x / x[-1])) ** 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * x)))(t(d)), sil(p)) for d, p in ((0.16, 0.05), (0.1, 0.06), (0.2, 0.09), (0.09, 0.04), (0.14, 0.12), (0.18, 0.05), (0.11, 0.05), (0.16, 0.08), (0.1, 0.05), (0.2, 0.05))]),
       'error': lambda: cat(bp(220, 0.18, 10), sil(0.08), bp(220, 0.25, 10)),
     }
+    def soplada(f, d, v=0.5):  # nota de flauta dulce: aire, vibrato que crece y ataque suave
+        x = t(d); vb = 2 * np.pi * f * x + 0.3 * np.minimum(1, x / 0.5) * np.sin(2 * np.pi * 5.2 * x); aire = np.convolve(rng.uniform(-1, 1, len(x)), np.ones(5) / 5, 'same')
+        return (np.sin(vb) + 0.22 * np.sin(2 * vb) + 0.1 * np.sin(3 * vb) + 0.09 * aire) * np.minimum(1, x / 0.05) * np.clip((d - x) / 0.09, 0, 1) * v
+    def sala(y, cola=1.6, k=0.38):  # eco de calle de piedra
+        n = int(sr * cola); r = np.random.default_rng(7).uniform(-1, 1, n) * np.exp(-np.arange(n) / sr / (cola / 5)); r = np.convolve(r, np.ones(9) / 9, 'same'); m = len(y) + n; w = np.fft.irfft(np.fft.rfft(y, m) * np.fft.rfft(r, m), m); w *= k * abs(y).max() / max(1e-9, abs(w).max()); w[:len(y)] += y; return w
+    def notas_f(L, u, v=0.5): return mix(*[np.concatenate([sil(u * a), soplada(hz(midi(n)), u * d, v)]) for a, d, n in L])
+    E.update({
+      'flauta': lambda: sala(notas_f(((0, 2, 'D5'), (2, 1, 'E5'), (3, 3, 'F5'), (6, 1, 'G5'), (7, 1, 'F5'), (8, 2, 'E5'), (10, 1, 'C5'), (11, 5, 'D5')), 0.26)),
+      'flauta_adios': lambda: sala(notas_f(((0, 3, 'A5'), (3, 1, 'G5'), (4, 2, 'F5'), (6, 2, 'E5'), (8, 3, 'F5'), (11, 1, 'E5'), (12, 7, 'D5')), 0.34), 2.4, 0.5),
+      'flauta_corta': lambda: sala(notas_f(((0, 1, 'D5'), (1, 1, 'E5'), (2, 1, 'F5'), (3, 3, 'A5')), 0.2)),
+      'ratas': lambda: mix(*[np.concatenate([sil(rng.uniform(0, 2.3)), (lambda x, f: np.sin(2 * np.pi * (f * x + 2600 * x * x)) * np.sin(np.pi * np.minimum(1, x / 0.07)) ** 2 * 0.16)(t(0.07), rng.uniform(2600, 3900))]) for _ in range(22)], *[np.concatenate([sil(rng.uniform(0, 2.6)), burst(0.012, 0.003) * rng.uniform(0.08, 0.3)]) for _ in range(230)]),
+      'moneda': lambda: mix(*[np.concatenate([sil(s), sum(bp(f, 0.5, d) * w for f, w, d in ((3120, 0.5, 0.16), (4870, 0.35, 0.11), (7040, 0.2, 0.07))) * v]) for s, v in ((0, 1), (0.17, 0.55), (0.28, 0.34), (0.35, 0.2), (0.4, 0.12))]),
+      'pasitos': lambda: sala(mix(*[np.concatenate([sil(abs(0.27 * (i // 9) + rng.normal(0, 0.05))), mix(bp(rng.uniform(170, 260), 0.06, 0.016), burst(0.04, 0.008) * 0.5) * rng.uniform(0.25, 0.8)]) for i in range(126)]), 0.9, 0.3),
+      'derrumbe': lambda: (lambda n: mix(np.convolve(rng.uniform(-1, 1, n), np.ones(90) / 90, 'same') * 9 * np.minimum(1, np.arange(n) / sr / 0.12) * np.exp(-np.arange(n) / sr / 0.8), *[np.concatenate([sil(rng.uniform(0, 1.6)), mix(bp(rng.uniform(55, 150), 0.25, 0.06), np.convolve(burst(0.12, 0.03), np.ones(12) / 12, 'same') * 1.6) * rng.uniform(0.2, 0.7)]) for _ in range(26)]))(int(sr * 2.4)),
+    })
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')
     y = E[nombre](); return np.concatenate([y, np.zeros(sr)]), len(y) / sr
 if a.estilo == 'efecto':

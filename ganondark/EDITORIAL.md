@@ -101,7 +101,7 @@ Cómo leerlos:
 - Cada ficha nueva dice qué aprendizaje aplica, o que todavía no hay datos suficientes.
 
 ## 8. Subtítulos y ajustes de producción (aprendido en el expediente 004; sin tocar el motor)
-- Subtítulos activados. Después de `build_audio.py`: `ELEVENLABS_API_KEY=… python3 subtitulos.py alinear <carpeta>` y `python3 subtitulos.py corregir <carpeta>`: usan el tiempo real de cada palabra. Nunca escribir la clave en archivos.
+- Subtítulos activados. Después de `build_audio.py`: `ELEVENLABS_API_KEY=… python3 subtitulos.py alinear <carpeta>` y `python3 subtitulos.py corregir <carpeta>`: usan el tiempo real de cada palabra. `corregir` también evita palabras sueltas en pantalla. Nunca escribir la clave en archivos.
 - `"captions":true` en cada escena menos el cierre: si no, el motor oculta los subtítulos que se parecen al título y las frases quedan cortadas.
 - Escenas con `"trans":"negro"`: `"pre":0.45`. Si no, el primer subtítulo nace oscuro y el golpe grave tapa la primera palabra.
 - Planos de menos de ~2 s: entran con `"trans":"corte"`; el fundido dura 1 s y los taparía.

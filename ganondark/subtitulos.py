@@ -45,6 +45,14 @@ if cmd == 'corregir':
             if cur and len(' '.join(cap[j] for j in cur + [i])) > 30: caps.append([R[cur[0]][0], R[cur[-1]][1], ' '.join(cap[j] for j in cur)]); cur = []  # una sola línea en 9:16
             cur.append(i); fin = i == len(cap) - 1; pausa = not fin and R[i + 1][0] - R[i][1] > .28
             if fin or len(cur) >= 4 or re.search(r'[.,;:?!…]$', w) or pausa: caps.append([R[cur[0]][0], R[cur[-1]][1], ' '.join(cap[j] for j in cur)]); cur = []
+        i = 1
+        while i < len(caps):  # nada de palabras sueltas en pantalla: se unen a lo anterior o se reparte la frase
+            p, q = caps[i - 1], caps[i]; solo = len(q[2].split()) == 1 and q[0] - p[1] < .5; antes = len(p[2].split()) == 1 and p[2].endswith(',') and q[0] - p[1] < .5
+            if (solo and p[2][-1] not in '.?!…' or antes) and len(p[2] + ' ' + q[2]) <= 30: caps[i - 1:i + 1] = [[p[0], q[1], p[2] + ' ' + q[2]]]; continue
+            if solo and p[2][-1] not in '.,;:?!…' and len(p[2].split()) > 2:
+                k = sum(len(c[2].split()) for c in caps[:i]) - 2; j = k if len(cap[k]) < 7 or len(cap[k + 1]) < 4 else k + 1; n = j - (k + 2 - len(p[2].split()))
+                caps[i - 1:i + 1] = [[p[0], R[j - 1][1], ' '.join(p[2].split()[:n])], [R[j][0], q[1], ' '.join(p[2].split()[n:] + [q[2]])]]
+            i += 1
         caps = [[max(s['start'], a - ADELANTO), b, t] for a, b, t in caps]
         s['caps'] = [{'t': round(a, 3), 'd': round(max(.25, (min(b + .35, caps[i + 1][0] - .05) if i + 1 < len(caps) else b + .3) - a), 3), 'text': t} for i, (a, b, t) in enumerate(caps)]
     json.dump(tl, open(T, 'w'), ensure_ascii=False); medir('Después')
