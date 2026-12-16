@@ -112,3 +112,11 @@ Cómo leerlos:
 - Planos de menos de ~1,5 s: sin texto grande (no alcanza a aparecer); basta el subtítulo.
 - El perfil ya pone una sombra suave tras cada subtítulo. Aun así, conviene no dejar objetos claros (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
 - Los efectos deben quedar al menos 8 dB por debajo de la voz, medido palabra por palabra. Ejemplo completo: `004_timeline.json`.
+
+## Serie «Archivos del Abismo» (ficción, 2026-12-16)
+Creada por el usuario con El Rey de Amarillo. Reglas propias, distintas a «Expediente Abismo»:
+- Es **ficción**: terror psicológico, no documental. El misterio queda abierto a propósito (aquí no aplica «ningún cabo suelto»), pero el video lleva al cierre un crédito que dice que es ficción y en qué obra se inspira. Solo obras de dominio público.
+- El guion se envía antes **solo si el usuario lo pide** para ese video.
+- Nada de sustos baratos ni criaturas explícitas: lo que no se ve da más miedo. Silencios antes de cada giro.
+- Imagen 3D realista con montaje propio: `archivos/001/LEEME.md` (reutilizable; tarda unas 2 h de render).
+- Numeración aparte: `Archivos del Abismo · 00N`, fila `A00N` en el historial.
