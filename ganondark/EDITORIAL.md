@@ -5,10 +5,10 @@ Pedido del usuario (2026-12-15). Solo aplica a Ganondark. No cambia el motor com
 
 ## 1. Flujo de cada video
 1. **Investigar** el tema y revisar `HISTORIAL.md` y `python3 resultados.py informe`.
-2. **Proponer**: la propuesta completa (sección 5), guardada en `propuestas/NNN.md`.
-3. **Esperar la aprobación del usuario.** Antes de su respuesta no se genera la voz (gasta créditos), no se crean escenarios y no se renderiza nada.
-4. **Producir** lo aprobado, con los cambios que haya pedido.
-5. **Entregar** video, portada y textos para las cuatro plataformas.
+2. **Decidir** título, gancho y guion sin consultar, con las listas de las secciones 2 a 4. La ficha queda en `propuestas/NNN.md` (registro interno).
+3. **Producir** el video completo.
+4. **Entregar** el video terminado, la portada y los textos para las cuatro plataformas, como en MinkSoft (sección 5). **No se envía guion ni se pide aprobación antes** (pedido del usuario, 2026-12-16; reemplaza la aprobación previa del 2026-12-15).
+5. **Corregir** lo que el usuario pida al verlo y volver a entregar.
 6. **Registrar** los resultados cuando el usuario los comparta.
 
 ## 2. Títulos
@@ -39,12 +39,12 @@ El título va limpio. «Expediente Abismo · NNN» va en la descripción y en el
 - Tres alternativas de gancho visual por video: el texto grande del cuadro 0 (máximo 9 palabras) con la primera frase de la voz.
 - Título, texto de apertura y primera frase tratan **la misma pregunta**, sin repetir las mismas palabras: el título la abre y el gancho le pone imagen.
 - La pregunta del título se aborda desde el comienzo y la revelación la contesta.
-- Si el usuario cambia el título al aprobar, se vuelve a comprobar el gancho y la revelación antes de producir.
+- Si el usuario cambia el título después de ver el video, se comprueba que el gancho y la revelación lo sigan contestando.
 
 ## 4. Narración y retención
 La historia se cuenta como una investigación: pregunta → primera pista → lo que parece → lo que dicen las pruebas → lo que queda abierto. Voz profunda, pausada y misteriosa, con información real.
 
-Lista que se revisa antes de presentar el guion:
+Lista que se revisa antes de generar la voz:
 - [ ] Los primeros 3 segundos plantean la pregunta; no hay saludo ni introducción.
 - [ ] Cada escena aporta un dato nuevo. Si se quita y la historia se entiende igual, sobra.
 - [ ] Hay un elemento nuevo de curiosidad cada 10-15 s (pista, contradicción, giro), con una frase distinta a las del historial.
@@ -54,7 +54,8 @@ Lista que se revisa antes de presentar el guion:
 - [ ] La pregunta final nace de la historia y no se parece a las anteriores.
 - [ ] Lo que es hecho, hipótesis, leyenda o ficción queda dicho en la narración.
 
-## 5. Propuesta para aprobación (`propuestas/NNN.md`)
+## 5. Ficha del video (`propuestas/NNN.md`)
+Se escribe antes de producir, solo como registro. Con el video entregado se envían el título recomendado, los otros cuatro como alternativas, el guion, las fuentes y los textos para publicar.
 1. Tema y enfoque editorial.
 2. Cinco títulos candidatos (enfoque y segundo en que se responde).
 3. Título recomendado y por qué.
@@ -95,7 +96,7 @@ Cómo leerlos:
 - Muchas vistas y poca retención: el título atrae, pero el video no cumple o arranca lento. Pocas vistas y buena retención: la historia sirve; falla el título o el gancho.
 - Comparar dentro de la misma plataforma y con una edad parecida (por ejemplo, a los 7 días).
 - Con menos de 5 videos medidos en una plataforma solo hay pistas, no conclusiones. Decirlo así.
-- Cada propuesta nueva dice qué aprendizaje aplica, o que todavía no hay datos suficientes.
+- Cada ficha nueva dice qué aprendizaje aplica, o que todavía no hay datos suficientes.
 
 ## 8. Subtítulos y ajustes de producción (aprendido en el expediente 004; sin tocar el motor)
 - Subtítulos activados. Después de `build_audio.py`: `ELEVENLABS_API_KEY=… python3 subtitulos.py alinear <carpeta>` y `python3 subtitulos.py corregir <carpeta>`: usan el tiempo real de cada palabra. Nunca escribir la clave en archivos.

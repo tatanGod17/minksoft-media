@@ -1,8 +1,8 @@
 # Ganondark · Historial de videos
 Canal de misterios, enigmas, historia, ciencia, literatura y universo (YouTube Shorts, TikTok e Instagram). Estilo lovecraftiano. Lo lee y actualiza la tarea programada «Ganondark: video de misterio» para no repetir temas ni fórmulas.
 
-**Antes de proponer un video:** lee `EDITORIAL.md` (títulos, ganchos, retención, aprobación y resultados). Las propuestas van en `propuestas/NNN.md`; las métricas, en `resultados.csv`.
-**Estados:** Propuesto (espera aprobación) → Aprobado → Entregado → Publicado.
+**Antes de hacer un video:** lee `EDITORIAL.md` (títulos, ganchos, retención, entrega y resultados). Las fichas van en `propuestas/NNN.md`; las métricas, en `resultados.csv`.
+**Estados:** Entregado → Publicado. El video se entrega directo, sin aprobación previa del guion (usuario, 2026-12-16).
 **Títulos usados al publicar:** 002 «¿Por qué no tenemos pruebas de gigantes?» (del usuario; enfoque `creencia`; primeras interacciones del canal según el usuario, 2026-12-15, sin cifras todavía).
 
 | N.º | Fecha | Tema | Categoría | Gancho | Puentes usados | CTA | Duración | Estado |
