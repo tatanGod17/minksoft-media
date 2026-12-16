@@ -53,6 +53,8 @@ Lista que se revisa antes de generar la voz:
 - [ ] Un plano por acción y ninguno quieto más de ~5 s.
 - [ ] La revelación responde al título.
 - [ ] **Ningún cabo suelto** (usuario, 2026-12-16): cada hecho importante dice quién lo hizo, qué hizo y qué pasó después. Si algo termina («se detienen»), se explica cómo y por qué; si murió gente o no, se dice; si no se sabe, se dice claramente qué se sabe y cuál es la explicación más probable. Leer el guion como alguien que no conoce la historia y anotar sus preguntas: todas deben tener respuesta. La pregunta final abre una reflexión, nunca tapa un hueco.
+- **Nada que se muestre y luego se niegue** (ajuste del usuario en el 006): si un elemento no pertenece a la historia real, no se cuenta ni se dibuja; puede ir en la descripción o en un comentario fijado.
+- **Escenarios variados entre videos seguidos** (ajuste del usuario en el 006): no repetir la ciudad, la calle ni la luz del video anterior. Alternar día, atardecer y noche según lo que pase en la historia. Reutilizar un escenario solo cuando ya hayan pasado varios videos.
 - [ ] La pregunta final nace de la historia y no se parece a las anteriores.
 - [ ] Lo que es hecho, hipótesis, leyenda o ficción queda dicho en la narración.
 
