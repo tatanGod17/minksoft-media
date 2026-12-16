@@ -52,6 +52,7 @@ Lista que se revisa antes de generar la voz:
 - [ ] Ninguna idea se repite para alargar.
 - [ ] Un plano por acción y ninguno quieto más de ~5 s.
 - [ ] La revelación responde al título.
+- [ ] **Ningún cabo suelto** (usuario, 2026-12-16): cada hecho importante dice quién lo hizo, qué hizo y qué pasó después. Si algo termina («se detienen»), se explica cómo y por qué; si murió gente o no, se dice; si no se sabe, se dice claramente qué se sabe y cuál es la explicación más probable. Leer el guion como alguien que no conoce la historia y anotar sus preguntas: todas deben tener respuesta. La pregunta final abre una reflexión, nunca tapa un hueco.
 - [ ] La pregunta final nace de la historia y no se parece a las anteriores.
 - [ ] Lo que es hecho, hipótesis, leyenda o ficción queda dicho en la narración.
 
@@ -104,6 +105,7 @@ Cómo leerlos:
 - `"captions":true` en cada escena menos el cierre: si no, el motor oculta los subtítulos que se parecen al título y las frases quedan cortadas.
 - Escenas con `"trans":"negro"`: `"pre":0.45`. Si no, el primer subtítulo nace oscuro y el golpe grave tapa la primera palabra.
 - Planos de menos de ~2 s: entran con `"trans":"corte"`; el fundido dura 1 s y los taparía.
+- Si un mismo escenario se usa dos veces, darle un nombre distinto la segunda (`cine_plaza:vista:2`): repetido, el motor lo pinta debajo del plano anterior y parpadea.
 - Escenarios nuevos: empezar cada cuadro pintando el lienzo completo. Si queda una zona sin cubrir, la luz se acumula y se quema, y en los fotogramas sueltos no se nota: mirar también cuadros del video ya renderizado.
 - Planos de menos de ~1,5 s: sin texto grande (no alcanza a aparecer); basta el subtítulo.
 - El perfil ya pone una sombra suave tras cada subtítulo. Aun así, conviene no dejar objetos claros (columnas, estatuas, lámparas) en la franja y 1340-1430, donde va el subtítulo.
