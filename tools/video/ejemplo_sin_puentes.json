@@ -44,9 +44,9 @@
     "tipo": "zoom-in",
     "fuerza": 0.25
    },
-   "text": "Este cubito vendió *más que Xbox*",
-   "sub": "EE. UU. · 2.º año seguido",
-   "say": "En el Black Friday de Estados Unidos, este cubito vendió más. Por segundo año.",
+   "text": "*Nex Playground* le ganó a Xbox",
+   "sub": "Black Friday EE. UU. · 2.º año",
+   "say": "Se llama Nex Playground, y en el Black Friday de Estados Unidos vendió más que Xbox.",
    "captions": false,
    "punch": [
     2.2
@@ -94,11 +94,7 @@
     ],
     "zoom": 1.1
    },
-   "marca": {
-    "n": "Nex Playground",
-    "pais": "US"
-   },
-   "text": "*Tú* eres el control",
+   "text": "Sin control: *tú eres el control*",
    "say": "No trae control: una cámara te sigue… y tú eres el control.",
    "captions": false,
    "chars": [
