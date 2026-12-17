@@ -122,6 +122,11 @@ Creada por el usuario con El Rey de Amarillo. Reglas propias, distintas a «Expe
 - Frecuencia: uno cada 1 o 2 semanas. La tarea programada lo hace solo un domingo y solo si han pasado 10 días o más desde la última fila `A00N`.
 - Numeración aparte: `Archivos del Abismo · 00N`, fila `A00N` en el historial.
 
+## Estilo fijo de cada serie (regla del usuario, 2026-12-16)
+- **Archivos del Abismo:** siempre en 3D, con el taller `3d/`.
+- **Expediente Abismo:** siempre en el estilo habitual, con el motor compartido y la biblioteca `cine.js`. Sin tomas 3D, ni siquiera sueltas.
+- No se mezclan. Esta regla manda sobre cualquier otra indicación, incluida la de la tarea programada que permitía 1 o 2 tomas 3D en un Expediente. Solo el usuario puede pedir una excepción.
+
 ## Presupuesto por video (usuario, 2026-12-16: gastar menos tokens y tiempo)
 El objetivo es publicar varios videos por semana. Se conserva la calidad de la historia y se ahorra en todo lo demás.
 
@@ -129,7 +134,7 @@ El objetivo es publicar varios videos por semana. Se conserva la calidad de la h
 |---|---|---|
 | Escenarios nuevos | máximo 4 | máximo 5 |
 | Resto de las tomas | biblioteca (`catalogo.json`), con otra luz o encuadre | `3d/placas` y variaciones |
-| Imágenes 3D calculadas | 0 a 2 | máximo 10 |
+| Imágenes 3D | **ninguna** | máximo 10 |
 | Hojas de revisión vistas | 2 antes del render y 1 del video final | igual |
 | Búsquedas y páginas web | máximo 8 | máximo 4 |
 | Render completo | una sola vez | una sola vez |
