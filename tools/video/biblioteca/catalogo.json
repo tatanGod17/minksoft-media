@@ -2386,6 +2386,125 @@
    "fecha": "2026-12-16",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_ladera",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "nieve",
+    "montaña",
+    "tienda",
+    "expedición",
+    "noche",
+    "avalancha",
+    "Urales",
+    "cine"
+   ],
+   "descripcion": "terreno nevado 3D en vivo (mundoNV) con tienda iluminada, caminantes, faroles o alud; noche, amanecer, atardecer y día",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_ladera:salen\" | \":vista\" | \":guia\" | \":hallada\" | \":volver\" | \":luces\" | \":pregunta\" | \":avalancha\" | \":sola\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-17",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_bosque",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "nieve",
+    "bosque",
+    "huellas",
+    "fogata",
+    "barranco",
+    "río",
+    "deshielo",
+    "cine"
+   ],
+   "descripcion": "huellas que bajan al bosque, fogata bajo un cedro, barranco en el deshielo, grupo que camina a los árboles, persona sola ante el bosque",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_bosque:huellas\" | \":fogata\" | \":barranco\" | \":refugio\" | \":final\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-17",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_carpa",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "tienda",
+    "cuchillo",
+    "interior",
+    "botas",
+    "farol",
+    "cine"
+   ],
+   "descripcion": "interior de una tienda de lona: cuchillo que la rasga, lona aplastada por la nieve o botas abandonadas",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_carpa:cuchillo\" | \":enterrada\" | \":zapatos\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-17",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_placa",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "nieve",
+    "avalancha",
+    "corte",
+    "ladera",
+    "explicación",
+    "cine"
+   ],
+   "descripcion": "corte de una ladera: repisa excavada, nieve que acumula el viento y placa que cae sobre la tienda",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_placa:corte\" | \":viento\" | \":cae\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-17",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_informe",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "informe",
+    "documento",
+    "máquina de escribir",
+    "sello",
+    "archivo",
+    "cine"
+   ],
+   "descripcion": "informe a máquina sobre un escritorio, se escribe letra por letra y recibe un sello (recreación)",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_informe:LÍNEA 1/línea 2/línea 3|SELLO\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-17",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }

@@ -15,13 +15,8 @@ Corte: 2026-12-16, 10:39 p. m. Fuente: capturas de YouTube e informe del usuario
 
 **Público:** México 16 %, Colombia 8 %, Argentina 7 % (el 69 % restante no se ve en la captura). Edad 25-34 y hombres al 100 %: muestra demasiado pequeña, no usarla para decidir. Español neutro, sin limitarse a un país.
 
-## Siguiente video: 007, jueves 2026-12-17 (elegido con el usuario; borrar este bloque al entregarlo)
-**Expediente Abismo 007 · El paso Dyatlov (Urales, 1959).** Estilo habitual, sin 3D.
-- **Pregunta central:** ¿por qué nueve excursionistas con experiencia cortaron su tienda desde adentro y salieron al frío sin ropa suficiente? Es la misma fórmula de 005 y 006: un grupo hace algo incomprensible y hay una explicación humana o física.
-- **Punto de partida por comprobar con fuentes:** la tienda cortada, las huellas, las lesiones, la reapertura rusa (2019-2020) y el modelo de avalancha de placa de Gaume y Puzrin (2021). Decir qué queda sin resolver y que el modelo no está aceptado por todos.
-- **Respeto:** son personas reales con familia. Nada de detalles morbosos; contar las lesiones con sobriedad. Sin extraterrestres, armas secretas ni yetis presentados como posibles hechos.
-- **Escenario nuevo:** noche, nieve y montaña; tienda iluminada por dentro. Contrasta con la aldea de día del 006.
-- **Prueba para ganar suscriptores:** la línea pequeña del cierre (`sub`) anuncia el caso siguiente: «Próximo expediente: la expedición Franklin». La pregunta final se mantiene.
+## Siguiente video: 008
+**La expedición Franklin** (Ártico, 1845): el cierre del 007 la anuncia («Próximo: la expedición Franklin»). Expediente Abismo, estilo habitual, sin 3D. El 007 ya usó nieve, noche y tienda: buscar otra luz y otros escenarios (barcos, puerto, hielo de día, cartas). Si el usuario pide otro tema, manda él.
 
 ## Qué se puede decir y qué no
 - Señal, no conclusión: los dos enigmas históricos con explicación humana (005 y 006) son los más vistos.
@@ -35,5 +30,5 @@ Marca reconocible, historias atractivas, más retención, más suscriptores y co
 Vistas a las 2, 24 y 48 h; me gusta, comentarios, compartidos y suscriptores por video; «eligió ver o deslizó»; duración media y porcentaje medio visto; curva de retención. Pendiente ahora: A001 a las 24 y 48 h.
 
 ## Temas que propone
-- **Expediente Abismo:** Paso Dyatlov, expedición Franklin, Mary Celeste, señal Wow!, misterios del océano.
+- **Expediente Abismo:** expedición Franklin, Mary Celeste, señal Wow!, misterios del océano.
 - **Archivos del Abismo:** horror de Lovecraft (dominio público, diseño propio), el Rey de las Ratas, relatos originales de Ganondark.
