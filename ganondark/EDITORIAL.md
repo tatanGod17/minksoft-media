@@ -3,6 +3,8 @@ Pedido del usuario (2026-12-15). Solo aplica a Ganondark. No cambia el motor com
 
 **Objetivo:** que la persona se detenga, quiera descubrir la historia y siga explorando Ganondark.
 
+**Estado real del canal:** leer `ESTADO.md` (media página) antes de elegir tema, título y gancho.
+
 ## 1. Flujo de cada video
 **Antes de empezar:** si `HISTORIAL.md` ya tiene un video entregado con la fecha de hoy (hora de Bogotá), el usuario lo adelantó. No produzcas otro ni envíes avisos: termina ahí.
 1. **Investigar** el tema y revisar `HISTORIAL.md` y `python3 resultados.py informe`.
@@ -115,7 +117,7 @@ Cómo leerlos:
 
 ## Serie «Archivos del Abismo» (ficción, 2026-12-16)
 Creada por el usuario con El Rey de Amarillo. Reglas propias, distintas a «Expediente Abismo»:
-- Es **ficción**: terror psicológico, no documental. El misterio queda abierto a propósito (aquí no aplica «ningún cabo suelto»), pero el video lleva al cierre un crédito que dice que es ficción y en qué obra se inspira. Solo obras de dominio público.
+- Es **ficción**: terror psicológico, no documental. El misterio queda abierto a propósito (aquí no aplica «ningún cabo suelto»), pero el video lleva al cierre un crédito que dice que es ficción y en qué obra se inspira. Solo obras de dominio público o relatos originales de Ganondark (el crédito lo dice).
 - El guion se envía antes **solo si el usuario lo pide** para ese video.
 - Nada de sustos baratos ni criaturas explícitas: lo que no se ve da más miedo. Silencios antes de cada giro.
 - Imagen 3D realista con el taller `3d/LEEME.md`.
