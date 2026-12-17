@@ -124,6 +124,12 @@ Creada por el usuario con El Rey de Amarillo. Reglas propias, distintas a «Expe
 - Frecuencia: uno cada 1 o 2 semanas. La tarea programada lo hace solo un domingo y solo si han pasado 10 días o más desde la última fila `A00N`.
 - Numeración aparte: `Archivos del Abismo · 00N`, fila `A00N` en el historial.
 
+## Horario (usuario, 2026-12-17; manda aunque la tarea programada diga otra cosa)
+- La tarea arranca a las **4:13 a. m.** (Bogotá) y el video debe quedar entregado **antes de las 7:00 a. m.**
+- El usuario publica **por la mañana**, al recibirlo, y revisa los resultados durante el día. No recomendar la noche. El aviso dice: «Ganondark: <serie> <número> listo (<título>). Ya puedes publicarlo.»
+- Si a las 6:45 a. m. falta render, avisar la hora estimada; no bajar la calidad.
+- MinkSoft entrega aparte, hacia las 8:00 a. m.
+
 ## Estilo fijo de cada serie (regla del usuario, 2026-12-16)
 - **Archivos del Abismo:** siempre en 3D, con el taller `3d/`.
 - **Expediente Abismo:** siempre en el estilo habitual, con el motor compartido y la biblioteca `cine.js`. Sin tomas 3D, ni siquiera sueltas.
