@@ -1701,6 +1701,31 @@
         g.fillStyle = '#030405'; g.beginPath(); g.ellipse(540, wy + 40, 380, 120, 0, Math.PI, Math.PI * 2); g.fill();
         for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.33, L = (560 + (i % 2) * 90 - Math.abs(i - 3) * 40) * sube, bx = 540 + (i - 3) * 70, hx = 540 + Math.cos(a) * L * 1.05, hy = wy - Math.sin(-a) * L + Math.sin(t * 1.3 + i) * 12; cabezaLV(g, bx, wy + 20, hx, hy, 46 - Math.abs(i - 3) * 3, fl, i < 3 ? -1 : 1, sube) }
         g.fillStyle = '#04070a'; g.fillRect(0, wy + 20, W, H - wy); marLV2(g, t, wy + 10); lluvia(g, t, 120, 0.3) }
+      else if (m === 'emerge' || m === 'abismo') { const em = m === 'emerge', fl = em ? rayoLV(lt, 2.7, 1.2) : 0.15 * rayoLV(lt, 3.4, 2.0), hz = em ? 820 : 960, wy = em ? 1150 : 1180;
+        const sube = em ? sm(Math.min(1, lt / 3.6)) : 1 - sm(Math.min(1, lt / 4.5)) * 0.85, Hm = 760 * (0.25 + 0.75 * sube);
+        const LB = o.lb || (o.lb = cv(W / 8, H / 8)), lb = LB.getContext('2d'); const suave = f => { lb.setTransform(1, 0, 0, 1, 0, 0); lb.clearRect(0, 0, W / 8, H / 8); lb.setTransform(1 / 8, 0, 0, 1 / 8, 0, 0); f(lb); g.imageSmoothingEnabled = true; g.drawImage(LB, 0, 0, W, H) };
+        marLV(g, t, lt, hz, { flash: fl, claro: 1, amp: em ? 1.4 : 0.8, fx: 540, bajo: () => suave(c => { c.fillStyle = `rgba(0,0,0,${em ? 0.6 : 0.9})`; for (let i = 0; i <= 40; i++) { const u = i / 40, x = -600 + u * 2300, y = wy + 180 + Math.sin(u * 5 + t * 0.8) * 40, r = (em ? 420 : 520) * (0.35 + 0.65 * Math.sin(Math.min(1, u * 1.15) * Math.PI)); c.beginPath(); c.arc(x, y, Math.max(8, r), 0, Math.PI * 2); c.fill() } }) });
+        g.globalCompositeOperation = 'screen'; halo(g, 540, hz - 80, 760, 'rgba(150,165,200,A)', 0.3 + 0.3 * fl); g.globalCompositeOperation = 'source-over';
+        // lomo colosal: entra y sale de cuadro, nunca se ve entero
+        const topY = x => wy - Hm * (Math.exp(-(((x - 380) / (x < 380 ? 520 : 700)) ** 2)) + 0.32 * Math.exp(-(((x - 1060) / 150) ** 2)) + 0.035 * Math.sin(x * 0.05) + 0.02 * Math.sin(x * 0.13)) + 30;
+        g.save(); g.beginPath(); g.moveTo(-260, wy + 20); for (let x = -260; x <= 1340; x += 10) g.lineTo(x, topY(x)); g.lineTo(1340, wy + 20); g.closePath(); g.clip();
+        const gr = g.createLinearGradient(0, wy - Hm, 0, wy); gr.addColorStop(0, '#2c363e'); gr.addColorStop(0.5, '#10161b'); gr.addColorStop(1, '#030405'); g.fillStyle = gr; g.fillRect(-260, wy - Hm - 20, 1600, Hm + 60);
+        for (let r = 0; r < 30; r++) { const yy = wy - Hm + r * 38; for (let c = 0; c < 34; c++) { const x = -240 + c * 50 + (r % 2) * 25; if (yy < topY(x) - 10) continue; const li = Math.max(0, 1 - (yy - topY(x)) / 260); g.strokeStyle = `rgba(200,205,215,${(0.08 + 0.45 * li) * (0.6 + fl)})`; g.lineWidth = 2.5; g.beginPath(); g.arc(x, yy, 26, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke() } }
+        // agua que cae del lomo
+        for (let i = 0; i < 70; i++) { const x = -200 + hh(i, 1, 61) * 1480, y0 = topY(x) + 10, L = 80 + hh(i, 2, 61) * 300, q = (t * (0.8 + hh(i, 3, 61)) + hh(i, 4, 61)) % 1; g.strokeStyle = `rgba(210,222,235,${(em ? 0.45 : 0.15) * (1 - q)})`; g.lineWidth = 2 + hh(i, 5, 61) * 3; g.beginPath(); g.moveTo(x, y0 + q * L); g.lineTo(x, y0 + q * L + 60); g.stroke() }
+        g.restore();
+        // cresta con púas y borde iluminado
+        g.fillStyle = '#05070a'; for (let x = -20; x <= W + 40; x += 38) { const y = topY(x); if (y > wy - 30) continue; const hp = (wy - y) / 760, sp = (14 + 60 * hp * hp) * (0.4 + 0.6 * sube) * (0.7 + 0.6 * hh(x, 1, 67)); g.beginPath(); g.moveTo(x - 14 - sp * 0.2, y + 6); g.lineTo(x + sp * 0.35, y - sp); g.lineTo(x + 16, y + 6); g.fill() }
+        g.strokeStyle = `rgba(215,222,235,${0.35 + 0.55 * fl})`; g.lineWidth = 3; g.beginPath(); for (let x = -40; x <= W + 40; x += 10) { const y = topY(x); x === -40 ? g.moveTo(x, y) : g.lineTo(x, y) } g.stroke();
+        // espuma y olas enormes en la base
+        suave(c => { c.fillStyle = `rgba(220,228,238,${em ? 0.35 : 0.12})`; for (let i = 0; i < 26; i++) { const x = hh(i, 1, 63) * W, r = 60 + hh(i, 2, 63) * 120; c.beginPath(); c.ellipse(x, wy - 10 + Math.sin(t * 2 + i) * 8, r, r * 0.35, 0, 0, Math.PI * 2); c.fill() } });
+        g.fillStyle = '#04070a'; g.fillRect(0, wy + 10, W, H - wy); marLV2(g, t, wy);
+        // embarcaciones diminutas que se mecen en el oleaje
+        const ola = k => Math.sin(t * 1.6 + k) * (em ? 10 : 4); barcoLV(g, 640, wy + 2 + ola(0), 0.4, 1, 1, t * 1.8); barcoLV(g, 860, wy + 6 + ola(2), 0.32, 1, 1, t * 1.8 + 1); if (em) barcoLV(g, 760, wy - 2 + ola(4), 0.24, 1, 1, t * 1.8 + 2);
+        // acantilado en primer plano con personas diminutas
+        const ay = wy + 120; g.fillStyle = '#020203'; g.beginPath(); g.moveTo(-20, H + 20); g.lineTo(-20, ay - 60); g.lineTo(140, ay - 90); g.lineTo(300, ay - 70); g.lineTo(430, ay - 40); g.lineTo(470, ay + 30); g.lineTo(520, H + 20); g.fill(); g.strokeStyle = `rgba(160,175,200,${0.15 + 0.4 * fl})`; g.lineWidth = 2; g.beginPath(); g.moveTo(-20, ay - 60); g.lineTo(140, ay - 90); g.lineTo(300, ay - 70); g.lineTo(430, ay - 40); g.stroke();
+        [[200, 'a'], [236, 'b'], [262, 'a'], [300, 'n'], [338, 'a']].forEach(([x, tp], i) => ninoVerde(g, x, ay - 84 + (x - 140) * 0.09, tp === 'n' ? 62 : 86, tp, undefined, 0, 1, 0)); g.globalCompositeOperation = 'screen'; halo(g, 318, ay - 120, 70, 'rgba(255,180,90,A)', 0.7 + 0.1 * Math.sin(t * 9)); g.globalCompositeOperation = 'source-over';
+        if (em) lluvia(g, t, 140, 0.3) }
       else if (m === 'juega') { marLV(g, t, lt, 980, { alba: 1, amp: 0.4 }); barcoLV(g, 260, 1010, 1.0, 1, 0, t); barcoLV(g, 420, 1000, 0.7, 1, 0, t + 1); const p = (lt * 0.35) % 1, R = 150, cx = 760 + p * 60, wy = 1040 + 0; g.save(); g.beginPath(); g.rect(0, 0, W, wy); g.clip(); lomoLV(g, cx, wy + 60 - Math.sin(p * Math.PI) * 120, R, 60, 0.6, 0); g.restore(); g.globalCompositeOperation = 'screen'; halo(g, cx, wy, 200, 'rgba(255,200,140,A)', 0.2); g.globalCompositeOperation = 'source-over' }
       g.restore(); niebla(g, t, 700, 600, 0.22); vineta(g, 0.85);
     } };

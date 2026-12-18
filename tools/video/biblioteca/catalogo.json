@@ -2627,11 +2627,13 @@
     "barco",
     "relámpago",
     "alba",
-    "cine"
+    "cine",
+    "escala",
+    "acantilado"
    ],
    "descripcion": "Mar de tormenta: sombra inmensa bajo una barca, anzuelo bajo el agua, cabezas bajo un haz de luz, lomos que emergen, siete cabezas con relámpago y lomo que juega entre navíos al alba (nunca el cuerpo entero)",
    "archivo": "escenas/cine.js",
-   "uso": "\"bg\":\"cine_leviatan:sombra\" | \":anzuelo\" | \":cabezas\" | \":lomo\" | \":siete\" | \":juega\"",
+   "uso": "\"bg\":\"cine_leviatan:sombra\" | \":anzuelo\" | \":cabezas\" | \":lomo\" | \":siete\" | \":juega\" | \":emerge\" (lomo colosal que emerge; barcas y personas diminutas en un acantilado) | \":abismo\" (se hunde y queda una sombra inmensa)",
    "fuente": "generado por código (biblioteca compartida)",
    "url": "",
    "licencia": "propia",
