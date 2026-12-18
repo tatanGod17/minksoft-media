@@ -1471,4 +1471,188 @@
     } };
   });
 
+  // ===================== Expediente 008 · Los niños verdes de Woolpit (2026-12-18) =====================
+  // Silueta de niño/niña (sprites de camina) teñida de verde; cache por pose y tono.
+  const NV_CACHE = {};
+  function ninoVerde(g, X, Y, h, tipo, f, verde, a = 1, halo1 = 1) {
+    const pose = typeof f === 'number' ? ((Math.floor(f * 16) % 16) + 16) % 16 : 'q', vq = Math.round(verde * 20) / 20, key = tipo + pose + '|' + vq;
+    let c = NV_CACHE[key];
+    if (!c) { c = cv(640, 1100); const x = c.getContext('2d'); camina(x, 320, 1060, 1000, { p: tipo, f: typeof f === 'number' ? f : undefined, tono: 'sil' }); x.globalCompositeOperation = 'source-atop'; x.fillStyle = '#0d0b0f'; x.fillRect(0, 0, 640, 1100); if (vq > 0) { x.fillStyle = `rgba(70,140,66,${vq * 0.55})`; x.fillRect(0, 0, 640, 1100); const rim = x.createLinearGradient(0, 0, 0, 1100); rim.addColorStop(0, `rgba(170,230,150,${0.3 * vq})`); rim.addColorStop(0.45, 'rgba(0,0,0,0)'); rim.addColorStop(1, 'rgba(0,0,0,0.45)'); x.fillStyle = rim; x.fillRect(0, 0, 640, 1100) } NV_CACHE[key] = c }
+    const k = h / 1000;
+    if (verde > 0.02 && halo1) { g.globalCompositeOperation = 'screen'; halo(g, X, Y - h * 0.55, h * 0.62, 'rgba(110,210,120,A)', 0.22 * verde * a * halo1); g.globalCompositeOperation = 'source-over' }
+    g.globalAlpha = a; g.drawImage(c, X - 320 * k, Y - 1060 * k, 640 * k, 1100 * k); g.globalAlpha = 1;
+  }
+  // Segador a contraluz con hoz (se inclina y siega)
+  function segador(g, X, Y, h, t, i, siega = 1, v = 0) {
+    const sw = siega ? Math.sin(t * 2.2 + i * 1.7) : 0, k = h / 1000;
+    g.save(); g.translate(X, Y); if (v) g.scale(-1, 1); g.rotate(0.12 + 0.1 * sw * siega);
+    ninoVerde(g, 0, 0, h, 'a', undefined, 0, 1, 0);
+    g.strokeStyle = '#0d0b0f'; g.lineWidth = 9 * k; g.lineCap = 'round';
+    const hx = 120 * k, hy = -560 * k, a0 = -0.6 + sw * 0.9;
+    g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx + Math.cos(a0) * 150 * k, hy + Math.sin(a0) * 150 * k + 120 * k); g.stroke();
+    g.lineWidth = 9 * k; g.strokeStyle = 'rgba(214,206,190,0.85)'; g.beginPath(); g.arc(hx + Math.cos(a0) * 150 * k + 60 * k, hy + Math.sin(a0) * 150 * k + 120 * k, 70 * k, Math.PI * 0.95, Math.PI * 1.9); g.stroke();
+    g.restore();
+  }
+  // Campo de trigo de Woolpit con torre de iglesia y fosas para lobos
+  function campoWoolpit(g, t, lt, op) {
+    const m = op.m || 'tarde', hz = op.hz, dx = op.dx || 0;
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    g.fillStyle = '#0b0a0e'; g.fillRect(0, 0, W, H);
+    if (m === 'crepusculo') { const s = g.createLinearGradient(0, 0, 0, hz); s.addColorStop(0, '#070a1a'); s.addColorStop(0.55, '#1c2246'); s.addColorStop(0.85, '#4a3a5c'); s.addColorStop(1, '#8a5a5a'); g.fillStyle = s; g.fillRect(0, 0, W, hz + 4); pintaEstrellas(g, op.E, t, 0.7) }
+    else cieloD(g, hz, t, m, op.sol);
+    // árboles y aldea lejana
+    g.fillStyle = m === 'dia' ? '#3c4a3a' : m === 'crepusculo' ? '#0e0c16' : '#2a1a22';
+    g.beginPath(); g.moveTo(-10, hz + 6);
+    for (let X = -10; X <= W + 10; X += 10) g.lineTo(X, hz - 26 - 22 * Math.sin((X + dx) * 0.021) - 14 * Math.sin((X + dx) * 0.057 + 2) - (Math.abs(X + dx * 0.3 - (op.tx ?? 760)) < 120 ? 26 : 0));
+    g.lineTo(W + 10, hz + 6); g.fill();
+    if (op.torre !== 0) { const tx = (op.tx ?? 760) - dx * 0.3, th = op.th || 190; g.fillRect(tx - 26, hz - th, 52, th); for (let j = 0; j < 4; j++) g.fillRect(tx - 30 + j * 18, hz - th - 14, 10, 16); g.beginPath(); g.moveTo(tx - 4, hz - th - 14); g.lineTo(tx + 2, hz - th - 90); g.lineTo(tx + 8, hz - th - 14); g.fill();
+      for (let j = 0; j < 7; j++) { const X = tx - 260 + j * 70 + (j > 3 ? 60 : 0), ww = 54 + hh(j, 1, 808) * 30, yy = hz - 14; g.beginPath(); g.moveTo(X, yy); g.lineTo(X, yy - 26); g.lineTo(X + ww / 2, yy - 52 - hh(j, 2, 808) * 14); g.lineTo(X + ww, yy - 26); g.lineTo(X + ww, yy); g.fill() } }
+    // campo
+    const cpal = m === 'dia' ? ['#c8a456', '#7a5a2a', '#3a2814'] : m === 'crepusculo' ? ['#3a3448', '#1e1a26', '#0c0a10'] : ['#d0944a', '#6e3e1e', '#24140c'];
+    const c = g.createLinearGradient(0, hz, 0, H); c.addColorStop(0, cpal[0]); c.addColorStop(0.45, cpal[1]); c.addColorStop(1, cpal[2]); g.fillStyle = c; g.fillRect(0, hz, W, H - hz);
+    // espigas por filas (perspectiva)
+    const brillo = m === 'dia' ? '232,204,130' : m === 'crepusculo' ? '120,110,150' : '250,190,110';
+    for (let j = 0; j < 26; j++) { const q = j / 25, y = hz + 10 + (H - hz) * q * q, s = 0.25 + q * 2.4; g.strokeStyle = `rgba(${brillo},${0.18 + 0.4 * (1 - q)})`; g.lineWidth = 1 + s * 1.2; g.beginPath();
+      for (let i = 0; i < 46; i++) { const X = ((i * 47 + j * 31 + dx * (0.4 + q)) % (W + 80) + W + 80) % (W + 80) - 40, sw = Math.sin(t * 1.3 + X * 0.01 + j) * 6 * s; g.moveTo(X, y); g.lineTo(X + sw, y - 30 * s) } g.stroke() }
+    // fosa para lobos
+    if (op.fosa) { const [px, py, pw, ph] = op.fosa; const fg = g.createRadialGradient(px, py, 10, px, py, pw / 2); fg.addColorStop(0, '#000'); fg.addColorStop(0.75, '#050304'); fg.addColorStop(1, 'rgba(20,12,8,0.9)'); g.fillStyle = fg; g.beginPath(); g.ellipse(px, py, pw / 2, ph / 2, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = m === 'crepusculo' ? '#16121c' : '#2a1a10'; g.lineCap = 'round';
+      for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, ex = px + Math.cos(a) * pw * 0.52, ey = py + Math.sin(a) * ph * 0.52, l = (30 + hh(i, 3, 77) * 40) * (ph / 200); g.lineWidth = 6 * (ph / 200); g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + Math.cos(a) * l * 0.2, ey - l); g.stroke() } }
+  }
+  reg('cine_woolpit', (o, g) => {
+    const m = (o.arg || 'aparecen').split(':')[0], E = estrellas(808, 160, 1000);
+    return { draw(lt, t) {
+      const z = 1.04 + lt * 0.012; g.save(); g.translate(540, 1100); g.scale(z, z); g.translate(-540, -1100);
+      if (m === 'pueblo') { campoWoolpit(g, t, lt, { m: 'tarde', hz: 1030, dx: lt * 14, sol: [300, 900], tx: 640, th: 230 }); for (let i = 0; i < 4; i++) segador(g, 150 + i * 240 + (i > 1 ? 60 : 0), 1240 + i * 10, 170, t, i) }
+      else if (m === 'segadores') { campoWoolpit(g, t, lt, { m: 'tarde', hz: 900, dx: lt * 10, sol: [820, 820], tx: 240 }); segador(g, 250, 1620, 560, t, 0); segador(g, 560, 1560, 470, t, 1); segador(g, 860, 1660, 600, t, 2, 1, 1) }
+      else if (m === 'fosa') { campoWoolpit(g, t, lt, { m: 'tarde', hz: 700, sol: [540, 640], fosa: [540, 1250, 620, 230], tx: 880 }); ninoVerde(g, 480, 1150, 330, 'n', undefined, 0.6); ninoVerde(g, 580, 1158, 310, 'g', undefined, 0.6) }
+      else if (m === 'hallazgo') { campoWoolpit(g, t, lt, { m: 'tarde', hz: 860, sol: [540, 800], tx: 200 }); ninoVerde(g, 500, 1560, 420, 'n', undefined, 0.6); ninoVerde(g, 600, 1566, 400, 'g', undefined, 0.6); segador(g, 170, 1720, 640, t, 0, 0); segador(g, 920, 1740, 660, t, 1, 0, 1) }
+      else if (m === 'ninos') { campoWoolpit(g, t, lt, { m: 'tarde', hz: 1000, dx: 0, sol: [540, 930], tx: 900 }); ninoVerde(g, 400, 1900, 900, 'n', undefined, 0.62, 1, 1.3); ninoVerde(g, 680, 1910, 860, 'g', undefined, 0.62, 1, 1.3) }
+      else if (m === 'nina') { campoWoolpit(g, t, lt, { m: 'dia', hz: 980, sol: [800, 700], tx: 260 }); const v = 0.62 * (1 - sm(Math.max(0, Math.min(1, (lt - 0.6) / 2.4)))); ninoVerde(g, 540, 1880, 860, 'g', undefined, v) }
+      else if (m === 'huyen') { campoWoolpit(g, t, lt, { m: 'crepusculo', hz: 980, E, tx: 1200, torre: 0 }); const X = 260 + lt * 70; ninoVerde(g, X, 1330, 500, 'g', t * 1.1, 0.45, 1, 0.8); ninoVerde(g, X - 120, 1345, 460, 'n', t * 1.1 + 0.5, 0.45, 1, 0.8) }
+      else if (m === 'final') { campoWoolpit(g, t, lt, { m: 'crepusculo', hz: 1060, E, tx: 760, fosa: [540, 1250, 300, 80] }); ninoVerde(g, 510, 1236, 150, 'n', undefined, 0.5); ninoVerde(g, 560, 1238, 140, 'g', undefined, 0.5) }
+      else { campoWoolpit(g, t, lt, { m: 'tarde', hz: 1000, sol: [540, 900], fosa: [540, 1800, 900, 200], tx: 860 }); ninoVerde(g, 470, 1600, 560, 'n', undefined, 0.6, 1, 1.2); ninoVerde(g, 615, 1610, 530, 'g', undefined, 0.6, 1, 1.2) }
+      g.restore(); niebla(g, t, 900, 500, m === 'crepusculo' ? 0.25 : 0.18); vineta(g, 0.8);
+    } };
+  });
+  // ---------- cine_habas[:rechazan|tallos|vainas]: mesa del caballero; no comen, buscan las habas en los tallos y por fin comen ----------
+  function vaina(g, x, y, L, ang, ab, col = '#7aa84a') {
+    g.save(); g.translate(x, y); g.rotate(ang);
+    for (const s of [-1, 1]) { g.save(); g.rotate(-s * ab * 0.5); g.fillStyle = col; g.beginPath(); g.moveTo(-L / 2, 0); g.quadraticCurveTo(0, s * L * 0.26, L / 2, 0); g.quadraticCurveTo(0, s * L * 0.08, -L / 2, 0); g.fill(); g.strokeStyle = 'rgba(20,40,10,0.6)'; g.lineWidth = 2; g.stroke(); g.restore() }
+    if (ab > 0.05) for (let i = 0; i < 4; i++) { const X = -L * 0.3 + i * L * 0.2; g.fillStyle = '#c8dc9a'; g.beginPath(); g.ellipse(X, 0, L * 0.075, L * 0.055, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,230,0.35)'; g.beginPath(); g.ellipse(X - L * 0.02, -L * 0.015, L * 0.03, L * 0.02, 0, 0, Math.PI * 2); g.fill() }
+    g.restore();
+  }
+  reg('cine_habas', (o, g) => {
+    const m = (o.arg || 'rechazan').split(':')[0], mad = textura(270, 240, 14, 4, 881, (v, x, y) => mezcla([30, 18, 12], [96, 62, 38], (Math.sin(y * 0.25 + v * 7) * 0.5 + 0.5) * 0.7 + v * 0.3));
+    const mesa = (yb) => { g.save(); g.beginPath(); g.moveTo(-200, H); g.lineTo(80, yb); g.lineTo(W - 80, yb); g.lineTo(W + 200, H); g.closePath(); g.clip(); g.drawImage(mad, -200, yb, W + 400, H - yb); const s = g.createLinearGradient(0, yb, 0, H); s.addColorStop(0, 'rgba(0,0,0,0.55)'); s.addColorStop(0.3, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = s; g.fillRect(0, yb, W, H - yb); g.restore(); g.fillStyle = '#1a0f0a'; g.fillRect(80, yb - 6, W - 160, 10) };
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      const pared = g.createLinearGradient(0, 0, 0, 1100); pared.addColorStop(0, '#07060a'); pared.addColorStop(1, '#1c1412'); g.fillStyle = pared; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'screen'; halo(g, 160, 560, 700, 'rgba(255,190,120,A)', 0.32); g.globalCompositeOperation = 'source-over';
+      // ventana con luz
+      g.fillStyle = 'rgba(255,214,160,0.16)'; g.fillRect(90, 380, 150, 260); g.strokeStyle = '#08060a'; g.lineWidth = 10; g.strokeRect(90, 380, 150, 260); g.beginPath(); g.moveTo(165, 380); g.lineTo(165, 640); g.stroke();
+      const z = 1.03 + lt * 0.012; g.save(); g.translate(540, 1300); g.scale(z, z); g.translate(-540, -1300);
+      if (m === 'vainas') {
+        mesa(760);
+        const ab = sm(Math.max(0, Math.min(1, (lt - 0.5) / 1.4)));
+        g.globalCompositeOperation = 'screen'; halo(g, 540, 1180, 520, 'rgba(255,200,140,A)', 0.25); g.globalCompositeOperation = 'source-over';
+        vaina(g, 380, 1050, 380, -0.25, ab); vaina(g, 680, 1180, 420, 0.18, sm(Math.max(0, Math.min(1, (lt - 1.0) / 1.4)))); vaina(g, 470, 1600, 460, 0.05, sm(Math.max(0, Math.min(1, (lt - 1.5) / 1.4))));
+      } else {
+        // los niños al fondo, tras la mesa
+        const abre = /abre/.test(o.arg || ''), baja = abre ? sm(Math.max(0, Math.min(1, (lt - 1.6) / 1.2))) * 40 : 0;
+        ninoVerde(g, 380, 1560 + baja, 900, 'n', undefined, 0.55, 1, 0.7); ninoVerde(g, 700, 1570 + baja, 860, 'g', undefined, 0.55, 1, 0.7);
+        mesa(1000);
+        if (m === 'rechazan') {
+          // pan intacto y cuenco
+          g.fillStyle = '#7a4e26'; g.beginPath(); g.ellipse(420, 1300, 170, 95, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,220,160,0.25)'; g.beginPath(); g.ellipse(400, 1270, 120, 50, -0.1, 0, Math.PI * 2); g.fill(); g.strokeStyle = 'rgba(40,20,8,0.7)'; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(330 + i * 60, 1250); g.lineTo(360 + i * 60, 1330); g.stroke() }
+          g.fillStyle = '#2a1c14'; g.beginPath(); g.ellipse(730, 1270, 140, 50, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#4a3020'; g.beginPath(); g.ellipse(730, 1262, 120, 36, 0, 0, Math.PI * 2); g.fill();
+          g.globalCompositeOperation = 'screen'; halo(g, 860, 1120, 120, 'rgba(255,170,80,A)', 0.5 + 0.06 * Math.sin(t * 9)); g.globalCompositeOperation = 'source-over'; g.fillStyle = '#e8d8b8'; g.fillRect(848, 1130, 24, 90); g.fillStyle = '#ffe8b0'; g.beginPath(); g.ellipse(860, 1110 + Math.sin(t * 8) * 2, 8, 20, 0, 0, Math.PI * 2); g.fill();
+        } else {
+          // tallos de haba: uno se abre a lo largo y está vacío
+          const ab = abre ? sm(Math.max(0, Math.min(1, (lt - 0.6) / 1.0))) : 0;
+          for (let i = 0; i < 3; i++) { const y0 = 1180 + i * 150, x0 = 140 + i * 40; g.strokeStyle = '#4f7a36'; g.lineWidth = 16 - i * 2; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(540, y0 - 60, 960 - i * 30, y0 + 30); g.stroke(); for (let j = 0; j < 6; j++) { const u = (j + 0.5) / 6, X = x0 + (960 - i * 30 - x0) * u, Y = y0 - 40 * Math.sin(u * Math.PI) + 20 * u; g.fillStyle = j % 2 ? '#6c9a44' : '#5a8a3a'; g.beginPath(); g.ellipse(X, Y - 26, 40, 18, -0.5 + j, 0, Math.PI * 2); g.fill(); if (j % 2 === 0 && i !== 1) vaina(g, X + 20, Y + 30, 120, 0.4, 0) } }
+          // el tallo abierto (en primer plano)
+          const y = 1660; g.save(); g.translate(540, y); for (const s of [-1, 1]) { g.save(); g.translate(0, s * ab * 26); g.rotate(s * ab * 0.05); g.fillStyle = '#4c7a34'; g.beginPath(); g.roundRect(-420, s > 0 ? 0 : -24, 840, 24, 12); g.fill(); g.restore() } if (ab > 0.05) { g.fillStyle = `rgba(214,226,170,${0.8 * ab})`; g.fillRect(-410, -6 * ab, 820, 12 * ab) } g.restore();
+        }
+      }
+      g.restore(); vineta(g, 0.85);
+    } };
+  });
+  // ---------- cine_sanmartin[:penumbra|rio|cueva]: la «Tierra de San Martín» del relato: penumbra eterna, ganado, un río y una tierra luminosa; la cueva y las campanas ----------
+  function vaca(g, x, y, s, t, i) { const c = Math.sin(t * 0.8 + i) * 6 * s; g.fillStyle = '#07080a'; g.beginPath(); g.ellipse(x, y - 52 * s, 70 * s, 34 * s, 0, 0, Math.PI * 2); g.fill(); g.fillRect(x - 58 * s, y - 50 * s, 10 * s, 50 * s); g.fillRect(x - 30 * s, y - 50 * s, 10 * s, 50 * s); g.fillRect(x + 26 * s, y - 50 * s, 10 * s, 50 * s); g.fillRect(x + 50 * s, y - 50 * s, 10 * s, 50 * s); g.beginPath(); g.ellipse(x + 80 * s, y - 40 * s + c, 22 * s, 16 * s, 0.6, 0, Math.PI * 2); g.fill(); g.lineWidth = 4 * s; g.strokeStyle = '#07080a'; g.beginPath(); g.moveTo(x + 70 * s, y - 66 * s); g.lineTo(x + 84 * s, y - 80 * s); g.stroke() }
+  reg('cine_sanmartin', (o, g) => {
+    const m = (o.arg || 'penumbra').split(':')[0], E = estrellas(815, 140, 900), roca = textura(200, 360, 10, 5, 817, v => mezcla([6, 6, 8], [44, 40, 46], v));
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      if (m === 'cueva') {
+        g.fillStyle = '#030304'; g.fillRect(0, 0, W, H);
+        const z = 1 + lt * 0.05; g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900);
+        g.globalCompositeOperation = 'screen'; halo(g, 540, 900, 900, 'rgba(255,236,190,A)', 0.55); halo(g, 540, 900, 260, 'rgba(255,250,230,A)', 0.9); g.globalCompositeOperation = 'source-over';
+        // paredes de roca alrededor de la boca
+        g.save(); g.beginPath(); g.rect(-200, -200, W + 400, H + 400); g.ellipse(540, 920, 230, 330, 0, 0, Math.PI * 2); g.clip('evenodd'); g.drawImage(roca, -200, -200, W + 400, H + 400); const rg = g.createRadialGradient(540, 920, 200, 540, 920, 1100); rg.addColorStop(0, 'rgba(255,220,160,0.25)'); rg.addColorStop(0.3, 'rgba(0,0,0,0.3)'); rg.addColorStop(1, 'rgba(0,0,0,0.95)'); g.fillStyle = rg; g.fillRect(-200, -200, W + 400, H + 400); g.restore();
+        // ondas de campana que salen de la luz
+        for (let i = 0; i < 4; i++) { const q = ((lt * 0.45 + i / 4) % 1); g.strokeStyle = `rgba(255,236,190,${0.35 * (1 - q)})`; g.lineWidth = 3; g.beginPath(); g.ellipse(540, 920, 120 + q * 700, 170 + q * 950, 0, 0, Math.PI * 2); g.stroke() }
+        g.restore();
+        // ganado y niños caminando hacia la luz (de espaldas)
+        const av = lt * 0.06; vaca(g, 430, 1240 - av * 200, 0.9 - av, t, 0); vaca(g, 600, 1270 - av * 200, 1.0 - av, t, 1);
+        ninoVerde(g, 470, 1700 - lt * 40, 520 - lt * 20, 'g', t * 0.9, 0.3, 1, 0.4); ninoVerde(g, 610, 1720 - lt * 40, 560 - lt * 20, 'n', t * 0.9 + 0.5, 0.3, 1, 0.4);
+        vineta(g, 0.9); return;
+      }
+      const dx = lt * 10;
+      // cielo sin sol: penumbra verdosa
+      const s = g.createLinearGradient(0, 0, 0, 1000); s.addColorStop(0, '#05080c'); s.addColorStop(0.5, '#122026'); s.addColorStop(0.85, '#2c4038'); s.addColorStop(1, '#4a5a44'); g.fillStyle = s; g.fillRect(0, 0, W, H); pintaEstrellas(g, E, t, 0.35);
+      if (m === 'rio') {
+        // tierra luminosa al otro lado
+        g.globalCompositeOperation = 'screen'; halo(g, 540, 900, 760, 'rgba(255,210,130,A)', 0.55 + 0.05 * Math.sin(t * 0.7)); halo(g, 540, 930, 300, 'rgba(255,240,200,A)', 0.55); g.globalCompositeOperation = 'source-over';
+        g.fillStyle = '#c8a060'; g.beginPath(); g.moveTo(-10, 990); for (let X = -10; X <= W + 10; X += 12) g.lineTo(X, 940 - 30 * Math.sin((X + dx) * 0.008) - 14 * Math.sin(X * 0.03)); g.lineTo(W + 10, 990); g.fill();
+        // río ancho
+        const r = g.createLinearGradient(0, 985, 0, 1260); r.addColorStop(0, '#6a5a44'); r.addColorStop(0.2, '#1c2426'); r.addColorStop(1, '#0a0e10'); g.fillStyle = r; g.fillRect(0, 985, W, 280);
+        for (let i = 0; i < 40; i++) { const y = 1000 + hh(i, 1, 33) * 250, X = (hh(i, 2, 33) * W + t * 20 * (0.5 + hh(i, 3, 33))) % W, a = 0.25 * (1 - (y - 1000) / 260); g.strokeStyle = `rgba(255,220,150,${a})`; g.lineWidth = 2; g.beginPath(); g.moveTo(X, y); g.lineTo(X + 30 + 40 * hh(i, 4, 33), y); g.stroke() }
+        // orilla cercana oscura
+        g.fillStyle = '#0a0d0c'; g.beginPath(); g.moveTo(-10, H); g.lineTo(-10, 1270); for (let X = -10; X <= W + 10; X += 12) g.lineTo(X, 1262 + 20 * Math.sin(X * 0.01 + 1)); g.lineTo(W + 10, H); g.fill();
+        ninoVerde(g, 500, 1640, 380, 'g', undefined, 0.35, 1, 0.5); ninoVerde(g, 590, 1650, 410, 'n', undefined, 0.35, 1, 0.5);
+      } else {
+        // colinas en penumbra y ganado
+        for (let k = 0; k < 4; k++) { const y0 = 960 + k * 170, col = ['#2a3a32', '#1c2a24', '#121c18', '#0a100e'][k]; g.fillStyle = col; g.beginPath(); g.moveTo(-10, H); for (let X = -10; X <= W + 10; X += 12) g.lineTo(X, y0 - 70 * Math.sin((X + dx * (k + 1) * 0.5) * 0.004 + k * 1.7) - 20 * Math.sin(X * 0.017 + k)); g.lineTo(W + 10, H); g.fill(); if (k === 1) for (let i = 0; i < 5; i++) vaca(g, 120 + i * 200 + ((dx * 0.8) % 200), 1110 + (i % 2) * 20, 0.5, t, i); if (k === 2) { vaca(g, 300 - dx * 0.4, 1330, 0.9, t, 7); vaca(g, 720 - dx * 0.4, 1350, 1.0, t, 8) } }
+      }
+      niebla(g, t, 850, 600, 0.3); vineta(g, 0.85);
+    } };
+  });
+  // ---------- cine_suffolk[:fornham|batalla|lynn]: carta antigua de Suffolk (posiciones reales aproximadas): Woolpit, Bury St Edmunds, Fornham St Martin, el río Lark y King's Lynn ----------
+  reg('cine_suffolk', (o, g) => {
+    const m = (o.arg || 'fornham').split(':')[0], pap = textura(270, 480, 5, 6, 829, v => mezcla([70, 54, 34], [176, 148, 102], v));
+    const K = (lon, lat) => [(lon - 0.3) * 68.1, (lat - 52.15) * 111.2];
+    const LARK = [[0.70, 52.20], [0.713, 52.24], [0.722, 52.27], [0.67, 52.30], [0.60, 52.32], [0.51, 52.345], [0.42, 52.36], [0.34, 52.42]].map(p => K(...p));
+    const OUSE = [[0.20, 52.33], [0.262, 52.399], [0.34, 52.42], [0.30, 52.47], [0.36, 52.58], [0.37, 52.66], [0.398, 52.754], [0.37, 52.82]].map(p => K(...p));
+    const COSTA = [[0.05, 52.86], [0.25, 52.80], [0.37, 52.80], [0.47, 52.85], [0.55, 52.97]].map(p => K(...p));
+    const P = { woolpit: K(0.889, 52.225), bury: K(0.711, 52.246), fornham: K(0.725, 52.268), lynn: K(0.398, 52.754), thetford: K(0.749, 52.413), ely: K(0.262, 52.399) };
+    const V = m === 'lynn' ? { c: [22, 44], s: 17 } : { c: [31.5, 10.2], s: 46 };
+    const tr = ([x, y], z) => [540 + (x - V.c[0]) * V.s * z, 960 - (y - V.c[1]) * V.s * z];
+    const traza = (pts, z) => { g.beginPath(); pts.forEach((p, i) => { const [X, Y] = tr(p, z); i ? g.lineTo(X, Y) : g.moveTo(X, Y) }); };
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.drawImage(pap, 0, 0, W, H);
+      const z = 1 + lt * 0.015;
+      // cuadrícula tenue
+      g.strokeStyle = 'rgba(60,40,20,0.18)'; g.lineWidth = 1.5; for (let i = -10; i <= 10; i++) { g.beginPath(); g.moveTo(540 + i * 140 * z, 0); g.lineTo(540 + i * 140 * z, H); g.stroke(); g.beginPath(); g.moveTo(0, 960 + i * 140 * z); g.lineTo(W, 960 + i * 140 * z); g.stroke() }
+      // mar (The Wash) en la vista amplia
+      if (m === 'lynn') { g.fillStyle = 'rgba(40,60,80,0.45)'; traza(COSTA, z); const [ax] = tr(COSTA[COSTA.length - 1], z); g.lineTo(ax + 400, -50); g.lineTo(-100, -50); g.closePath(); g.fill() }
+      // ríos
+      const brasa = m === 'batalla' ? sm(Math.max(0, Math.min(1, (lt - 0.4) / 1.2))) : 0;
+      g.lineJoin = g.lineCap = 'round';
+      for (const [pts, w] of [[LARK, 7], [OUSE, 9]]) { g.strokeStyle = 'rgba(40,58,76,0.85)'; g.lineWidth = w; traza(pts, z); g.stroke() }
+      if (brasa) { g.globalCompositeOperation = 'screen'; g.strokeStyle = `rgba(230,90,40,${0.7 * brasa})`; g.lineWidth = 16; traza(LARK.slice(0, 4), z); g.stroke(); const [fx, fy] = tr(P.fornham, z); halo(g, fx, fy, 260, 'rgba(240,90,40,A)', 0.45 * brasa); g.globalCompositeOperation = 'source-over' }
+      // pueblos
+      const pueblo = (k, nom, al, dy, gr = 1) => { const [X, Y] = tr(P[k], z); g.fillStyle = '#2a170a'; g.beginPath(); g.arc(X, Y, 9 * gr, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#2a170a'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 16 * gr, 0, Math.PI * 2); g.stroke(); g.font = `700 ${Math.round(42 * gr)}px GTitulo, serif`; g.textAlign = al; g.fillStyle = '#2a170a'; g.fillText(nom, X + (al === 'left' ? 28 : al === 'right' ? -28 : 0), Y + dy) };
+      g.font = 'italic 600 30px "Liberation Serif", Georgia, serif'; g.fillStyle = 'rgba(40,58,76,0.9)'; g.textAlign = 'center';
+      if (m !== 'lynn') { const [rx, ry] = tr(K(0.665, 52.31), z); g.fillText('río Lark', rx - 40, ry + 10); pueblo('bury', 'Bury St Edmunds', 'center', 62, 0.85); pueblo('woolpit', 'Woolpit', 'right', 62, 1.1); pueblo('fornham', 'Fornham St Martin', 'center', -36, 1.1) }
+      else { const [rx, ry] = tr(K(0.40, 52.62), z); g.fillText('río Ouse', rx + 90, ry); pueblo('woolpit', 'Woolpit', 'center', 64, 1.1); pueblo('lynn', "King's Lynn", 'left', 14, 1.35); pueblo('thetford', 'Thetford', 'left', 10, 0.9) }
+      // ruta dorada
+      const dest = m === 'lynn' ? 'lynn' : 'fornham', q = sm(Math.max(0, Math.min(1, (lt - 0.5) / 1.8)));
+      if (m !== 'batalla' && q > 0) { const [ax, ay] = tr(P.woolpit, z), [bx, by] = tr(P[dest], z); g.strokeStyle = 'rgba(150,100,30,0.95)'; g.lineWidth = 6; g.setLineDash([18, 12]); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + (bx - ax) * q, ay + (by - ay) * q); g.stroke(); g.setLineDash([]);
+        if (q > 0.98) { const [cx, cy] = [(ax + bx) / 2, (ay + by) / 2]; g.font = '800 40px GTexto, Inter, sans-serif'; g.fillStyle = '#5a3008'; g.textAlign = 'center'; g.fillText(m === 'lynn' ? '≈ 65 km' : '≈ 12 km', cx + 70, cy + 40); g.globalCompositeOperation = 'screen'; halo(g, bx, by, 120, 'rgba(255,200,90,A)', 0.4 + 0.15 * Math.sin(t * 3)); g.globalCompositeOperation = 'source-over' } }
+      if (m === 'batalla' && brasa > 0.5) { const [fx, fy] = tr(P.fornham, z); g.strokeStyle = '#3a0e04'; g.lineWidth = 7; g.beginPath(); g.moveTo(fx + 50, fy + 10); g.lineTo(fx + 110, fy + 70); g.moveTo(fx + 110, fy + 10); g.lineTo(fx + 50, fy + 70); g.stroke(); g.font = '700 44px GTitulo, serif'; g.fillStyle = '#3a0e04'; g.textAlign = 'center'; g.fillText('Batalla de Fornham · 1173', 540, fy - 120) }
+      const vg = g.createRadialGradient(540, 960, 400, 540, 960, 1200); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,6,2,0.75)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    } };
+  });
+
 })();

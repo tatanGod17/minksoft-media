@@ -15,8 +15,8 @@ Corte: 2026-12-16, 10:39 p. m. Fuente: capturas de YouTube e informe del usuario
 
 **Público:** México 16 %, Colombia 8 %, Argentina 7 % (el 69 % restante no se ve en la captura). Edad 25-34 y hombres al 100 %: muestra demasiado pequeña, no usarla para decidir. Español neutro, sin limitarse a un país.
 
-## Siguiente video: 008
-**La expedición Franklin** (Ártico, 1845): el cierre del 007 la anuncia («Próximo: la expedición Franklin»). Expediente Abismo, estilo habitual, sin 3D. El 007 ya usó nieve, noche y tienda: buscar otra luz y otros escenarios (barcos, puerto, hielo de día, cartas). Si el usuario pide otro tema, manda él.
+## Siguiente video: 009
+**La expedición Franklin** (Ártico, 1845): la anunció el cierre del 007; el usuario pidió antes Woolpit (008, entregado el 2026-12-18). Expediente Abismo, estilo habitual, sin 3D. El 007 ya usó nieve, noche y tienda: buscar otra luz y otros escenarios (barcos, puerto, hielo de día, cartas). Si el usuario pide otro tema, manda él.
 
 ## Qué se puede decir y qué no
 - Señal, no conclusión: los dos enigmas históricos con explicación humana (005 y 006) son los más vistos.
