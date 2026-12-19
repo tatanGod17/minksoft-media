@@ -2715,7 +2715,7 @@
    ],
    "descripcion": "Experimento de Aldini (1803): ojo que se abre, perfil cuyo mentón tiembla con varillas, mano que se alza y se cierra, público de época en un anfiteatro, pila voltaica con arco eléctrico y fibras musculares en grabado",
    "archivo": "escenas/cine.js",
-   "uso": "\"bg\":\"cine_aldini:ojo\" | \":mandibula\" | \":mano\" | \":publico\" | \":pila\" | \":fibras\"",
+   "uso": "\"bg\":\"cine_aldini:ojo\" | \":mandibula\" | \":mano\" | \":publico\" | \":pila\" | \":fibras\" | \":dedos\" (mano inmóvil, descarga y un dedo que apenas se mueve) | \":dedos:fin\" (el movimiento llega tarde, para el cierre)",
    "fuente": "generado por código (biblioteca compartida)",
    "url": "",
    "licencia": "propia",
