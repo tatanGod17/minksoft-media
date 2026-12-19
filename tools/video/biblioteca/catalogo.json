@@ -2696,6 +2696,86 @@
    "fecha": "2026-12-18",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_aldini",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "galvanismo",
+    "electricidad",
+    "cadáver",
+    "anfiteatro",
+    "pila voltaica",
+    "chispas",
+    "músculo",
+    "1803",
+    "Aldini",
+    "cine"
+   ],
+   "descripcion": "Experimento de Aldini (1803): ojo que se abre, perfil cuyo mentón tiembla con varillas, mano que se alza y se cierra, público de época en un anfiteatro, pila voltaica con arco eléctrico y fibras musculares en grabado",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_aldini:ojo\" | \":mandibula\" | \":mano\" | \":publico\" | \":pila\" | \":fibras\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-18",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_newgate",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "prisión",
+    "horca",
+    "Londres",
+    "amanecer",
+    "multitud",
+    "niebla",
+    "1803",
+    "cine"
+   ],
+   "descripcion": "Prisión de Newgate al amanecer gris: muro de piedra, horca vacía con la soga meciéndose y multitud en silueta",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_newgate\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-18",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_diodati",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "1816",
+    "tormenta",
+    "lago",
+    "villa",
+    "chimenea",
+    "cuna",
+    "diario",
+    "libro",
+    "Frankenstein",
+    "Mary Shelley",
+    "cine"
+   ],
+   "descripcion": "Villa Diodati en 1816: villa con tormenta sobre el lago, salón con chimenea y siluetas, papeles y pluma, visión del estudiante junto al cuerpo cubierto, cuna junto al fuego o fría, diario manuscrito que se escribe y portada de 1818",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_diodati:villa\" | \":salon\" | \":papeles\" | \":vision\" | \":cuna\" | \":fria\" | \":diario:línea 1/línea 2/…\" | \":libro\"",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-18",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }
