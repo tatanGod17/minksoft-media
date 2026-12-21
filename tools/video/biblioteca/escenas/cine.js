@@ -1906,4 +1906,53 @@
     } };
   });
 
+  // ---------- cine_criatura[:ojo|sienta|fin]: la criatura de la novela Frankenstein (1818), diseño propio según el texto (piel amarillenta, pelo negro y lacio, ojo amarillo y apagado); sin el maquillaje del cine ----------
+  reg('cine_criatura', (o, g) => {
+    const m = (o.arg || 'ojo').split(':')[0], piel = textura(220, 160, 4, 6, 1031, v => mezcla([48, 44, 22], [168, 154, 96], v));
+    const ventana = (x, y, w, h, fl, lt) => { const c = g.createLinearGradient(0, y, 0, y + h); c.addColorStop(0, `rgb(${16 + 150 * fl},${20 + 160 * fl},${40 + 180 * fl})`); c.addColorStop(1, `rgb(${10 + 80 * fl},${12 + 90 * fl},${26 + 110 * fl})`); g.fillStyle = c; g.fillRect(x, y, w, h);
+      if (fl > 0.4) { g.strokeStyle = `rgba(235,240,255,${fl})`; g.lineWidth = 4; g.beginPath(); let px = x + w * 0.6, py = y; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += (hh(i, Math.floor(lt / 2.6), 9) - 0.5) * 70; py += h / 7; g.lineTo(Math.max(x, Math.min(x + w, px)), py) } g.stroke() }
+      g.strokeStyle = `rgba(150,170,210,${0.08 + 0.2 * fl})`; g.lineWidth = 2; for (let i = 0; i < 26; i++) { const rx = x + hh(i, 3, 1) * w, ry = y + ((hh(i, 5, 2) * h + lt * 900) % h); g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx - 6, Math.min(y + h, ry + 40)); g.stroke() }
+      g.strokeStyle = '#040305'; g.lineWidth = 16; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.moveTo(x, y + h / 2); g.lineTo(x + w, y + h / 2); g.stroke() };
+    const figura = (hx, hy, rise, cab, t, fl, k = 1) => { // silueta sentada en la mesa: rise 0 = tendida hacia la izquierda, 1 = erguida
+      const rim = `rgba(170,190,245,${0.18 + 0.7 * fl})`; g.save(); g.translate(hx, hy); g.scale(k, k); g.rotate(-(Math.PI / 2) * (1 - rise)); g.fillStyle = '#060508';
+      g.beginPath(); g.roundRect(-96, -390, 192, 410, 64); g.fill(); g.beginPath(); g.ellipse(0, -368, 138, 54, 0, 0, Math.PI * 2); g.fill(); g.fillRect(-30, -440, 60, 70);
+      g.save(); g.translate(0, -470); g.rotate(cab); g.beginPath(); g.ellipse(0, 0, 60, 76, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#030204'; g.lineCap = 'round'; for (let i = 0; i < 22; i++) { const u = i / 21 - 0.5, sw = Math.sin(t * 0.8 + i) * 4; g.lineWidth = 7 + hh(i, 2, 3) * 5; g.beginPath(); g.moveTo(u * 110, -66 + Math.abs(u) * 30); g.quadraticCurveTo(u * 160 + sw, 10, u * 150 + sw * 2, 120 + hh(i, 4, 5) * 40); g.stroke() }
+      g.strokeStyle = rim; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, 61, 77, 0, -2.2, -0.6); g.stroke(); g.restore();
+      g.strokeStyle = rim; g.lineWidth = 4; g.beginPath(); g.moveTo(-138, -368); g.quadraticCurveTo(-130, -320, -96, -300); g.lineTo(-96, 0); g.moveTo(138, -368); g.quadraticCurveTo(130, -320, 96, -300); g.lineTo(96, 0); g.stroke();
+      // brazo derecho colgando, con costuras en la muñeca
+      g.save(); g.translate(128, -350); g.rotate((Math.PI / 2) * (1 - rise) * 0.9 + 0.08); g.fillStyle = '#060508'; g.beginPath(); g.roundRect(-24, 0, 48, 330, 22); g.fill(); g.beginPath(); g.ellipse(0, 350, 34, 44, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = rim; g.lineWidth = 3; g.beginPath(); g.moveTo(24, 10); g.lineTo(24, 320); g.stroke(); g.strokeStyle = `rgba(200,190,150,${0.25 + 0.5 * fl})`; g.lineWidth = 2; g.beginPath(); g.moveTo(-22, 262); g.lineTo(22, 268); g.stroke(); for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-18 + i * 7.5, 256); g.lineTo(-16 + i * 7.5, 274); g.stroke() } g.restore();
+      g.restore() };
+    return { draw(lt, t) {
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#050406'; g.fillRect(0, 0, W, H); const fl = rayoLV(lt, 2.6, m === 'ojo' ? 1.05 : 0.5);
+      const z = 1.03 + lt * 0.016; g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+      if (m === 'ojo') {
+        const cy = 860, ab = 0.5 * sm(clampF((lt - 0.9) / 1.1)) + (lt > 2 ? 0.03 * Math.sin(lt * 26) * Math.exp(-(lt - 2) * 2) : 0);
+        g.drawImage(piel, -100, 260, 1280, 1100); const sh = g.createRadialGradient(560, cy, 140, 540, cy, 820); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.94)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
+        g.save(); g.beginPath(); g.ellipse(540, cy, 220, 108, 0, 0, Math.PI * 2); g.clip(); const sc = g.createRadialGradient(570, cy - 10, 20, 540, cy, 230); sc.addColorStop(0, '#c9b77a'); sc.addColorStop(1, '#4a4022'); g.fillStyle = sc; g.fillRect(300, cy - 120, 480, 240);
+        const ir = g.createRadialGradient(560, cy + 4, 8, 560, cy + 4, 74); ir.addColorStop(0, '#2a2410'); ir.addColorStop(0.55, '#8c7a34'); ir.addColorStop(1, '#5a4c1e'); g.fillStyle = ir; g.beginPath(); g.arc(560, cy + 4, 74, 0, Math.PI * 2); g.fill(); g.fillStyle = '#0c0a06'; g.beginPath(); g.arc(560, cy + 4, 24, 0, Math.PI * 2); g.fill();
+        g.fillStyle = `rgba(255,250,230,${0.35 + 0.5 * fl})`; g.beginPath(); g.ellipse(588, cy - 22, 12, 8, -0.4, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(210,220,200,0.18)'; g.fillRect(320, cy + 70, 440, 14);
+        const ly = cy - 112 + (1 - ab) * 230; g.drawImage(piel, 300, cy - 300, 480, Math.max(1, ly - (cy - 300))); g.fillStyle = 'rgba(24,18,10,0.45)'; g.fillRect(300, ly - 26, 480, 26); g.restore();
+        const ojs = g.createRadialGradient(540, cy, 150, 540, cy, 300); ojs.addColorStop(0, 'rgba(20,14,8,0)'); ojs.addColorStop(0.3, 'rgba(20,14,8,0.55)'); ojs.addColorStop(1, 'rgba(20,14,8,0)'); g.fillStyle = ojs; g.beginPath(); g.ellipse(540, cy, 330, 190, 0, 0, Math.PI * 2); g.fill();
+        // costura en la mejilla
+        g.strokeStyle = 'rgba(40,24,16,0.85)'; g.lineWidth = 4; g.beginPath(); g.moveTo(280, 1090); g.quadraticCurveTo(540, 1040, 800, 1110); g.stroke(); g.lineWidth = 3; for (let i = 0; i < 14; i++) { const u = i / 13, x = 280 + u * 520, y = 1090 + (u * u - u) * 100 + u * 20; g.beginPath(); g.moveTo(x - 6, y - 16); g.lineTo(x + 6, y + 16); g.stroke() }
+        // pelo negro y lacio: masa oscura y mechones irregulares que caen por la frente
+        const hg = g.createLinearGradient(0, 120, 0, 560); hg.addColorStop(0, 'rgba(3,2,3,1)'); hg.addColorStop(0.7, 'rgba(3,2,3,0.85)'); hg.addColorStop(1, 'rgba(3,2,3,0)'); g.fillStyle = hg; g.fillRect(-60, 100, W + 120, 470);
+        g.lineCap = 'round'; for (let i = 0; i < 34; i++) { const x0 = -60 + hh(i, 7, 1) * 1200, L = 380 + hh(i, 8, 2) * (x0 < 330 ? 640 : 260), sw = Math.sin(t * 0.6 + i * 1.3) * 5, w0 = 8 + hh(i, 9, 3) * 22, c = Math.floor(4 + hh(i, 1, 9) * 14);
+          g.strokeStyle = `rgba(${c},${c - 2},${c - 3},${0.75 + 0.25 * hh(i, 2, 8)})`; g.lineWidth = w0; g.beginPath(); g.moveTo(x0, 200); g.bezierCurveTo(x0 + 40 * (hh(i, 3, 4) - 0.5) + sw, 320 + L * 0.3, x0 - 30 + sw * 1.5, 300 + L * 0.7, x0 - 50 + 60 * hh(i, 4, 6) + sw * 2, 300 + L); g.stroke();
+          if (i % 3 === 0) { g.strokeStyle = `rgba(140,150,190,${0.05 + 0.25 * fl})`; g.lineWidth = 2; g.stroke() } }
+        g.fillStyle = 'rgba(8,10,20,0.3)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'screen'; halo(g, 900, 420, 700, 'rgba(150,170,240,A)', 0.12 + 0.4 * fl); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 1300, W, 620);
+      } else {
+        const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#07080e'); bg.addColorStop(1, '#030204'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        ventana(250, 1090, 640, 620, fl, lt); g.globalCompositeOperation = 'screen'; halo(g, 570, 1360, 820, 'rgba(150,170,240,A)', 0.1 + 0.45 * fl); g.globalCompositeOperation = 'source-over';
+        g.fillStyle = '#0b0807'; g.fillRect(0, 1790, W, 130); mesaF(g, 40, 1040, 1720);
+        const rise = m === 'sienta' ? 0.9 * sm(clampF((lt - 0.3) / 2.2)) : 0.92, cab = m === 'fin' ? 0.05 + 0.3 * sm(clampF((lt - 1.2) / 3)) : -0.1 * sm(clampF((lt - 1.8) / 1));
+        figura(600, 1720, rise, cab, t, fl, 1.12); sabanaF(g, 40, 1040, 1720, 90, t);
+        if (m === 'sienta') { chispaF(g, 800, 1690, t, lt < 1.2 ? 0.8 : 0.2, 120) }
+      }
+      g.restore(); niebla(g, t, 900, 700, 0.12); vineta(g, 0.88);
+    } };
+  });
+
 })();

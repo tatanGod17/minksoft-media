@@ -2725,6 +2725,33 @@
    "resolucion": "1080x1920"
   },
   {
+   "id": "cine_criatura",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "Frankenstein",
+    "criatura",
+    "novela",
+    "1818",
+    "ojo",
+    "tormenta",
+    "laboratorio",
+    "silueta",
+    "ficción",
+    "cine"
+   ],
+   "descripcion": "La criatura de la novela Frankenstein (1818), diseño propio según el texto (pelo negro y lacio, piel amarillenta, ojo amarillo y apagado, costuras); sin el maquillaje del cine: primer plano del ojo que se abre y silueta que se incorpora en la mesa contra una ventana con tormenta",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_criatura:ojo\" (ojo amarillo que se abre bajo el pelo, relámpago) | \":sienta\" (silueta que se incorpora en la mesa a contraluz; sirve de cierre con texto arriba) | \":fin\" (ya sentada, baja la cabeza)",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-21",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
    "id": "cine_newgate",
    "tipo": "escena_codigo",
    "categoria": "escenario cinematográfico (canvas)",
