@@ -2767,11 +2767,16 @@
     "isla",
     "ruinas",
     "multitud",
-    "cine"
+    "cine",
+    "choque",
+    "impacto",
+    "explosión",
+    "Tea",
+    "gran impacto"
    ],
    "descripcion": "Marte acercándose a la Tierra (ficción): punto rojo visto desde una azotea, observatorio al amanecer, ciudad con Marte de tamaño variable (y apagón), atasco de luces, calle con gente que corre, Marte junto a la Luna, marea que sube, puerto inundado, tormenta con apagón, disturbio sugerido (vidrieras rotas, coche ardiendo, sirena), familia a contraluz, rayo rojo desde una isla del Pacífico, ciudad subterránea con sombra alada y ruinas con gente que mira un Marte gigante",
    "archivo": "escenas/cine.js",
-   "uso": "\"bg\":\"cine_marte:azotea\" | \":observatorio\" | \":ciudad:<radio en px>[:apaga]\" | \":carretera\" | \":calle\" | \":luna\" (Marte crece hasta el tamaño de la Luna) | \":marea\" | \":mar\" | \":tormenta\" | \":disturbio\" | \":abrazo\" | \":rayo\" | \":rayo2\" | \":isla\" | \":ruinas\" (cierre con texto arriba)",
+   "uso": "\"bg\":\"cine_marte:azotea\" | \":observatorio\" | \":ciudad:<radio en px>[:apaga]\" | \":carretera\" | \":calle\" | \":luna\" (Marte crece hasta el tamaño de la Luna) | \":marea\" | \":mar\" | \":tormenta\" | \":disturbio\" | \":abrazo\" | \":rayo\" | \":rayo2\" | \":isla\" | \":ruinas\" (cierre con texto arriba) | \":choque[:<segundo del contacto>]\" (Marte y la Tierra desde el espacio: se acercan, marea de la Tierra, contacto, destello, grietas, escombros y explosión) | \":choque:previa\" (a punto de tocarse, para el gancho) | \":cielo2[:cerca]\" (la superficie de Marte llena el cielo sobre una multitud) | \":oceano\" (el mar se levanta hacia Marte) | \":tea[:alta]\" (Tierra fundida con anillo de escombros y la Luna que se forma)",
    "fuente": "generado por código (biblioteca compartida)",
    "url": "",
    "licencia": "propia",
