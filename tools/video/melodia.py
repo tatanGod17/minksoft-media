@@ -114,6 +114,10 @@ def efecto(nombre):
       'fuego': lambda: (lambda n: mix(np.convolve(rng.uniform(-1, 1, n), np.ones(60) / 60, 'same') * 1.6 * np.minimum(1, np.arange(n) / sr / 0.4) * np.clip((n - np.arange(n)) / sr / 0.6, 0, 1), *[np.concatenate([sil(rng.uniform(0.05, 2.5)), burst(0.03, 0.004) * rng.uniform(0.25, 1)]) for _ in range(38)]))(int(sr * 2.9)),
       'derrumbe': lambda: (lambda n: mix(np.convolve(rng.uniform(-1, 1, n), np.ones(90) / 90, 'same') * 9 * np.minimum(1, np.arange(n) / sr / 0.12) * np.exp(-np.arange(n) / sr / 0.8), *[np.concatenate([sil(rng.uniform(0, 1.6)), mix(bp(rng.uniform(55, 150), 0.25, 0.06), np.convolve(burst(0.12, 0.03), np.ones(12) / 12, 'same') * 1.6) * rng.uniform(0.2, 0.7)]) for _ in range(26)]))(int(sr * 2.4)),
     })
+    E.update({  # 2026-12-21 (Ganondark 011): sirena de alarma que sube y baja y bocinas de un atasco
+      'alarma': lambda: sala((lambda x: np.sin(2 * np.pi * np.cumsum(720 + 380 * np.sin(2 * np.pi * 0.42 * x)) / sr) * 0.5 * np.minimum(1, x / 0.4) * np.clip((3.4 - x) / 0.6, 0, 1))(t(3.4)), 1.2, 0.3),
+      'claxon': lambda: sala(mix(*[np.concatenate([sil(s0), (lambda x: (np.sign(np.sin(2 * np.pi * f * x)) * 0.3 + np.sin(2 * np.pi * f * 1.26 * x) * 0.3) * np.minimum(1, x / 0.02) * np.clip((d - x) / 0.05, 0, 1))(t(d))]) for s0, f, d in ((0, 392, 0.5), (0.7, 440, 0.25), (1.1, 349, 0.7), (2.0, 415, 0.35))]), 1.0, 0.3),
+    })
     if nombre not in E: sys.exit('efecto desconocido: ' + nombre + ' (opciones: ' + ', '.join(E) + ')')
     y = E[nombre](); return np.concatenate([y, np.zeros(sr)]), len(y) / sr
 if a.estilo == 'efecto':

@@ -2752,6 +2752,35 @@
    "resolucion": "1080x1920"
   },
   {
+   "id": "cine_marte",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "Marte",
+    "planeta",
+    "cielo rojo",
+    "apocalipsis",
+    "ciudad",
+    "marea",
+    "tormenta",
+    "rayo",
+    "isla",
+    "ruinas",
+    "multitud",
+    "cine"
+   ],
+   "descripcion": "Marte acercándose a la Tierra (ficción): punto rojo visto desde una azotea, observatorio al amanecer, ciudad con Marte de tamaño variable (y apagón), atasco de luces, calle con gente que corre, Marte junto a la Luna, marea que sube, puerto inundado, tormenta con apagón, disturbio sugerido (vidrieras rotas, coche ardiendo, sirena), familia a contraluz, rayo rojo desde una isla del Pacífico, ciudad subterránea con sombra alada y ruinas con gente que mira un Marte gigante",
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_marte:azotea\" | \":observatorio\" | \":ciudad:<radio en px>[:apaga]\" | \":carretera\" | \":calle\" | \":luna\" (Marte crece hasta el tamaño de la Luna) | \":marea\" | \":mar\" | \":tormenta\" | \":disturbio\" | \":abrazo\" | \":rayo\" | \":rayo2\" | \":isla\" | \":ruinas\" (cierre con texto arriba)",
+   "fuente": "generado por código (biblioteca compartida)",
+   "url": "",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-21",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
+  },
+  {
    "id": "cine_newgate",
    "tipo": "escena_codigo",
    "categoria": "escenario cinematográfico (canvas)",
