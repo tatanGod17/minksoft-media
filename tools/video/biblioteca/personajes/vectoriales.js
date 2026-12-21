@@ -44,6 +44,7 @@
     espia: { figura: 'mujer', camisa: '#2b2f45', pantalon: '#2b2f45', zapatos: '#101010', gabardina: '#6a7396', panuelo: '#d9433b', sombrero: 'detective', gafas: 'sol', pelo: 'largo', color_pelo: 'negro', expresion: 'serio' },
     policia: { camisa: '#1f2f7a', pantalon: '#101943', zapatos: '#101010', sombrero: 'policia', corbata: '#101943', pelo: 'corto', manga: 'larga', cinturon: '#101010' },
     astronomo: { camisa: '#5b7fd6', pantalon: '#1b2a6b', zapatos: '#3a2a1e', chaqueta: '#24317a', gafas: 'normal', pelo: 'corto', barba: 'corta', objeto: 'catalejo' },
+    fotografo: { camisa: '#e6eeff', pantalon: '#4a5068', zapatos: '#3a2a1e', chaleco: '#8a7a52', pelo: 'corto', color_pelo: 'canoso', barba: 'bigote', piel: 'clara', objeto: 'camara' },
     inversionista: { camisa: '#4a5068', pantalon: '#3a3f55', zapatos: '#101010', saco: true, corbata: '#c23a3a', gafas: 'grandes', cejas: 'gruesas', pelo: 'corto', color_pelo: 'blanco', piel: 'clara', objeto: 'celular_tapa' },
     julio_verne: { camisa: '#2b2b3a', pantalon: '#2b2b3a', zapatos: '#101010', saco: true, corbata: '#101010', barba: 'larga', color_pelo: 'blanco', pelo: 'corto', cejas: 'gruesas', piel: 'clara', objeto: 'libro', pose: 'sostener' },
     guitarrista: { camisa: '#2b2b3a', pantalon: '#2b2b3a', zapatos: '#101010', saco: true, corbata: '#101010', barba: 'larga', color_pelo: 'negro', pelo: 'corto', piel: 'clara', objeto: 'guitarra', pose: 'sostener' },
@@ -421,6 +422,23 @@
         Q('.br').forEach(e => e.setAttribute('transform', `rotate(${f(st === 'triste' ? Math.sin(t * 2) * 3 : Math.sin(t * 8 + (+e.dataset.k)) * 12)} ${e.dataset.x} ${e.dataset.y})`));
         const l = Q('.lag')[0]; if (l) { const q = (t * 0.7) % 1; l.setAttribute('transform', `translate(0,${f(q * 90)})`); l.setAttribute('opacity', f(1 - q)) }
         Q('.cn')[0].setAttribute('transform', s.fantasma ? `translate(${f(Math.sin(t * 1.1) * 18)},${f(Math.sin(t * 1.6) * 22 - 30)})` : st === 'feliz' && s.anim !== 'quieto' ? `translate(0,${f(-Math.abs(Math.sin(t * 4.2)) * 26)})` : `rotate(${f(Math.sin(t * 1.4) * 1.5)} 0 0)`) };
+    } else if (t0 === 'monitor_retro') {
+      // monitor CRT beige de los 2000 con teclado, genérico y sin marca (2026-12-21). ~600 de alto a escala 1.
+      // pantalla: "foto" (por defecto: escritorio con un ícono genérico de imagen y el nombre de archivo `archivo`), "arranque" (negro con barra de carga), "azul" (escritorio vacío).
+      const sc = c1 || '#e3dcc8', sd = shade(sc, 0.78), pt = s.pantalla || 'foto', arch = s.archivo || 'fondo.bmp';
+      let scr = '';
+      if (pt === 'arranque') scr = `<rect x="-230" y="-560" width="460" height="330" fill="#05070f"/><rect x="-120" y="-380" width="240" height="22" rx="6" fill="none" stroke="#9aa3b8" stroke-width="4"/><rect class="bar" x="-116" y="-376" width="10" height="14" rx="4" fill="${C.cel}"/><circle class="ld" cx="0" cy="-450" r="36" fill="none" stroke="${C.cel}" stroke-width="8" stroke-dasharray="40 30"/>`;
+      else scr = `<rect x="-230" y="-560" width="460" height="330" fill="${pt === 'azul' ? '#2a5bd7' : '#3f7ad9'}"/><rect x="-230" y="-262" width="460" height="32" fill="#1b2a6b"/><rect x="-224" y="-257" width="84" height="22" rx="8" fill="${C.oro}"/><text x="196" y="-240" font-family="Poppins" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">10:00</text>`
+        + (pt === 'foto' ? `<g class="ic"><rect x="-80" y="-500" width="160" height="124" rx="10" fill="#fff" stroke="#1b2a6b" stroke-width="6"/><rect x="-66" y="-486" width="132" height="96" fill="#cfe4ff"/><circle cx="34" cy="-462" r="13" fill="${C.oro}"/><path d="M-66,-390 L-26,-440 L4,-410 L28,-432 L66,-390Z" fill="#1b2a6b"/></g><rect x="-110" y="-360" width="220" height="40" rx="10" fill="#1b2a6b" opacity=".75"/><text x="0" y="-332" font-family="Poppins" font-weight="700" font-size="24" fill="#fff" text-anchor="middle">${arch}</text>` : '');
+      h = `<g class="mon"><rect x="-150" y="-80" width="300" height="70" rx="14" fill="${sd}"/><rect x="-60" y="-160" width="120" height="90" fill="${sd}"/>
+        <rect x="-280" y="-610" width="560" height="440" rx="36" fill="${sc}" stroke="#8a8370" stroke-width="8"/><path d="M-200,-170 L200,-170 L170,-130 L-170,-130Z" fill="${sd}"/>
+        <rect x="-246" y="-576" width="492" height="362" rx="22" fill="#1a1f2e"/>${scr}<rect x="-230" y="-560" width="460" height="40" fill="#fff" opacity=".06"/>
+        <circle class="pw" cx="220" cy="-192" r="9" fill="#7CFFB2"/><rect x="-250" y="-200" width="70" height="10" rx="5" fill="${sd}"/>
+        <rect x="-230" y="-40" width="400" height="44" rx="10" fill="${sc}" stroke="#8a8370" stroke-width="5"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${-218 + i * 42}" y="-32" width="34" height="12" rx="3" fill="${sd}"/><rect x="${-218 + i * 42}" y="-16" width="34" height="12" rx="3" fill="${sd}"/>`).join('')}
+        <path d="M200,-20 q30,-30 60,-10" stroke="#8a8370" stroke-width="5" fill="none"/><ellipse cx="275" cy="-8" rx="28" ry="18" fill="${sc}" stroke="#8a8370" stroke-width="5"/></g>`;
+      box = [-310, -640, 620, 650];
+      upd = (Q, lt, t) => { const b = Q('.bar')[0]; if (b) b.setAttribute('width', f(10 + Math.min(1, lt / 2.5) * 222)); const l = Q('.ld')[0]; if (l) l.setAttribute('transform', `rotate(${f(t * 260)} 0 -450)`);
+        const ic = Q('.ic')[0]; if (ic) ic.setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 4)})`); Q('.pw')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.sin(t * 4))) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -429,7 +447,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

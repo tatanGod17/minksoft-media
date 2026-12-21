@@ -1,0 +1,225 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "fps": 60,
+ "mood": "tech",
+ "bpm": 110,
+ "serie": "Tech en 30 segundos",
+ "css": ".scene.statement{justify-content:flex-start;padding-top:40px}.scene.stat .v{font-size:170px;letter-spacing:-4px;line-height:1.02}",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "casa",
+   "pre": 0.3,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.4
+   },
+   "sfx": "boom",
+   "text": "El fondo de Windows XP *era una foto real*",
+   "say": "El fondo de Windows XP era una foto real.",
+   "chars": [
+    {
+     "p": "monitor_retro",
+     "pantalla": "foto",
+     "archivo": "Bliss.bmp",
+     "x": 600,
+     "y": 1640,
+     "escala": 0.74
+    },
+    {
+     "p": "persona",
+     "piel": "morena",
+     "pelo": "rizado",
+     "camisa": "#3fbf8a",
+     "expresion": "sorpresa",
+     "pose": "señalar",
+     "x": 175,
+     "y": 1660,
+     "escala": 0.45
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "montanas",
+   "trans": "whip",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.6
+   },
+   "marca": {
+    "n": "National Geographic",
+    "pais": "US"
+   },
+   "text": "*Charles O'Rear*",
+   "sub": "Fotógrafo · murió el mes pasado",
+   "say": "La tomó Charles O'Rear, un fotógrafo que murió el mes pasado.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fotografo",
+     "pose": "saludar",
+     "expresion": "feliz",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.78
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "campo",
+   "trans": "iris",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     480,
+     1180
+    ],
+    "zoom": 1.22,
+    "lleg": 2.5
+   },
+   "text": "1996: vio esta colina… *y frenó*",
+   "say": "En 1996 vio esta colina… y frenó. ¡Clic!",
+   "caption": "En 1996 vio esta colina… y frenó. ¡Clic!",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fotografo",
+     "pose": "sostener",
+     "expresion": "sorpresa",
+     "x": 330,
+     "y": 1620,
+     "escala": 0.6,
+     "entra": "izq"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "campo",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.9
+   },
+   "sfx": "glitch",
+   "text": "Pero hay *un detalle*…",
+   "say": "Pero hay un detalle.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "campo:plaga",
+   "trans": "wipe",
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.6
+   },
+   "text": "Estaba vacía por una *plaga*",
+   "sub": "Acabó con los viñedos: solo quedó pasto",
+   "say": "Estaba vacía por una plaga que acabó con sus viñedos.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "code",
+   "trans": "glitch",
+   "riser": true,
+   "cam": "orbita",
+   "sfx": "impact",
+   "text": "La parte que *nadie cuenta*",
+   "say": "Ahora viene lo que nadie cuenta.",
+   "fx": "scan",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "boveda",
+   "trans": "zoom",
+   "cam": {
+    "tipo": "revela",
+    "foco": [
+     540,
+     900
+    ],
+    "zoom": 1.6
+   },
+   "marca": {
+    "n": "Microsoft",
+    "pais": "US"
+   },
+   "text": "Le pagó una *cifra secreta*",
+   "sub": "Según él, la 2.ª más alta por una sola foto",
+   "say": "Microsoft le pagó una cifra secreta: según él, la segunda más alta por una foto.",
+   "caption": "Microsoft le pagó una cifra secreta: según él, la 2.ª más alta por una foto.",
+   "sfx": "ding",
+   "fx": "luz",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fotografo",
+     "pose": "celebrar",
+     "expresion": "feliz",
+     "objeto": "ninguno",
+     "x": 240,
+     "y": 1560,
+     "escala": 0.55
+    }
+   ]
+  },
+  {
+   "type": "viaje",
+   "desde": "-122.4,38.24",
+   "hasta": "seattle",
+   "lugar": "Seattle",
+   "trans": "whip",
+   "text": "Nadie quiso asegurarla… *la llevó él mismo*",
+   "say": "Nadie quiso asegurarla… y la llevó él mismo en avión.",
+   "captions": false,
+   "min_dur": 4.4
+  },
+  {
+   "type": "stat",
+   "bg": "espacio",
+   "trans": "flash",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.5
+   },
+   "value": 1000,
+   "suffix": " millones",
+   "label": "de computadores la mostraron",
+   "sub": "Cálculo del propio fotógrafo",
+   "say": "Apareció en unos mil millones de computadores.",
+   "caption": "Apareció en unos 1.000 millones de computadores.",
+   "sfx": "ding",
+   "captions": false,
+   "group": true
+  },
+  {
+   "type": "end",
+   "bg": "casa",
+   "trans": "zoom",
+   "cam": "zoom-out",
+   "text": "¿Cuántas horas la miraste tú?",
+   "sub": "Déjalo en los comentarios",
+   "say": "¿Cuántas horas la miraste tú? Déjalo en los comentarios.",
+   "fx": "confeti",
+   "post": 1.4,
+   "captions": false,
+   "chars": [
+    {
+     "p": "monitor_retro",
+     "pantalla": "foto",
+     "archivo": "Bliss.bmp",
+     "x": 720,
+     "y": 1640,
+     "escala": 0.55
+    }
+   ]
+  }
+ ]
+}

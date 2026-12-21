@@ -812,7 +812,53 @@
     return { svg: h, upd(Q, lt, t) { twinkle(Q, t); Q('.nb').forEach((e, i) => e.setAttribute('transform', `translate(${f(Math.sin(t * 0.35 + i) * 110)},0)`)) } };
   }
 
+  // ---------- campo de colinas de día (2026-12-21): varias colinas con robles, carretera con un carro de los 90 y cerca.
+  // "campo" = pasto verde tras las lluvias · "campo:vinedo" = colinas con hileras de viñedo · "campo:plaga" = viñedo arrancado (tocones, pasto seco y bichitos)
+  function campo(o, id) {
+    const r = R(611); const v = (o.arg || '').trim();
+    const pasto = v === 'plaga' ? ['#b9a866', '#a3924f', '#8d7d3f'] : ['#5cbf5a', '#47a84a', '#36913d'];
+    let h = `<defs>${lg(id + 'sky', [[0, '#2f5fc8'], [0.55, '#6d9cf0'], [1, '#cfe4ff']])}${rg(id + 'sun', '#fff2b0', 0.75)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/><circle cx="190" cy="360" r="230" fill="url(#${id}sun)"/><circle cx="190" cy="360" r="78" fill="#fff4c2"/>`;
+    const cloud = (s, o2) => `<g opacity="${o2}"><circle cx="0" cy="0" r="${60 * s}" fill="#fff"/><circle cx="${70 * s}" cy="${-30 * s}" r="${75 * s}" fill="#fff"/><circle cx="${150 * s}" cy="0" r="${60 * s}" fill="#fff"/><rect x="${-60 * s}" y="0" width="${270 * s}" height="${60 * s}" rx="${30 * s}" fill="#fff"/></g>`;
+    for (let i = 0; i < 7; i++) { const s = 0.5 + r() * 0.9; h += `<g class="cl" data-x="${f(r() * 1500)}" data-y="${f(220 + r() * 620)}" data-v="${f(6 + s * 10)}">${cloud(s, f(0.55 + s * 0.3))}</g>` }
+    // colinas lejanas (azuladas) con arbolitos
+    h += `<path d="M-40,1060 Q180,930 420,1010 T860,960 T1140,1000 L1140,${H} L-40,${H}Z" fill="#7aa89a"/>`;
+    for (let i = 0; i < 12; i++) { const x = r() * W; h += `<ellipse cx="${f(x)}" cy="${f(1000 + r() * 30)}" rx="${f(16 + r() * 12)}" ry="${f(14 + r() * 8)}" fill="#5d8a7e"/>` }
+    // dos colinas medias, una delante de otra (no una sola colina central)
+    const hillA = `M-60,1260 Q120,1020 380,1060 Q560,1090 700,1220 L700,${H} L-60,${H}Z`;
+    const hillB = `M360,1300 Q620,1050 880,1090 Q1040,1120 1140,1180 L1140,${H} L360,${H}Z`;
+    h += `<clipPath id="${id}ca"><path d="${hillA}"/></clipPath><clipPath id="${id}cb"><path d="${hillB}"/></clipPath>`;
+    const filas = (clip, x0, x1, y0, n, col, sec) => { let g = `<g clip-path="url(#${clip})">`;
+      for (let k = 0; k < n; k++) { const y = y0 + k * 34; g += `<path d="M${x0},${y + 60} Q${(x0 + x1) / 2},${y - 70} ${x1},${y + 60}" stroke="${col}" stroke-width="${sec ? 5 : 11}" stroke-dasharray="${sec ? '6 22' : '14 9'}" fill="none" stroke-linecap="round"/>` }
+      return g + '</g>' };
+    const fc = v === 'vinedo' ? ['#1f6b34', '#25783b'] : ['#5a4626', '#5a4626'], sec = v === 'plaga';
+    h += `<path d="${hillA}" fill="${pasto[1]}"/>` + (v ? filas(id + 'ca', -80, 720, 1050, 22, fc[0], sec) : '');
+    h += `<path d="${hillB}" fill="${pasto[0]}"/>` + (v ? filas(id + 'cb', 340, 1160, 1090, 22, fc[1], sec) : '');
+    // robles
+    const roble = (x, y, s) => `<g transform="translate(${f(x)},${f(y)}) scale(${f(s)})"><rect x="-9" y="-70" width="18" height="72" fill="#5a3a1e"/><g class="cop">${[[-40, -90, 46], [34, -96, 44], [0, -130, 54], [-10, -70, 34]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="${c}" fill="${v === 'plaga' ? '#6f7a3a' : '#2b7a3a'}"/>`).join('')}<circle cx="-14" cy="-128" r="26" fill="#fff" opacity=".12"/></g></g>`;
+    h += roble(150, 1120, 0.9) + roble(560, 1150, 0.7) + roble(960, 1140, 1.05);
+    // primer plano: pasto, cerca y carretera con el carro
+    h += `<path d="M-40,1420 Q300,1340 640,1400 T1140,1380 L1140,${H} L-40,${H}Z" fill="${pasto[2]}"/>`;
+    let cerca = `<rect x="-10" y="1440" width="560" height="8" fill="#e8dcc0"/><rect x="-10" y="1475" width="560" height="8" fill="#e8dcc0"/>`;
+    for (let x = 10; x < 540; x += 62) cerca += `<rect x="${x}" y="1420" width="14" height="90" rx="3" fill="#8a6a44"/>`;
+    h += cerca;
+    h += `<path d="M-40,1640 L1140,1540 L1140,1680 L-40,1800Z" fill="#5d6273"/><path d="M-40,1722 L1140,1612" stroke="${C.oro}" stroke-width="8" stroke-dasharray="46 34"/>`;
+    // carro de los 90 estacionado (genérico)
+    h += `<g transform="translate(830,1585)"><path d="M-150,-10 L-150,-60 Q-148,-78 -120,-80 L-80,-80 L-40,-128 L70,-128 L110,-80 L140,-76 Q160,-72 160,-50 L160,-10Z" fill="#c9433b"/><path d="M-30,-118 L60,-118 L92,-82 L-62,-82Z" fill="#cfe4ff"/><path d="M15,-118 L15,-82" stroke="#c9433b" stroke-width="8"/><rect x="128" y="-62" width="22" height="12" rx="4" fill="#fff4c2"/><circle cx="-90" cy="-8" r="30" fill="#1d2240"/><circle cx="-90" cy="-8" r="12" fill="#9aa3b8"/><circle cx="100" cy="-8" r="30" fill="#1d2240"/><circle cx="100" cy="-8" r="12" fill="#9aa3b8"/></g>`;
+    if (v === 'plaga') for (let i = 0; i < 14; i++) h += `<g class="bug" data-x="${f(r() * W)}" data-y="${f(1440 + r() * 120)}" data-v="${f(10 + r() * 20)}"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#3a2a14"/><circle cx="9" cy="-1" r="4" fill="#3a2a14"/></g>`;
+    for (let i = 0; i < 4; i++) h += `<path class="bd" data-i="${i}" d="M-14,0 Q-7,-8 0,0 Q7,-8 14,0" stroke="#0b1340" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        Q('.cl').forEach(e => e.setAttribute('transform', `translate(${f(((+e.dataset.x + t * +e.dataset.v) % 1500) - 300)},${e.dataset.y})`));
+        Q('.cop').forEach((e, i) => e.setAttribute('transform', `rotate(${f(Math.sin(t * 0.9 + i) * 1.5)} 0 -70)`));
+        Q('.bd').forEach((e, i) => { const x = ((t * 55 + i * 70) % 1400) - 200; e.setAttribute('transform', `translate(${f(x)},${f(700 + i * 40 + Math.sin(t * 2 + i) * 10)}) scale(1,${f(0.6 + 0.6 * Math.abs(Math.sin(t * 8 + i)))})`) });
+        Q('.bug').forEach((e, i) => e.setAttribute('transform', `translate(${f(+e.dataset.x + Math.sin(t * 0.8 + i) * +e.dataset.v * 2)},${f(+e.dataset.y + Math.sin(t * 3 + i) * 3)})`));
+      }
+    };
+  }
+
   const LIST = {
+    campo,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
