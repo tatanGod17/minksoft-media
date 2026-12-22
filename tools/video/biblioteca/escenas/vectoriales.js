@@ -883,7 +883,7 @@
     h += `<rect x="0" y="1268" width="400" height="8" fill="#1B2A6B"/><rect x="680" y="1268" width="400" height="8" fill="#1B2A6B"/>`;
     h += `<g transform="translate(540,1400)"><rect x="-150" y="-150" width="300" height="150" fill="#1B2A6B" opacity=".25"/><rect x="-160" y="-210" width="24" height="210" fill="#e9e2d6"/><rect x="136" y="-210" width="24" height="210" fill="#e9e2d6"/>`;
     h += `<rect x="-200" y="-260" width="400" height="60" rx="12" fill="${C.navy}"/>${txt ? `<text x="0" y="-220" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="${txt.length > 18 ? 28 : 34}" fill="${C.oro}">${esc(txt)}</text>` : ''}`;
-    h += `<g class="bar"><rect x="-136" y="-110" width="272" height="16" rx="8" fill="${C.oro}"/><rect x="-136" y="-110" width="40" height="16" fill="#d9433b"/></g></g>`;
+    h += `<g class="bar"><rect x="-136" y="-110" width="272" height="16" rx="8" fill="#f4f6fb"/>${[0, 1, 2, 3].map(i => `<rect x="${-136 + 20 + i * 64}" y="-110" width="30" height="16" fill="#d9433b"/>`).join('')}</g></g>`;
     h += `<g transform="translate(860,1400)"><rect x="-80" y="-150" width="160" height="150" fill="#f4f6fb"/><rect x="-96" y="-170" width="192" height="26" fill="${C.navy2}"/><rect x="-60" y="-120" width="120" height="60" fill="#A9C8FF"/><rect x="-24" y="-50" width="48" height="50" fill="${C.navy2}"/></g>`;
     h += `<rect x="0" y="1400" width="${W}" height="520" fill="#8a93ad"/><rect x="0" y="1400" width="${W}" height="10" fill="#6f7894"/>`;
     h += `<g class="paj">${[0, 1, 2].map(i => `<path d="M${-30 + i * 40},${i * 18} q14,-14 28,0 q14,-14 28,0" stroke="${C.navy2}" stroke-width="4" fill="none"/>`).join('')}</g>`;
@@ -893,7 +893,6 @@
         Q('.vl').forEach((w, i) => w.setAttribute('opacity', f(0.75 + 0.25 * Math.sin(t * 1.6 + i))));
         Q('.arb')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 0.8) * 0.4)} 540 1300)`);
         Q('.paj')[0].setAttribute('transform', `translate(${f(((t * 60) % 1400) - 200)},${f(420 + Math.sin(t * 2) * 20)})`);
-        Q('.bar')[0].setAttribute('transform', `rotate(${f(-Math.max(0, Math.sin(t * 0.5)) * 70)} -136 -102)`);
       }
     };
   }

@@ -9,7 +9,7 @@
   {
    "type": "hook",
    "bg": "conjunto:RESERVA DE FONTIBÓN",
-   "cam": "zoom-in",
+   "cam": "fijo",
    "sfx": "boom",
    "text": "Vecinos de *Reserva de Fontibón*: esto es para ustedes",
    "say": "Vecinos de Reserva de Fontibón: esto es para ustedes.",
@@ -20,7 +20,7 @@
      "pelo": "rizado",
      "pose": "saludar",
      "expresion": "feliz",
-     "x": 200,
+     "x": 165,
      "y": 1560,
      "escala": 0.5
     },
@@ -28,23 +28,35 @@
      "p": "persona",
      "piel": "clara",
      "pelo": "corto",
-     "camisa": "#E8B03A",
-     "pose": "saludar",
+     "camisa": "#3a4fb0",
+     "pose": "celebrar",
      "expresion": "feliz",
-     "x": 380,
+     "x": 325,
      "y": 1570,
      "escala": 0.5
     }
    ]
   },
   {
-   "type": "statement",
-   "bg": "oficina",
+   "type": "custom",
+   "bg": "conjunto:RESERVA DE FONTIBÓN",
    "cam": "pan-der",
    "trans": "whip",
-   "text": "*MinkSoft* y tu conjunto hicimos una *alianza*",
-   "say": "En Mink Soft hicimos una alianza con tu conjunto.",
-   "caption": "En MinkSoft hicimos una alianza con tu conjunto.",
+   "captions": false,
+   "sfx": "ding",
+   "html": "<div style='display:flex;align-items:center;gap:26px;transform:scale(calc(0.6 + 0.4*min(1, var(--p)*4)))'><div style='background:#fff;border-radius:34px;width:380px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.45)'><img src='logo-pantera-navy.png' style='width:230px'><div style='font-weight:800;font-size:54px;color:#101943;margin-top:10px'>MinkSoft</div></div><div style='font-weight:800;font-size:90px;color:#E8B03A;text-shadow:0 6px 20px rgba(0,0,0,.5)'>×</div><div style='background:#fff;border-radius:34px;width:380px;height:330px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.45)'><img src='reserva_logo.png' style='width:330px'></div></div><div style='margin-top:60px;font-weight:800;font-size:72px;line-height:1.15;color:#fff;background:rgba(8,12,40,.74);padding:18px 36px;border-radius:28px'>Una <span style='color:#E8B03A'>alianza</span><br>aquí en <span style='color:#E8B03A'>Bogotá</span></div>",
+   "say": "En Mink Soft hicimos una alianza con tu conjunto, aquí en Bogotá.",
+   "caption": "En MinkSoft hicimos una alianza con tu conjunto, aquí en Bogotá."
+  },
+  {
+   "type": "statement",
+   "bg": "oficina",
+   "cam": "zoom-in",
+   "trans": "zoom",
+   "text": "Somos *MinkSoft*",
+   "sub": "Tecnología para hacer crecer tu negocio",
+   "say": "Somos Mink Soft, una empresa de software.",
+   "caption": "Somos MinkSoft, una empresa de software.",
    "chars": [
     {
      "p": "socio_jhonnathan",
@@ -72,16 +84,63 @@
      "escala": 0.46,
      "entra": "izq"
     }
-   ]
+   ],
+   "captions": false
   },
   {
-   "type": "viaje",
-   "hasta": "bogota",
-   "lugar": "Fontibón, Bogotá",
-   "trans": "zoom",
-   "text": "Aquí, en *Bogotá*",
-   "say": "Aquí, en Fontibón, Bogotá.",
-   "min_dur": 3.2
+   "type": "bullets",
+   "bg": "garaje",
+   "cam": "zoom-out",
+   "trans": "flash",
+   "title": "Lo que *creamos*",
+   "items": [
+    {
+     "icon": "🛒",
+     "text": "Tiendas virtuales"
+    },
+    {
+     "icon": "💻",
+     "text": "Páginas y plataformas web"
+    },
+    {
+     "icon": "⚙️",
+     "text": "Software a la medida"
+    },
+    {
+     "icon": "🔗",
+     "text": "Automatizaciones"
+    }
+   ],
+   "say": "Creamos tiendas virtuales, páginas web, software a la medida y automatizaciones.",
+   "captions": false
+  },
+  {
+   "type": "notif",
+   "bg": "tienda:MINKSTORE",
+   "cam": "zoom-in",
+   "trans": "iris",
+   "title": "Tu *tienda virtual* con MinkStore",
+   "items": [
+    {
+     "app": "Catálogo",
+     "icon": "🛍️",
+     "text": "Tus productos con fotos y precios"
+    },
+    {
+     "app": "Pagos",
+     "icon": "💳",
+     "text": "Pago en línea aprobado"
+    },
+    {
+     "app": "Pedidos",
+     "icon": "📦",
+     "text": "Nuevo pedido listo para despachar"
+    }
+   ],
+   "say": "Con MinkStore, tu tienda en línea vende las veinticuatro horas.",
+   "caption": "Con MinkStore, tu tienda en línea vende las 24 horas.",
+   "captions": false,
+   "sfx": "ding"
   },
   {
    "type": "stat",
@@ -94,42 +153,19 @@
     ],
     "zoom": 1.5
    },
-   "trans": "iris",
+   "trans": "spin",
    "riser": true,
    "value": 10,
    "suffix": " %",
-   "label": "de *descuento* para los vecinos",
-   "sub": "en tu página web",
-   "say": "Si vives en el conjunto, tienes diez por ciento de descuento en tu página web.",
-   "caption": "Si vives en el conjunto, tienes 10 % de descuento en tu página web.",
+   "label": "de *descuento* en tu *tienda virtual*",
+   "sub": "y en tus próximos proyectos con nosotros",
+   "say": "Si vives en el conjunto, tienes diez por ciento de descuento en tu tienda virtual… y en tus próximos proyectos.",
+   "caption": "Si vives en el conjunto, tienes 10 % de descuento en tu tienda virtual… y en tus próximos proyectos.",
+   "captions": false,
    "sfx": "impact",
    "fx": [
     "billetes"
    ]
-  },
-  {
-   "type": "bullets",
-   "bg": "garaje",
-   "cam": "zoom-out",
-   "trans": "flash",
-   "title": "Y también en tus *próximos proyectos*",
-   "items": [
-    {
-     "icon": "🛒",
-     "text": "Tiendas virtuales"
-    },
-    {
-     "icon": "⚙️",
-     "text": "Software a la medida"
-    },
-    {
-     "icon": "🔗",
-     "text": "Automatizaciones"
-    }
-   ],
-   "say": "Y no solo en la página: también en tus próximos proyectos con nosotros.",
-   "captions": false,
-   "sfx": "ding"
   },
   {
    "type": "bullets",
@@ -151,22 +187,22 @@
      "text": "Escríbenos: «Soy vecino»"
     }
    ],
-   "say": "¿Cómo lo obtienes? Síguenos en nuestras redes, dale like a esta publicación y escríbenos contando que eres vecino del conjunto.",
+   "say": "Para obtenerlo: síguenos en redes, dale like a esta publicación y escríbenos contando que eres vecino.",
    "captions": false
   },
   {
    "type": "end",
    "bg": "cielo",
-   "trans": "spin",
+   "trans": "flash",
    "fx": [
     "confeti"
    ],
    "text": "Alianza *MinkSoft* × Reserva de Fontibón",
    "sub": "WhatsApp 350 390 2155",
-   "say": "Mink Soft. Tecnología a la medida de tu negocio. Escríbenos en minksoft punto co.",
-   "caption": "MinkSoft. Tecnología a la medida de tu negocio. Escríbenos en minksoft.co",
-   "post": 1.6,
-   "captions": false
+   "say": "Mink Soft: tecnología a la medida de tu negocio.",
+   "caption": "MinkSoft: tecnología a la medida de tu negocio.",
+   "captions": false,
+   "post": 1.6
   }
  ]
 }
