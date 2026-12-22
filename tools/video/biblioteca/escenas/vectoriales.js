@@ -857,12 +857,53 @@
     };
   }
 
+
+  // ---------- conjunto residencial de Bogotá: torres de ladrillo, cerros orientales con la iglesia en la cima, portería con letrero (TEXTO opcional), zonas verdes (2026-12-22) ----------
+  function conjunto(o, id) {
+    const r = R(223); const txt = o.arg || '';
+    let h = `<defs>${lg(id + 'sky', [[0, '#5b8fe0'], [0.55, '#A9C8FF'], [1, '#ffe2b0']])}${rg(id + 'sun', '#fff3c4', 0.8)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/><circle cx="860" cy="330" r="200" fill="url(#${id}sun)"/><circle cx="860" cy="330" r="70" fill="#fff3c4"/>`;
+    h += `<g class="nub">${[[120, 260, 1], [520, 180, 0.8], [900, 520, 0.9], [300, 600, 0.7]].map(([x, y, s]) => `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="110" ry="42" fill="#fff" opacity=".92"/><ellipse cx="-60" cy="12" rx="70" ry="32" fill="#fff" opacity=".92"/><ellipse cx="70" cy="10" rx="80" ry="34" fill="#fff" opacity=".92"/></g>`).join('')}</g>`;
+    // cerros orientales con la iglesia en la cima
+    h += `<path d="M-40,1060 Q120,880 300,900 Q420,760 560,700 Q700,780 820,860 Q960,820 1120,900 L1120,1300 L-40,1300Z" fill="#3f7a6a"/><path d="M-40,1120 Q200,990 420,1030 Q640,940 860,1010 Q1000,980 1120,1020 L1120,1300 L-40,1300Z" fill="#2f6b5a"/>`;
+    h += `<g transform="translate(560,700)"><rect x="-26" y="-40" width="52" height="40" fill="#f4f6fb"/><rect x="-10" y="-80" width="20" height="44" fill="#f4f6fb"/><path d="M-14,-80 L0,-100 L14,-80Z" fill="#f4f6fb"/><rect x="-6" y="-24" width="12" height="24" fill="#8a93ad"/></g>`;
+    // torres de ladrillo
+    const torre = (x, y, w, hh, pisos, cols) => {
+      let t = `<g transform="translate(${x},${y})"><rect x="0" y="${-hh}" width="${w}" height="${hh}" fill="#b5523b"/><rect x="${w - 22}" y="${-hh}" width="22" height="${hh}" fill="#93402e"/><rect x="-8" y="${-hh - 18}" width="${w + 16}" height="22" fill="#e9e2d6"/>`;
+      const cw = (w - 30) / cols, ph = (hh - 40) / pisos;
+      for (let p = 0; p < pisos; p++) { t += `<rect x="0" y="${f(-hh + 20 + p * ph + ph - 6)}" width="${w}" height="6" fill="#e9e2d6" opacity=".55"/>`; for (let c = 0; c < cols; c++) t += `<rect class="${r() < 0.35 ? 'vl' : ''}" x="${f(10 + c * cw)}" y="${f(-hh + 26 + p * ph)}" width="${f(cw - 12)}" height="${f(ph - 18)}" fill="${r() < 0.35 ? '#ffd98a' : '#cfe0ff'}" stroke="#e9e2d6" stroke-width="3"/>` }
+      return t + `</g>`;
+    };
+    h += torre(40, 1240, 250, 560, 9, 3) + torre(780, 1240, 260, 620, 10, 3) + torre(360, 1250, 360, 470, 7, 4);
+    // zona verde, árboles y portería
+    h += `<rect x="0" y="1240" width="${W}" height="680" fill="#3d8a63"/><rect x="0" y="1240" width="${W}" height="16" fill="#4fa878"/>`;
+    h += `<g class="arb">${[[90, 1300], [330, 1290], [750, 1290], [1000, 1305]].map(([x, y]) => `<g transform="translate(${x},${y})"><rect x="-9" y="-70" width="18" height="70" fill="#5a3a22"/><circle cx="0" cy="-100" r="52" fill="#2f7a52"/><circle cx="-30" cy="-80" r="36" fill="#3d8a63"/><circle cx="30" cy="-84" r="38" fill="#2f7a52"/></g>`).join('')}</g>`;
+    h += `<rect x="0" y="1330" width="${W}" height="70" fill="#e9e2d6"/><rect x="0" y="1330" width="${W}" height="10" fill="#c9bfae"/>`;
+    for (let x = 14; x < W; x += 34) if (x < 400 || x > 680) h += `<rect x="${x}" y="1270" width="8" height="64" fill="#1B2A6B"/>`;
+    h += `<rect x="0" y="1268" width="400" height="8" fill="#1B2A6B"/><rect x="680" y="1268" width="400" height="8" fill="#1B2A6B"/>`;
+    h += `<g transform="translate(540,1400)"><rect x="-150" y="-150" width="300" height="150" fill="#1B2A6B" opacity=".25"/><rect x="-160" y="-210" width="24" height="210" fill="#e9e2d6"/><rect x="136" y="-210" width="24" height="210" fill="#e9e2d6"/>`;
+    h += `<rect x="-200" y="-260" width="400" height="60" rx="12" fill="${C.navy}"/>${txt ? `<text x="0" y="-220" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="${txt.length > 18 ? 28 : 34}" fill="${C.oro}">${esc(txt)}</text>` : ''}`;
+    h += `<g class="bar"><rect x="-136" y="-110" width="272" height="16" rx="8" fill="${C.oro}"/><rect x="-136" y="-110" width="40" height="16" fill="#d9433b"/></g></g>`;
+    h += `<g transform="translate(860,1400)"><rect x="-80" y="-150" width="160" height="150" fill="#f4f6fb"/><rect x="-96" y="-170" width="192" height="26" fill="${C.navy2}"/><rect x="-60" y="-120" width="120" height="60" fill="#A9C8FF"/><rect x="-24" y="-50" width="48" height="50" fill="${C.navy2}"/></g>`;
+    h += `<rect x="0" y="1400" width="${W}" height="520" fill="#8a93ad"/><rect x="0" y="1400" width="${W}" height="10" fill="#6f7894"/>`;
+    h += `<g class="paj">${[0, 1, 2].map(i => `<path d="M${-30 + i * 40},${i * 18} q14,-14 28,0 q14,-14 28,0" stroke="${C.navy2}" stroke-width="4" fill="none"/>`).join('')}</g>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        Q('.nub')[0].setAttribute('transform', `translate(${f((t * 14) % 200 - 100)},0)`);
+        Q('.vl').forEach((w, i) => w.setAttribute('opacity', f(0.75 + 0.25 * Math.sin(t * 1.6 + i))));
+        Q('.arb')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 0.8) * 0.4)} 540 1300)`);
+        Q('.paj')[0].setAttribute('transform', `translate(${f(((t * 60) % 1400) - 200)},${f(420 + Math.sin(t * 2) * 20)})`);
+        Q('.bar')[0].setAttribute('transform', `rotate(${f(-Math.max(0, Math.sin(t * 0.5)) * 70)} -136 -102)`);
+      }
+    };
+  }
+
   const LIST = {
     campo,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
-    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo, sala_juegos, podio, cementerio,
+    oficina, casa, tienda, bodega, espacio, oceano, boveda, garaje, cielo, navidad, galpon, miami, hotel, observatorio, kuiper, bolsa, barrio, capitolio, colegio, columbiad, abismo, sala_juegos, podio, conjunto, cementerio,
   };
   let n = 0; const EXTRA = {};
   window.ESCENAS = {

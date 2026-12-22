@@ -1,0 +1,172 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "fps": 60,
+ "mood": "tech",
+ "bpm": 118,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "conjunto:RESERVA DE FONTIBÓN",
+   "cam": "zoom-in",
+   "sfx": "boom",
+   "text": "Vecinos de *Reserva de Fontibón*: esto es para ustedes",
+   "say": "Vecinos de Reserva de Fontibón: esto es para ustedes.",
+   "chars": [
+    {
+     "p": "mujer",
+     "piel": "morena",
+     "pelo": "rizado",
+     "pose": "saludar",
+     "expresion": "feliz",
+     "x": 200,
+     "y": 1560,
+     "escala": 0.5
+    },
+    {
+     "p": "persona",
+     "piel": "clara",
+     "pelo": "corto",
+     "camisa": "#E8B03A",
+     "pose": "saludar",
+     "expresion": "feliz",
+     "x": 380,
+     "y": 1570,
+     "escala": 0.5
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "oficina",
+   "cam": "pan-der",
+   "trans": "whip",
+   "text": "*MinkSoft* y tu conjunto hicimos una *alianza*",
+   "say": "En Mink Soft hicimos una alianza con tu conjunto.",
+   "caption": "En MinkSoft hicimos una alianza con tu conjunto.",
+   "chars": [
+    {
+     "p": "socio_jhonnathan",
+     "pose": "saludar",
+     "x": 220,
+     "y": 1580,
+     "escala": 0.5,
+     "entra": "izq"
+    },
+    {
+     "p": "socio_yeison",
+     "pose": "normal",
+     "expresion": "feliz",
+     "x": 420,
+     "y": 1580,
+     "escala": 0.46,
+     "entra": "izq"
+    },
+    {
+     "p": "socio_daniel",
+     "pose": "celebrar",
+     "expresion": "feliz",
+     "x": 620,
+     "y": 1580,
+     "escala": 0.46,
+     "entra": "izq"
+    }
+   ]
+  },
+  {
+   "type": "viaje",
+   "hasta": "bogota",
+   "lugar": "Fontibón, Bogotá",
+   "trans": "zoom",
+   "text": "Aquí, en *Bogotá*",
+   "say": "Aquí, en Fontibón, Bogotá.",
+   "min_dur": 3.2
+  },
+  {
+   "type": "stat",
+   "bg": "casa",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     640,
+     1250
+    ],
+    "zoom": 1.5
+   },
+   "trans": "iris",
+   "riser": true,
+   "value": 10,
+   "suffix": " %",
+   "label": "de *descuento* para los vecinos",
+   "sub": "en tu página web",
+   "say": "Si vives en el conjunto, tienes diez por ciento de descuento en tu página web.",
+   "caption": "Si vives en el conjunto, tienes 10 % de descuento en tu página web.",
+   "sfx": "impact",
+   "fx": [
+    "billetes"
+   ]
+  },
+  {
+   "type": "bullets",
+   "bg": "garaje",
+   "cam": "zoom-out",
+   "trans": "flash",
+   "title": "Y también en tus *próximos proyectos*",
+   "items": [
+    {
+     "icon": "🛒",
+     "text": "Tiendas virtuales"
+    },
+    {
+     "icon": "⚙️",
+     "text": "Software a la medida"
+    },
+    {
+     "icon": "🔗",
+     "text": "Automatizaciones"
+    }
+   ],
+   "say": "Y no solo en la página: también en tus próximos proyectos con nosotros.",
+   "captions": false,
+   "sfx": "ding"
+  },
+  {
+   "type": "bullets",
+   "bg": "barrio",
+   "cam": "sube",
+   "trans": "wipe",
+   "title": "¿Cómo *lo obtienes*?",
+   "items": [
+    {
+     "icon": "📲",
+     "text": "Síguenos en redes: *@mink.soft*"
+    },
+    {
+     "icon": "❤️",
+     "text": "Dale *like* a esta publicación"
+    },
+    {
+     "icon": "💬",
+     "text": "Escríbenos: «Soy vecino»"
+    }
+   ],
+   "say": "¿Cómo lo obtienes? Síguenos en nuestras redes, dale like a esta publicación y escríbenos contando que eres vecino del conjunto.",
+   "captions": false
+  },
+  {
+   "type": "end",
+   "bg": "cielo",
+   "trans": "spin",
+   "fx": [
+    "confeti"
+   ],
+   "text": "Alianza *MinkSoft* × Reserva de Fontibón",
+   "sub": "WhatsApp 350 390 2155",
+   "say": "Mink Soft. Tecnología a la medida de tu negocio. Escríbenos en minksoft punto co.",
+   "caption": "MinkSoft. Tecnología a la medida de tu negocio. Escríbenos en minksoft.co",
+   "post": 1.6,
+   "captions": false
+  }
+ ]
+}
