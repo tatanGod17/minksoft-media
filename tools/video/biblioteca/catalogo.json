@@ -2837,6 +2837,41 @@
    "fecha": "2026-12-18",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_newgrange",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico",
+   "etiquetas": [
+    "Newgrange",
+    "túmulo",
+    "tumba neolítica",
+    "solsticio",
+    "amanecer",
+    "pasillo",
+    "haz de luz",
+    "triple espiral",
+    "constructores",
+    "Giza",
+    "pirámides",
+    "Andes",
+    "incas",
+    "ADN",
+    "huesos",
+    "rey",
+    "dinastía",
+    "Irlanda",
+    "cine"
+   ],
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_newgrange:alba[:noche|linea|cierre]\" | \":verano\" | \":entrada[:luz]\" (caja de techo; con luz entra el haz) | \":espera[:mira]\" (arqueólogo sentado en la cámara oscura) | \":rayo[:2]\" (pasillo; la luz avanza hacia la cámara) | \":camara[:apaga|2]\" (triple espiral iluminada) | \":construye\" (arrastre de piedra al atardecer) | \":giza[:faraon|cruza]\" (faraon pasa a los Andes a 4 s; cruza: del túmulo a las pirámides a 1,1 s) | \":restos[:adn|helice]\" | \":rey\"",
+   "fuente": "Ganondark (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-22",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }
