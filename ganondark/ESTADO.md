@@ -3,12 +3,14 @@ Corte: 2026-12-22, 5:45 p. m. Fuente: captura de YouTube del usuario. Cifras por
 
 **Canal:** 11 suscriptores (5 el 16 dic), ~5.600 vistas (5.200 en los últimos 7 días), 127 me gusta, 2 comentarios, 3 compartidos.
 
-**Mejor arranque hasta ahora:** 012 Newgrange, 942 vistas y 32 me gusta (3,4 %) a las ~10 h. Al usuario le gustó mucho. Fórmula: enigma antiguo con gancho de actualidad (solsticio) y un hallazgo científico que contesta la pregunta del título.
+**Mejor arranque hasta ahora:** 012 Newgrange, 963 vistas, 33 me gusta (3,4 %) y +1 suscriptor a las ~10 h; vista media 57 s de 69 (83 %), «más de lo habitual» según YouTube. Al usuario le gustó mucho. Fórmula: enigma antiguo con gancho de actualidad (solsticio) y un hallazgo científico que contesta la pregunta del título.
 
 Anterior (corte 2026-12-16): 005 Plaga del baile 869 · 006 Hamelín 614 · 002 Gigantes 289 · A001 97 (4 h) · 003 Flannan 95 · 001 Verne 69 · 004 Déjà vu sin dato. Faltan cifras del 007 al 011.
 
-## Siguiente video: 010
-**La expedición Franklin** (Ártico, 1845): la anunció el cierre del 007; el usuario pidió antes Woolpit (008) y Leviatán (009), ambos el 2026-12-18. Expediente Abismo, estilo habitual, sin 3D. El 007 ya usó nieve, noche y tienda: buscar otra luz y otros escenarios (barcos, puerto, hielo de día, cartas). Si el usuario pide otro tema, manda él.
+## Siguiente video
+- **Jueves 24 dic (Nochebuena): la estrella de Belén vista por la astronomía** (fijado por el usuario, 2026-12-22). Expediente Abismo, estilo habitual. Religión y textos antiguos como historia y cultura, con respeto: solo Mateo la menciona; hipótesis de Kepler (conjunción de Júpiter y Saturno, 7 a. C.), cometa o nova; decir qué es fe, qué es hipótesis y qué no se sabe. Mismo esquema que funcionó en el 012: relato antiguo → pregunta concreta → lo que dice la ciencia.
+- Pendientes: expedición Franklin (anunciada en el 007; ADN de Fitzjames, 2024) y Göbekli Tepe.
+- Si el usuario pide otro tema, manda él.
 
 ## Qué se puede decir y qué no
 - Señal, no conclusión: los enigmas con explicación humana (005, 006) y el enigma antiguo con hallazgo científico (012) son los que mejor arrancan.
