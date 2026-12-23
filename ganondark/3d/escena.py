@@ -28,6 +28,10 @@ C={'ojo':('ojo.py','','ojo en primerísimo plano; la pupila se dilata en el mont
 'carta':('nuevos.py','v=carta','carta antigua en mesa de laboratorio, película que se levanta, pinzas, luz fría y vela'),
 'lagrima':('nuevos.py','v=lagrima','el ojo de la placa «ojo» con una lágrima de sangre (mismo encuadre)'),
 'lagrima_baja':('nuevos.py','v=lagrima cam=0.02,-4.35,-0.42 mira=0.02,-0.9,-0.48','la lágrima de sangre con la cámara más baja: el reguero queda en el centro'),
+'vlad_amenaza':('nuevos.py','v=vlad k=amenaza','Vlad a contraluz en contrapicado, luz roja, capa con máscara para que respire'),
+'snagov':('nuevos.py','v=snagov','monasterio de Snagov en su isla, de noche, lago negro y niebla'),
+'tumba':('nuevos.py','v=tumba','losa funeraria desplazada sobre una fosa vacía, velas y humo'),
+'lagrima_paso':('nuevos.py','v=lagrima cam=0.02,-4.35,-0.42 mira=0.02,-0.9,-0.48 k=0.5','la lágrima a medio camino (k=0 nada … 1 completa), encuadre de lagrima_baja'),
 'cripta':('nuevos.py','v=cripta','nave subterránea de arcos con velas y puerta entreabierta'),
 'bosque':('nuevos.py','v=bosque','sendero entre árboles secos, niebla, luz al fondo y silueta (alguien=0 la quita)')}
 if __name__=='__main__':

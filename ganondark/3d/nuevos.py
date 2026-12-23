@@ -25,7 +25,7 @@ if v=='bosque': # sendero entre árboles secos con niebla y una luz que no deber
 def vlad(x,y,giro=0,sentada=False,ojos=1.0,sombra=False):
     """Vlad III: persona con gorro de terciopelo y perlas, pluma, melena, bigote, capa negra forrada de carmesí; brillo leve en los ojos. Mira hacia -Y."""
     e,L=persona(x,y,giro,1.80,M('tela_negra'),M('silueta') if sombra else None,7,sentada)
-    tr=mat('terciopelo',(.30,.018,.022),(.11,.005,.008),rug=.55,esc=8,bump=.2,sheen=.6); oro=mat('oro',(.80,.55,.20),rug=.28,metal=1); pe=mat('perla',(.85,.82,.74),rug=.2); pv=mat('pelo_v',(.014,.010,.008),rug=.6,esc=30,bump=.4)
+    tr=mat('terciopelo',(.16,.008,.012),(.06,.003,.005),rug=.55,esc=8,bump=.2,sheen=.6); oro=mat('oro',(.80,.55,.20),rug=.28,metal=1); pe=mat('perla',(.85,.82,.74),rug=.2); pv=mat('pelo_v',(.014,.010,.008),rug=.6,esc=30,bump=.4)
     X=[cil((0,.012,1.775),.104,.10,tr,.112),cil((0,.012,1.725),.116,.045,M('tela_negra'),.116),esf((0,-.103,1.77),.021,oro)]
     for i in range(14): a=i/14*6.283; X.append(esf((.108*math.cos(a),.012+.108*math.sin(a),1.745),.007,pe))
     X.append(tubo('pluma',[(.03,-.09,1.79),(.06,-.05,1.89),(.03,.03,1.97)],.013,pv,r=[1,.8,.15]))
@@ -38,7 +38,9 @@ def vlad(x,y,giro=0,sentada=False,ojos=1.0,sombra=False):
     X.append(rejilla('forro',60,40,lambda u,w:((.23+.235*w)*math.cos(math.pi*(-.12+1.24*u))*(1+.03*math.sin(u*40)),(.095+.215*w)*math.sin(math.pi*(-.12+1.24*u))+.05,1.45-1.39*w),tr))
     X.append(caja((0,-.11,1.30),(.30,.02,.04),oro,.005))
     for o in X: o.parent=e
+    CAPA[:]=[o for o in X if o.name.startswith(('capa','forro'))]
     return e
+CAPA=[]
 def antorcha(x,y,z,e=30):
     cil((x,y,z),.03,.55,M('madera')); cil((x,y,z+.30),.06,.09,M('hierro'),.045); esf((x,y,z+.40),.055,emis('fuego',(1,.42,.10),70),(1,1,2.0)); return luz('POINT',(x,y-.12,z+.48),None,e,(1,.50,.20),.10)
 if v=='vlad': # salón de piedra del castillo, estandartes carmesí, antorchas, trono; k=cerca|trono
@@ -59,6 +61,9 @@ if v=='vlad': # salón de piedra del castillo, estandartes carmesí, antorchas, 
     if k=='cerca':
         vlad(0,1.1,0,ojos=.5,sombra=True); luz('POINT',(.05,2.3,1.72),None,16,(1,.50,.20),.12); esf((.05,2.35,1.68),.06,emis('fuego',(1,.42,.10),70),(1,1,2)); luz('AREA',(.7,2.0,2.2),(0,1.1,1.6),10,(.40,.50,.85),.4); luz('AREA',(-.8,1.9,2.0),(0,1.1,1.6),6,(1,.5,.2),.4)
         camara((.03,-.62,1.52),(0,1.1,1.56),42,(0,1.0,1.6),2.4)
+    elif k=='amenaza':
+        vlad(0,1.1,0,ojos=.6,sombra=True); luz('POINT',(.05,2.3,1.75),None,18,(1,.45,.16),.12); esf((.05,2.35,1.70),.06,emis('fuego',(1,.42,.10),70),(1,1,2)); luz('AREA',(-.9,.6,.4),(0,1.1,1.5),9,(.9,.08,.05),.5); luz('AREA',(.9,1.9,2.4),(0,1.1,1.6),8,(.6,.08,.06),.5)
+        camara((.0,-.85,.95),(0,1.1,1.72),30,(0,1.0,1.6),2.4); saca('vlad_amenaza',mas={'capa':CAPA}); raise SystemExit
     else:
         vlad(0,8.05,0,True); luz('AREA',(0,6.6,3.6),(0,8.1,1.0),20,(1,.6,.3),1.2); camara((0,-2.2,1.45),(0,8,1.25),30,(0,8.0,1.2),5)
     saca('vlad_'+k)
@@ -70,6 +75,8 @@ if v=='estacas': # valle con niebla y cientos de estacas en el horizonte; k=ejer
     for i in range(320):
         y=7+abs(r.normal(0,1))*22+r.uniform(0,30); x=r.uniform(-1,1)*(6+y*.55); h=r.uniform(2.6,4.2); z0=Hf(x,y)
         cil((x,y,z0+h/2-.3),r.uniform(.035,.06),h,M('madera'),.01,10,(r.normal(0,.05),r.normal(0,.05),0))
+        if ARG.get('cuerpos','1')=='1' and y>8.5 and r.uniform()<(.55 if y<20 else .3):
+            e,_=persona(x,y+.05,r.uniform(0,360),1.62,M('silueta'),M('silueta'),60+i); e.location=(x,y+.05,z0+h-1.75+r.uniform(-.25,.1)); e.rotation_euler=(r.normal(0,.35),r.normal(0,.35),r.uniform(0,6.28))
     luz('SUN',(0,90,20),(0,0,0),2.2,(.62,.68,.80),.02) if False else luz('AREA',(0,95,10),(0,0,1),9000,(.75,.70,.72),30)
     luz('AREA',(-12,-6,14),(0,10,0),220,(.45,.55,.85),8)
     humo(.028,(.80,.84,.92),(0,35,6),(90,90,14),.55)
@@ -78,12 +85,12 @@ if v=='estacas': # valle con niebla y cientos de estacas en el horizonte; k=ejer
         for i,(x,y) in enumerate([(-1.6,1.4),(-.7,1.9),(.4,1.3),(1.5,1.8),(2.4,2.6),(-2.6,2.5),(.9,3.2),(-.1,2.8)]):
             e,_=persona(x,y,180+r.normal(0,8),1.78,M('silueta'),M('silueta'),20+i); c=cil((0,.01,1.76),.115,.20,lz,.012,16); c.parent=e
             if i%2==0: tubo('lanza',[(x+.28,y,.2),(x+.30,y,2.9)],.016,M('madera')); cil((x+.30,y,3.0),.03,.2,lz,.002,8)
-        tubo('asta',[(-1.15,1.6,.2),(-1.15,1.6,3.6)],.025,M('madera')); rejilla('bandera',30,20,lambda u,w:(-1.15+.9*u,1.6+.08*math.sin(u*6+w*2),3.55-.65*w-.08*u*u),M('tela_roja'))
+        tubo('asta',[(-1.15,1.6,.2),(-1.15,1.6,3.6)],.025,M('madera')); BAND=rejilla('bandera',30,20,lambda u,w:(-1.15+.9*u,1.6+.08*math.sin(u*6+w*2),3.55-.65*w-.08*u*u),M('tela_roja'))
         persona(.0,.6,180,1.82,M('silueta'),M('silueta'),31)
         camara((.3,-2.6,1.45),(0,20,2.2),30,(0,1.5,1.5),4)
     else:
         vlad(1.0,1.2,180,ojos=0); camara((1.5,-1.6,1.6),(-.5,20,2.4),32,(1.0,1.2,1.5),4)
-    saca('estacas_'+k)
+    saca('estacas_'+k,mas={'bandera':[BAND]} if k=='ejercito' else {})
 if v=='carta': # carta antigua en una mesa de laboratorio: película transparente que se levanta, pinzas, luz fría y una vela
     nueva((.008,.009,.012),.02); caja((0,.2,-.03),(2.2,1.6,.06),M('madera'),.005)
     pg=mat('pergamino',(.52,.42,.28),(.26,.19,.10),rug=.8,esc=5,bump=.35); ti=mat('tinta',(.035,.024,.016),rug=.6); r=R(4)
@@ -99,7 +106,28 @@ if v=='carta': # carta antigua en una mesa de laboratorio: película transparent
 if v=='lagrima': # el ojo de ojo.py con una lágrima de sangre que baja del párpado inferior (mismo encuadre que la placa «ojo»)
     FS={}; src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ojo.py')).read().replace("rejilla('parpado',260,200,f,pi)","FS[s]=f; rejilla('parpado',260,200,f,pi)").replace("saca('ojo')","")
     exec(src); f=FS[-1]; sg=mat('sangre',(.20,.004,.004),(.09,0,0),rug=.05,esc=6,bump=.03,spec=.8)
-    W=np.linspace(.003,.45,46); P=[f(.59-.04*t,w) for t,w in zip(np.linspace(0,1,46),W)]; P=[(a,b-.016,c) for a,b,c in P]
-    tubo('sangre',P,.024,sg,r=list(np.linspace(.75,1.0,46)),res=4); esf((P[-1][0],P[-1][1]-.01,P[-1][2]-.02),.036,sg,(1,.85,1.3))
-    Q=[f(u,.004) for u in np.linspace(.45,.68,20)]; tubo('borde_s',[(a,b-.006,c) for a,b,c in Q],.016,sg,res=3)
+    kk=float(ARG.get('k','1')); W=np.linspace(.003,.45,46); P=[f(.59-.04*t,w) for t,w in zip(np.linspace(0,1,46),W)]; P=[(a,b-.016,c) for a,b,c in P]; nP=int(round(46*kk))
+    if nP>=3: tubo('sangre',P[:nP],.024,sg,r=list(np.linspace(.75,1.0,nP)),res=4); esf((P[nP-1][0],P[nP-1][1]-.01,P[nP-1][2]-.02),.030+.006*kk,sg,(1,.85,1.3))
+    if kk>0: Q=[f(u,.004) for u in np.linspace(.59-.12*min(1,kk*3),.59+.09*min(1,kk*3),20)]; tubo('borde_s',[(a,b-.006,c) for a,b,c in Q],.008+.008*min(1,kk*3),sg,res=3)
     saca('lagrima')
+if v=='snagov': # monasterio de Snagov en su isla, de noche: lago negro, niebla, luna y ventanas encendidas
+    nueva((.02,.03,.05),.06); r=R(21)
+    ag=mat('agua_n',(.004,.006,.01),rug=.03,spec=1); rejilla('lago',40,40,lambda u,w:(-60+120*u,-5+120*w,.01*ruido(u*30,w*30)),ag)
+    rejilla('isla',60,60,lambda u,w:(-14+28*u,24+20*w,max(-.3,1.6*(1-((u-.5)*2)**2-((w-.5)*2)**2))+.1*ruido(u*8,w*8)),M('tierra'))
+    pi=M('yeso'); caja((0,34,3.6),(4.2,9,4.6),pi,.02); cil((0,30.2,5.4),1.4,4.2,pi); cil((0,30.2,8.4),1.5,2.2,M('hierro'),.05); cil((0,36.6,6.4),1.1,3.4,pi); cil((0,36.6,8.9),1.2,1.8,M('hierro'),.05)
+    caja((0,34,6.2),(4.6,9.4,.3),M('hierro'),.02); caja((0,30.2,10.0),(.08,.08,1.2),M('laton')); caja((0,30.2,10.25),(.55,.08,.08),M('laton'))
+    for z in(2.4,4.2):
+        for yy in(31.6,33.4,35.2): caja((-2.12,yy,z),(.05,.35,.8),emis('ventana_c',(1,.62,.28),3.5))
+    for i in range(14): a=r.uniform(0,6.28); arbol_seco(9*math.cos(a)*r.uniform(.8,1.2),34+7*math.sin(a),r.uniform(5,9),r.uniform(.12,.2),300+i,niv=3)
+    luz('AREA',(-30,80,40),(0,34,0),3000,(.55,.65,.95),20); esf((-26,90,38),3,emis('luna',(.9,.92,1),6)); luz('POINT',(-1.5,33,3),None,30,(1,.6,.3),1)
+    humo(.02,(.75,.8,.95),(0,30,4),(120,100,9),.5)
+    camara((3,-4,1.2),(0,34,4.5),40,(0,34,4),5); saca('snagov')
+if v=='tumba': # interior de la iglesia: losa funeraria desplazada sobre una fosa vacía, velas y humo
+    nueva((.01,.01,.015),.02); r=R(31); losas(-4,4,-2,8,.8,'losa',3)
+    for s_ in(-1,1): caja((s_*3.4,3,2.8),(.4,12,5.6),M('piedra'),.02)
+    caja((0,8.6,2.8),(7,.4,5.6),M('piedra')); caja((0,2.6,-.05),(1.0,2.1,.12),negro()); caja((.38,2.45,.08),(1.15,2.25,.16),M('piedra'),.02,(0,0,.22))
+    for d in(-1,1): caja((.38+d*.5*math.cos(.22),2.45+d*.5*math.sin(.22),.17),(.06,2.0,.02),M('piedra'),.005,(0,0,.22))
+    caja((.38,2.45,.175),(.4,.06,.02),M('piedra'),.003,(0,0,.22)); caja((.38,2.45,.175),(.06,.9,.02),M('piedra'),.003,(0,0,.22))
+    for i in range(9): a=i/9*6.28; vela(.25+1.5*math.cos(a),2.5+1.8*math.sin(a),0,4,r.uniform(.12,.3),.03)
+    humo(.03,(1,.88,.75),(0,4,2),(7,12,4),.4); luz('AREA',(0,6,4.5),(0,2.5,0),40,(.5,.6,.9),2)
+    camara((-1.6,-1.2,1.5),(.3,2.6,0),30,(.3,2.5,0),3.2); saca('tumba')

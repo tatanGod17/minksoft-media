@@ -127,16 +127,6 @@
    "trans": "fundido",
    "cam": "fijo",
    "text": "",
-   "say": "Las cifras de las crónicas quizá se exageraron… pero su crueldad está documentada.",
-   "captions": true,
-   "pre": 0.15
-  },
-  {
-   "type": "statement",
-   "bg": "cine_cosmos",
-   "trans": "fundido",
-   "cam": "fijo",
-   "text": "",
    "say": "Más de cuatro siglos después, Bram Stoker publicó una novela…",
    "captions": true,
    "pre": 0.45
@@ -208,7 +198,49 @@
    "trans": "fundido",
    "cam": "fijo",
    "text": "",
-   "say": "Es solo una hipótesis. No está demostrado.",
+   "say": "Vlad murió en mil cuatrocientos setenta y seis. No era un vampiro.",
+   "captions": true,
+   "pre": 0.45,
+   "caption": "Vlad murió en 1476. No era un vampiro."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "La tradición dice que lo enterraron en el monasterio de Snagov… en una isla.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Pero en mil novecientos treinta y tres, cuando abrieron su tumba… estaba vacía.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Pero en 1933, cuando abrieron su tumba… estaba vacía."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Nadie sabe con certeza dónde está su cuerpo.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Y por eso la leyenda insiste…",
    "captions": true,
    "pre": 0.45
   },
@@ -218,27 +250,7 @@
    "trans": "fundido",
    "cam": "fijo",
    "text": "",
-   "say": "Vlad murió hace más de quinientos años. No era un vampiro.",
-   "captions": true,
-   "pre": 0.15
-  },
-  {
-   "type": "statement",
-   "bg": "cine_cosmos",
-   "trans": "fundido",
-   "cam": "fijo",
-   "text": "",
-   "say": "Pero quizá lo más aterrador de Drácula…",
-   "captions": true,
-   "pre": 0.15
-  },
-  {
-   "type": "statement",
-   "bg": "cine_cosmos",
-   "trans": "fundido",
-   "cam": "fijo",
-   "text": "",
-   "say": "es que el hombre detrás del nombre… no necesitaba ser un monstruo sobrenatural.",
+   "say": "Drácula… sigue entre nosotros.",
    "captions": true,
    "pre": 0.15
   }
