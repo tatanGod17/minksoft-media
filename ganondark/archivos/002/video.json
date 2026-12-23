@@ -1,0 +1,246 @@
+{
+ "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "mood": "cine_epico",
+ "fx": [
+  "polvo"
+ ],
+ "karaoke": false,
+ "eleven_settings": {
+  "stability": 0.55,
+  "style": 0.15
+ },
+ "musica_volumen": 0.3,
+ "crf": 21,
+ "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:88px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+ "niebla_fuerza": 0.3,
+ "marca": "ganondark",
+ "serie": "Archivos del Abismo · 002",
+ "speed": 0.92,
+ "scenes": [
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "El vampiro fue una leyenda.",
+   "captions": true,
+   "pre": 0.6
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Pero el hombre que le dio su nombre… existió.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Y su historia fue mucho más aterradora.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Se llamaba Vlad Tercero. Gobernó Valaquia en el siglo quince…",
+   "captions": true,
+   "pre": 0.45,
+   "caption": "Se llamaba Vlad III. Gobernó Valaquia en el siglo XV…"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Su padre era conocido como Vlad Drácul.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Su padre era conocido como Vlad Dracul."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Y él heredó un nombre que, siglos después, sería sinónimo de terror.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Sus enemigos lo temían por un castigo terrible: el empalamiento.",
+   "captions": true,
+   "pre": 0.45
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En mil cuatrocientos sesenta y dos, el ejército del sultán Mehmed Segundo…",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "En 1462, el ejército del sultán Mehmed II…"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "encontró un paisaje salido del infierno…",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "un bosque de empalados.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Las cifras de las crónicas quizá se exageraron… pero su crueldad está documentada.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Más de cuatro siglos después, Bram Stoker publicó una novela…",
+   "captions": true,
+   "pre": 0.45
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Drácula.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Tomó el nombre del príncipe… pero su vampiro fue una creación literaria.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En dos mil veintitrés, un equipo científico analizó tres cartas firmadas por Vlad.",
+   "captions": true,
+   "pre": 0.45,
+   "caption": "En 2023, un equipo científico analizó tres cartas firmadas por Vlad."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Hallaron proteínas humanas… y algunas, según los autores, apuntaban a una posibilidad inquietante…",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Vlad pudo haber sufrido hemolacria…",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "lágrimas mezcladas con sangre.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Es solo una hipótesis. No está demostrado.",
+   "captions": true,
+   "pre": 0.45
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Vlad murió hace más de quinientos años. No era un vampiro.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Pero quizá lo más aterrador de Drácula…",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "es que el hombre detrás del nombre… no necesitaba ser un monstruo sobrenatural.",
+   "captions": true,
+   "pre": 0.15
+  }
+ ]
+}

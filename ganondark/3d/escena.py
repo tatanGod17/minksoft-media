@@ -21,6 +21,13 @@ C={'ojo':('ojo.py','','ojo en primerísimo plano; la pupila se dilata en el mont
 'pasillo':('pasillo.py','k=0.01','pasillo de hotel interminable (k=1 con el Signo de humedad)'),
 'carcosa':('carcosa.py','','ciudad gótica desierta, torres colgantes, dos soles'),
 'lago':('lago.py','v=0','lago negro, muelle y ciudad (v=a figura solo en el reflejo, v=b más cerca)'),
+'vlad_cerca':('nuevos.py','v=vlad k=cerca','Vlad III (gorro de perlas, bigote, capa carmesí) en primer plano a la luz de una antorcha'),
+'vlad_trono':('nuevos.py','v=vlad k=trono','salón de piedra del castillo con estandartes, antorchas y Vlad sentado en el trono'),
+'estacas_ejercito':('nuevos.py','v=estacas k=ejercito','valle con niebla y cientos de estacas; soldados de espaldas con lanzas y estandarte'),
+'estacas_vlad':('nuevos.py','v=estacas k=vlad','el mismo valle con Vlad de espaldas en primer plano'),
+'carta':('nuevos.py','v=carta','carta antigua en mesa de laboratorio, película que se levanta, pinzas, luz fría y vela'),
+'lagrima':('nuevos.py','v=lagrima','el ojo de la placa «ojo» con una lágrima de sangre (mismo encuadre)'),
+'lagrima_baja':('nuevos.py','v=lagrima cam=0.02,-4.35,-0.42 mira=0.02,-0.9,-0.48','la lágrima de sangre con la cámara más baja: el reguero queda en el centro'),
 'cripta':('nuevos.py','v=cripta','nave subterránea de arcos con velas y puerta entreabierta'),
 'bosque':('nuevos.py','v=bosque','sendero entre árboles secos, niebla, luz al fondo y silueta (alguien=0 la quita)')}
 if __name__=='__main__':
