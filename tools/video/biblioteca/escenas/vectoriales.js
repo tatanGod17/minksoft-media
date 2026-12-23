@@ -897,8 +897,87 @@
     };
   }
 
+  // ---------- reino de fantasía de día (2026-12-23): castillo genérico sobre una colina con torres, banderas doradas, camino, montañas lejanas, nubes y pájaros.
+  // Castillo en x≈700, y 560-1060; colina hasta y≈1250. Genérico (no copia ningún castillo de un juego).
+  function reino(o, id) {
+    const r = R(1986);
+    let h = `<defs>${lg(id + 'sky', [[0, '#3a6fd6'], [0.6, '#8fb8ff'], [1, '#e3eeff']])}${rg(id + 'sun', '#fff2b0', 0.75)}${lg(id + 'pi', [[0, '#d9e1f2'], [1, '#9aa7c7']])}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/><circle cx="220" cy="330" r="220" fill="url(#${id}sun)"/><circle cx="220" cy="330" r="74" fill="#fff4c2"/>`;
+    const cloud = s => `<circle cx="0" cy="0" r="${60 * s}" fill="#fff"/><circle cx="${70 * s}" cy="${-28 * s}" r="${72 * s}" fill="#fff"/><circle cx="${145 * s}" cy="0" r="${58 * s}" fill="#fff"/><rect x="${-60 * s}" y="0" width="${265 * s}" height="${56 * s}" rx="${28 * s}" fill="#fff"/>`;
+    for (let i = 0; i < 6; i++) { const s = 0.5 + r() * 0.8; h += `<g class="cl" data-x="${f(r() * 1500)}" data-y="${f(200 + r() * 560)}" data-v="${f(5 + s * 9)}" opacity="${f(0.6 + s * 0.3)}">${cloud(s)}</g>` }
+    // montañas lejanas con nieve
+    h += `<path d="M-40,1000 L140,700 L260,820 L420,610 L600,860 L760,660 L920,830 L1120,640 L1120,1100 L-40,1100Z" fill="#7d93c9"/>`;
+    h += `<path d="M140,700 L185,775 L160,770 L120,735Z M420,610 L470,690 L440,684 L392,655Z M760,660 L805,730 L772,725 L735,698Z M1120,640 L1120,715 L1080,690Z" fill="#f4f6fb"/>`;
+    // colinas
+    h += `<path d="M-40,1180 Q200,1040 430,1100 T1120,1060 L1120,${H} L-40,${H}Z" fill="#5fb064"/>`;
+    h += `<path d="M300,1260 Q520,980 760,1000 Q960,1020 1120,1120 L1120,${H} L300,${H}Z" fill="#4c9a52"/>`;
+    // castillo
+    const torre = (x, y, w, hh, b) => `<rect x="${x - w / 2}" y="${y - hh}" width="${w}" height="${hh}" fill="url(#${id}pi)" stroke="#6f7c9e" stroke-width="5"/>${[...Array(Math.floor(w / 26))].map((_, i) => `<rect x="${f(x - w / 2 + 4 + i * 26)}" y="${y - hh - 16}" width="16" height="18" fill="#c3cce3"/>`).join('')}<path d="M${x - w / 2 - 10},${y - hh} L${x},${y - hh - w * 1.2} L${x + w / 2 + 10},${y - hh}Z" fill="${C.navy2}" stroke="${C.navy}" stroke-width="5"/><rect x="${x - 3}" y="${y - hh - w * 1.2 - 60}" width="6" height="62" fill="#5a3a22"/><path class="flg" data-x="${x + 3}" data-y="${y - hh - w * 1.2 - 60}" data-i="${b}" d="M0,0 Q22,-6 44,4 Q30,12 44,22 Q22,28 0,22Z" fill="${C.oro}"/><rect x="${x - 9}" y="${y - hh + 40}" width="18" height="34" rx="9" fill="#2a3352"/>`;
+    h += `<g>`;
+    h += `<rect x="560" y="900" width="300" height="160" fill="url(#${id}pi)" stroke="#6f7c9e" stroke-width="5"/>${[...Array(11)].map((_, i) => `<rect x="${566 + i * 27}" y="884" width="16" height="18" fill="#c3cce3"/>`).join('')}`;
+    h += torre(560, 1060, 90, 300, 0) + torre(860, 1060, 90, 300, 1) + torre(710, 920, 120, 260, 2);
+    h += `<path d="M680,1060 L680,990 Q710,955 740,990 L740,1060Z" fill="#3a2a1e"/>${[620, 800].map(x => `<rect x="${x - 10}" y="950" width="20" height="34" rx="10" fill="#2a3352"/>`).join('')}`;
+    h += `</g>`;
+    // camino
+    h += `<path d="M710,1060 Q640,1150 700,1230 T560,1450 Q480,1560 520,${H} L640,${H} Q610,1570 690,1460 T820,1240 Q760,1150 740,1060Z" fill="#e3cf9a"/>`;
+    // primer plano
+    h += `<path d="M-40,1420 Q260,1340 560,1400 T1120,1360 L1120,${H} L-40,${H}Z" fill="#3f8a46"/>`;
+    const arbol = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-10" y="-80" width="20" height="82" fill="#5a3a1e"/><g class="cop"><circle cx="0" cy="-130" r="58" fill="#2b7a3a"/><circle cx="-40" cy="-100" r="42" fill="#33883f"/><circle cx="40" cy="-104" r="44" fill="#2b7a3a"/><circle cx="-16" cy="-142" r="24" fill="#fff" opacity=".12"/></g></g>`;
+    h += arbol(120, 1240, 0.9) + arbol(330, 1200, 0.6) + arbol(1000, 1220, 0.8) + arbol(80, 1520, 1.3) + arbol(990, 1500, 1.2);
+    for (let i = 0; i < 16; i++) { const x = r() * W, y = 1480 + r() * 380; h += `<circle cx="${f(x)}" cy="${f(y)}" r="7" fill="${[C.oro, '#fff', '#ff9ab0'][i % 3]}"/>` }
+    for (let i = 0; i < 4; i++) h += `<path class="bd" data-i="${i}" d="M-14,0 Q-7,-8 0,0 Q7,-8 14,0" stroke="#0b1340" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return {
+      svg: h, upd(Q, lt, t) {
+        Q('.cl').forEach(e => e.setAttribute('transform', `translate(${f(((+e.dataset.x + t * +e.dataset.v) % 1500) - 300)},${e.dataset.y})`));
+        Q('.flg').forEach(e => e.setAttribute('transform', `translate(${e.dataset.x},${e.dataset.y}) scale(1,${f(0.85 + 0.15 * Math.sin(t * 5 + +e.dataset.i))}) skewY(${f(Math.sin(t * 4 + +e.dataset.i) * 6)})`));
+        Q('.cop').forEach((e, i) => e.setAttribute('transform', `rotate(${f(Math.sin(t * 0.9 + i) * 1.5)} 0 -80)`));
+        Q('.bd').forEach((e, i) => { const x = ((t * 60 + i * 80) % 1400) - 200; e.setAttribute('transform', `translate(${f(x)},${f(560 + i * 36 + Math.sin(t * 2 + i) * 10)}) scale(1,${f(0.6 + 0.6 * Math.abs(Math.sin(t * 8 + i)))})`) });
+      }
+    };
+  }
+
+  // ---------- sala_cine[:TEXTO]: sala de cine a oscuras (2026-12-23): pantalla gigante con un reino al atardecer (castillo genérico en silueta), telón rojo,
+  // haz del proyector, butacas y público de espaldas con crispetas. Pantalla en x 90-990, y 300-860. TEXTO opcional en la pantalla (p. ej. "PRÓXIMAMENTE").
+  function sala_cine(o, id) {
+    const r = R(2027); const txt = (o.arg || '').trim();
+    let h = `<defs>${lg(id + 'wall', [[0, '#0a0f30'], [1, '#141c4f']])}${lg(id + 'scr', [[0, '#f0a050'], [0.55, '#e86a5a'], [1, '#5a2a6b']])}${lg(id + 'haz', [[0, '#fff1c2'], [1, '#fff1c2']])}${blur(id + 'b', 22)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>`;
+    // resplandor y pantalla
+    h += `<rect x="60" y="270" width="960" height="620" rx="12" fill="#f0a050" opacity=".18" filter="url(#${id}b)"/><rect x="80" y="290" width="920" height="580" rx="8" fill="#0a0e24"/>`;
+    h += `<svg x="90" y="300" width="900" height="560" viewBox="0 0 900 560"><rect width="900" height="560" fill="url(#${id}scr)"/><circle cx="450" cy="330" r="120" fill="#ffe08a" opacity=".9"/>`;
+    h += `<path d="M0,420 L130,300 L230,370 L360,260 L470,360 L590,280 L720,380 L900,290 L900,560 L0,560Z" fill="#7a3a6b" opacity=".8"/>`;
+    h += `<path d="M0,470 Q200,380 420,420 Q560,330 700,360 Q820,380 900,440 L900,560 L0,560Z" fill="#2a1840"/>`;
+    h += `<g fill="#2a1840"><rect x="500" y="250" width="40" height="130"/><path d="M490,250 L520,190 L550,250Z"/><rect x="560" y="290" width="120" height="90"/><rect x="660" y="230" width="40" height="150"/><path d="M650,230 L680,170 L710,230Z"/><rect x="590" y="200" width="50" height="100"/><path d="M580,200 L615,130 L650,200Z"/></g>`;
+    h += `<g class="kn" fill="#1a0f2a"><rect x="190" y="400" width="22" height="60" rx="6"/><circle cx="201" cy="388" r="14"/><rect x="216" y="360" width="6" height="90" transform="rotate(20 219 405)"/></g>`;
+    if (txt) h += `<text x="450" y="530" font-family="Poppins" font-weight="800" font-size="${txt.length > 14 ? 40 : 52}" fill="#fff" text-anchor="middle" letter-spacing="6" opacity=".85">${esc(txt)}</text>`;
+    h += `<rect class="flk" width="900" height="560" fill="#fff" opacity="0"/></svg>`;
+    // telón
+    const telon = (x, k) => `<g class="tl" data-k="${k}">${[0, 1, 2, 3].map(i => `<rect x="${x + k * i * 26}" y="200" width="30" height="1100" rx="14" fill="${i % 2 ? '#8e1f2b' : '#b3262e'}"/>`).join('')}</g>`;
+    h += telon(-10, 1) + telon(1060, -1) + `<rect x="0" y="180" width="${W}" height="70" fill="#8e1f2b"/>${[...Array(14)].map((_, i) => `<path d="M${i * 80},250 q40,40 80,0" fill="#b3262e"/>`).join('')}<rect x="0" y="176" width="${W}" height="10" fill="${C.oro}"/>`;
+    // haz del proyector desde atrás (arriba a la derecha)
+    h += `<path class="hz" d="M1040,120 L80,330 L80,860 L1040,150Z" fill="url(#${id}haz)" opacity=".06"/>`;
+    for (let i = 0; i < 20; i++) h += `<circle class="pv" data-x="${f(r() * W)}" data-y="${f(300 + r() * 600)}" r="${f(1.5 + r() * 2.5)}" fill="#fff1c2" opacity=".35"/>`;
+    // butacas y público de espaldas
+    const fila = (y, s, n, off) => { let g = ''; for (let i = 0; i < n; i++) { const x = off + i * 150 * s; const ocup = r() < 0.75; g += `<g transform="translate(${f(x)},${y}) scale(${s})"><rect x="-62" y="-90" width="124" height="150" rx="22" fill="#a32630"/><rect x="-62" y="-90" width="124" height="22" rx="10" fill="#c8323d"/>`;
+      if (ocup) { const pc = ['#1f1a17', '#5a3a22', '#7a5a34', '#2a2a30', '#8a3a22'][Math.floor(r() * 5)]; g += `<g class="cb" data-i="${i}"><rect x="-44" y="-150" width="88" height="80" rx="30" fill="#2a3352"/><circle cx="0" cy="-180" r="42" fill="${pc}"/></g>`;
+        if (r() < 0.3) g += `<g transform="translate(52,-120)"><path d="M-20,0 L20,0 L14,40 L-14,40Z" fill="#f4f6fb"/><path d="M-14,0 L-10,40 M0,0 L0,40 M14,0 L10,40" stroke="#d9433b" stroke-width="5"/>${[-12, 0, 12, -6, 6].map((xx, j) => `<circle cx="${xx}" cy="${-4 - (j > 2 ? 10 : 0)}" r="9" fill="#fff4c2"/>`).join('')}</g>` }
+      g += `</g>` } return g };
+    h += `<rect x="0" y="1260" width="${W}" height="660" fill="#070b24"/>`;
+    h += fila(1400, 0.8, 9, 0) + fila(1600, 1, 8, -30) + fila(1840, 1.25, 7, 20);
+    return {
+      svg: h, upd(Q, lt, t) {
+        Q('.flk')[0].setAttribute('opacity', f(0.04 + 0.04 * Math.sin(t * 23) * Math.sin(t * 7)));
+        Q('.hz')[0].setAttribute('opacity', f(0.06 + 0.02 * Math.sin(t * 9)));
+        Q('.kn')[0].setAttribute('transform', `translate(${f(((t * 40) % 360))},0)`);
+        Q('.pv').forEach((e, i) => e.setAttribute('transform', `translate(${f(+e.dataset.x + Math.sin(t * 0.4 + i) * 30)},${f(+e.dataset.y + Math.sin(t * 0.3 + i * 2) * 20)})`));
+        Q('.tl').forEach(e => e.setAttribute('transform', `translate(${f(Math.sin(t * 0.8) * 4 * +e.dataset.k)},0)`));
+        Q('.cb').forEach((e, i) => e.setAttribute('transform', `rotate(${f(Math.sin(t * 0.7 + i * 1.9) * 2)} 0 -70)`));
+      }
+    };
+  }
+
   const LIST = {
-    campo,
+    campo, reino, sala_cine,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),

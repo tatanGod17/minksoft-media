@@ -54,6 +54,8 @@
     juez: { camisa: '#f4f6fb', pantalon: '#15151f', zapatos: '#101010', gabardina: '#15151f', corbata: '#15151f', gafas: 'normal', pelo: 'corto', color_pelo: 'canoso', piel: 'clara', objeto: 'mazo', pose: 'sostener', expresion: 'serio' },
     nino: { camisa: '#d9433b', pantalon: '#24317a', zapatos: '#f4f6fb', manga: 'corta', pelo: 'corto', cabeza: 1.38, objeto: 'ninguno' },
     nina: { figura: 'mujer', camisa: C.oro, pantalon: '#5b7fd6', zapatos: '#f4f6fb', manga: 'corta', pelo: 'coleta', cabeza: 1.38, inferior: 'falda', objeto: 'ninguno' },
+    director_cine: { camisa: '#e6eeff', pantalon: '#2a3350', zapatos: '#15161c', chaqueta: '#3a4a6b', pelo: 'corto', color_pelo: 'castano', barba: 'corta', sombrero: 'gorra', color_gorra: '#1b2a6b', piel: 'clara', objeto: 'claqueta', pose: 'sostener' }, // creado para Wes Ball, director de la película de Zelda (2026-12-23)
+    creador_juegos: { camisa: '#a9c8ff', pantalon: '#2a3350', zapatos: '#3a2a1e', saco: true, pelo: 'corto', color_pelo: '#3a3634', piel: 'clara', expresion: 'feliz', objeto: 'ninguno' }, // creado para Shigeru Miyamoto, creador de Zelda y Mario (2026-12-23)
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -85,6 +87,7 @@
     celular_clasico: `<g transform="translate(0,-22)"><rect x="-25" y="-72" width="50" height="112" rx="16" fill="#2f3a5a" stroke="#1a2038" stroke-width="4"/><rect x="-17" y="-60" width="34" height="30" rx="3" fill="#9bd06a"/><path d="M-12,-40 h10 v-8 h12" stroke="#2f4a1a" stroke-width="3" fill="none"/><rect x="-14" y="-22" width="28" height="9" rx="4" fill="#a9c8ff"/><g fill="#c9d1e8"><circle cx="-11" cy="-2" r="3.5"/><circle cx="0" cy="-2" r="3.5"/><circle cx="11" cy="-2" r="3.5"/><circle cx="-11" cy="10" r="3.5"/><circle cx="0" cy="10" r="3.5"/><circle cx="11" cy="10" r="3.5"/><circle cx="-11" cy="22" r="3.5"/><circle cx="0" cy="22" r="3.5"/><circle cx="11" cy="22" r="3.5"/></g></g>`,
     mazo: `<g transform="rotate(-30)"><rect x="-6" y="-120" width="12" height="110" rx="5" fill="#7a4f22"/><rect x="-38" y="-150" width="76" height="40" rx="10" fill="#5a3a1e" stroke="#3a2a1e" stroke-width="4"/><rect x="-40" y="-138" width="80" height="8" fill="${C.oro}"/></g>`,
     celular_tapa: `<g transform="translate(0,-10)"><rect x="-20" y="-6" width="40" height="56" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-12" y="4" width="24" height="30" rx="3" fill="#9aa7c7"/><rect x="-20" y="-66" width="40" height="58" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-13" y="-58" width="26" height="34" rx="3" fill="${C.cel}"/><rect x="-22" y="-12" width="44" height="10" rx="4" fill="#2a2f3f"/></g>`,
+    claqueta: `<g transform="translate(0,-30) rotate(-8)"><rect x="-70" y="-30" width="140" height="90" rx="6" fill="#1d2240"/><path d="M-50,-10 h100 M-50,14 h70 M-50,36 h86" stroke="#f4f6fb" stroke-width="6"/><g transform="rotate(-18 -70 -30)"><rect x="-70" y="-56" width="140" height="26" rx="4" fill="#f4f6fb"/>${[0,1,2,3].map(i => `<path d="M${-58 + i * 34},-56 l18,0 l-14,26 l-18,0Z" fill="#1d2240"/>`).join('')}</g><rect x="-70" y="-30" width="140" height="22" fill="#f4f6fb"/>${[0,1,2,3].map(i => `<path d="M${-58 + i * 34},-30 l18,0 l-14,22 l-18,0Z" fill="#1d2240"/>`).join('')}</g>`,
     corazon: `<path d="M0,20 C-60,-20 -40,-70 0,-45 C40,-70 60,-20 0,20Z" fill="#d9433b"/>`,
   };
 
@@ -439,6 +442,29 @@
       box = [-310, -640, 620, 650];
       upd = (Q, lt, t) => { const b = Q('.bar')[0]; if (b) b.setAttribute('width', f(10 + Math.min(1, lt / 2.5) * 222)); const l = Q('.ld')[0]; if (l) l.setAttribute('transform', `rotate(${f(t * 260)} 0 -450)`);
         const ic = Q('.ic')[0]; if (ic) ic.setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 4)})`); Q('.pw')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.sin(t * 4))) };
+    } else if (t0 === 'cartucho') {
+      // cartucho de videojuego dorado de los 80, genérico y sin marca (etiqueta azul con montañas y estrellas propias), con carita (2026-12-23). ~560 de alto a escala 1.
+      // estado: "feliz" | "triste" (lágrima) | "sorpresa"; corona:true.
+      const st = s.estado || 'feliz', sc = c1 || '#e8b03a', sd = shade(sc, 0.72), sl = shade(sc, 1.15);
+      const ojo = x => `<ellipse class="oj" data-r="26" cx="${x}" cy="-300" rx="26" ry="26" fill="#fff" stroke="${C.navy}" stroke-width="5"/><circle class="pu" cx="${x}" cy="${st === 'triste' ? -294 : -300}" r="13" fill="#1d2240"/>`;
+      const boca = st === 'feliz' ? `<path d="M-40,-246 Q0,-200 40,-246Z" fill="#6b2430" stroke="${C.navy}" stroke-width="5" stroke-linejoin="round"/>`
+        : st === 'sorpresa' ? `<ellipse cx="0" cy="-232" rx="18" ry="24" fill="#6b2430" stroke="${C.navy}" stroke-width="5"/>`
+        : `<path d="M-36,-222 Q0,-250 36,-222" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M-80,-342 L-30,-332 M80,-342 L30,-332" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path class="lag" d="M62,-276 q-14,24 0,32 q14,-8 0,-32Z" fill="#6fd0ff"/>`;
+      const brazo = (x, k) => `<g class="br" data-k="${k}" data-x="${x}"><path d="M${x},-250 q${k * 46},30 ${k * 58},${st === 'triste' ? 100 : -80}" fill="none" stroke="${sd}" stroke-width="24" stroke-linecap="round"/><circle cx="${x + k * 58}" cy="${-250 + (st === 'triste' ? 100 : -80)}" r="22" fill="#fff" stroke="${C.navy}" stroke-width="5"/></g>`;
+      const pata = x => `<rect x="${x - 16}" y="-60" width="32" height="52" fill="${sd}"/><ellipse cx="${x}" cy="-8" rx="34" ry="14" fill="${C.navy}"/>`;
+      h = `<g class="ct">${pata(-60)}${pata(60)}${brazo(-170, -1)}${brazo(170, 1)}
+        <path d="M-170,-560 L170,-560 L170,-90 L140,-60 L-140,-60 L-170,-90Z" fill="${sc}" stroke="${sd}" stroke-width="10" stroke-linejoin="round"/>
+        <rect x="-170" y="-560" width="340" height="40" fill="${sl}"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="-140" y="${-506 + i * 14}" width="280" height="6" rx="3" fill="${sd}" opacity=".55"/>`).join('')}
+        <rect x="-130" y="-410" width="260" height="290" rx="18" fill="${C.navy2}" stroke="${sd}" stroke-width="6"/>
+        <path d="M-120,-150 L-60,-210 L-20,-175 L40,-235 L120,-160 L120,-130 L-120,-130Z" fill="#24378a"/>${[[-90, -380], [70, -390], [100, -340], [-60, -350]].map(p => `<path d="M${p[0]},${p[1] - 9} l3,6 l7,1 l-5,5 l1,7 l-6,-3 l-6,3 l1,-7 l-5,-5 l7,-1Z" fill="${C.oro}"/>`).join('')}
+        ${ojo(-52)}${ojo(52)}${boca}
+        <rect x="-110" y="-58" width="220" height="16" rx="4" fill="${sd}"/>${[...Array(9)].map((_, i) => `<rect x="${-96 + i * 22}" y="-56" width="10" height="12" fill="${shade(sc, 0.5)}"/>`).join('')}
+        ${s.corona ? `<g transform="translate(0,-560)"><path d="M-80,0 L-92,-92 L-44,-48 L0,-112 L44,-48 L92,-92 L80,0Z" fill="${C.oro}" stroke="${shade(C.oro, 0.7)}" stroke-width="6"/><circle cx="0" cy="-34" r="11" fill="#d9433b"/></g>` : ''}</g>`;
+      box = [-270, -690, 540, 700];
+      upd = (Q, lt, t) => { const bl = ((t + 0.7) % 3.3) < 0.12 ? 0.15 : 1; Q('.oj').forEach(e => e.setAttribute('ry', f(26 * bl))); Q('.pu').forEach(e => e.setAttribute('opacity', bl < 1 ? 0 : 1));
+        Q('.br').forEach(e => e.setAttribute('transform', `rotate(${f(st === 'triste' ? Math.sin(t * 2) * 3 : Math.sin(t * 8 + (+e.dataset.k)) * 12)} ${e.dataset.x} -250)`));
+        const l = Q('.lag')[0]; if (l) { const q = (t * 0.7) % 1; l.setAttribute('transform', `translate(0,${f(q * 80)})`); l.setAttribute('opacity', f(1 - q)) }
+        Q('.ct')[0].setAttribute('transform', st === 'feliz' ? `translate(0,${f(-Math.abs(Math.sin(t * 4.2)) * 22)})` : st === 'sorpresa' ? `rotate(${f(Math.sin(t * 30) * 1.5)} 0 0)` : `rotate(${f(Math.sin(t * 1.4) * 1.5)} 0 0)`) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -447,7 +473,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

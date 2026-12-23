@@ -1,0 +1,252 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "fps": 60,
+ "mood": "epico",
+ "bpm": 104,
+ "serie": "Tech en 30 segundos",
+ "css": ".scene.statement{justify-content:flex-start;padding-top:40px}",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "reino",
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.4
+   },
+   "sfx": "boom",
+   "text": "Nintendo dijo *NO* a Zelda… por culpa de _Mario_",
+   "say": "Nintendo le dijo que no a Zelda… por culpa de Mario.",
+   "chars": [
+    {
+     "p": "cartucho",
+     "estado": "sorpresa",
+     "x": 620,
+     "y": 1640,
+     "escala": 0.66
+    },
+    {
+     "p": "gamer",
+     "piel": "morena",
+     "expresion": "sorpresa",
+     "pose": "señalar",
+     "objeto": "ninguno",
+     "x": 190,
+     "y": 1660,
+     "escala": 0.46
+    }
+   ],
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "sala_cine",
+   "trans": "whip",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     540,
+     600
+    ],
+    "zoom": 1.15,
+    "lleg": 2.5
+   },
+   "marca": {
+    "n": "Nintendo",
+    "pais": "JP"
+   },
+   "text": "Primer tráiler: *Zelda* con actores reales",
+   "say": "Ya salió el tráiler de la película… y casi no existe.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "oficina",
+   "trans": "iris",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.6
+   },
+   "text": "2007: le ofrecen la película… *NO*",
+   "say": "En 2007 le ofrecieron una película… y dijo que no.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "ejecutivo",
+     "piel": "clara",
+     "color_pelo": "negro",
+     "expresion": "serio",
+     "pose": "señalar",
+     "objeto": "ninguno",
+     "x": 300,
+     "y": 1640,
+     "escala": 0.6,
+     "entra": "izq"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cementerio:MARIO, LA PELÍCULA|1993",
+   "trans": "corte",
+   "cam": {
+    "tipo": "revela",
+    "foco": [
+     530,
+     1120
+    ],
+    "zoom": 1.7
+   },
+   "sfx": "glitch",
+   "text": "¿Por qué? *Un fracaso*",
+   "say": "¿Por qué? La película de Mario de 1993 fracasó.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "code",
+   "trans": "glitch",
+   "riser": true,
+   "cam": "orbita",
+   "sfx": "impact",
+   "text": "Nadie lo vio *venir*…",
+   "say": "Nadie lo vio venir.",
+   "fx": "scan",
+   "captions": false
+  },
+  {
+   "type": "notif",
+   "bg": "casa",
+   "trans": "wipe",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.5
+   },
+   "title": "2010",
+   "items": [
+    {
+     "app": "Un desconocido tuiteó",
+     "icon": "🐦",
+     "text": "La próxima gran película… debería ser Zelda"
+    }
+   ],
+   "say": "En 2010, un desconocido tuiteó que debía ser película.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "sala_cine:PRÓXIMAMENTE",
+   "trans": "flash",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.5
+   },
+   "sfx": "ding",
+   "text": "Hoy la dirige: *Wes Ball*",
+   "say": "Hoy la dirige: Wes Ball.",
+   "fx": "luz",
+   "captions": false,
+   "chars": [
+    {
+     "p": "director_cine",
+     "expresion": "feliz",
+     "pose": "sostener",
+     "x": 540,
+     "y": 1600,
+     "escala": 0.66,
+     "entra": "abajo"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "reino",
+   "trans": "corte",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     710,
+     860
+    ],
+    "zoom": 1.5,
+    "lleg": 2
+   },
+   "text": "El tráiler guardaba *una despedida*",
+   "say": "Pero el tráiler guardaba una despedida.",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "reino",
+   "trans": "zoom",
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.5
+   },
+   "text": "El rey: *Sam Neill*",
+   "sub": "El de Jurassic Park · grabó su papel antes de morir, en julio",
+   "say": "El rey es Sam Neill, el de Jurassic Park. Murió en julio.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "rey",
+     "piel": "clara",
+     "color_pelo": "canoso",
+     "barba": "corta",
+     "expresion": "serio",
+     "x": 540,
+     "y": 1640,
+     "escala": 0.7
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "sala_cine",
+   "trans": "spin",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.4
+   },
+   "text": "Miyamoto le rindió *homenaje*",
+   "sub": "El creador de Zelda y de Mario",
+   "say": "Miyamoto, su creador, le rindió homenaje.",
+   "fx": "luz",
+   "captions": false,
+   "chars": [
+    {
+     "p": "creador_juegos",
+     "expresion": "hablar",
+     "pose": "normal",
+     "x": 540,
+     "y": 1600,
+     "escala": 0.68,
+     "entra": "der"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "reino",
+   "trans": "zoom",
+   "cam": "zoom-out",
+   "text": "¿La vas a ver?",
+   "sub": "Estreno: abril de 2027 · Déjalo en los comentarios",
+   "say": "¿La vas a ver? Déjalo en los comentarios.",
+   "fx": "confeti",
+   "post": 1.4,
+   "captions": false,
+   "chars": [
+    {
+     "p": "cartucho",
+     "estado": "feliz",
+     "x": 800,
+     "y": 1640,
+     "escala": 0.42
+    }
+   ]
+  }
+ ]
+}
