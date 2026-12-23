@@ -56,6 +56,8 @@
     nina: { figura: 'mujer', camisa: C.oro, pantalon: '#5b7fd6', zapatos: '#f4f6fb', manga: 'corta', pelo: 'coleta', cabeza: 1.38, inferior: 'falda', objeto: 'ninguno' },
     director_cine: { camisa: '#e6eeff', pantalon: '#2a3350', zapatos: '#15161c', chaqueta: '#3a4a6b', pelo: 'corto', color_pelo: 'castano', barba: 'corta', sombrero: 'gorra', color_gorra: '#1b2a6b', piel: 'clara', objeto: 'claqueta', pose: 'sostener' }, // creado para Wes Ball, director de la película de Zelda (2026-12-23)
     creador_juegos: { camisa: '#a9c8ff', pantalon: '#2a3350', zapatos: '#3a2a1e', saco: true, pelo: 'corto', color_pelo: '#3a3634', piel: 'clara', expresion: 'feliz', objeto: 'ninguno' }, // creado para Shigeru Miyamoto, creador de Zelda y Mario (2026-12-23)
+    fundador_app: { camisa: '#3a4258', pantalon: '#2a3350', zapatos: '#15161c', manga: 'corta', pelo: 'calvo', cejas: 'gruesas', piel: 'clara', objeto: 'telefono' }, // creado para Jan Koum, cofundador de WhatsApp (2026-12-23)
+    cofundador_app: { camisa: '#5b7fd6', pantalon: '#3a3f55', zapatos: '#3a2a1e', manga: 'corta', pelo: 'corto', color_pelo: 'castano', gafas: 'normal', piel: 'clara', objeto: 'laptop' }, // creado para Brian Acton, cofundador de WhatsApp (2026-12-23)
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -88,6 +90,7 @@
     mazo: `<g transform="rotate(-30)"><rect x="-6" y="-120" width="12" height="110" rx="5" fill="#7a4f22"/><rect x="-38" y="-150" width="76" height="40" rx="10" fill="#5a3a1e" stroke="#3a2a1e" stroke-width="4"/><rect x="-40" y="-138" width="80" height="8" fill="${C.oro}"/></g>`,
     celular_tapa: `<g transform="translate(0,-10)"><rect x="-20" y="-6" width="40" height="56" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-12" y="4" width="24" height="30" rx="3" fill="#9aa7c7"/><rect x="-20" y="-66" width="40" height="58" rx="8" fill="#5a6070" stroke="#2a2f3f" stroke-width="4"/><rect x="-13" y="-58" width="26" height="34" rx="3" fill="${C.cel}"/><rect x="-22" y="-12" width="44" height="10" rx="4" fill="#2a2f3f"/></g>`,
     claqueta: `<g transform="translate(0,-30) rotate(-8)"><rect x="-70" y="-30" width="140" height="90" rx="6" fill="#1d2240"/><path d="M-50,-10 h100 M-50,14 h70 M-50,36 h86" stroke="#f4f6fb" stroke-width="6"/><g transform="rotate(-18 -70 -30)"><rect x="-70" y="-56" width="140" height="26" rx="4" fill="#f4f6fb"/>${[0,1,2,3].map(i => `<path d="M${-58 + i * 34},-56 l18,0 l-14,26 l-18,0Z" fill="#1d2240"/>`).join('')}</g><rect x="-70" y="-30" width="140" height="22" fill="#f4f6fb"/>${[0,1,2,3].map(i => `<path d="M${-58 + i * 34},-30 l18,0 l-14,22 l-18,0Z" fill="#1d2240"/>`).join('')}</g>`,
+    contrato: `<g transform="translate(0,-40) rotate(-6)"><rect x="-56" y="-74" width="112" height="148" rx="6" fill="#f4f6fb" stroke="#9aa7c7" stroke-width="4"/>${[-50,-34,-18,-2,14].map(y => `<rect x="-40" y="${y}" width="${y === 14 ? 50 : 80}" height="7" rx="3" fill="#9aa7c7"/>`).join('')}<path d="M-38,50 q12,-16 22,0 t22,-4 t20,2" stroke="#1b2a6b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="48" r="12" fill="#d9433b" opacity=".85"/></g>`,
     corazon: `<path d="M0,20 C-60,-20 -40,-70 0,-45 C40,-70 60,-20 0,20Z" fill="#d9433b"/>`,
   };
 
@@ -465,6 +468,31 @@
         Q('.br').forEach(e => e.setAttribute('transform', `rotate(${f(st === 'triste' ? Math.sin(t * 2) * 3 : Math.sin(t * 8 + (+e.dataset.k)) * 12)} ${e.dataset.x} -250)`));
         const l = Q('.lag')[0]; if (l) { const q = (t * 0.7) % 1; l.setAttribute('transform', `translate(0,${f(q * 80)})`); l.setAttribute('opacity', f(1 - q)) }
         Q('.ct')[0].setAttribute('transform', st === 'feliz' ? `translate(0,${f(-Math.abs(Math.sin(t * 4.2)) * 22)})` : st === 'sorpresa' ? `rotate(${f(Math.sin(t * 30) * 1.5)} 0 0)` : `rotate(${f(Math.sin(t * 1.4) * 1.5)} 0 0)`) };
+    } else if (t0 === 'smartphone') {
+      // celular inteligente genérico, sin marca ni logos de apps (2026-12-23). ~620 de alto a escala 1.
+      // pantalla: "chat" (burbujas de conversación que aparecen una a una; aparecer:false = todas desde el inicio), "estado" (lista de contactos con su estado, como las primeras apps de 2009), "notif" (aviso en la pantalla bloqueada). sonar:true = vibra con ondas.
+      const pt = s.pantalla || 'chat', sc = c1 || '#1b2a6b';
+      const wave = (k) => `<g class="wv" data-k="${k}" fill="none" stroke="${C.oro}" stroke-width="9" stroke-linecap="round"><path d="M${190 + k * 34},-470 A${70 + k * 34},${70 + k * 34} 0 0 1 ${190 + k * 34},-330"/><path d="M${-190 - k * 34},-470 A${70 + k * 34},${70 + k * 34} 0 0 0 ${-190 - k * 34},-330"/></g>`;
+      let scr = `<rect x="-150" y="-600" width="300" height="560" rx="30" fill="#eef3ff"/>`;
+      const T = (x, y, t, sz, c, w) => `<text x="${x}" y="${y}" font-family="Poppins" font-weight="${w || 600}" font-size="${sz}" fill="${c}">${t}</text>`;
+      if (pt === 'estado') {
+        scr += `<rect x="-150" y="-600" width="300" height="70" rx="30" fill="${C.navy2}"/><rect x="-150" y="-560" width="300" height="30" fill="${C.navy2}"/>${T(-118, -552, 'Contactos', 26, '#fff', 800)}`;
+        const st = s.estados || ['En el gimnasio', 'Batería baja', 'En una reunión', 'Durmiendo'];
+        st.forEach((e, i) => { const y = -500 + i * 112; scr += `<g class="row" data-i="${i}"><circle cx="-104" cy="${y + 40}" r="30" fill="${[C.cel, C.oro, '#7CFFB2', '#ff9ab0'][i % 4]}"/><circle cx="-104" cy="${y + 32}" r="11" fill="#fff" opacity=".8"/><path d="M-124,${y + 62} q20,-22 40,0" fill="#fff" opacity=".8"/><rect x="-62" y="${y + 14}" width="${110 - i * 12}" height="14" rx="7" fill="#9aa7c7"/>${T(-62, y + 60, e, 22, C.navy, 700)}</g>` });
+      } else if (pt === 'notif') {
+        scr = `<rect x="-150" y="-600" width="300" height="560" rx="30" fill="${C.navy}"/>${T(-50, -470, '10:09', 52, '#fff', 800)}<g class="nt"><rect x="-130" y="-400" width="260" height="96" rx="20" fill="#f4f6fb"/><circle cx="-92" cy="-352" r="22" fill="#7CFFB2"/><rect x="-58" y="-376" width="120" height="13" rx="6" fill="${C.navy2}"/>${T(-58, -326, s.texto || 'Nuevo estado', 20, C.navy, 700)}</g>`;
+      } else {
+        const b = (x, y, w, mine, t) => `<g class="bb"><rect x="${x}" y="${y}" width="${w}" height="60" rx="20" fill="${mine ? '#c8f0d2' : '#fff'}" stroke="#c9d1e8" stroke-width="2"/>${T(x + 18, y + 39, t, 22, C.navy, 600)}${mine ? `<path d="M${x + w - 46},${y + 44} l6,6 l12,-14 M${x + w - 34},${y + 44} l6,6 l12,-14" stroke="#4a8be0" stroke-width="3.5" fill="none" stroke-linecap="round"/>` : ''}</g>`;
+        scr += `<rect x="-150" y="-600" width="300" height="70" rx="30" fill="${C.navy2}"/><rect x="-150" y="-560" width="300" height="30" fill="${C.navy2}"/><circle cx="-108" cy="-552" r="20" fill="${C.oro}"/>${T(-78, -544, 'Mamá', 24, '#fff', 800)}`;
+        scr += b(-130, -500, 190, false, '¿Qué más?') + b(-80, -420, 210, true, 'Todo bien ✌') + b(-130, -340, 230, false, '¿Ya almorzaste?') + b(-60, -260, 190, true, 'Ya casi 😅');
+      }
+      h = `${s.sonar ? wave(0) + wave(1) : ''}<g class="ph"><rect x="-172" y="-640" width="344" height="640" rx="54" fill="${sc}" stroke="#0a0e24" stroke-width="10"/>${scr}<rect x="-40" y="-628" width="80" height="16" rx="8" fill="#0a0e24"/><rect x="-60" y="-24" width="120" height="8" rx="4" fill="#9aa7c7"/></g>`;
+      box = [-280, -700, 560, 710];
+      upd = (Q, lt, t) => { const ring = s.sonar && (t % 1.6) < 1.1; Q('.ph')[0].setAttribute('transform', `rotate(${ring ? f(Math.sin(t * 60) * 2.5) : f(Math.sin(t * 1.3) * 1.2)} 0 -320)`);
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) });
+        Q('.bb').forEach((e, i) => { const k = s.aparecer === false ? 1 : Math.max(0, Math.min(1, (lt - 0.2 - i * 0.45) / 0.25)); e.setAttribute('opacity', f(k)); e.setAttribute('transform', `translate(0,${f((1 - k) * 20)})`) });
+        Q('.row').forEach((e, i) => { const k = Math.max(0, Math.min(1, (lt - 0.1 - i * 0.3) / 0.25)); e.setAttribute('opacity', f(k)) });
+        const n = Q('.nt')[0]; if (n) { const k = Math.min(1, lt / 0.4); n.setAttribute('transform', `translate(0,${f((1 - k) * -60)})`); n.setAttribute('opacity', f(k)) } };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -473,7 +501,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

@@ -1,0 +1,239 @@
+{
+ "voice": "eleven:Alberto Rodríguez",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "speed": 1.1,
+ "fps": 60,
+ "mood": "tech",
+ "bpm": 112,
+ "serie": "Tech en 30 segundos",
+ "css": ".scene.statement{justify-content:flex-start;padding-top:40px}.scene.stat .v{font-size:150px;letter-spacing:-3px}",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "casa",
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.4
+   },
+   "sfx": "boom",
+   "captions": false,
+   "text": "WhatsApp *no nació* para chatear",
+   "say": "WhatsApp no nació para chatear.",
+   "chars": [
+    {
+     "p": "smartphone",
+     "pantalla": "chat",
+     "sonar": true,
+     "x": 660,
+     "y": 1640,
+     "escala": 0.72,
+     "aparecer": false
+    },
+    {
+     "p": "mujer",
+     "piel": "trigueña",
+     "expresion": "sorpresa",
+     "pose": "señalar",
+     "x": 200,
+     "y": 1660,
+     "escala": 0.46
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "barrio",
+   "trans": "whip",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.5
+   },
+   "marca": {
+    "n": "WhatsApp",
+    "pais": "US"
+   },
+   "text": "*Jan Koum* · 2009",
+   "sub": "La creó solo para mostrar tu estado",
+   "say": "En 2009, Jan Koum la creó solo para mostrar tu estado.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fundador_app",
+     "expresion": "feliz",
+     "pose": "mostrar",
+     "x": 250,
+     "y": 1640,
+     "escala": 0.6,
+     "entra": "izq"
+    },
+    {
+     "p": "smartphone",
+     "pantalla": "estado",
+     "x": 720,
+     "y": 1640,
+     "escala": 0.66
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "galpon",
+   "trans": "corte",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.8
+   },
+   "sfx": "glitch",
+   "text": "Casi *nadie* la usó",
+   "say": "Casi nadie la usó… y casi se rinde.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fundador_app",
+     "expresion": "serio",
+     "pose": "pensar",
+     "objeto": "ninguno",
+     "x": 540,
+     "y": 1620,
+     "escala": 0.62
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "casa",
+   "trans": "flash",
+   "cam": {
+    "tipo": "foco",
+    "foco": [
+     540,
+     1250
+    ],
+    "zoom": 1.25,
+    "lleg": 2
+   },
+   "text": "Cada estado nuevo *sonaba*",
+   "say": "Luego, cada estado nuevo sonaba… y la gente empezó a chatear.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "smartphone",
+     "pantalla": "notif",
+     "texto": "Estoy aburrido 🙃",
+     "sonar": true,
+     "x": 330,
+     "y": 1640,
+     "escala": 0.62
+    },
+    {
+     "p": "smartphone",
+     "pantalla": "chat",
+     "x": 780,
+     "y": 1640,
+     "escala": 0.62,
+     "entra": "der"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "oficina",
+   "trans": "glitch",
+   "cam": {
+    "tipo": "revela",
+    "foco": [
+     540,
+     1100
+    ],
+    "zoom": 1.6
+   },
+   "marca": {
+    "n": "Facebook",
+    "pais": "US"
+   },
+   "text": "Pidió trabajo… *rechazado*",
+   "sub": "Brian Acton, su socio · 2009",
+   "say": "Su socio, Brian Acton, había pedido trabajo en Facebook. Lo rechazaron.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "cofundador_app",
+     "expresion": "sorpresa",
+     "pose": "normal",
+     "x": 300,
+     "y": 1640,
+     "escala": 0.62
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "bg": "bolsa",
+   "trans": "zoom",
+   "riser": true,
+   "sfx": "impact",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.5
+   },
+   "prefix": "US$",
+   "value": 19000,
+   "suffix": "",
+   "label": "millones de dólares pagó Facebook",
+   "sub": "Cinco años después del rechazo · 2014",
+   "group": true,
+   "say": "En 2014, Facebook la compró por diecinueve mil millones de dólares.",
+   "caption": "En 2014, Facebook la compró por 19.000 millones de dólares.",
+   "fx": "billetes",
+   "captions": false
+  },
+  {
+   "type": "statement",
+   "bg": "edificio:SERVICIOS SOCIALES",
+   "trans": "iris",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.3
+   },
+   "sfx": "ding",
+   "text": "Firmó en *esta puerta*",
+   "sub": "Donde de adolescente recibía cupones de comida",
+   "say": "Koum firmó en la puerta donde, de adolescente, recibía cupones de comida.",
+   "captions": false,
+   "chars": [
+    {
+     "p": "fundador_app",
+     "expresion": "feliz",
+     "pose": "sostener",
+     "objeto": "contrato",
+     "x": 280,
+     "y": 1640,
+     "escala": 0.6,
+     "entra": "izq"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "casa",
+   "trans": "spin",
+   "cam": "zoom-out",
+   "text": "¿Y tú, desde cuándo la usas?",
+   "sub": "Hoy: más de 3.000 millones de usuarios · Déjalo en los comentarios",
+   "say": "¿Y tú, desde cuándo la usas? Déjalo en los comentarios.",
+   "fx": "confeti",
+   "post": 1.4,
+   "captions": false,
+   "chars": [
+    {
+     "p": "smartphone",
+     "pantalla": "chat",
+     "x": 800,
+     "y": 1660,
+     "escala": 0.42
+    }
+   ]
+  }
+ ]
+}

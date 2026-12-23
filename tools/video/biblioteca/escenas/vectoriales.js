@@ -976,8 +976,33 @@
     };
   }
 
+  // ---------- edificio[:TEXTO]: oficina pública sencilla de un piso en California, de día (2026-12-23): fachada beige, letrero sobre la puerta (TEXTO), puerta de vidrio,
+  // ventanas con persianas, palmeras, andén y un carro. Puerta en x≈540, y 980-1300.
+  function edificio(o, id) {
+    const r = R(2014); const txt = (o.arg || 'OFICINA').trim();
+    let h = `<defs>${lg(id + 'sky', [[0, '#4a86e8'], [0.6, '#9fc4ff'], [1, '#ffe6bd']])}${rg(id + 'sun', '#fff2b0', 0.75)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/><circle cx="880" cy="320" r="200" fill="url(#${id}sun)"/><circle cx="880" cy="320" r="70" fill="#fff4c2"/>`;
+    h += `<g class="nub">${[[160, 300, 1], [520, 220, 0.8], [300, 560, 0.7]].map(([x, y, s2]) => `<g transform="translate(${x},${y}) scale(${s2})"><ellipse rx="110" ry="40" fill="#fff" opacity=".9"/><ellipse cx="-60" cy="12" rx="70" ry="30" fill="#fff" opacity=".9"/><ellipse cx="70" cy="10" rx="80" ry="32" fill="#fff" opacity=".9"/></g>`).join('')}</g>`;
+    h += `<path d="M-40,880 Q220,800 480,840 T1120,820 L1120,1000 L-40,1000Z" fill="#8fae9a"/>`;
+    const palma = (x, y, s2) => `<g transform="translate(${x},${y}) scale(${s2})"><path d="M-8,0 Q-18,-200 10,-420" stroke="#8a6a44" stroke-width="22" fill="none"/><g class="hoj" data-x="10" data-y="-420">${[-150, -110, -60, -20, 30, 80].map(a => `<path d="M10,-420 q${f(Math.cos(a * Math.PI / 180) * 90)},${f(Math.sin(a * Math.PI / 180) * 90 - 30)} ${f(Math.cos(a * Math.PI / 180) * 170)},${f(Math.sin(a * Math.PI / 180) * 170 + 40)}" stroke="#2f8a4a" stroke-width="20" fill="none" stroke-linecap="round"/>`).join('')}</g></g>`;
+    h += palma(90, 1330, 1) + palma(1000, 1320, 0.9);
+    // edificio
+    h += `<rect x="150" y="760" width="780" height="560" fill="#e9dcc0"/><rect x="150" y="760" width="780" height="40" fill="#d6c6a4"/><rect x="130" y="730" width="820" height="40" rx="6" fill="#c9b893"/>`;
+    h += `<rect x="290" y="830" width="500" height="96" rx="12" fill="${C.navy2}"/><text x="540" y="${txt.length > 14 ? 890 : 896}" font-family="Poppins" font-weight="800" font-size="${txt.length > 14 ? 32 : 40}" fill="#fff" text-anchor="middle" letter-spacing="2">${esc(txt)}</text>`;
+    h += `<rect x="450" y="970" width="180" height="350" fill="#5b6f96"/><rect x="462" y="982" width="74" height="330" fill="#a9c8ff" opacity=".85"/><rect x="544" y="982" width="74" height="330" fill="#a9c8ff" opacity=".85"/><rect x="525" y="1130" width="10" height="40" rx="4" fill="#d6c6a4"/><rect x="545" y="1130" width="10" height="40" rx="4" fill="#d6c6a4"/><path d="M470,1000 L520,1060" stroke="#fff" stroke-width="10" opacity=".4"/>`;
+    [[200, 980], [740, 980]].forEach(([x, y]) => { h += `<rect x="${x}" y="${y}" width="160" height="180" fill="#5b6f96"/><rect x="${x + 10}" y="${y + 10}" width="140" height="160" fill="#cfe0ff"/>${[...Array(7)].map((_, i) => `<rect x="${x + 10}" y="${y + 14 + i * 22}" width="140" height="10" fill="#e9eef8"/>`).join('')}` });
+    h += `<rect x="0" y="1320" width="${W}" height="80" fill="#c9ccd6"/><rect x="0" y="1320" width="${W}" height="10" fill="#e3e6ef"/><rect x="0" y="1400" width="${W}" height="520" fill="#5d6273"/><path d="M0,1640 L${W},1640" stroke="${C.oro}" stroke-width="8" stroke-dasharray="46 34"/>`;
+    h += `<g transform="translate(860,1560)"><path d="M-150,-10 L-150,-60 Q-148,-78 -120,-80 L-80,-80 L-40,-128 L70,-128 L110,-80 L140,-76 Q160,-72 160,-50 L160,-10Z" fill="#3f6ad8"/><path d="M-30,-118 L60,-118 L92,-82 L-62,-82Z" fill="#cfe4ff"/><circle cx="-90" cy="-8" r="30" fill="#1d2240"/><circle cx="-90" cy="-8" r="12" fill="#9aa3b8"/><circle cx="100" cy="-8" r="30" fill="#1d2240"/><circle cx="100" cy="-8" r="12" fill="#9aa3b8"/></g>`;
+    for (let i = 0; i < 3; i++) h += `<path class="bd" data-i="${i}" d="M-14,0 Q-7,-8 0,0 Q7,-8 14,0" stroke="#0b1340" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return { svg: h, upd(Q, lt, t) {
+      Q('.nub')[0].setAttribute('transform', `translate(${f((t * 14) % 200 - 100)},0)`);
+      Q('.hoj').forEach((e, i) => e.setAttribute('transform', `rotate(${f(Math.sin(t * 1.2 + i) * 4)} 10 -420)`));
+      Q('.bd').forEach((e, i) => { const x = ((t * 55 + i * 90) % 1400) - 200; e.setAttribute('transform', `translate(${f(x)},${f(560 + i * 40 + Math.sin(t * 2 + i) * 10)}) scale(1,${f(0.6 + 0.6 * Math.abs(Math.sin(t * 8 + i)))})`) });
+    } };
+  }
+
   const LIST = {
-    campo, reino, sala_cine,
+    campo, reino, sala_cine, edificio,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
