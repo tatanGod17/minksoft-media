@@ -131,3 +131,60 @@ if v=='tumba': # interior de la iglesia: losa funeraria desplazada sobre una fos
     for i in range(9): a=i/9*6.28; vela(.25+1.5*math.cos(a),2.5+1.8*math.sin(a),0,4,r.uniform(.12,.3),.03)
     humo(.03,(1,.88,.75),(0,4,2),(7,12,4),.4); luz('AREA',(0,6,4.5),(0,2.5,0),40,(.5,.6,.9),2)
     camara((-1.6,-1.2,1.5),(.3,2.6,0),30,(.3,2.5,0),3.2); saca('tumba')
+# ===== Archivos del Abismo 002 v3 · Vlad con rostro (MakeHuman CC0, vlad3d.py) =====
+def trono_para(info,DZ):
+    VP=info['VP']; dom=info['dom']; b=info['body']; sel=lambda *p:VP[[i for i in b if dom[i].startswith(p)]]
+    mu=sel('upperleg'); sz=mu[:,2].min()-.004; by=sel('pelvis','spine01','spine02','root')[:,1].max()+.025; ky=mu[:,1].min()+.10
+    pd=mat('piedra_os',(.055,.048,.046),(.014,.012,.012),rug=.72,esc=3,bump=.85); oro=mat('oro_v',(.78,.55,.22),rug=.25,metal=1)
+    caja((0,(by+ky)/2,(sz+DZ)/2),(1.12,by-ky+.04,sz-DZ),pd,.02); caja((0,(by+ky)/2-.02,sz-.035),(1.18,by-ky+.10,.07),pd,.015)
+    caja((0,by+.13,(DZ+3.05)/2),(1.25,.26,3.05-DZ),pd,.02)
+    for zz in(1.55,2.15): caja((0,by-.005,zz),(.9,.03,.5),pd,.01); caja((0,by-.02,zz),(.6,.02,.3),pd,.008)
+    for d in(-1,1):
+        tubo('moldura',[(d*.62,by-.02,DZ+.1),(d*.62,by-.02,2.85)],.025,oro); caja((d*.66,by+.13,3.15),(.16,.3,.4),pd,.01); esf((d*.66,by+.13,3.42),.09,pd)
+    caja((0,by+.13,3.28),(.9,.3,.18),pd,.01); 
+    for k in range(5): caja((0,by+.13,3.40+k*.09),(.6-.11*k,.28,.1),pd,.01)
+    esf((0,by-.01,2.62),.09,oro,(1,.4,1)); tubo('dragon_t',[(.07*math.cos(a),by-.04,2.62+.07*math.sin(a)) for a in np.linspace(0,5.4,20)],.012,oro,r=list(np.linspace(1,.3,20)))
+    for s,l in((1,'L'),(-1,'R')):
+        fa=VP[[i for i in b if dom[i].startswith('lowerarm') and VP[i,0]*s>0]]; az=fa[:,2].min()-.006; ax=fa[:,0].mean(); y0=fa[:,1].min()-.12
+        caja((ax,(by+y0)/2,az-.05),(.17,by-y0,.10),pd,.015); caja((ax,y0+.06,(az-.1+sz)/2),(.14,.12,az-.1-sz+.02),pd,.01); caja((ax,y0-.01,az-.05),(.19,.06,.12),pd,.02); tubo('volu',[(ax+d_,y0-.04+.045*math.cos(a),az-.07+.045*math.sin(a)) for a in np.linspace(0,5.5,16)],.010,oro) if False else [tubo('volu',[(ax+d_,y0-.04+.045*math.cos(a)*(1-a/9),az-.07+.045*math.sin(a)*(1-a/9)) for a in np.linspace(0,5.5,16)],.010,oro) for d_ in(-.09,.09)]
+    caja((0,(by+ky)/2-.1,DZ/2),(2.6,2.4,DZ),pd,.02); caja((0,ky-.55,DZ*.25),(2.0,.4,DZ*.5),pd,.02)
+    return sz,by
+if v=='vlad2': # Vlad con rostro en su trono; k=trono|medio|rostro
+    from vlad3d import vlad_mh
+    k=ARG.get('k','trono'); nueva((.006,.007,.012),.025); DZ=.42; VY=6.0
+    losas(-6,6,-4,14)
+    for s_ in(-1,1): caja((s_*4.2,5,3.4),(.4,22,7),M('piedra'),.02)
+    caja((0,11.5,3.4),(9,.4,7),M('piedra'))
+    for y_ in(1.5,4.5,7.5,10.3):
+        for s_ in(-1,1): columna(s_*3.1,y_,5.0,.32)
+    for y_ in(3.0,6.0,9.0):
+        for s_ in(-1,1): caja((s_*3.98,y_,3.6),(.02,1.1,3.4),M('tela_roja'))
+    for s_ in(-1,1): caja((s_*1.6,VY+1.0,2.7),(.9,.02,4.2),M('tela_roja'))
+    info=vlad_mh('sentado',0,VY,DZ); trono_para(info,DZ)
+    for s_ in(-1,1): antorcha(s_*1.05,VY+.35,1.55+DZ,30); antorcha(s_*2.75,VY-1.2,1.9,24); antorcha(s_*2.75,VY-4.2,1.9,18)
+    luz('SPOT',(0,VY+4.5,6.5),(0,VY-3,0),9000,(1,.70,.45),.4,28,.5); luz('AREA',(1.6,VY+1.5,2.6),(0,VY,1.4),40,(.5,.55,.9),.7); luz('AREA',(-1.7,VY+1.2,2.2),(0,VY,1.4),30,(1,.45,.2),.6)
+    oj=info['ojos']; luz('AREA',tuple(oj+(-.75,-.75,.35)),tuple(oj),26,(1,.55,.28),.3); luz('AREA',tuple(oj+(.9,-.9,-.1)),tuple(oj),1.6,(.55,.62,.95),.5); luz('AREA',tuple(oj+(.5,.9,.5)),tuple(oj),14,(1,.4,.2),.4); luz('AREA',tuple(oj+(-.5,.9,.4)),tuple(oj),10,(.6,.6,1),.4); luz('POINT',tuple(oj+(-.12,-.55,.02)),None,.08,(1,.85,.7),.02)
+    humo(.020,(1,.86,.72),(0,5,3),(9,20,7),.5)
+    if k=='rostro': camara(tuple(oj+(.02,-.78,-.07)),tuple(oj+(0,0,-.05)),62,tuple(oj),2.8)
+    elif k=='medio': camara((0,VY-2.0,DZ+.85),(0,VY,DZ+1.0),42,tuple(oj),3.5)
+    else: camara((0,VY-3.0,1.3),(0,VY,1.5),33,tuple(oj),5)
+    saca('vlad2_'+k)
+if v=='masa': # el bosque de empalados hasta el horizonte, visto desde una colina; Vlad de pie en primer plano
+    from vlad3d import vlad_mh,silueta_colgada
+    nueva((.30,.18,.16),.10); r=R(41)
+    Hf=lambda x,y:3.2*math.exp(-((y-2.5)/7)**2)*math.exp(-(x/30)**2)+1.6*ruido(x*.03,y*.03)+.15*ruido(x*.4,y*.4)+max(0,(y-170)*.05)
+    rejilla('suelo',220,220,lambda u,w:(-140+280*u,-6+260*w,Hf(-140+280*u,-6+260*w)),M('tierra'))
+    me_e=bpy.data.meshes.new('estaca'); import bmesh as _bm; bm=_bm.new(); _bm.ops.create_cone(bm,cap_ends=True,segments=7,radius1=.05,radius2=.015,depth=1.0); bm.to_mesh(me_e); bm.free(); me_e.materials.append(M('madera'))
+    me_c=silueta_colgada(); me_c.materials.append(M('silueta'))
+    n=0
+    while n<1700:
+        y=12+r.uniform(0,1)**1.15*175; x=r.normal(0,1)*(10+y*.42)
+        if abs(x)>140: continue
+        z0=Hf(x,y); h=r.uniform(3.0,4.4); e=bpy.data.objects.new('e',me_e); bpy.context.collection.objects.link(e); e.location=(x,y,z0+h/2-.3); e.scale=(1,1,h); e.rotation_euler=(r.normal(0,.06),r.normal(0,.06),0)
+        if r.uniform()<.68: c=bpy.data.objects.new('c',me_c); bpy.context.collection.objects.link(c); c.location=(x,y,z0+h-2.05+r.uniform(-.2,.1)); c.rotation_euler=(r.normal(0,.25),r.normal(0,.25),r.uniform(0,6.28)); s_=r.uniform(.92,1.06); c.scale=(s_,s_,s_)
+        n+=1
+    zv=Hf(1.0,3.6); vlad_mh('pie',1.0,3.6,zv,giro=180)
+    luz('AREA',(0,320,22),(0,0,1),60000,(1,.48,.26),60); luz('AREA',(-20,-10,30),(0,40,0),600,(.45,.5,.8),20); esf((25,330,26),9,emis('sol_r',(1,.42,.2),9))
+    luz('AREA',(2.5,1.0,zv+2.2),(1.25,3.6,zv+1.4),25,(1,.5,.25),.8)
+    humo(.010,(.95,.72,.62),(0,110,10),(300,240,22),.55)
+    camara((-.6,-2.6,zv+2.3),(.5,70,zv-2.6),30,(1.25,3.6,zv+1.4),7); saca('masa')

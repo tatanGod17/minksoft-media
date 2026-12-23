@@ -32,6 +32,10 @@ C={'ojo':('ojo.py','','ojo en primerísimo plano; la pupila se dilata en el mont
 'snagov':('nuevos.py','v=snagov','monasterio de Snagov en su isla, de noche, lago negro y niebla'),
 'tumba':('nuevos.py','v=tumba','losa funeraria desplazada sobre una fosa vacía, velas y humo'),
 'lagrima_paso':('nuevos.py','v=lagrima cam=0.02,-4.35,-0.42 mira=0.02,-0.9,-0.48 k=0.5','la lágrima a medio camino (k=0 nada … 1 completa), encuadre de lagrima_baja'),
+'vlad2_trono':('nuevos.py','v=vlad2 k=trono','Vlad con rostro (MakeHuman CC0) sentado en un trono de piedra tallada, antorchas y estandartes'),
+'vlad2_medio':('nuevos.py','v=vlad2 k=medio','el mismo, plano medio'),
+'vlad2_rostro':('nuevos.py','v=vlad2 k=rostro','el mismo, primer plano del rostro'),
+'masa':('nuevos.py','v=masa','bosque de empalados hasta el horizonte desde una colina, Vlad de pie de espaldas'),
 'cripta':('nuevos.py','v=cripta','nave subterránea de arcos con velas y puerta entreabierta'),
 'bosque':('nuevos.py','v=bosque','sendero entre árboles secos, niebla, luz al fondo y silueta (alguien=0 la quita)')}
 if __name__=='__main__':
