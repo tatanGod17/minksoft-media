@@ -1,0 +1,573 @@
+{
+ "total": 74.991,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_belen:arbol",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "Una estrella guió a los magos. *¿Cuál?*",
+   "say": "Esta noche, millones de árboles terminan en una estrella.",
+   "pre": 0.4,
+   "captions": true,
+   "start": 0.0,
+   "dur": 4.259,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.36,
+     "d": 0.97,
+     "text": "Esta noche,"
+    },
+    {
+     "t": 1.48,
+     "d": 1.49,
+     "text": "millones de árboles terminan"
+    },
+    {
+     "t": 3.02,
+     "d": 1.18,
+     "text": "en una estrella."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:caravana",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Como la que guió a unos magos hasta Belén.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 4.259,
+   "dur": 2.541,
+   "events": [],
+   "caps": [
+    {
+     "t": 4.36,
+     "d": 0.69,
+     "text": "Como la que guió"
+    },
+    {
+     "t": 5.1,
+     "d": 1.64,
+     "text": "a unos magos hasta Belén."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pergamino:Evangelio según Mateo",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Mateo*, capítulo 2",
+   "say": "Solo el Evangelio de Mateo la cuenta.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 6.8,
+   "dur": 2.308,
+   "events": [],
+   "caps": [
+    {
+     "t": 6.96,
+     "d": 0.83,
+     "text": "Solo el Evangelio de"
+    },
+    {
+     "t": 7.84,
+     "d": 1.2,
+     "text": "Mateo la cuenta."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:magos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Magos*, no reyes",
+   "say": "No habla de tres reyes… sino de magos que leían el cielo.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 9.108,
+   "dur": 4.066,
+   "events": [],
+   "caps": [
+    {
+     "t": 9.26,
+     "d": 1.61,
+     "text": "No habla de tres reyes…"
+    },
+    {
+     "t": 10.92,
+     "d": 0.93,
+     "text": "sino de magos que"
+    },
+    {
+     "t": 11.9,
+     "d": 1.22,
+     "text": "leían el cielo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "mosaico:cine_cosmos|cine_nebulosa|cine_luna|cine_danza",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "¿Qué *vieron*?",
+   "say": "Si vieron algo real… ¿qué fue?",
+   "pre": 0.15,
+   "captions": true,
+   "start": 13.174,
+   "dur": 2.652,
+   "events": [],
+   "caps": [
+    {
+     "t": 13.32,
+     "d": 1.43,
+     "text": "Si vieron algo real…"
+    },
+    {
+     "t": 15.04,
+     "d": 0.74,
+     "text": "¿qué fue?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:praga",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Praga*, 1603",
+   "say": "Praga, mil seiscientos tres. Kepler ve a Júpiter y Saturno juntarse.",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Johannes Kepler",
+   "caption": "Praga, 1603. Kepler ve a Júpiter y Saturno juntarse.",
+   "start": 15.826,
+   "dur": 6.321,
+   "events": [],
+   "caps": [
+    {
+     "t": 15.92,
+     "d": 0.79,
+     "text": "Praga,"
+    },
+    {
+     "t": 17.08,
+     "d": 1.71,
+     "text": "1603."
+    },
+    {
+     "t": 19.2,
+     "d": 1.27,
+     "text": "Kepler ve a Júpiter"
+    },
+    {
+     "t": 20.52,
+     "d": 1.54,
+     "text": "y Saturno juntarse."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:praga:nova",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*1604*: una estrella nueva",
+   "say": "Meses después, junto a ellos, aparece una estrella nueva.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 22.147,
+   "dur": 3.456,
+   "events": [],
+   "caps": [
+    {
+     "t": 22.28,
+     "d": 0.65,
+     "text": "Meses después,"
+    },
+    {
+     "t": 22.98,
+     "d": 0.69,
+     "text": "junto a ellos,"
+    },
+    {
+     "t": 23.72,
+     "d": 1.82,
+     "text": "aparece una estrella nueva."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:conjuncion",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*7 a. C.*",
+   "say": "Kepler calcula que en el año siete antes de Cristo, los dos planetas se cruzaron tres veces.",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Júpiter y Saturno, en Piscis",
+   "caption": "Kepler calcula que en el año 7 a. C., los dos planetas se cruzaron tres veces.",
+   "start": 25.604,
+   "dur": 5.887,
+   "events": [],
+   "caps": [
+    {
+     "t": 25.7,
+     "d": 0.97,
+     "text": "Kepler calcula que en"
+    },
+    {
+     "t": 26.72,
+     "d": 0.95,
+     "text": "el año 7 a."
+    },
+    {
+     "t": 27.72,
+     "d": 0.97,
+     "text": "C.,"
+    },
+    {
+     "t": 28.82,
+     "d": 0.89,
+     "text": "los dos planetas se"
+    },
+    {
+     "t": 29.76,
+     "d": 1.68,
+     "text": "cruzaron tres veces."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:caravana:nova",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "Otra *estrella nueva*",
+   "say": "Y propone que la de Belén fue otra estrella nueva.",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Hipótesis de Kepler · 1606",
+   "start": 31.491,
+   "dur": 3.192,
+   "events": [],
+   "caps": [
+    {
+     "t": 31.6,
+     "d": 0.59,
+     "text": "Y propone que la"
+    },
+    {
+     "t": 32.24,
+     "d": 0.75,
+     "text": "de Belén"
+    },
+    {
+     "t": 33.04,
+     "d": 1.58,
+     "text": "fue otra estrella nueva."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:herodes",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Herodes*",
+   "say": "Las fechas encajan: Herodes, el rey del relato, murió hacia el cuatro antes de Cristo.",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Murió hacia el 4 a. C.",
+   "caption": "Las fechas encajan: Herodes, el rey del relato, murió hacia el 4 a. C.",
+   "start": 34.683,
+   "dur": 7.827,
+   "events": [],
+   "caps": [
+    {
+     "t": 34.8,
+     "d": 1.51,
+     "text": "Las fechas encajan:"
+    },
+    {
+     "t": 36.64,
+     "d": 0.93,
+     "text": "Herodes,"
+    },
+    {
+     "t": 37.78,
+     "d": 1.45,
+     "text": "el rey del relato,"
+    },
+    {
+     "t": 39.56,
+     "d": 1.91,
+     "text": "murió hacia el 4 a."
+    },
+    {
+     "t": 41.52,
+     "d": 0.92,
+     "text": "C."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:conjuncion:cerca",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "Nunca fueron *una sola luz*",
+   "say": "Pero dos planetas no forman una sola estrella.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 42.51,
+   "dur": 3.037,
+   "events": [],
+   "caps": [
+    {
+     "t": 42.6,
+     "d": 1.23,
+     "text": "Pero dos planetas no"
+    },
+    {
+     "t": 43.88,
+     "d": 1.6,
+     "text": "forman una sola estrella."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:han",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*5 a. C.* · China",
+   "say": "En el cinco antes de Cristo, astrónomos chinos anotan una estrella escoba…",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Anales de la dinastía Han",
+   "caption": "En el 5 a. C., astrónomos chinos anotan una «estrella escoba»…",
+   "start": 45.547,
+   "dur": 4.93,
+   "events": [],
+   "caps": [
+    {
+     "t": 45.66,
+     "d": 0.81,
+     "text": "En el 5 a."
+    },
+    {
+     "t": 46.52,
+     "d": 0.91,
+     "text": "C.,"
+    },
+    {
+     "t": 47.5,
+     "d": 1.59,
+     "text": "astrónomos chinos anotan una"
+    },
+    {
+     "t": 49.14,
+     "d": 1.28,
+     "text": "«estrella escoba»…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:han:dias",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "visible más de setenta días. Un cometa.",
+   "pre": 0.15,
+   "captions": true,
+   "caption": "visible más de 70 días. Un cometa.",
+   "start": 50.477,
+   "dur": 2.91,
+   "events": [],
+   "caps": [
+    {
+     "t": 50.6,
+     "d": 1.77,
+     "text": "visible más de 70 días."
+    },
+    {
+     "t": 52.42,
+     "d": 0.9,
+     "text": "Un cometa."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:quieto",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "Un cometa *inmóvil*",
+   "say": "Un estudio de dos mil veinticinco calculó que, tan cerca de la Tierra, pudo parecer quieto durante horas…",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Hipótesis · estudio de 2025",
+   "caption": "Un estudio de 2025 calculó que, tan cerca de la Tierra, pudo parecer quieto durante horas…",
+   "revelacion": true,
+   "start": 53.387,
+   "dur": 7.19,
+   "events": [],
+   "caps": [
+    {
+     "t": 53.5,
+     "d": 1.99,
+     "text": "Un estudio de 2025"
+    },
+    {
+     "t": 55.54,
+     "d": 0.77,
+     "text": "calculó que,"
+    },
+    {
+     "t": 56.36,
+     "d": 1.55,
+     "text": "tan cerca de la Tierra,"
+    },
+    {
+     "t": 58.34,
+     "d": 0.57,
+     "text": "pudo parecer"
+    },
+    {
+     "t": 58.96,
+     "d": 1.5,
+     "text": "quieto durante horas…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_belen:quieto:sobre",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "«Se puso sobre donde estaba *el niño*»",
+   "say": "detenido sobre un lugar… como cuenta Mateo.",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Mateo 2, 9 · Reina-Valera 1909",
+   "start": 60.577,
+   "dur": 3.181,
+   "events": [],
+   "caps": [
+    {
+     "t": 60.74,
+     "d": 1.63,
+     "text": "detenido sobre un lugar…"
+    },
+    {
+     "t": 62.44,
+     "d": 1.26,
+     "text": "como cuenta Mateo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_vitral",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Fe*",
+   "say": "Son hipótesis. Para muchos creyentes, fue un milagro;",
+   "pre": 0.15,
+   "captions": true,
+   "sub": "Para muchos creyentes, un milagro",
+   "start": 63.758,
+   "dur": 3.972,
+   "events": [],
+   "caps": [
+    {
+     "t": 63.92,
+     "d": 1.35,
+     "text": "Son hipótesis."
+    },
+    {
+     "t": 65.32,
+     "d": 1.19,
+     "text": "Para muchos creyentes,"
+    },
+    {
+     "t": 66.56,
+     "d": 1.1,
+     "text": "fue un milagro;"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pergamino:Números 24, 17",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Símbolo*",
+   "say": "para muchos historiadores, un símbolo.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 67.73,
+   "dur": 2.242,
+   "events": [],
+   "caps": [
+    {
+     "t": 67.82,
+     "d": 1.11,
+     "text": "para muchos historiadores,"
+    },
+    {
+     "t": 68.98,
+     "d": 0.92,
+     "text": "un símbolo."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_belen:arbol:cierre",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "Sigue *encendida*",
+   "say": "Lo que fuera… sigue brillando cada diciembre, en lo alto de un árbol.",
+   "pre": 0.15,
+   "captions": false,
+   "cta": "Sigue el expediente",
+   "start": 69.973,
+   "dur": 5.018,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:88px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 014",
+  "speed": 1.07,
+  "bg": "cine_cosmos",
+  "fps": 60
+ }
+}
