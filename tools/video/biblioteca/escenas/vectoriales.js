@@ -1001,8 +1001,39 @@
     } };
   }
 
+  // ---------- parqueadero[:sorteo]: parqueadero cubierto de un conjunto (2026-12-23): columnas, lámparas, cupos numerados con carros y cupos libres;
+  // con ":sorteo" una pantalla arriba muestra números que giran como en una tómbola y se detienen en uno, con papelitos. Pantalla en x 230-850, y 770-1110 (debajo del texto).
+  function parqueadero(o, id) {
+    const r = R(305); const sorteo = (o.arg || '').trim() === 'sorteo';
+    let h = `<defs>${lg(id + 'wall', [[0, '#1b2a6b'], [1, '#2a3a8c']])}${lg(id + 'fl', [[0, '#4a5068'], [1, '#2f3448']])}${rg(id + 'lz', '#fff6d6', 0.55)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/><rect x="0" y="0" width="${W}" height="120" fill="#141c4f"/>`;
+    for (let i = 0; i < 4; i++) { const x = 70 + i * 290; h += `<rect x="${x}" y="120" width="160" height="22" rx="8" fill="#e9eef8"/><ellipse class="lz" cx="${x + 80}" cy="230" rx="200" ry="140" fill="url(#${id}lz)"/>` }
+    // pared del fondo con franja
+    h += `<rect x="0" y="900" width="${W}" height="360" fill="#33449a"/><rect x="0" y="1060" width="${W}" height="40" fill="${C.oro}"/>`;
+    // piso en perspectiva
+    h += `<path d="M0,1260 L${W},1260 L${W},${H} L0,${H}Z" fill="url(#${id}fl)"/>`;
+    const cupos = [101, 102, 103, 104, 105];
+    for (let i = 0; i <= 5; i++) { const xt = 0 + i * 216, xb = -300 + i * 336; h += `<path d="M${xt},1262 L${xb},${H}" stroke="#f4f6fb" stroke-width="10"/>` }
+    cupos.forEach((n, i) => { const cx = 108 + i * 216; h += `<text x="${cx}" y="1330" font-family="Poppins" font-weight="800" font-size="44" fill="#f4f6fb" text-anchor="middle" opacity=".9">${n}</text>` });
+    // carros (vista trasera) en algunos cupos
+    const carro = (cx, col) => `<g transform="translate(${cx},1560)"><rect x="-120" y="-150" width="240" height="140" rx="30" fill="${col}"/><path d="M-90,-150 L-70,-220 L70,-220 L90,-150Z" fill="${col}"/><path d="M-76,-156 L-60,-206 L60,-206 L76,-156Z" fill="#a9c8ff"/><rect x="-110" y="-110" width="50" height="22" rx="8" fill="#d9433b"/><rect x="60" y="-110" width="50" height="22" rx="8" fill="#d9433b"/><rect x="-40" y="-70" width="80" height="28" rx="5" fill="#f4f6fb"/><rect x="-110" y="-14" width="50" height="30" rx="8" fill="#1d2240"/><rect x="60" y="-14" width="50" height="30" rx="8" fill="#1d2240"/></g>`;
+    h += carro(130, '#c9433b') + carro(560, '#e6eeff') + carro(990, '#3f6ad8');
+    // columnas
+    [[300, 0.9], [780, 0.9]].forEach(([x]) => { h += `<rect x="${x - 34}" y="140" width="68" height="1130" fill="#c9ccd6"/><rect x="${x - 34}" y="1130" width="68" height="60" fill="${C.oro}"/><rect x="${x - 34}" y="1190" width="68" height="40" fill="#1d2240"/>` });
+    if (sorteo) {
+      h += `<g><rect x="230" y="770" width="620" height="340" rx="26" fill="#0a0e24" stroke="${C.oro}" stroke-width="8"/><text x="540" y="852" font-family="Poppins" font-weight="800" font-size="50" fill="${C.oro}" text-anchor="middle" letter-spacing="6">SORTEO</text>`;
+      h += `<svg x="290" y="880" width="500" height="190" viewBox="0 0 500 190"><rect width="500" height="190" rx="18" fill="#141c4f"/><g class="rl">${[...Array(12)].map((_, i) => `<text x="250" y="${130 + i * 160}" font-family="Poppins" font-weight="800" font-size="130" fill="#fff" text-anchor="middle">${[101, 205, 312, 104, 418, 223, 307, 115, 402, 210, 103, 103][i]}</text>`).join('')}</g></svg></g>`;
+      for (let i = 0; i < 30; i++) h += `<rect class="cf" data-x="${f(r() * W)}" data-y="${f(r() * 1300)}" data-v="${f(70 + r() * 90)}" width="12" height="20" rx="3" fill="${[C.oro, C.cel, '#d9433b', '#7CFFB2'][i % 4]}" opacity="0"/>`;
+    }
+    return { svg: h, upd(Q, lt, t) {
+      Q('.lz').forEach((e, i) => e.setAttribute('opacity', f(0.75 + 0.25 * Math.sin(t * 3 + i * 1.7))));
+      if (sorteo) { const k = Math.min(1, lt / 2.2), e = 1 - Math.pow(1 - k, 3); Q('.rl')[0].setAttribute('transform', `translate(0,${f(-e * 160 * 10)})`);
+        Q('.cf').forEach((c, i) => { c.setAttribute('opacity', k >= 1 ? 0.9 : 0); c.setAttribute('transform', `translate(${f(+c.dataset.x + Math.sin(t * 2 + i) * 20)},${f((+c.dataset.y + (lt - 2.2) * +c.dataset.v) % 1300)}) rotate(${f(t * 160 + i * 40)})`) }) }
+    } };
+  }
+
   const LIST = {
-    campo, reino, sala_cine, edificio,
+    campo, reino, sala_cine, edificio, parqueadero,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
