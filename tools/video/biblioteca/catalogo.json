@@ -2872,6 +2872,42 @@
    "fecha": "2026-12-22",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_franklin",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico",
+   "etiquetas": [
+    "Ártico",
+    "hielo",
+    "barco",
+    "1845",
+    "expedición",
+    "Franklin",
+    "inuit",
+    "nota",
+    "mojón",
+    "bote",
+    "trineo",
+    "pecio",
+    "submarino",
+    "estantes",
+    "platos",
+    "ADN",
+    "hueso",
+    "aurora",
+    "nieve",
+    "marcha"
+   ],
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_franklin:inuit[:cresta]\" | \":cubierta\" (cuerpo bajo la nieve) | \":vacia\" | \":zarpan[:2]\" | \":hielo[:vacios]\" (con lapso de días y noches) | \":nota\" (la nota de 1848 se escribe sola) | \":marcha[:lejos|cae]\" | \":bote[:lejos]\" | \":pecio\" | \":estantes\" | \":adn[:corte]\" | \":cierre\" (aurora)",
+   "fuente": "Ganondark (generado por código)",
+   "url": "https://github.com/tatanGod17/minksoft-media/tree/main/tools/video/biblioteca/escenas",
+   "licencia": "propia",
+   "atribucion": "no requiere",
+   "fecha": "2026-12-23",
+   "formato": "canvas 2D",
+   "resolucion": "1080x1920"
   }
  ]
 }

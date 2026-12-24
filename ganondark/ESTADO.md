@@ -11,7 +11,7 @@ Anterior (corte 2026-12-16): 005 Plaga del baile 869 · 006 Hamelín 614 · 002 
 
 ## Siguiente video
 - **Jueves 24 dic (Nochebuena): la estrella de Belén vista por la astronomía** (fijado por el usuario, 2026-12-22). Expediente Abismo, estilo habitual. Religión y textos antiguos como historia y cultura, con respeto: solo Mateo la menciona; hipótesis de Kepler (conjunción de Júpiter y Saturno, 7 a. C.), cometa o nova; decir qué es fe, qué es hipótesis y qué no se sabe. Mismo esquema que funcionó en el 012: relato antiguo → pregunta concreta → lo que dice la ciencia.
-- Pendientes: expedición Franklin (anunciada en el 007; ADN de Fitzjames, 2024) y Göbekli Tepe.
+- Franklin hecho (013, 2026-12-23). Pendientes: Göbekli Tepe, Mary Celeste.
 - Si el usuario pide otro tema, manda él.
 
 ## Qué se puede decir y qué no
