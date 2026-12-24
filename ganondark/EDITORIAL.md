@@ -155,3 +155,7 @@ El objetivo es publicar varios videos por semana. Se conserva la calidad de la h
 - La regla de variedad sigue: un mismo escenario no aparece en dos videos seguidos.
 - Cada video pedido a mano conviene hacerlo en un chat nuevo: todo lo necesario está en el repositorio.
 
+## Cifras y preguntas (usuario, 2026-12-23; manda en todos los videos)
+- Cada video da cifras y hechos verificados **y** deja preguntas muy interesantes a lo largo de la historia, no solo al final: «¿Por qué abandonarían un barco que aún flotaba?», «¿Qué los hizo marcharse?», «¿De qué tenían miedo?». Las preguntas despiertan la imaginación; la narración luego dice qué se sabe y qué sigue abierto.
+- Una pregunta nunca afirma lo que no hay (nada de «algo los perseguía» como hecho); si una hipótesis es rara o falsa, se dice.
+- Movimiento real en pantalla: el 3D de imágenes fijas «parecía imágenes y no video» (A002, poco éxito). En Expediente Abismo cada plano debe tener acción visible (figuras que caminan, nieve, agua, luz que barre), no solo zoom.

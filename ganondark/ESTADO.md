@@ -7,6 +7,8 @@ Corte: 2026-12-22, 5:45 p. m. Fuente: captura de YouTube del usuario. Cifras por
 
 Anterior (corte 2026-12-16): 005 Plaga del baile 869 · 006 Hamelín 614 · 002 Gigantes 289 · A001 97 (4 h) · 003 Flannan 95 · 001 Verne 69 · 004 Déjà vu sin dato. Faltan cifras del 007 al 011.
 
+**A002 Drácula (3D):** según el usuario «no fue bueno, parecía imágenes y no tanto video». Señal: tomas fijas con zoom no retienen; priorizar movimiento real.
+
 ## Siguiente video
 - **Jueves 24 dic (Nochebuena): la estrella de Belén vista por la astronomía** (fijado por el usuario, 2026-12-22). Expediente Abismo, estilo habitual. Religión y textos antiguos como historia y cultura, con respeto: solo Mateo la menciona; hipótesis de Kepler (conjunción de Júpiter y Saturno, 7 a. C.), cometa o nova; decir qué es fe, qué es hipótesis y qué no se sabe. Mismo esquema que funcionó en el 012: relato antiguo → pregunta concreta → lo que dice la ciencia.
 - Pendientes: expedición Franklin (anunciada en el 007; ADN de Fitzjames, 2024) y Göbekli Tepe.
