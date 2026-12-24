@@ -157,5 +157,8 @@ El objetivo es publicar varios videos por semana. Se conserva la calidad de la h
 
 ## Cifras y preguntas (usuario, 2026-12-23; manda en todos los videos)
 - Cada video da cifras y hechos verificados **y** deja preguntas muy interesantes a lo largo de la historia, no solo al final: «¿Por qué abandonarían un barco que aún flotaba?», «¿Qué los hizo marcharse?», «¿De qué tenían miedo?». Las preguntas despiertan la imaginación; la narración luego dice qué se sabe y qué sigue abierto.
+- **Sin forzar** (usuario, 2026-12-23, tras el 013): solo preguntas que el espectador no se responda solo y que nazcan de un dato raro («¿Habían vuelto algunos a los barcos?»). Nada de preguntar lo obvio (tras 19 meses en el hielo, irse es lógico) ni preguntas sin contexto. Si no hay una buena, no se pregunta.
+- **Contexto antes del misterio:** el gancho sitúa quién, cuándo y qué pasó; el detalle extraño llega cuando ya se entiende.
+- **Sonidos con sentido:** cada efecto corresponde a algo que se ve o se nombra; no repetir gotas ni efectos de relleno.
 - Una pregunta nunca afirma lo que no hay (nada de «algo los perseguía» como hecho); si una hipótesis es rara o falsa, se dice.
 - Movimiento real en pantalla: el 3D de imágenes fijas «parecía imágenes y no video» (A002, poco éxito). En Expediente Abismo cada plano debe tener acción visible (figuras que caminan, nieve, agua, luz que barre), no solo zoom.
