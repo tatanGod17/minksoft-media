@@ -2983,10 +2983,16 @@
     "fiesta",
     "noche",
     "multitud",
-    "cine"
+    "cine",
+    "cantera",
+    "sílex",
+    "cráneo",
+    "estrellas",
+    "brazos",
+    "manos"
    ],
    "archivo": "escenas/cine.js",
-   "uso": "\"bg\":\"cine_gobekli:alba\" | \":pilares[:pan|:2]\" (recinto de pilares en T de día; pan = atardecer con trigo) | \":escala\" (pilar gigante y persona) | \":relieve\" (zorro, serpiente y buitre con luz rasante) | \":stonehenge\" | \":sesenta\" (arqueólogos con sombrero y losas rotas) | \":subida\" | \":anillos\" (círculos vistos desde el aire) | \":arrastre\" (pilar sobre troncos y cuerdas) | \":noche[:cita]\" | \":gacelas\" (manada y huesos) | \":moler\" | \":cientos\" (fila que sube la colina) | \":fuego\" | \":fiesta\" | \":levantan\" (pilar que se alza con cuerdas) | \":trigo\" | \":colina\" (colina casi sin excavar) | \":cierre\". Personas neolíticas en silueta sin sombrero (persona()).",
+   "uso": "\"bg\":\"cine_gobekli:alba\" | \":pilares[:pan|:2]\" (recinto de pilares en T de día; pan = atardecer con trigo) | \":escala\" (pilar gigante y persona) | \":relieve\" (zorro, serpiente y buitre con luz rasante) | \":stonehenge\" | \":sesenta\" (arqueólogos con sombrero y losas rotas) | \":subida\" | \":anillos\" (círculos vistos desde el aire) | \":arrastre\" (pilar sobre troncos y cuerdas) | \":noche[:cita]\" | \":gacelas\" (manada y huesos) | \":moler\" | \":cientos\" (fila que sube la colina) | \":fuego\" | \":fiesta\" | \":levantan\" (pilar que se alza con cuerdas) | \":trigo\" | \":colina\" (colina casi sin excavar) | \":estrellas\" (estelas de estrellas sobre el recinto) | \":relieve:buitre\" (Pilar 43) | \":cantera[:cerca]\" (pilar inacabado en la roca, picos de sílex) | \":manos\" (brazos, manos, cinturón y piel de zorro) | \":craneo\" (cráneo con surcos tallados) | \":cierre\". Personas neolíticas en silueta sin sombrero (persona()).",
    "fuente": "Ganondark, Expediente 015 (2026-12-25), código propio",
    "licencia": "propia"
   }
