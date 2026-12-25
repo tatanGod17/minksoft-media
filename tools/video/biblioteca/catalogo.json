@@ -2952,6 +2952,43 @@
    "fecha": "2026-12-24",
    "formato": "canvas 2D",
    "resolucion": "1080x1920"
+  },
+  {
+   "id": "cine_gobekli",
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "etiquetas": [
+    "Göbekli Tepe",
+    "neolítico",
+    "pilares en T",
+    "relieves",
+    "zorro",
+    "serpiente",
+    "buitre",
+    "colina",
+    "amanecer",
+    "Stonehenge",
+    "arqueólogos",
+    "años 60",
+    "excavación",
+    "círculos",
+    "arrastre",
+    "troncos",
+    "gacelas",
+    "huesos",
+    "molienda",
+    "cereal",
+    "trigo",
+    "hoguera",
+    "fiesta",
+    "noche",
+    "multitud",
+    "cine"
+   ],
+   "archivo": "escenas/cine.js",
+   "uso": "\"bg\":\"cine_gobekli:alba\" | \":pilares[:pan|:2]\" (recinto de pilares en T de día; pan = atardecer con trigo) | \":escala\" (pilar gigante y persona) | \":relieve\" (zorro, serpiente y buitre con luz rasante) | \":stonehenge\" | \":sesenta\" (arqueólogos con sombrero y losas rotas) | \":subida\" | \":anillos\" (círculos vistos desde el aire) | \":arrastre\" (pilar sobre troncos y cuerdas) | \":noche[:cita]\" | \":gacelas\" (manada y huesos) | \":moler\" | \":cientos\" (fila que sube la colina) | \":fuego\" | \":fiesta\" | \":levantan\" (pilar que se alza con cuerdas) | \":trigo\" | \":colina\" (colina casi sin excavar) | \":cierre\". Personas neolíticas en silueta sin sombrero (persona()).",
+   "fuente": "Ganondark, Expediente 015 (2026-12-25), código propio",
+   "licencia": "propia"
   }
  ]
 }
