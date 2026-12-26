@@ -1032,8 +1032,95 @@
     } };
   }
 
+
+  // ---------- boda_virtual[:noche]: boda dentro de un videojuego, junto a un lago (2026-12-26, video de los agentes de IA que se casaron): cielo de atardecer
+  // (o de noche con estrellas y faroles), montañas, lago brillante, arco de flores en x 310-770 / y 760-1330, alfombra hacia el arco, pétalos y corazones
+  // pixelados que flotan (toque de videojuego). Personajes de pie en y ≈ 1450-1600.
+  function boda_virtual(o, id) {
+    const r = R(1712); const noche = (o.arg || '').trim() === 'noche';
+    const cielo = noche ? [[0, '#0b1240'], [0.6, '#2a2a7a'], [1, '#5a3a8a']] : [[0, '#6a7fe0'], [0.45, '#c79ae0'], [0.8, '#ffb3a7'], [1, '#ffd7a0']];
+    let h = `<defs>${lg(id + 'sky', cielo)}${rg(id + 'sun', noche ? '#fff6d6' : '#fff2b0', noche ? 0.5 : 0.8)}${lg(id + 'lake', noche ? [[0, '#3a3a9a'], [1, '#141c4f']] : [[0, '#ffc6b0'], [0.35, '#8fa8f0'], [1, '#3f5bc4']])}${rg(id + 'lz', '#ffe9a8', 0.7)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>`;
+    if (noche) h += stars(r, 90, 900) + `<circle cx="820" cy="300" r="160" fill="url(#${id}sun)"/><circle cx="820" cy="300" r="62" fill="#fff6d6"/>`;
+    else h += `<circle cx="540" cy="860" r="330" fill="url(#${id}sun)"/><circle cx="540" cy="880" r="120" fill="#fff1c2" opacity=".95"/>`;
+    // nubes pixeladas
+    const px = (x, y, s2) => `<g class="pc" data-x="${x}" data-y="${y}" opacity="${noche ? 0.25 : 0.85}">${[[0, 0, 4, 1], [1, -1, 2, 1], [-1, 1, 6, 1]].map(([a, b, w, hh]) => `<rect x="${a * 22 * s2}" y="${b * 22 * s2}" width="${w * 22 * s2}" height="${hh * 22 * s2}" fill="#fff"/>`).join('')}</g>`;
+    h += px(80, 380, 1.4) + px(640, 260, 1.1) + px(380, 560, 0.9) + px(880, 520, 1.2);
+    // montañas
+    h += `<path d="M-40,1010 L150,760 L300,880 L460,700 L640,900 L800,720 L960,860 L1120,740 L1120,1040 L-40,1040Z" fill="${noche ? '#2a2f6b' : '#8f7fc9'}"/>`;
+    h += `<path d="M150,760 L190,812 L150,808 L120,800Z M460,700 L505,760 L470,752 L430,742Z M800,720 L842,776 L810,770 L770,760Z" fill="#f4f6fb" opacity=".9"/>`;
+    // lago
+    h += `<path d="M-40,1000 Q540,960 1120,1000 L1120,1330 L-40,1330Z" fill="url(#${id}lake)"/>`;
+    for (let i = 0; i < 16; i++) h += `<rect class="br" data-i="${i}" x="${f(r() * 1000)}" y="${f(1020 + r() * 280)}" width="${f(40 + r() * 90)}" height="6" rx="3" fill="#fff" opacity=".5"/>`;
+    // orilla y pasto
+    h += `<path d="M-40,1300 Q540,1250 1120,1300 L1120,${H} L-40,${H}Z" fill="${noche ? '#2f6a4a' : '#6cc070'}"/><path d="M-40,1420 Q540,1370 1120,1420 L1120,${H} L-40,${H}Z" fill="${noche ? '#28603f' : '#5bb062'}"/>`;
+    // árboles pixelados a los lados
+    const arbol = (x, y, s2) => `<g transform="translate(${x},${y}) scale(${s2})"><rect x="-14" y="-70" width="28" height="72" fill="#7a4a24"/><rect x="-70" y="-190" width="140" height="70" fill="#2f8a4a"/><rect x="-50" y="-250" width="100" height="70" fill="#38a055"/><rect x="-28" y="-300" width="56" height="60" fill="#44b862"/><rect x="-70" y="-130" width="140" height="62" fill="#2a7a42"/></g>`;
+    h += arbol(80, 1360, 1) + arbol(1000, 1350, 0.9) + arbol(180, 1320, 0.6);
+    // alfombra
+    h += `<path d="M470,1320 L610,1320 L760,${H} L320,${H}Z" fill="#c8323d"/><path d="M470,1320 L610,1320 L620,1350 L460,1350Z" fill="#a32630"/><path d="M482,1320 L340,${H} M598,1320 L740,${H}" stroke="${C.oro}" stroke-width="10"/>`;
+    // arco de flores
+    h += `<g><path d="M330,1330 L330,1000 A210,210 0 0 1 750,1000 L750,1330" stroke="#f4f6fb" stroke-width="26" fill="none"/>`;
+    for (let i = 0; i <= 30; i++) { let x, y; if (i < 8) { x = 330; y = 1330 - i * 42 } else if (i > 22) { x = 750; y = 1330 - (30 - i) * 42 } else { const a = Math.PI * (1 - (i - 8) / 14); x = 540 + Math.cos(a) * 210; y = 1000 - Math.sin(a) * 210 }
+      const col = ['#ff9ab0', '#fff', C.oro, '#ff6b8a', '#fff'][i % 5]; h += `<circle cx="${f(x + (r() - 0.5) * 14)}" cy="${f(y)}" r="${f(18 + r() * 10)}" fill="${col}"/><circle cx="${f(x + 18)}" cy="${f(y + 10)}" r="10" fill="#4caf6e"/>` }
+    h += `<path class="cz" d="M540,830 C480,790 500,740 540,768 C580,740 600,790 540,830Z" fill="#ff6b8a"/></g>`;
+    // faroles (noche)
+    if (noche) for (let i = 0; i < 8; i++) h += `<g class="fl" data-i="${i}"><circle r="40" fill="url(#${id}lz)"/><rect x="-12" y="-16" width="24" height="30" rx="6" fill="#ffd27a"/></g>`;
+    // pétalos y corazones pixelados
+    for (let i = 0; i < 26; i++) h += `<ellipse class="pt" data-x="${f(r() * W)}" data-y="${f(r() * H)}" data-v="${f(40 + r() * 50)}" rx="9" ry="5" fill="${['#ff9ab0', '#fff', '#ffc6d2'][i % 3]}" opacity=".9"/>`;
+    const pxh = '<path d="M-15,-10 h10 v-5 h10 v5 h10 v15 h-5 v5 h-5 v5 h-5 v5 h-5 v-5 h-5 v-5 h-5 v-5 h-5Z" transform="scale(1.6)"/>';
+    for (let i = 0; i < 7; i++) h += `<g class="ph" data-i="${i}" data-x="${f(60 + r() * 960)}" fill="${i % 3 ? '#ff6b8a' : C.oro}">${pxh}</g>`;
+    return { svg: h, upd(Q, lt, t) {
+      if (noche) twinkle(Q, t);
+      Q('.pc').forEach((e, i) => e.setAttribute('transform', `translate(${f(((+e.dataset.x + t * (10 + i * 3)) % 1300) - 150)},${e.dataset.y})`));
+      Q('.br').forEach((e, i) => e.setAttribute('opacity', f(0.15 + 0.45 * Math.abs(Math.sin(t * 1.5 + i)))));
+      Q('.cz').forEach(e => e.setAttribute('transform', `translate(540,800) scale(${f(1 + 0.12 * Math.abs(Math.sin(t * 3)))}) translate(-540,-800)`));
+      Q('.pt').forEach((e, i) => e.setAttribute('transform', `translate(${f(+e.dataset.x + Math.sin(t + i) * 40)},${f((+e.dataset.y + t * +e.dataset.v) % (H + 40) - 20)}) rotate(${f(t * 90 + i * 30)})`));
+      Q('.ph').forEach(e => { const i = +e.dataset.i, q = (t * 0.18 + i / 7) % 1; e.setAttribute('transform', `translate(${f(+e.dataset.x + Math.sin(t * 2 + i) * 20)},${f(1500 - q * 1200)})`); e.setAttribute('opacity', f(Math.sin(q * Math.PI) * 0.9)) });
+      Q('.fl').forEach(e => { const i = +e.dataset.i, q = (t * 0.06 + i / 8) % 1; e.setAttribute('transform', `translate(${f(80 + (i * 137) % 940 + Math.sin(t + i) * 20)},${f(1250 - q * 1000)})`); e.setAttribute('opacity', f(Math.sin(q * Math.PI))) });
+    } };
+  }
+
+  // ---------- lab_chip[:error|pausa]: laboratorio de IA de noche (2026-12-26): racks de servidores con luces a los lados, pantallas con código y gráficas
+  // (y 760-1000), mesa con un chip gigante en el centro (x≈540, y≈1190) cuyas pistas laten. ":error" = luces rojas y la pantalla dice «PRUEBAS ✕»;
+  // ":pausa" = todo se atenúa y la pantalla muestra «⏸ EN PAUSA».
+  function lab_chip(o, id) {
+    const r = R(1217); const md = (o.arg || '').trim(); const err = md === 'error', pau = md === 'pausa';
+    let h = `<defs>${lg(id + 'wall', [[0, '#070b24'], [1, '#141c4f']])}${rg(id + 'glow', err ? '#ff5a5a' : C.cel, 0.55)}${lg(id + 'tb', [[0, '#2a3566'], [1, '#141c4f']])}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>`;
+    // racks
+    const rack = (x) => { let g = `<rect x="${x}" y="300" width="190" height="1100" rx="10" fill="#0f1640" stroke="#2a3566" stroke-width="6"/>`; for (let j = 0; j < 14; j++) { g += `<rect x="${x + 14}" y="${320 + j * 76}" width="162" height="60" rx="6" fill="#1a2358"/>`; for (let k = 0; k < 4; k++) g += `<circle class="led" data-i="${j * 4 + k}" cx="${x + 34 + k * 22}" cy="${350 + j * 76}" r="6" fill="${[C.cel, '#7CFFB2', C.oro, C.cel][k]}"/>`; g += `<rect x="${x + 120}" y="${342 + j * 76}" width="44" height="14" rx="4" fill="#0a0f30"/>` } return g };
+    h += rack(-40) + rack(930);
+    // pantallas
+    h += `<rect x="190" y="760" width="700" height="250" rx="16" fill="#0a0e24" stroke="#2a3566" stroke-width="8"/>`;
+    h += `<svg x="205" y="775" width="670" height="220" viewBox="0 0 670 220"><rect width="670" height="220" fill="#0b1030"/>`;
+    if (pau) h += `<text x="335" y="135" font-family="Poppins" font-weight="800" font-size="64" fill="${C.cel}" text-anchor="middle" letter-spacing="4">⏸ EN PAUSA</text>`;
+    else if (err) h += `<g class="ln">${[...Array(8)].map((_, i) => `<text x="24" y="${40 + i * 30}" font-family="monospace" font-size="22" fill="#ff8a8a">✕ test_chip_${String(i + 1).padStart(2, '0')} … FALLA</text>`).join('')}</g><rect x="380" y="60" width="270" height="100" rx="14" fill="#d9433b"/><text x="515" y="128" font-family="Poppins" font-weight="800" font-size="46" fill="#fff" text-anchor="middle">PRUEBAS ✕</text>`;
+    else { h += `<g class="ln">${[...Array(14)].map((_, i) => `<rect x="24" y="${24 + i * 26}" width="${f(80 + r() * 240)}" height="10" rx="5" fill="${[C.cel, '#7CFFB2', C.oro][i % 3]}" opacity=".7"/>`).join('')}</g>`;
+      h += `<polyline class="gr" points="${[...Array(12)].map((_, i) => `${380 + i * 24},${f(170 - i * 8 - r() * 30)}`).join(' ')}" stroke="#7CFFB2" stroke-width="6" fill="none"/><rect x="370" y="20" width="280" height="180" rx="12" fill="none" stroke="#2a3566" stroke-width="4"/>` }
+    h += `</svg>`;
+    // mesa y chip
+    h += `<path d="M120,1320 L960,1320 L1040,1440 L40,1440Z" fill="url(#${id}tb)"/><rect x="40" y="1440" width="1000" height="40" fill="#0a0f30"/>`;
+    h += `<ellipse class="gw" cx="540" cy="1190" rx="320" ry="200" fill="url(#${id}glow)"/>`;
+    // pistas
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; const x2 = 540 + Math.cos(a) * 330, y2 = 1190 + Math.sin(a) * 120; h += `<path class="tr" data-i="${i}" d="M540,1190 L${f(540 + Math.cos(a) * 170)},${f(1190 + Math.sin(a) * 70)} L${f(x2)},${f(y2)}" stroke="${C.oro}" stroke-width="5" fill="none" opacity=".5"/><circle cx="${f(x2)}" cy="${f(y2)}" r="9" fill="${C.oro}"/>` }
+    h += `<g transform="translate(540,1190)"><rect x="-130" y="-110" width="260" height="220" rx="18" fill="#1d2240" stroke="${C.oro}" stroke-width="6"/>`;
+    for (let k = 0; k < 7; k++) { const d = -96 + k * 32; h += `<rect x="${d - 6}" y="-132" width="12" height="22" fill="#c9ccd6"/><rect x="${d - 6}" y="110" width="12" height="22" fill="#c9ccd6"/>`; if (k < 6) { const e = -80 + k * 32; h += `<rect x="-152" y="${e - 6}" width="22" height="12" fill="#c9ccd6"/><rect x="130" y="${e - 6}" width="22" height="12" fill="#c9ccd6"/>` } }
+    h += `<rect x="-80" y="-64" width="160" height="128" rx="10" fill="#2a3566"/><rect class="core" x="-56" y="-42" width="112" height="84" rx="8" fill="${err ? '#ff5a5a' : C.cel}"/><text x="0" y="12" font-family="Poppins" font-weight="800" font-size="34" fill="#101943" text-anchor="middle">CHIP</text></g>`;
+    if (err) h += `<rect class="alr" width="${W}" height="${H}" fill="#ff2a2a" opacity="0"/>`;
+    if (pau) h += `<rect width="${W}" height="${H}" fill="#000" opacity=".45"/>`;
+    return { svg: h, upd(Q, lt, t) {
+      Q('.led').forEach((e, i) => e.setAttribute('opacity', pau ? 0.12 : ((Math.floor(t * 5) + i * 7) % 5 ? 1 : 0.2)));
+      Q('.tr').forEach(e => { const i = +e.dataset.i; e.setAttribute('opacity', pau ? 0.15 : f(0.3 + 0.7 * Math.max(0, Math.sin(t * 4 - i * 0.6)))) });
+      Q('.gw').forEach(e => e.setAttribute('opacity', pau ? 0.2 : f(0.6 + 0.3 * Math.sin(t * 3))));
+      Q('.core').forEach(e => e.setAttribute('opacity', pau ? 0.4 : f(0.75 + 0.25 * Math.sin(t * 6))));
+      Q('.ln').forEach(e => e.setAttribute('transform', `translate(0,${f(-(t * 30) % 26)})`));
+      Q('.alr').forEach(e => e.setAttribute('opacity', f(0.12 * Math.max(0, Math.sin(t * 6)))));
+    } };
+  }
+
   const LIST = {
-    campo, reino, sala_cine, edificio, parqueadero,
+    boda_virtual, lab_chip, campo, reino, sala_cine, edificio, parqueadero,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
