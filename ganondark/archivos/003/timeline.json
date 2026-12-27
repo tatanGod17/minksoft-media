@@ -1,1 +1,584 @@
-{"total": 84.484, "fps": 60, "scenes": [{"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Punto Nemo: el lugar del océano más alejado de toda tierra.", "captions": true, "pre": 0.6, "start": 0.0, "dur": 4.825, "events": [], "caps": [{"t": 0.54, "d": 1.21, "text": "Punto Nemo:"}, {"t": 1.98, "d": 0.93, "text": "el lugar del océano"}, {"t": 2.96, "d": 1.8, "text": "más alejado de toda tierra."}], "musica": "vacio"}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "En 1928, el escritor Lovecraft fijó unas coordenadas… a solo trescientos treinta kilómetros de allí.", "captions": true, "pre": 0.15, "caption": "En 1928, el escritor Lovecraft fijó unas coordenadas… a solo 330 kilómetros de allí.", "start": 4.825, "dur": 9.432, "events": [], "caps": [{"t": 4.94, "d": 2.05, "text": "En 1928,"}, {"t": 7.26, "d": 1.81, "text": "el escritor Lovecraft fijó"}, {"t": 9.12, "d": 1.39, "text": "unas coordenadas…"}, {"t": 10.66, "d": 2.65, "text": "a solo 330 kilómetros"}, {"t": 13.36, "d": 0.86, "text": "de allí."}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Allí, bajo el mar, puso una ciudad de piedra hundida: Rlié.", "captions": true, "pre": 0.15, "caption": "Allí, bajo el mar, puso una ciudad de piedra hundida: R'lyeh.", "start": 14.257, "dur": 5.95, "events": [], "caps": [{"t": 14.38, "d": 0.73, "text": "Allí,"}, {"t": 15.36, "d": 1.03, "text": "bajo el mar,"}, {"t": 16.76, "d": 0.83, "text": "puso una ciudad de"}, {"t": 17.64, "d": 1.37, "text": "piedra hundida:"}, {"t": 19.28, "d": 0.88, "text": "R'lyeh."}], "musica": "misterio"}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Y en el fondo, tras una puerta sellada… algo duerme.", "captions": true, "pre": 0.3, "start": 20.207, "dur": 4.106, "events": [], "caps": [{"t": 20.46, "d": 0.93, "text": "Y en el fondo,"}, {"t": 21.44, "d": 1.55, "text": "tras una puerta sellada…"}, {"t": 23.2, "d": 1.08, "text": "algo duerme."}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "En su relato, en 1925, artistas de todo el mundo sueñan lo mismo.", "captions": true, "pre": 0.6, "start": 24.313, "dur": 6.029, "events": [], "caps": [{"t": 24.88, "d": 0.91, "text": "En su relato,"}, {"t": 25.84, "d": 1.83, "text": "en 1925,"}, {"t": 27.72, "d": 0.87, "text": "artistas de todo el"}, {"t": 28.64, "d": 1.66, "text": "mundo sueñan lo mismo."}], "musica": "suspenso"}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Un escultor despierta, talla lo que ha visto… y repite unas palabras:", "captions": true, "pre": 0.15, "start": 30.342, "dur": 5.542, "events": [], "caps": [{"t": 30.46, "d": 1.59, "text": "Un escultor despierta,"}, {"t": 32.26, "d": 1.47, "text": "talla lo que ha visto…"}, {"t": 33.96, "d": 1.82, "text": "y repite unas palabras:"}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Pfnglui mglunaf Cthulhu Rlié uganagl ftagn.", "captions": true, "pre": 0.3, "caption": "Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.", "start": 35.884, "dur": 3.455, "events": [], "caps": [{"t": 36.14, "d": 1.51, "text": "Ph'nglui mglw'nafh Cthulhu"}, {"t": 37.7, "d": 1.3, "text": "R'lyeh wgah'nagl fhtagn."}], "golpe": true}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "En su casa de Rlié, Cthulhu espera soñando.", "captions": true, "pre": 0.3, "caption": "«En su casa de R'lyeh, Cthulhu espera soñando».", "start": 39.339, "dur": 3.524, "events": [], "caps": [{"t": 39.6, "d": 1.09, "text": "«En su casa de R'lyeh,"}, {"t": 40.74, "d": 2.08, "text": "Cthulhu espera soñando»."}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Ese mismo mes, unos marineros llegan a esas coordenadas…", "captions": true, "pre": 0.6, "start": 42.863, "dur": 4.606, "events": [], "caps": [{"t": 43.44, "d": 1.29, "text": "Ese mismo mes,"}, {"t": 44.84, "d": 1.13, "text": "unos marineros llegan a"}, {"t": 46.02, "d": 1.38, "text": "esas coordenadas…"}], "musica": "tension"}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "y ven surgir la ciudad del agua. Ángulos que no deberían existir.", "captions": true, "pre": 0.15, "start": 47.469, "dur": 5.373, "events": [], "caps": [{"t": 47.58, "d": 1.07, "text": "y ven surgir la"}, {"t": 48.7, "d": 1.37, "text": "ciudad del agua."}, {"t": 50.42, "d": 0.65, "text": "Ángulos que"}, {"t": 51.12, "d": 1.66, "text": "no deberían existir."}], "subida": true}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Abren la puerta.", "captions": true, "pre": 0.9, "start": 52.843, "dur": 2.096, "events": [], "caps": [{"t": 53.74, "d": 1.16, "text": "Abren la puerta."}], "musica": "vacio"}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Y algo sale.", "captions": true, "pre": 1.1, "start": 54.939, "dur": 2.171, "events": [], "caps": [{"t": 56.0, "d": 1.16, "text": "Y algo sale."}], "musica": "revelacion", "golpe": true}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Solo uno vuelve. Embistió a la criatura con el barco… y la vio rehacerse.", "captions": true, "pre": 1.6, "start": 57.11, "dur": 7.415, "events": [], "caps": [{"t": 58.74, "d": 1.37, "text": "Solo uno vuelve."}, {"t": 60.42, "d": 1.21, "text": "Embistió a la criatura"}, {"t": 61.68, "d": 1.11, "text": "con el barco…"}, {"t": 62.92, "d": 1.56, "text": "y la vio rehacerse."}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Es ficción. Pero en 1997, en el Pacífico Sur, se grabó un sonido gigantesco: el Bloop.", "captions": true, "pre": 0.9, "start": 64.525, "dur": 9.72, "events": [], "caps": [{"t": 65.42, "d": 1.33, "text": "Es ficción."}, {"t": 67.02, "d": 2.01, "text": "Pero en 1997,"}, {"t": 69.08, "d": 1.59, "text": "en el Pacífico Sur,"}, {"t": 70.8, "d": 2.23, "text": "se grabó un sonido gigantesco:"}, {"t": 73.22, "d": 0.96, "text": "el Bloop."}], "musica": "investiga", "pings": 1.6}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "La ciencia lo explicó: un iceberg rompiéndose en la Antártida.", "captions": true, "pre": 0.15, "start": 74.245, "dur": 5.082, "events": [], "caps": [{"t": 74.4, "d": 1.95, "text": "La ciencia lo explicó:"}, {"t": 76.64, "d": 1.35, "text": "un iceberg rompiéndose en"}, {"t": 78.04, "d": 1.2, "text": "la Antártida."}]}, {"type": "statement", "bg": "cine_cosmos", "trans": "fundido", "cam": "fijo", "text": "", "say": "Aun así… lo que se hundió, puede volver a subir.", "captions": true, "pre": 0.9, "start": 79.326, "dur": 5.157, "events": [], "caps": [{"t": 80.22, "d": 1.01, "text": "Aun así…"}, {"t": 81.44, "d": 1.25, "text": "lo que se hundió,"}, {"t": 82.88, "d": 1.5, "text": "puede volver a subir."}], "musica": "misterio", "golpe": true}], "meta": {"voice": "eleven:DDyMXX97XgrNnGh9hobt", "voice_fallback": "piper:es_ES-davefx-medium", "mood": "cine_epico", "fx": ["polvo"], "karaoke": false, "eleven_settings": {"stability": 0.55, "style": 0.15}, "musica_volumen": 0.3, "crf": 21, "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:88px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}", "niebla_fuerza": 0.3, "marca": "ganondark", "serie": "Archivos del Abismo · 003", "speed": 0.92, "fps": 60}}
+{
+ "total": 90.736,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Punto Nemo, en el Pacífico Sur: el lugar del océano más alejado de toda tierra.",
+   "pre": 0.6,
+   "start": 0.0,
+   "dur": 6.132,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.54,
+     "d": 1.05,
+     "text": "Punto Nemo,"
+    },
+    {
+     "t": 1.64,
+     "d": 1.43,
+     "text": "en el Pacífico Sur:"
+    },
+    {
+     "t": 3.34,
+     "d": 0.91,
+     "text": "el lugar del océano"
+    },
+    {
+     "t": 4.3,
+     "d": 1.78,
+     "text": "más alejado de toda tierra."
+    }
+   ],
+   "musica": "vacio"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "En un relato de 1928, el escritor Lovecraft fijó unas coordenadas… a unos trescientos kilómetros de allí.",
+   "pre": 0.15,
+   "caption": "En un relato de 1928, el escritor Lovecraft fijó unas coordenadas… a unos 300 kilómetros de allí.",
+   "start": 6.132,
+   "dur": 9.047,
+   "events": [],
+   "caps": [
+    {
+     "t": 6.24,
+     "d": 2.75,
+     "text": "En un relato de 1928,"
+    },
+    {
+     "t": 9.08,
+     "d": 1.85,
+     "text": "el escritor Lovecraft"
+    },
+    {
+     "t": 11.04,
+     "d": 1.73,
+     "text": "fijó unas coordenadas…"
+    },
+    {
+     "t": 12.82,
+     "d": 1.49,
+     "text": "a unos 300 kilómetros"
+    },
+    {
+     "t": 14.36,
+     "d": 0.76,
+     "text": "de allí."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Allí, bajo el mar, puso una ciudad de piedra hundida: Rlié.",
+   "pre": 0.15,
+   "caption": "Allí, bajo el mar, puso una ciudad de piedra hundida: R'lyeh.",
+   "start": 15.179,
+   "dur": 5.331,
+   "events": [],
+   "caps": [
+    {
+     "t": 15.32,
+     "d": 0.73,
+     "text": "Allí,"
+    },
+    {
+     "t": 16.12,
+     "d": 1.13,
+     "text": "bajo el mar,"
+    },
+    {
+     "t": 17.46,
+     "d": 0.77,
+     "text": "puso una ciudad de"
+    },
+    {
+     "t": 18.28,
+     "d": 2.18,
+     "text": "piedra hundida: R'lyeh."
+    }
+   ],
+   "musica": "misterio"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Y en el fondo, tras una puerta sellada… algo duerme.",
+   "pre": 0.3,
+   "start": 20.51,
+   "dur": 3.845,
+   "events": [],
+   "caps": [
+    {
+     "t": 20.76,
+     "d": 0.75,
+     "text": "Y en el fondo,"
+    },
+    {
+     "t": 21.56,
+     "d": 1.53,
+     "text": "tras una puerta sellada…"
+    },
+    {
+     "t": 23.22,
+     "d": 1.08,
+     "text": "algo duerme."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "En su relato, en 1925, artistas de todo el mundo sueñan lo mismo.",
+   "pre": 0.6,
+   "start": 24.355,
+   "dur": 6.724,
+   "events": [],
+   "caps": [
+    {
+     "t": 24.92,
+     "d": 1.15,
+     "text": "En su relato,"
+    },
+    {
+     "t": 26.12,
+     "d": 2.01,
+     "text": "en 1925,"
+    },
+    {
+     "t": 28.34,
+     "d": 0.87,
+     "text": "artistas de todo el"
+    },
+    {
+     "t": 29.26,
+     "d": 1.76,
+     "text": "mundo sueñan lo mismo."
+    }
+   ],
+   "musica": "suspenso"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Un escultor despierta, talla lo que ha visto… y murmura un nombre: Cthulhu.",
+   "pre": 0.15,
+   "start": 31.079,
+   "dur": 6.719,
+   "events": [],
+   "caps": [
+    {
+     "t": 31.2,
+     "d": 1.61,
+     "text": "Un escultor despierta,"
+    },
+    {
+     "t": 32.92,
+     "d": 1.49,
+     "text": "talla lo que ha visto…"
+    },
+    {
+     "t": 34.82,
+     "d": 1.57,
+     "text": "y murmura un nombre:"
+    },
+    {
+     "t": 36.9,
+     "d": 0.86,
+     "text": "Cthulhu."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Años antes, en un pantano de Luisiana, un culto ya cantaba:",
+   "pre": 0.3,
+   "start": 37.797,
+   "dur": 4.283,
+   "events": [],
+   "caps": [
+    {
+     "t": 38.08,
+     "d": 0.85,
+     "text": "Años antes,"
+    },
+    {
+     "t": 38.98,
+     "d": 1.55,
+     "text": "en un pantano de Luisiana,"
+    },
+    {
+     "t": 40.58,
+     "d": 1.44,
+     "text": "un culto ya cantaba:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Pfnglui mglunaf Cthulhu Rlié uganagl ftagn.",
+   "pre": 0.3,
+   "caption": "Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.",
+   "start": 42.08,
+   "dur": 3.618,
+   "events": [],
+   "caps": [
+    {
+     "t": 42.36,
+     "d": 1.37,
+     "text": "Ph'nglui mglw'nafh Cthulhu"
+    },
+    {
+     "t": 43.78,
+     "d": 1.82,
+     "text": "R'lyeh wgah'nagl fhtagn."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "En su casa de Rlié, Cthulhu espera soñando.",
+   "pre": 0.3,
+   "caption": "«En su casa de R'lyeh, Cthulhu espera soñando».",
+   "start": 45.698,
+   "dur": 2.993,
+   "events": [],
+   "caps": [
+    {
+     "t": 45.96,
+     "d": 0.95,
+     "text": "«En su casa de R'lyeh,"
+    },
+    {
+     "t": 46.96,
+     "d": 1.68,
+     "text": "Cthulhu espera soñando»."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "En marzo de 1925, unos marineros llegan a esas coordenadas…",
+   "pre": 0.6,
+   "start": 48.691,
+   "dur": 5.134,
+   "events": [],
+   "caps": [
+    {
+     "t": 49.26,
+     "d": 1.73,
+     "text": "En marzo de 1925,"
+    },
+    {
+     "t": 51.04,
+     "d": 1.17,
+     "text": "unos marineros llegan a"
+    },
+    {
+     "t": 52.26,
+     "d": 1.42,
+     "text": "esas coordenadas…"
+    }
+   ],
+   "musica": "tension"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "y ven surgir la ciudad del agua. Ángulos que no deberían existir.",
+   "pre": 0.15,
+   "start": 53.825,
+   "dur": 5.295,
+   "events": [],
+   "caps": [
+    {
+     "t": 53.94,
+     "d": 1.01,
+     "text": "y ven surgir la"
+    },
+    {
+     "t": 55.0,
+     "d": 1.33,
+     "text": "ciudad del agua."
+    },
+    {
+     "t": 56.42,
+     "d": 0.81,
+     "text": "Ángulos que"
+    },
+    {
+     "t": 57.28,
+     "d": 1.76,
+     "text": "no deberían existir."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Abren la puerta.",
+   "pre": 0.9,
+   "start": 59.119,
+   "dur": 2.102,
+   "events": [],
+   "caps": [
+    {
+     "t": 60.02,
+     "d": 1.16,
+     "text": "Abren la puerta."
+    }
+   ],
+   "musica": "vacio"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Y algo sale.",
+   "pre": 1.1,
+   "start": 61.221,
+   "dur": 2.158,
+   "events": [],
+   "caps": [
+    {
+     "t": 62.3,
+     "d": 1.04,
+     "text": "Y algo sale."
+    }
+   ],
+   "musica": "revelacion"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Solo uno vuelve con vida.",
+   "pre": 1.6,
+   "start": 63.379,
+   "dur": 3.39,
+   "events": [],
+   "caps": [
+    {
+     "t": 65.0,
+     "d": 1.62,
+     "text": "Solo uno vuelve con vida."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Embistió a la criatura con el barco… y la vio rehacerse.",
+   "pre": 0.3,
+   "start": 66.769,
+   "dur": 4.377,
+   "events": [],
+   "caps": [
+    {
+     "t": 67.04,
+     "d": 1.15,
+     "text": "Embistió a la criatura"
+    },
+    {
+     "t": 68.24,
+     "d": 1.15,
+     "text": "con el barco…"
+    },
+    {
+     "t": 69.56,
+     "d": 1.5,
+     "text": "y la vio rehacerse."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Es ficción. Pero en 1997, en el Pacífico Sur, se grabó un sonido gigantesco: el Bloop.",
+   "pre": 0.9,
+   "start": 71.146,
+   "dur": 10.32,
+   "events": [],
+   "caps": [
+    {
+     "t": 72.02,
+     "d": 1.35,
+     "text": "Es ficción."
+    },
+    {
+     "t": 73.58,
+     "d": 2.37,
+     "text": "Pero en 1997,"
+    },
+    {
+     "t": 76.0,
+     "d": 1.51,
+     "text": "en el Pacífico Sur,"
+    },
+    {
+     "t": 77.68,
+     "d": 2.55,
+     "text": "se grabó un sonido gigantesco:"
+    },
+    {
+     "t": 80.36,
+     "d": 1.0,
+     "text": "el Bloop."
+    }
+   ],
+   "musica": "investiga"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "La ciencia lo explicó: un iceberg rompiéndose en la Antártida.",
+   "pre": 0.15,
+   "start": 81.466,
+   "dur": 4.934,
+   "events": [],
+   "caps": [
+    {
+     "t": 81.58,
+     "d": 1.57,
+     "text": "La ciencia lo explicó:"
+    },
+    {
+     "t": 83.48,
+     "d": 1.61,
+     "text": "un iceberg rompiéndose en"
+    },
+    {
+     "t": 85.14,
+     "d": 1.18,
+     "text": "la Antártida."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Aun así… lo que se hundió, puede volver a subir.",
+   "pre": 0.9,
+   "start": 86.4,
+   "dur": 4.337,
+   "events": [],
+   "caps": [
+    {
+     "t": 87.26,
+     "d": 0.91,
+     "text": "Aun así…"
+    },
+    {
+     "t": 88.26,
+     "d": 1.01,
+     "text": "lo que se hundió,"
+    },
+    {
+     "t": 89.32,
+     "d": 1.36,
+     "text": "puede volver a subir."
+    }
+   ],
+   "musica": "misterio"
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:88px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Archivos del Abismo · 003",
+  "speed": 0.92,
+  "fps": 60
+ }
+}

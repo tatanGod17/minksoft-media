@@ -291,3 +291,148 @@ if v=='idolo': # la figura tallada por el escultor: piedra verdinegra sobre un p
     caja((0,.2,.06),(.26,.26,.12),M('piedra'),.01); jade=mat('jade_n',(.025,.05,.035),(.006,.012,.009),rug=.22,esc=40,bump=.5,spec=.9); cthulhu(0,.2,.04,.028,0,jade)
     vela(-.42,-.12,0,7,.16); luz('AREA',(.8,-1,1),(0,.2,.3),6,(.6,.7,.9),.6)
     camara((.06,-.62,.36),(0,.2,.27),60,(0,.2,.28),2.0); saca('idolo')
+# ===== A003 v2 (2026-12-27, pedido del usuario): Cthulhu rediseñado para terror cósmico realista. UNA sola función maestra (cthulhu2) para todas las tomas =====
+def piel_c2(): return mat('piel_c2',(.020,.032,.040),(.003,.006,.008),rug=.14,rug2=.55,esc=3.5,det=12,bump=1.0,besc=48,spec=1.0,dist=.03)
+def membrana_c2():
+    m=bpy.data.materials.new('membrana_c2'); m.use_nodes=True; nt=m.node_tree; p=nt.nodes['Principled BSDF']; o=nt.nodes['Material Output']
+    tc=N(nt,'TexCoord'); vo=N(nt,'TexVoronoi',feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value=.45; nt.links.new(tc.outputs['Object'],vo.inputs['Vector'])
+    nz=N(nt,'TexNoise'); nz.inputs['Scale'].default_value=6; nz.inputs['Detail'].default_value=10; nt.links.new(tc.outputs['Object'],nz.inputs['Vector'])
+    vena=rampa(nt,nz.outputs[0],(.35,(.004,.005,.006)),(.65,(.011,.015,.018)))
+    p.inputs['Roughness'].default_value=.32; p.inputs['Specular IOR Level'].default_value=.8; nt.links.new(vena,p.inputs['Base Color'])
+    b=N(nt,'Bump'); b.inputs['Strength'].default_value=.6; b.inputs['Distance'].default_value=.02; nt.links.new(nz.outputs[0],b.inputs['Height']); nt.links.new(b.outputs[0],p.inputs['Normal'])
+    tr=N(nt,'BsdfTranslucent'); tcol=rampa(nt,nz.outputs[0],(.3,(.006,.009,.01)),(.7,(.02,.04,.048))); nt.links.new(tcol,tr.inputs['Color'])
+    mx=N(nt,'MixShader'); mx.inputs[0].default_value=.2; nt.links.new(p.outputs[0],mx.inputs[1]); nt.links.new(tr.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],o.inputs['Surface']); return m
+def tentaculo2(base,dirv,largo,r0,m,sem,rizo=1.,peso=.16,n=22,vent=True):
+    """tentáculo maestro: largo, afilado, cae con su peso y se enrosca en la punta"""
+    rr=R(sem); v=Vector(dirv).normalized(); Q=[Vector(base)]; eje=Vector(rr.normal(0,1,3)).normalized(); paso=largo/n
+    for j in range(n):
+        u=j/n; v=(v+Vector((0,0,-peso*(1-u*.4)))+Vector(rr.normal(0,.05,3))).normalized()
+        if u>.35: v=(Matrix.Rotation(rizo*.5*(u-.35)*2.0,3,eje)@v).normalized()
+        Q.append(Q[-1]+v*paso*(1-u*.25))
+    rad=[max(.025,(1-j/n)**.9)*(1+.1*math.sin(j*2.3)) for j in range(n+1)]
+    o=tubo('tentaculo2',Q,r0,m,r=rad,res=5)
+    if vent and r0>.002:
+        mv=bpy.data.materials.get('ventosa') or mat('ventosa',(.05,.058,.06),(.02,.025,.028),rug=.3,esc=20,bump=.4,spec=.8)
+        for j in range(2,n-3):
+            tg=(Q[j+1]-Q[j-1]).normalized(); pe=tg.cross(eje).normalized(); rj=r0*rad[j]
+            for lado in(-.35,.35): q=Q[j]+(pe*math.cos(lado)+tg.cross(pe)*math.sin(lado))*rj*.82; esf(tuple(q),rj*.3,mv,(1,1,1),12)
+    return o
+def bulto(c,rad,m,amp=.18,fr=1.3,sem=0,nu=40,nv=24):
+    """masa orgánica: elipsoide con relieve de ruido (sin esferas lisas)"""
+    o=Vector((sem*7.1,sem*3.3,sem*1.7))
+    def f(u,w):
+        a=u*6.2832; b=w*math.pi; d=Vector((math.sin(b)*math.cos(a),math.sin(b)*math.sin(a),-math.cos(b)))
+        k=1+amp*noise.noise(d*fr+o)+amp*.35*noise.noise(d*fr*4+o)
+        return (c[0]+d.x*rad[0]*k,c[1]+d.y*rad[1]*k,c[2]+d.z*rad[2]*k)
+    return rejilla('bulto',nu,nv,f,m,cerrada=True)
+def cthulhu2(x,y,z,s=1.,alas=1.,ojos=1.,m=None,mm=None,ntent=24):
+    """DISEÑO MAESTRO. Cabeza de pulpo alargada que cae hacia atrás, rostro de tentáculos largos (sin ojos visibles: dos rendijas doradas mínimas),
+    torso humanoide encorvado y huesudo, brazos largos con garras y alas de murciélago gigantes con membrana rasgada. Mira hacia -Y; z = cintura; alto ≈17·s"""
+    m=m or piel_c2(); mm=mm or membrana_c2(); L=[]; P=lambda a,b,c:Vector((x+a*s,y+b*s,z+c*s)); S=lambda q:Vector((x+q[0]*s,y+q[1]*s,z+q[2]*s))
+    # torso encorvado con costillas
+    def torso(u,w):
+        a=u*6.2832; t=w; ss=lambda e0,e1:min(1,max(0,(t-e0)/(e1-e0)))**2*(3-2*min(1,max(0,(t-e0)/(e1-e0)))); cy=.8-1.6*ss(.45,1); cz=t*7.3
+        wx=1.6+1.6*ss(.12,.8); dy=1.1+.55*ss(.2,.75)
+        if t>.88: wx*=1-(t-.88)*5.2; dy*=1-(t-.88)*3
+        cost=.09*math.sin(t*46)*(1 if .28<t<.72 else 0)*max(0,-math.sin(a))**.5
+        k=1+.06*noise.noise(Vector((math.cos(a)*2,math.sin(a)*2,t*6)))+cost
+        return S((math.cos(a)*wx*k,cy+math.sin(a)*dy*k,cz))
+    L.append(rejilla('torso',48,40,torso,m,cerrada=True))
+    for i in range(9): L.append(bulto(tuple(P(0,1.75+.25*math.sin(i*.5),1.0+i*.68)),(.32*s,.34*s,.24*s),m,.3,2,i+3,16,10))   # púas de la columna
+    for k in(-1,1): L.append(bulto(tuple(P(k*2.8,.35,6.5)),(1.45*s,1.25*s,1.1*s),m,.38,1.8,7+k))
+    L.append(bulto(tuple(P(0,1.3,6.7)),(2.2*s,1.5*s,1.4*s),m,.3,1.4,11))   # joroba                               # hombros
+    # cabeza: manto de pulpo que cae hacia atrás
+    F,M_,T=Vector((0,-.9,7.7)),Vector((0,1.4,10.0)),Vector((0,5.6,9.2))
+    def bez(t): return F*(1-t)**2+M_*2*t*(1-t)+T*t*t
+    def cab(u,w):
+        t=-.12+1.12*w; tt=max(0,t); c=bez(tt); tg=(bez(min(1,tt+.01))-bez(max(0,tt-.01))).normalized()
+        if t<0: c=F+Vector((0,-1,0))*(-t)*5.3*.9
+        r=1.75*max(0,math.sin(math.pi*(.2+.8*tt)))**.7 if t>=0 else .95*math.sqrt(max(0,1-(t/.12)**2))
+        X=Vector((1,0,0)); U=tg.cross(X).normalized()
+        if U.z<0: U=-U
+        a=u*6.2832; d=X*math.cos(a)*.86+U*math.sin(a); q=c+d*r
+        k=.22*noise.noise(q*.4)+.08*noise.noise(q*2.0)+.09*math.sin(a*9+2.5*noise.noise(q*.7))*min(1,tt*4)+.05*math.sin(tt*70+3*noise.noise(q*.4))
+        return S(q+d*k*r*.6)
+    L.append(rejilla('cabeza',56,48,cab,m,cerrada=True))
+    for k in(-1,1):
+        L.append(tubo('cresta',[S((k*.8,-1.0,8.1)),S((k*1.3,.5,9.3)),S((k*1.1,2.8,9.9)),S((k*.4,5.0,9.4))],.15*s,m,r=[.5,1,.8,.2]))
+        if ojos>0: L.append(esf(tuple(P(k*.8,-1.42,7.5)),.045*s,emis('rendija_oro',(1,.62,.18),2.2*ojos),(1.7,.45,.35)))
+    # rostro: tentáculos largos, en tres filas
+    r=R(1926)
+    for i in range(ntent):
+        a=-1+2*(i+r.uniform(-.3,.3))/(ntent-1); fila=i%2; b=P(a*1.25*(1-fila*.15),-1.45+abs(a)*.6+fila*.25,7.15-fila*.35-abs(a)*.35)
+        dv=(a*.9,-1.0+fila*.2,-.8); largo=s*(8.4-abs(a)*2.8-fila*.9+r.uniform(-.9,.9)); r0=s*(.4-abs(a)*.1-fila*.05)
+        L.append(tentaculo2(b,dv,largo,r0,m,i*13+5,rizo=r.uniform(2.0,4.0)*(1 if a>0 else -1),peso=r.uniform(.05,.13)))
+    # brazos y garras
+    for k in(-1,1):
+        Sh,E,W=P(k*3.4,.2,5.9),P(k*4.7,-1.3,3.3),P(k*3.3,-3.6,4.6)
+        L.append(tubo('brazo2',[Sh,(Sh+E)/2+Vector((k*.2,0,0))*s,E,(E+W)/2,W],.55*s,m,r=[1,.8,.62,.5,.42],res=5)); L.append(bulto(tuple(E),(.45*s,.45*s,.45*s),m,.35,2.2,30+k,18,10))
+        for g in range(4):
+            a=(g-1.5)*.32; d1=Vector((k*math.sin(a)*.9,-.9,-.05+g*.08)).normalized(); A=W+d1*.6*s; B=A+(d1+Vector((0,-.1,-.6))).normalized()*.7*s; C=B+(d1+Vector((0,.3,-1.4))).normalized()*.55*s
+            L.append(tubo('dedo2',[W,A,B,C],.13*s,m,r=[1,.75,.5,.08],res=4))
+    # alas de murciélago (alas=0 plegadas … 1 abiertas)
+    lerp=lambda p,q,t:Vector(p)*(1-t)+Vector(q)*t
+    for k in(-1,1):
+        B=P(k*1.5,1.3,6.6); Wr=S(lerp((k*2.8,2.6,10.8),(k*5.8,2.9,12.8),alas)); A=P(k*1.7,1.7,1.2)
+        tips=[S(lerp(p,q,alas)) for p,q in (((k*3.6,3.0,14.2),(k*9.5,3.8,18.0)),((k*4.8,3.4,10.5),(k*14.5,4.6,13.6)),((k*4.6,3.5,6.6),(k*14.0,5.0,7.2)),((k*3.4,3.1,2.8),(k*9.6,4.4,2.4)))]
+        L.append(tubo('humero',[B,(B+Wr)/2+Vector((0,.3,.4))*s,Wr],.3*s,m,r=[1,.7,.55],res=5)); L.append(bulto(tuple(Wr),(.38*s,.38*s,.38*s),m,.3,2,40+k,16,10))
+        for j,tp in enumerate(tips):
+            mid=(Wr+tp)/2+Vector((0,.25*s,0)); L.append(tubo('dedo_ala',[Wr,mid,tp],.13*s,m,r=[1,.55,.12],res=4))
+            L.append(tubo('garfio',[tp,tp+(tp-Wr).normalized()*.35*s+Vector((0,0,-.25*s))],.04*s,m,r=[1,.1],res=3)) if j==0 else None
+        cad=[(tips[i],tips[i+1],Wr) for i in range(3)]+[(tips[3],A,Wr),(A,Wr,B)]
+        for ci,(ta,tb,hub) in enumerate(cad):
+            nrm=(ta-hub).cross(tb-hub).normalized(); sem=Vector((ci*3.7+k,ci*1.3,k*2.1))
+            def mem(u,w,ta=ta,tb=tb,hub=hub,nrm=nrm,ci=ci):
+                e=ta*(1-w)+tb*w; rad=e-hub; f=u*(1-(.3 if ci<4 else .12)*math.sin(math.pi*w)*u**4)
+                return tuple(hub+rad*f+nrm*(.05*rad.length*math.sin(math.pi*w)*math.sin(math.pi*u)))
+            rasg=lambda u,w,sem=sem: u>.6 and noise.noise(Vector((u*7,w*7,0))+sem)>.42
+            L.append(rejilla('membrana',22,18,mem,mm,quita=rasg))
+    return L
+if v=='cthulhu2': # DISEÑO MAESTRO · k=maestra (ficha de referencia) | sombra (dormido bajo el agua, solo silueta) | tentaculos (rompen el agua junto a la goleta) | emerge (clímax, alas abiertas, escala) | rostro (primer plano final)
+    k=ARG.get('k','maestra'); al=float(ARG.get('alas',{'maestra':.85,'sombra':.12,'emerge':1,'rostro':.55}.get(k,1)))
+    if k=='maestra':
+        nueva((.002,.003,.005),.02); caja((0,10,-.5),(200,200,1),M('piedra')); C=cthulhu2(0,0,0,1,al,1)
+        luz('AREA',(-14,22,20),(0,0,8),12000,(.45,.65,1),8); luz('AREA',(16,20,14),(0,0,8),9000,(.45,.65,1),8); luz('AREA',(8,-22,4),(0,0,8),350,(.6,.7,.85),12); luz('AREA',(-10,-14,1),(0,-2,7),200,(1,.65,.25),4)
+        humo(.0008,(.6,.7,.85),(0,10,10),(120,120,40),.4); camara((10,-30,7.5),(0,0,8.6),48,(0,-1,8),11); saca('cth_maestra',mas={'cria':C})
+    elif k=='sombra':
+        nueva((0,.03,.045),.12); pv=piedra_v(); rejilla('fondo',90,90,lambda u,w:(-70+140*u,-5+110*w,.8*ruido(u*14,w*14)),M('tierra')); monolitos(9,0,40,34,3,11,pv,13,-.5)
+        C=cthulhu2(0,72,-3,3.3,al,1.2); r=R(8)
+        for i in range(5): luz('SPOT',(r.uniform(-25,25),r.uniform(30,80),90),(r.uniform(-8,8),60,0),60000,(.4,.75,.85),.6,7,.5)
+        luz('AREA',(0,150,45),(0,70,25),120000,(.25,.55,.7),50); humo(.03,(.3,.6,.68),(0,60,30),(200,200,90),.75)
+        camara((-2,-6,2.2),(0,72,27),24,(0,72,25),9); saca('cth_sombra',mas={'cria':C})
+    elif k=='tentaculos':
+        nueva((.006,.010,.016),.05); W_=mar(amp=.5); pk=piel_c2(); C=[]
+        rot=(.02,.03,.35); [caja((3,24,.6),(2.6,11,1.8),M('madera'),.08,rot),caja((3,26,2.0),(1.8,3.4,1.4),M('madera'),.03,rot),tubo('mastil',[(3,21,1.2),(3,21,8.5)],.09,M('madera')),tubo('mastil2',[(3,28.5,1.2),(3,28.5,7)],.08,M('madera'))]
+        for i in range(4): caja((2.08,24.8+i*.55,2.1),(.04,.25,.3),emis('ventana_b',(1,.62,.28),6))
+        luz('POINT',(2,24,3),None,90,(1,.6,.3),.2)
+        for i,(bx,by,dx,ln,rz) in enumerate(((-7,38,.25,26,1.3),(-2,46,-.1,34,-1.1),(9,40,-.35,28,1.5),(14,52,-.2,22,-1.2),(-14,56,.3,20,1.0))):
+            C.append(tentaculo2((bx,by,-3),(dx,-.25,1),ln,1.15-i*.08,pk,i*7+2,rizo=rz,peso=-.02))
+        luz('AREA',(-20,140,40),(0,40,10),9000,(.5,.65,1),40); esf((-30,260,40),5,emis('luna',(.85,.9,1),3)); luz('AREA',(20,-10,10),(0,40,10),400,(.35,.45,.6),20)
+        humo(.012,(.7,.78,.9),(0,120,12),(500,300,40),.5); camara((0,-3,1.6),(1,60,9),30,(0,40,6),8); saca('cth_tentaculos',mas={'agua':[W_],'cria':C})
+    elif k=='emerge':
+        nueva((.006,.010,.016),.05); W_=mar(amp=.5,y1=520); pv=piedra_v(); monolitos(26,-5,150,70,8,28,pv,11,-2); C=cthulhu2(0,195,-10,10,al,2.5)
+        luz('AREA',(0,420,230),(0,195,70),1400000,(.5,.68,1),120); luz('AREA',(-140,330,80),(0,195,70),300000,(.4,.6,1),60); luz('AREA',(150,320,90),(0,195,70),260000,(.45,.65,1),60); luz('AREA',(40,0,40),(0,195,60),2500,(.35,.45,.6),40)
+        esf((-20,700,200),18,emis('luna',(.85,.9,1),2.5))
+        rot=(.02,.03,-.4); [caja((7,36,.6),(2.6,11,1.8),M('madera'),.08,rot),caja((7,38,2.0),(1.8,3.4,1.4),M('madera'),.03,rot),tubo('mastil',[(7,33,1.2),(7,33,8.5)],.09,M('madera'))]
+        for i in range(4): caja((6.1,36.8+i*.55,2.1),(.04,.25,.3),emis('ventana_b',(1,.62,.28),8))
+        luz('POINT',(6,35,3),None,120,(1,.6,.3),.2); humo(.0018,(.5,.6,.75),(0,200,60),(600,500,200),.55)
+        camara((0,-6,1.8),(0,195,58),24,(0,195,60),9); saca('cth_emerge',mas={'agua':[W_],'cria':C})
+    else:
+        nueva((.004,.007,.012),.03); W_=mar(z=2.4,amp=.18,y1=160); C=cthulhu2(0,0,0,1,al,1)
+        luz('AREA',(-6,11,13),(0,1,8.5),5200,(.45,.65,1),4); luz('AREA',(10,6,11),(0,0,8.5),2600,(.45,.65,1),4); luz('AREA',(7,-7,2.6),(0,-1,7.2),40,(1,.62,.22),2); luz('AREA',(-4,-12,6),(0,0,8),12,(.35,.45,.6),8)
+        humo(.005,(.6,.7,.85),(0,0,8),(60,60,20),.5); camara((3.0,-13.5,6.0),(0,-1,7.0),50,(0,-1.4,7.4),4); saca('cth_rostro',mas={'agua':[W_],'cria':C})
+if v=='idolo2': # el ídolo del escultor con el diseño maestro: piedra verdinegra, vela y papeles
+    nueva((.01,.008,.006),.02); caja((0,0,-.4),(3,2,.8),M('madera'),.02)
+    for i in range(5): caja((-.6+i*.25,-.3+i*.08,.005+i*.002),(.42,.56,.004),M('yeso'),0,(0,0,.3*i-.5))
+    caja((0,.2,.05),(.3,.26,.1),M('piedra'),.01); jade=mat('jade_n2',(.022,.04,.03),(.004,.009,.007),rug=.25,esc=30,bump=.6,besc=90,spec=.9)
+    bulto((0,.24,.13),(.07,.06,.05),jade,.25,2,4); cthulhu2(0,.2,.13,.0185,.3,0,jade,jade,24)
+    vela(-.42,-.12,0,7,.16); luz('AREA',(.8,.9,1),(0,.2,.3),9,(.5,.65,1),.5); luz('AREA',(.8,-1,1),(0,.2,.3),2,(.6,.7,.9),.6)
+    camara((.1,-.66,.3),(0,.2,.29),60,(0,.18,.29),2.4); saca('idolo2')
+if v=='rlyeh2': # R'lyeh: muros inclinados que se cruzan en ángulos imposibles, escalinata torcida y dos marineros diminutos
+    nueva((.008,.016,.016),.06); pv=piedra_v(); W_=mar(amp=.35)
+    for i,(cx,cy,w,h,rx,ry,rz) in enumerate(((-14,60,10,60,.0,.28,.2),(16,70,12,70,.1,-.32,-.25),(-3,95,30,80,-.22,.05,.05),(4,52,8,30,.35,.4,.6),(-24,85,9,55,.15,-.18,.9))):
+        caja((cx,cy,h/2-4),(w,4,h),pv,.05,(rx,ry,rz))
+    for j in range(14): caja((-1+j*.35,30+j*1.6,j*1.05-.6),(10-j*.25,1.7,1.1),pv,.02,(0,-.12-j*.012,.12+j*.015))
+    persona(-1.5,34.5,0,1.75,M('silueta'),M('silueta'),4); persona(.3,36.2,.3,1.7,M('silueta'),M('silueta'),6); luz('POINT',(-.6,33.6,2.6),None,40,(1,.62,.3),.1)
+    luz('AREA',(10,160,90),(0,70,30),60000,(.45,.75,.7),60); luz('AREA',(-30,20,20),(0,70,20),1500,(.3,.45,.5),30); humo(.02,(.55,.78,.72),(0,80,30),(300,220,90),.55)
+    camara((2,-4,1.4),(0,60,24),26,(0,35,3),8); saca('rlyeh_angulos',mas={'agua':[W_]})

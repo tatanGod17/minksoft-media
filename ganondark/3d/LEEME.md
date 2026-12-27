@@ -27,3 +27,6 @@ Escenarios realistas (Blender) y montaje descrito en **un solo archivo JSON**. N
 
 ## Cuándo no usarlo
 Rostros realistas, animales, gente en movimiento o batallas: salen caros y se ven mal. Siluetas, objetos, lugares y luz: excelentes. El Signo y el Rey son del 001: no los repitas en otras historias.
+
+## Cthulhu (A003 v2)
+El diseño oficial es `cthulhu2(x,y,z,s,alas,ojos)` en `nuevos.py` (escenarios `cth_*` e `idolo2`): úsalo siempre que vuelva la criatura, para que sea la misma en todas las tomas. `cthulhu()` (v1, caricaturesco) queda solo por las placas viejas.
