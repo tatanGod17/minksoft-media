@@ -179,3 +179,9 @@ Lección del 015 (Göbekli Tepe): la voz dijo «en Turquía», pero nunca el nom
   - ¿Qué querían que viéramos o recordáramos?
   Cada pregunta se contesta con datos reales o se dice con claridad qué sigue abierto.
 - **Lo místico, con respeto y sin engañar:** las ideas de civilizaciones perdidas, ayuda externa, cometas, energías y similares se presentan como «hay quien cree…» y en seguida se dice qué opinan los expertos y qué pruebas hay. Nunca se dibujan como si hubieran ocurrido (regla «nada que se muestre y luego se niegue»): se muestra el objeto real sobre el que se discute.
+
+## Música según el contexto (usuario, 2026-12-27)
+El usuario pidió música de fondo que cambie con la historia (la del motor casi no se notaba). Desde el 016, **todos los Expedientes** usan `ganondark/musica.py` (composición propia en re menor; no toca el motor):
+- Después de `build_audio.py`, `subtitulos.py` y los cortes de escenas, marca en `timeline.json` el `"musica"` de las escenas donde cambia el ánimo: `calma` (contexto), `suspenso`, `vacio` (algo se apaga o desaparece), `tension` (latido y cuerdas), `misterio` (lo místico: theremin y tritono), `investiga` (arpegio de pruebas), `revelacion` (crescendo con latido) y `duelo` (piano triste, víctimas y familias). Eventos: `"golpe":true` (golpe grave en un giro), `"pings":1.1` (ping de sonar o satélite), `"subida":true` (crescendo antes de un destello).
+- `python3 ganondark/musica.py <carpeta> --ganancia_db 7` (guarda la del motor en `music_motor.wav`). Luego van los efectos con `melodia.py … --duck 0.85`, para que la música no desaparezca con cada efecto.
+- Nivel de referencia: la música, multiplicada por 0,3 en la mezcla, unos 10 dB por debajo de la voz en promedio (la compresión lateral la baja más mientras se habla).
