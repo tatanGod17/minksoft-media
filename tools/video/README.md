@@ -164,6 +164,14 @@ Tomada de un reel de referencia con 27,7 mil likes y casi 6.000 comentarios («T
 - **Bucle abierto a mitad** (segundo 10-15): una frase que adelante el giro («Pero lo peor vino después…», «Y aquí viene lo raro…»).
 - **~~Final en bucle~~ (eliminado el 2026-12-13 a pedido del usuario: ningún video lleva bucle al final).** No uses `"loop":true` ni puentes que empalmen con el gancho; cierra con el CTA quieto unos segundos (`post` 1-1.6) y `confeti` o `luz`.
 
+### Planteamiento claro (desde 2026-12-27, pedido del usuario: OBLIGATORIO)
+En el video de los agentes de IA que se casaron (2026-12-26) el usuario no entendía «quién se casó ni quién pidió mejorar el chip»; la v2 con el planteamiento claro le pareció «mucho mejor». Reglas:
+- **El gancho puede ser misterioso; la claridad va justo después.** En la pieza 2 (antes del segundo ~7) una sola frase dice **quién hizo qué a quién**: quién pide o actúa (la empresa o la persona: «un empleado de OpenAI») y quiénes son los protagonistas («17 IA»). Los dos se ven en pantalla: el personaje ilustrado de quien pide y los protagonistas.
+- **Sin sujetos que el espectador no pueda resolver** («les pidieron», «se casaron», «lo hicieron»). Cuando cambia quién actúa, dilo: «se casaron entre ellas», «invitaron al empleado», «la IA líder pidió».
+- **Si los protagonistas no son obvios** (agentes de IA, un algoritmo, una empresa poco conocida), di en pocas palabras qué son.
+- **Prueba antes de generar la voz:** relee el guion como alguien que no conoce la noticia y, en cada frase, pregúntate «¿quién?, ¿a quién?, ¿qué es eso?». Si algo queda en duda, reescríbelo. En los fotogramas, confirma que en la pieza 2 se ven quien actúa y los protagonistas.
+- Ejemplo: «Les pidieron mejorar un chip… y se casaron» → «En OpenAI, la empresa de ChatGPT, un empleado puso a diecisiete IA a mejorar un chip» (empleado señalando el chip y robots al lado) → «se casaron entre ellas… ¡hasta invitaron al empleado!».
+
 ### Variar el patrón (desde 2026-12-14, pedido del usuario: OBLIGATORIO)
 El usuario notó que la pieza 6 siempre decía «Y lo más loco es…» y que casi todos los videos arrancaban diciendo dónde pasó (mapa en la pieza 2): «si seguimos siempre el mismo patrón la gente se nos va a aburrir». Reglas:
 - **Puentes (bucles abiertos) sin fórmula fija.** Prohibido repetir la frase puente de cualquiera de los 3 videos anteriores (revisa el historial del kit). Rota entre giros distintos: «Pero hay un detalle…», «Nadie lo vio venir…», «Aquí se torció todo…», «Ahora viene la parte que nadie cuenta…», «Y la respuesta no te va a gustar…», «¿Por qué?», «Pero un experto advierte…», o una pregunta al espectador. **En 1 de cada 3 videos, sin puentes**: el dato entra directo con un corte seco + sonido (`trans:"corte"` o `glitch` y un `sfx`).
