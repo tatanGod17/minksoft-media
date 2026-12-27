@@ -1,0 +1,186 @@
+{
+ "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+ "voice_fallback": "piper:es_ES-davefx-medium",
+ "mood": "cine_epico",
+ "fx": [
+  "polvo"
+ ],
+ "karaoke": false,
+ "eleven_settings": {
+  "stability": 0.55,
+  "style": 0.15
+ },
+ "musica_volumen": 0.3,
+ "crf": 21,
+ "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:88px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+ "niebla_fuerza": 0.3,
+ "marca": "ganondark",
+ "serie": "Archivos del Abismo · 003",
+ "speed": 0.92,
+ "scenes": [
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Punto Nemo: el lugar del océano más alejado de toda tierra.",
+   "captions": true,
+   "pre": 0.6
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En 1928, el escritor Lovecraft fijó unas coordenadas… a solo trescientos treinta kilómetros de allí.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "En 1928, el escritor Lovecraft fijó unas coordenadas… a solo 330 kilómetros de allí."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Allí, bajo el mar, puso una ciudad de piedra hundida: Rlié.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Allí, bajo el mar, puso una ciudad de piedra hundida: R'lyeh."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Y en el fondo, tras una puerta sellada… algo duerme.",
+   "captions": true,
+   "pre": 0.3
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En su relato, en 1925, artistas de todo el mundo sueñan lo mismo.",
+   "captions": true,
+   "pre": 0.6
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Un escultor despierta, talla lo que ha visto… y repite unas palabras:",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Pfnglui mglunaf Cthulhu Rlié uganagl ftagn.",
+   "captions": true,
+   "pre": 0.3,
+   "caption": "Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En su casa de Rlié, Cthulhu espera soñando.",
+   "captions": true,
+   "pre": 0.3,
+   "caption": "«En su casa de R'lyeh, Cthulhu espera soñando»."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Ese mismo mes, unos marineros llegan a esas coordenadas…",
+   "captions": true,
+   "pre": 0.6
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "y ven surgir la ciudad del agua. Ángulos que no deberían existir.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Abren la puerta.",
+   "captions": true,
+   "pre": 0.9
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Y algo sale.",
+   "captions": true,
+   "pre": 1.1
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Solo uno vuelve. Embistió a la criatura con el barco… y la vio rehacerse.",
+   "captions": true,
+   "pre": 1.6
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Es ficción. Pero en 1997, en el Pacífico Sur, se grabó un sonido gigantesco: el Bloop.",
+   "captions": true,
+   "pre": 0.9
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "La ciencia lo explicó: un iceberg rompiéndose en la Antártida.",
+   "captions": true,
+   "pre": 0.15
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Aun así… lo que se hundió, puede volver a subir.",
+   "captions": true,
+   "pre": 0.9
+  }
+ ]
+}

@@ -1,0 +1,707 @@
+{
+ "fin": 88.6,
+ "serie": "Archivos del Abismo · 003",
+ "timeline": "timeline.json",
+ "portada": 1.0,
+ "gancho": {
+  "hasta": 2.4,
+  "lineas": [
+   [
+    "No está muerto.",
+    110
+   ],
+   [
+    "Sueña.",
+    170,
+    "oro"
+   ]
+  ]
+ },
+ "tomas": [
+  {
+   "t": 0,
+   "img": "cthulhu_ojos",
+   "zoom": [
+    1.25,
+    1.4
+   ],
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "agua": {
+    "mascara": "cthulhu_ojos_m_agua",
+    "horizonte": 0.739
+   },
+   "respira": {
+    "mascara": "cthulhu_ojos_m_cria",
+    "fuerza": 1.4,
+    "ciclo": 3.2
+   },
+   "ev": 0.9
+  },
+  {
+   "t": 2.45,
+   "img": "mar_vacio",
+   "entra": "negro:0.2",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "agua": {
+    "mascara": "mar_vacio_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "luna",
+   "ev": 2.6,
+   "bruma": 0.25
+  },
+  {
+   "t": 4.83,
+   "img": "libro_blanco",
+   "entra": "negro:0.15",
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "foco": [
+    0.32,
+    0.3
+   ],
+   "escribe": {
+    "uv": "libro_blanco_uv",
+    "lineas": [
+     "47° 9′ S",
+     "126° 43′ O"
+    ],
+    "de": 5.6,
+    "a": 8.6
+   },
+   "parpadeo": 0.08,
+   "tinte": "vela"
+  },
+  {
+   "t": 9.4,
+   "img": "mar_vacio",
+   "entra": "fundido:0.4",
+   "zoom": [
+    1.25,
+    1.5
+   ],
+   "foco": [
+    0.5,
+    0.52
+   ],
+   "agua": {
+    "mascara": "mar_vacio_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "luna",
+   "ev": 2.6
+  },
+  {
+   "t": 14.26,
+   "img": "sello_lejos",
+   "entra": "negro:0.2",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "avance": [
+    0,
+    -60
+   ],
+   "polvo": 0.6,
+   "ev": 1.3
+  },
+  {
+   "t": 17.3,
+   "img": "sello_lejos",
+   "entra": "corte",
+   "zoom": [
+    1.3,
+    1.45
+   ],
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "polvo": 0.6,
+   "ev": 1.3
+  },
+  {
+   "t": 20.21,
+   "img": "sello_cerca",
+   "entra": "fundido:0.3",
+   "zoom": [
+    1.0,
+    1.18
+   ],
+   "parpadeo": 0.12,
+   "polvo": 0.5,
+   "ev": 1.2
+  },
+  {
+   "t": 24.31,
+   "img": "ojo",
+   "entra": "negro:0.15",
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "tinte": "frio",
+   "ev": 0.9
+  },
+  {
+   "t": 27.5,
+   "img": "ojo",
+   "entra": "corte",
+   "zoom": [
+    1.4,
+    1.65
+   ],
+   "tinte": "frio",
+   "ev": 0.9
+  },
+  {
+   "t": 30.34,
+   "img": "idolo",
+   "entra": "negro:0.15",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "avance": [
+    0,
+    -40
+   ],
+   "parpadeo": 0.12,
+   "tinte": "vela",
+   "ev": 1.4
+  },
+  {
+   "t": 33.1,
+   "img": "idolo",
+   "entra": "corte",
+   "zoom": [
+    1.5,
+    1.75
+   ],
+   "foco": [
+    0.5,
+    0.36
+   ],
+   "parpadeo": 0.12,
+   "tinte": "vela",
+   "ev": 1.4
+  },
+  {
+   "t": 35.88,
+   "img": "libro_blanco",
+   "entra": "negro:0.1",
+   "zoom": [
+    1.35,
+    1.5
+   ],
+   "foco": [
+    0.32,
+    0.3
+   ],
+   "escribe": {
+    "uv": "libro_blanco_uv",
+    "lineas": [
+     "Ph'nglui mglw'nafh",
+     "Cthulhu R'lyeh",
+     "wgah'nagl fhtagn"
+    ],
+    "de": 36.0,
+    "a": 39.0
+   },
+   "parpadeo": 0.12,
+   "tinte": "vela"
+  },
+  {
+   "t": 39.34,
+   "img": "cripta",
+   "entra": "fundido:0.3",
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "avance": [
+    0,
+    -80
+   ],
+   "parpadeo": 0.12,
+   "bruma": 0.4
+  },
+  {
+   "t": 42.86,
+   "img": "mar_barco",
+   "entra": "negro:0.2",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "agua": {
+    "mascara": "mar_barco_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "luna",
+   "ev": 2.6
+  },
+  {
+   "t": 45.2,
+   "img": "mar_barco",
+   "entra": "corte",
+   "zoom": [
+    1.35,
+    1.5
+   ],
+   "foco": [
+    0.62,
+    0.56
+   ],
+   "agua": {
+    "mascara": "mar_barco_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "luna",
+   "ev": 2.6
+  },
+  {
+   "t": 47.47,
+   "img": "rlyeh_ciudad",
+   "entra": "fundido:0.4",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "avance": [
+    0,
+    -60
+   ],
+   "agua": {
+    "mascara": "rlyeh_ciudad_m_agua",
+    "horizonte": 0.64
+   },
+   "tinte": "frio",
+   "ev": 3.0
+  },
+  {
+   "t": 50.2,
+   "img": "rlyeh_ciudad",
+   "entra": "corte",
+   "zoom": [
+    1.35,
+    1.55
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "agua": {
+    "mascara": "rlyeh_ciudad_m_agua",
+    "horizonte": 0.64
+   },
+   "tinte": "frio",
+   "ev": 3.0
+  },
+  {
+   "t": 52.84,
+   "img": "rlyeh_puerta",
+   "entra": "negro:0.3",
+   "zoom": [
+    1.0,
+    1.25
+   ],
+   "avance": [
+    0,
+    -90
+   ],
+   "parpadeo": 0.12,
+   "ev": 2.8
+  },
+  {
+   "t": 54.94,
+   "img": "cthulhu_lejos",
+   "entra": "negro:0.1",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "agua": {
+    "mascara": "cthulhu_lejos_m_agua",
+    "horizonte": 0.694
+   },
+   "respira": {
+    "mascara": "cthulhu_lejos_m_cria",
+    "fuerza": 1.2,
+    "ciclo": 3.2
+   },
+   "ev": 1.3
+  },
+  {
+   "t": 57.11,
+   "img": "mar_tormenta",
+   "entra": "corte",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "agua": {
+    "mascara": "mar_tormenta_m_agua",
+    "horizonte": 0.513
+   },
+   "temblor": 6,
+   "ev": 1.1
+  },
+  {
+   "t": 60.3,
+   "img": "cthulhu_ojos",
+   "entra": "negro:0.1",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "foco": [
+    0.5,
+    0.42
+   ],
+   "agua": {
+    "mascara": "cthulhu_ojos_m_agua",
+    "horizonte": 0.739
+   },
+   "respira": {
+    "mascara": "cthulhu_ojos_m_cria",
+    "fuerza": 1.4,
+    "ciclo": 3.2
+   },
+   "ev": 1.1
+  },
+  {
+   "t": 64.53,
+   "img": "mar_vacio",
+   "entra": "fundido:0.6",
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "agua": {
+    "mascara": "mar_vacio_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "luna",
+   "ev": 2.6
+  },
+  {
+   "t": 69.0,
+   "img": "sello_lejos",
+   "entra": "fundido:0.4",
+   "zoom": [
+    1.15,
+    1.35
+   ],
+   "polvo": 0.6,
+   "ev": 1.3
+  },
+  {
+   "t": 74.25,
+   "img": "mar_vacio",
+   "entra": "fundido:0.4",
+   "zoom": [
+    1.2,
+    1.32
+   ],
+   "foco": [
+    0.5,
+    0.56
+   ],
+   "agua": {
+    "mascara": "mar_vacio_m_agua",
+    "horizonte": 0.513
+   },
+   "tinte": "frio",
+   "ev": 2.6
+  },
+  {
+   "t": 79.33,
+   "img": "cthulhu_ojos",
+   "entra": "negro:0.4",
+   "zoom": [
+    1.15,
+    1.5
+   ],
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "agua": {
+    "mascara": "cthulhu_ojos_m_agua",
+    "horizonte": 0.739
+   },
+   "respira": {
+    "mascara": "cthulhu_ojos_m_cria",
+    "fuerza": 1.4,
+    "ciclo": 3.2
+   },
+   "ev": 1.0
+  }
+ ],
+ "textos": [
+  {
+   "de": 10.2,
+   "a": 13.9,
+   "lineas": [
+    "Punto Nemo  ·  330 km  ·  R'lyeh"
+   ],
+   "color": "oro",
+   "tam": 44,
+   "y": 300
+  },
+  {
+   "de": 69.6,
+   "a": 73.9,
+   "lineas": [
+    "BLOOP · 1997"
+   ],
+   "color": "oro",
+   "tam": 56,
+   "y": 300
+  },
+  {
+   "de": 84.6,
+   "a": 88.5,
+   "lineas": [
+    "¿Sigue",
+    "soñando?"
+   ],
+   "color": "oro"
+  },
+  {
+   "de": 84.6,
+   "a": 88.5,
+   "lineas": [
+    "Ficción inspirada en «La llamada de Cthulhu»,",
+    "de H. P. Lovecraft (1928). Dominio público. Diseño propio."
+   ],
+   "tam": 30,
+   "y": 1560
+  }
+ ],
+ "sonido": {
+  "cama": [
+   [
+    0,
+    0.45
+   ],
+   [
+    24,
+    0.55
+   ],
+   [
+    52.6,
+    0.15
+   ],
+   [
+    54.94,
+    0.8
+   ],
+   [
+    64.5,
+    0.35
+   ],
+   [
+    84.5,
+    0.6
+   ],
+   [
+    88.6,
+    0.2
+   ]
+  ],
+  "silencios": [
+   [
+    52.6,
+    52.84
+   ],
+   [
+    54.72,
+    54.94
+   ]
+  ],
+  "eco_voz": [
+   [
+    0,
+    0.18
+   ],
+   [
+    35.8,
+    0.42
+   ],
+   [
+    39.3,
+    0.18
+   ]
+  ],
+  "efectos": [
+   [
+    "respiro",
+    0.2,
+    1.0
+   ],
+   [
+    "agua",
+    0.0,
+    1,
+    0,
+    5
+   ],
+   [
+    "viento",
+    4.9,
+    0.6,
+    -0.2,
+    3
+   ],
+   [
+    "pluma",
+    5.6,
+    1,
+    0.1,
+    3
+   ],
+   [
+    "agua",
+    14.3,
+    0.5,
+    0,
+    5
+   ],
+   [
+    "zumbido",
+    20.3,
+    0.4,
+    0,
+    3.5
+   ],
+   [
+    "latido",
+    24.4
+   ],
+   [
+    "susurro",
+    27.0,
+    0.7,
+    0.2,
+    2.3
+   ],
+   [
+    "crujido",
+    30.5,
+    0.8,
+    0.1,
+    0.8
+   ],
+   [
+    "coro",
+    35.9,
+    0.7,
+    0,
+    3.5
+   ],
+   [
+    "susurro",
+    36.2,
+    0.8,
+    -0.2,
+    3
+   ],
+   [
+    "agua",
+    42.9,
+    0.8,
+    0,
+    5
+   ],
+   [
+    "viento",
+    47.5,
+    0.8,
+    0.2,
+    3
+   ],
+   [
+    "cuerdas_suben",
+    48.5
+   ],
+   [
+    "crujido",
+    52.9,
+    1.3,
+    0,
+    1.5
+   ],
+   [
+    "golpe",
+    54.94
+   ],
+   [
+    "respiro",
+    55.7,
+    1.1
+   ],
+   [
+    "golpe",
+    57.2,
+    0.8
+   ],
+   [
+    "agua",
+    57.2,
+    1.2,
+    0,
+    4
+   ],
+   [
+    "respiro",
+    60.6,
+    1.2
+   ],
+   [
+    "gota_grave",
+    64.7
+   ],
+   [
+    "golpe",
+    69.3,
+    0.9
+   ],
+   [
+    "agua",
+    74.3,
+    0.6,
+    0,
+    5
+   ],
+   [
+    "latido",
+    79.5
+   ],
+   [
+    "respiro",
+    82.0,
+    1.2
+   ],
+   [
+    "golpe",
+    84.5,
+    0.8
+   ]
+  ]
+ }
+}

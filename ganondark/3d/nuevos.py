@@ -188,3 +188,106 @@ if v=='masa': # el bosque de empalados hasta el horizonte, visto desde una colin
     luz('AREA',(2.5,1.0,zv+2.2),(1.25,3.6,zv+1.4),25,(1,.5,.25),.8)
     humo(.010,(.95,.72,.62),(0,110,10),(300,240,22),.55)
     camara((-.6,-2.6,zv+2.3),(.5,70,zv-2.6),30,(1.25,3.6,zv+1.4),7); saca('masa')
+# ===== Archivos del Abismo 003 · Cthulhu, inspirado en «La llamada de Cthulhu» (H. P. Lovecraft, 1928, dominio público) — diseño propio (2026-12-27) =====
+def piel_c(): return mat('piel_c',(.030,.052,.036),(.005,.011,.008),rug=.28,esc=14,bump=.95,spec=.8,dist=.04)
+def agua_mar(): return mat('agua_m',(.002,.004,.006),(.001,.002,.003),rug=.05,esc=24,bump=.7,spec=1)
+def mar(nom='mar',z=0,amp=.55,y1=420):
+    return rejilla(nom,220,220,lambda u,w:(-260+520*u,-6+(y1+6)*w**1.6,z+amp*ruido(u*34,w*60)+amp*.45*math.sin(u*90+w*30)*(1-w)),agua_mar())
+def cthulhu(x,y,z,s=1.,ojos=40,m=None):
+    """criatura colosal de diseño propio: cabeza de pulpo alargada hacia atrás, rostro de tentáculos que se enroscan, cuerpo escamoso, garras y alas estrechas; ojos rojos. Mira hacia -Y; z = base del pecho"""
+    m=m or piel_c(); r=R(1928); L=[]; P=lambda a,b,c:(x+a*s,y+b*s,z+c*s)
+    L.append(esf(P(0,.1,5.0),1.7*s,m,(1.2,.85,1.4))); [L.append(esf(P(k*1.8,.15,6.4),1.0*s,m)) for k in (-1,1)]
+    L.append(esf(P(0,-.25,8.0),1.15*s,m,(1.05,.95,1.0)))
+    L.append(esf(P(0,.9,9.3),1.25*s,m,(1.0,1.55,1.35))); L.append(esf(P(0,2.1,10.0),.8*s,m,(.85,1.2,1.0)))
+    for k in(-1,1): L.append(tubo('pliegue',[P(k*.95,-.7,8.8),P(k*1.05,.5,9.9),P(k*.6,2.2,10.6)],.12*s,m,r=[.4,1,.3]))
+    L.append(tubo('ceja',[P(-.95,-1.0,8.42),P(0,-1.18,8.62),P(.95,-1.0,8.42)],.17*s,m,r=[.6,1,.6]))
+    for k in(-1,1):
+        L.append(esf(P(k*.46,-1.08,8.15),.18*s,emis('ojo_rojo',(1,.05,.02),ojos))); luz('POINT',P(k*.46,-1.55,8.2),None,7*s*s*ojos/40,(1,.08,.03),.05*s)
+    for i in range(18):
+        a=-1+2*i/17; x0=a*.75; largo=1.0-abs(a)*.35; Q=[P(x0,-1.0+abs(a)*.35,7.65-abs(a)*.25)]; v=Vector((a*.35,-.55,-1)).normalized(); giro=r.uniform(.25,.45)*(1 if a>=0 else -1)
+        for j in range(9):
+            ang=giro*(j/8)**2*3; v=(v+Vector((math.sin(ang)*.3,-.08,math.cos(ang)*.05+(.35 if j>5 else 0)))+Vector(r.normal(0,.06,3))).normalized(); Q.append(Vector(Q[-1])+v*s*(.36-j*.02)*largo)
+        L.append(tubo('tentaculo',Q,.17*s,m,r=np.linspace(1,.1,len(Q))))
+    for k in(-1,1):
+        Q=[P(k*2.05,.0,6.3),P(k*3.1,-.6,5.1),P(k*3.4,-1.6,4.0),P(k*3.0,-2.3,3.4)]; L.append(tubo('brazo',Q,.45*s,m,r=[1,.85,.7,.55]))
+        for g in range(4): L.append(tubo('garra',[P(k*3.0,-2.3,3.4),P(k*(2.7+g*.22),-3.0,3.2-g*.05),P(k*(2.6+g*.25),-3.35,2.7)],.09*s,m,r=[1,.6,.1]))
+        def ala(u,w,k=k):
+            ex=1.6+7.4*u; top=7.4+5.2*u-1.6*u*u; bot=6.2+2.2*u+.7*abs(math.sin(u*math.pi*4))
+            return P(k*ex,1.2+2.2*u+.3*math.sin(w*3),bot+(top-bot)*w)
+        L.append(rejilla('ala',40,14,ala,mat('membrana',(.018,.022,.02),rug=.4,esc=9,bump=.6,sss=.02)))
+        L.append(tubo('hueso_ala',[P(k*1.6,1.2,7.4),P(k*5.0,2.9,11.0),P(k*9.0,3.4,11.0)],.13*s,m,r=[1,.7,.3]))
+        for f in range(3): u=(f+1)/4; L.append(tubo('dedo_ala',[P(k*(1.6+7.4*u),1.2+2.2*u,7.4+5.2*u-1.6*u*u),P(k*(1.6+7.4*u),1.2+2.2*u,6.2+2.2*u)],.06*s,m,r=[1,.4]))
+    return L
+def monolitos(n,cx,cy,rad,hmin,hmax,m,sem=7,z=-1):
+    r=R(sem); L=[]
+    for i in range(n):
+        a=r.uniform(0,6.28); d=rad*math.sqrt(r.uniform(.05,1)); h=r.uniform(hmin,hmax)*(1.3-d/rad*.6)
+        L.append(caja((cx+d*math.cos(a),cy+d*math.sin(a)*.6,z+h/2),(r.uniform(2,5),r.uniform(2,5),h),m,.05,(r.normal(0,.22),r.normal(0,.22),r.uniform(0,3))))
+    return L
+def piedra_v(): return mat('piedra_v',(.055,.075,.058),(.010,.018,.014),rug=.45,esc=3,bump=1.0,spec=.7,dist=.08)
+def sello_rel(c,rad,m,giro=(0,0,0),grosor=.08):
+    """sello de diseño propio: tres anillos, siete trazos curvos que salen del centro y marcas angulares"""
+    o=bpy.data.objects.new('sello',None); bpy.context.collection.objects.link(o); o.location=c; o.rotation_euler=giro; L=[]
+    for k,rr in enumerate((1,.82,.3)):
+        Q=[(rr*rad*math.cos(t),0,rr*rad*math.sin(t)) for t in np.linspace(0,6.2832,90)]; L.append(tubo('anillo',Q,grosor*rad*(1.1 if k==0 else .8),m))
+    for i in range(7):
+        a0=i/7*6.2832; Q=[(.3*rad*math.cos(a0+t*.9)*(1+t*1.7),0,.3*rad*math.sin(a0+t*.9)*(1+t*1.7)) for t in np.linspace(0,1,14)]; L.append(tubo('trazo',Q,grosor*rad*.7,m,r=np.linspace(1,.3,14)))
+    for i in range(24):
+        a=i/24*6.2832; L.append(tubo('marca',[(.86*rad*math.cos(a),0,.86*rad*math.sin(a)),(.95*rad*math.cos(a+.05),0,.95*rad*math.sin(a+.05)),(.9*rad*math.cos(a+.12),0,.92*rad*math.sin(a+.12))],grosor*rad*.4,m))
+    for q in L: q.parent=o
+    return L
+if v=='mar': # Punto Nemo de noche: océano inmenso y vacío (k=vacio) · goleta con luces (k=barco) · tormenta con rayo (k=tormenta)
+    k=ARG.get('k','vacio'); nueva((.006,.010,.016),.05); W_=mar(amp=.7 if k=='tormenta' else .45)
+    luz('AREA',(-40,260,60),(0,0,0),2400*(1.6 if k=='tormenta' else 1),(.55,.65,.9),40); esf((-50,330,70),5,emis('luna',(.85,.9,1),4 if k!='tormenta' else 1.2))
+    if k in('barco','tormenta'):
+        rot=(.05 if k=='tormenta' else .02,.03,.35); B=[caja((3,24,.6),(2.6,11,1.8),M('madera'),.08,rot),caja((3,26,2.0),(1.8,3.4,1.4),M('madera'),.03,rot),cil((3,27.6,3.6),.3,2.4,M('hierro')),tubo('mastil',[(3,21,1.2),(3,21,8.5)],.09,M('madera')),tubo('mastil2',[(3,28.5,1.2),(3,28.5,7)],.08,M('madera'))]
+        for i in range(4): caja((2.08,24.8+i*.55,2.1),(.04,.25,.3),emis('ventana_b',(1,.62,.28),6))
+        luz('POINT',(2,24,3),None,60,(1,.6,.3),.2)
+    if k=='tormenta':
+        Q=[(-30,120,70)]; rr=R(3)
+        for i in range(12): Q.append((Q[-1][0]+rr.normal(0,2.5),120,Q[-1][2]-6))
+        tubo('rayo',Q,.35,emis('rayo',(.8,.85,1),60)); luz('AREA',(-30,110,40),(0,40,0),25000,(.75,.8,1),30)
+    humo(.010 if k!='tormenta' else .018,(.7,.78,.9),(0,120,12),(500,300,30),.5)
+    camara((0,-3,1.6),(0,60,2.4),30,(0,40,2),6); saca('mar_'+k,mas={'agua':[W_]})
+if v=='rlyeh': # la ciudad que emerge (k=ciudad) · la puerta sellada con dos siluetas (k=puerta)
+    k=ARG.get('k','ciudad'); nueva((.01,.02,.02),.05); pv=piedra_v()
+    if k=='ciudad':
+        W_=mar(amp=.4); monolitos(46,0,95,48,10,34,pv,7,-2); rejilla('isla',60,60,lambda u,w:(-60+120*u,60+70*w,-1.5+5*max(0,1-((u-.5)*2)**2-((w-.4)*2)**2)+.8*ruido(u*9,w*9)),pv)
+        r=R(9)
+        for i in range(40): x=r.uniform(-30,30); y=r.uniform(65,90); z=r.uniform(4,14); tubo('alga',[(x,y,z),(x+r.normal(0,.3),y,z-2),(x+r.normal(0,.4),y,z-4)],.08,mat('alga',(.02,.05,.02),rug=.5),r=[1,.7,.2])
+        luz('AREA',(30,220,60),(0,90,0),5000,(.55,.75,.65),50); luz('AREA',(-20,20,30),(0,90,10),600,(.3,.4,.5),30)
+        humo(.016,(.6,.8,.7),(0,100,15),(300,200,40),.5); camara((-4,-6,2.2),(0,80,14),30,(0,70,10),8); saca('rlyeh_ciudad',mas={'agua':[W_]})
+    else:
+        losas(-12,12,-4,14,1.8,'piedra',3); caja((0,14,10),(40,3,22),pv); caja((-2.8,12.2,6.5),(5,.8,13),pv,.05,(0,0,.25)); caja((3.2,12.6,6.5),(5,.8,13),pv,.05,(0,0,-.05))
+        caja((0,13.6,6.5),(4,.3,13),emis('negro_p',(0,0,0),0)); luz('POINT',(0,15,4),None,160,(1,.05,.02),1)
+        sello_rel((-2.5,11.75,8.0),1.7,pv,(0,0,.25)); sello_rel((3.1,12.15,8.0),1.7,pv,(0,0,-.05))
+        persona(-1.2,5.0,0,1.75,M('silueta'),M('silueta'),4); persona(1.0,5.6,.2,1.7,M('silueta'),M('silueta'),6); luz('POINT',(-.6,4.4,1.4),None,25,(1,.62,.3),.1)
+        luz('AREA',(-15,-10,25),(0,12,6),900,(.5,.7,.62),12); humo(.03,(.6,.8,.7),(0,8,6),(40,30,16),.5)
+        camara((0,-6,1.0),(0,12,6.5),24,(0,5,1.5),5); saca('rlyeh_puerta')
+if v=='cthulhu': # la criatura que se levanta del mar tras los monolitos (k=lejos) · los ojos rojos sobre el agua (k=ojos)
+    k=ARG.get('k','lejos'); nueva((.008,.012,.016),.04)
+    if k=='lejos':
+        W_=mar(amp=.5); pv=piedra_v(); monolitos(30,0,80,40,8,26,pv,11,-2); C=cthulhu(0,125,-4,5.2,70)
+        luz('AREA',(60,170,80),(0,120,30),30000,(.6,.75,1),40); luz('AREA',(-60,170,80),(0,120,30),18000,(.55,.7,1),40); luz('AREA',(-30,10,20),(0,90,20),700,(.35,.45,.6),30)
+        humo(.008,(.6,.7,.8),(0,110,20),(300,240,80),.5); camara((0,-6,2.0),(0,110,30),26,(0,110,30),8); saca('cthulhu_lejos',mas={'agua':[W_],'cria':C})
+    else:
+        W_=mar(z=5.0,amp=.22,y1=200); C=cthulhu(0,6,0,1.0,80)
+        luz('AREA',(7,12,12),(0,5,8),1800,(.55,.7,1),5); luz('AREA',(-7,10,11),(0,5,8),700,(.5,.65,.9),5); luz('AREA',(-5,-4,4),(0,6,8),160,(.3,.45,.55),5)
+        humo(.012,(.6,.7,.8),(0,6,8),(40,40,16),.5); camara((0,-6.5,5.6),(0,6,7.9),36,(0,4.9,7.8),3.5); saca('cthulhu_ojos',mas={'agua':[W_],'cria':C})
+if v=='sello': # bajo el agua: ruinas hundidas y la puerta sellada en el fondo; un brillo rojo en la grieta (k=lejos|cerca)
+    k=ARG.get('k','lejos'); nueva((.0,.05,.07),.25); pv=piedra_v(); rejilla('fondo',90,90,lambda u,w:(-40+80*u,-5+70*w,.6*ruido(u*14,w*14)+.15*ruido(u*60,w*60)),M('tierra'))
+    r=R(5)
+    for i in range(9): x=r.choice([-1,1])*r.uniform(5,16); y=r.uniform(8,40); columna(x,y,r.uniform(3,7),.5,'piedra')
+    monolitos(14,0,35,18,4,12,pv,5,-.5); caja((0,22,6),(14,2,12),pv,.1); sello_rel((0,20.9,6),4.2,pv)
+    for t in np.linspace(.05,.95,6): tubo('grieta',[(-.2+t*.4,20.8,1),(.1,20.8,6),(-.1,20.8,11)],.03,emis('grieta',(1,.04,.02),9))
+    luz('POINT',(0,20,6),None,90,(1,.05,.02),1)
+    for i in range(5): luz('SPOT',(r.uniform(-12,12),r.uniform(0,30),40),(r.uniform(-6,6),20,0),40000,(.45,.8,.85),.5,10,.5)
+    humo(.035,(.35,.65,.7),(0,20,15),(90,80,40),.75)
+    if k=='lejos': camara((0,-8,4),(0,22,6),26,(0,20,6),5); saca('sello_lejos')
+    else: camara((0,9,5.2),(0,21,6),30,(0,20.9,6),4); saca('sello_cerca')
+if v=='idolo': # la figura tallada por el escultor: piedra verdinegra sobre un pedestal, vela y papeles viejos
+    nueva((.01,.008,.006),.02); caja((0,0,-.4),(3,2,.8),M('madera'),.02)
+    for i in range(5): caja((-.6+i*.25,-.3+i*.08,.005+i*.002),(.42,.56,.004),M('yeso'),0,(0,0,.3*i-.5))
+    caja((0,.2,.06),(.26,.26,.12),M('piedra'),.01); jade=mat('jade_n',(.025,.05,.035),(.006,.012,.009),rug=.22,esc=40,bump=.5,spec=.9); cthulhu(0,.2,.04,.028,0,jade)
+    vela(-.42,-.12,0,7,.16); luz('AREA',(.8,-1,1),(0,.2,.3),6,(.6,.7,.9),.6)
+    camara((.06,-.62,.36),(0,.2,.27),60,(0,.2,.28),2.0); saca('idolo')
