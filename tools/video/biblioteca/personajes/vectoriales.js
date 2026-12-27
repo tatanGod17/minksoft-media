@@ -58,6 +58,7 @@
     creador_juegos: { camisa: '#a9c8ff', pantalon: '#2a3350', zapatos: '#3a2a1e', saco: true, pelo: 'corto', color_pelo: '#3a3634', piel: 'clara', expresion: 'feliz', objeto: 'ninguno' }, // creado para Shigeru Miyamoto, creador de Zelda y Mario (2026-12-23)
     fundador_app: { camisa: '#3a4258', pantalon: '#2a3350', zapatos: '#15161c', manga: 'corta', pelo: 'calvo', cejas: 'gruesas', piel: 'clara', objeto: 'telefono' }, // creado para Jan Koum, cofundador de WhatsApp (2026-12-23)
     cofundador_app: { camisa: '#5b7fd6', pantalon: '#3a3f55', zapatos: '#3a2a1e', manga: 'corta', pelo: 'corto', color_pelo: 'castano', gafas: 'normal', piel: 'clara', objeto: 'laptop' }, // creado para Brian Acton, cofundador de WhatsApp (2026-12-23)
+    creador_bloques: { camisa: '#7a5236', pantalon: '#2a3350', zapatos: '#3a2a1e', pelo: 'corto', color_pelo: '#3b2a20', barba: 'corta', piel: 'clara', objeto: 'ninguno' }, // creado para Alexey Pajitnov, creador de Tetris, en 1984 (suéter café, pelo y barba oscuros; 2026-12-27)
     detective: { camisa: '#a07850', pantalon: '#5a3a22', zapatos: '#3a2a1e', gabardina: '#a07850', sombrero: 'detective', pelo: 'corto', objeto: 'lupa' },
   };
   const POSES = { // [ángulo brazo izq, codo izq, ángulo brazo der, codo der]
@@ -444,7 +445,11 @@
       // pantalla: "foto" (por defecto: escritorio con un ícono genérico de imagen y el nombre de archivo `archivo`), "arranque" (negro con barra de carga), "azul" (escritorio vacío).
       const sc = c1 || '#e3dcc8', sd = shade(sc, 0.78), pt = s.pantalla || 'foto', arch = s.archivo || 'fondo.bmp';
       let scr = '';
-      if (pt === 'arranque') scr = `<rect x="-230" y="-560" width="460" height="330" fill="#05070f"/><rect x="-120" y="-380" width="240" height="22" rx="6" fill="none" stroke="#9aa3b8" stroke-width="4"/><rect class="bar" x="-116" y="-376" width="10" height="14" rx="4" fill="${C.cel}"/><circle class="ld" cx="0" cy="-450" r="36" fill="none" stroke="${C.cel}" stroke-width="8" stroke-dasharray="40 30"/>`;
+      if (pt === 'bloques') { // 2026-12-27: juego de bloques hecho solo con corchetes de texto, como en un computador sin gráficos
+        const fil = ['', '', '', '', '[][]      ', '[]  [][][]', '[][][][]  [][]', '[][][][][][][]  '];
+        scr = `<rect x="-230" y="-560" width="460" height="330" fill="#05070f"/><g font-family="DejaVu Sans Mono,monospace" font-weight="700" font-size="30" fill="#7CFFB2" xml:space="preserve">`
+          + fil.map((r, k) => `<text x="-190" y="${-520 + k * 38}">${r}</text>`).join('') + `<text class="caida" x="-70" y="-520">[][][]</text><text x="-70" y="-482" class="caida2">  []</text></g><rect x="-200" y="-252" width="400" height="4" fill="#7CFFB2" opacity=".5"/>`;
+      } else if (pt === 'arranque') scr = `<rect x="-230" y="-560" width="460" height="330" fill="#05070f"/><rect x="-120" y="-380" width="240" height="22" rx="6" fill="none" stroke="#9aa3b8" stroke-width="4"/><rect class="bar" x="-116" y="-376" width="10" height="14" rx="4" fill="${C.cel}"/><circle class="ld" cx="0" cy="-450" r="36" fill="none" stroke="${C.cel}" stroke-width="8" stroke-dasharray="40 30"/>`;
       else scr = `<rect x="-230" y="-560" width="460" height="330" fill="${pt === 'azul' ? '#2a5bd7' : '#3f7ad9'}"/><rect x="-230" y="-262" width="460" height="32" fill="#1b2a6b"/><rect x="-224" y="-257" width="84" height="22" rx="8" fill="${C.oro}"/><text x="196" y="-240" font-family="Poppins" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">10:00</text>`
         + (pt === 'foto' ? `<g class="ic"><rect x="-80" y="-500" width="160" height="124" rx="10" fill="#fff" stroke="#1b2a6b" stroke-width="6"/><rect x="-66" y="-486" width="132" height="96" fill="#cfe4ff"/><circle cx="34" cy="-462" r="13" fill="${C.oro}"/><path d="M-66,-390 L-26,-440 L4,-410 L28,-432 L66,-390Z" fill="#1b2a6b"/></g><rect x="-110" y="-360" width="220" height="40" rx="10" fill="#1b2a6b" opacity=".75"/><text x="0" y="-332" font-family="Poppins" font-weight="700" font-size="24" fill="#fff" text-anchor="middle">${arch}</text>` : '');
       h = `<g class="mon"><rect x="-150" y="-80" width="300" height="70" rx="14" fill="${sd}"/><rect x="-60" y="-160" width="120" height="90" fill="${sd}"/>
@@ -455,7 +460,7 @@
         <path d="M200,-20 q30,-30 60,-10" stroke="#8a8370" stroke-width="5" fill="none"/><ellipse cx="275" cy="-8" rx="28" ry="18" fill="${sc}" stroke="#8a8370" stroke-width="5"/></g>`;
       box = [-310, -640, 620, 650];
       upd = (Q, lt, t) => { const b = Q('.bar')[0]; if (b) b.setAttribute('width', f(10 + Math.min(1, lt / 2.5) * 222)); const l = Q('.ld')[0]; if (l) l.setAttribute('transform', `rotate(${f(t * 260)} 0 -450)`);
-        const ic = Q('.ic')[0]; if (ic) ic.setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 4)})`); Q('.pw')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.sin(t * 4))) };
+        const ic = Q('.ic')[0]; if (ic) ic.setAttribute('transform', `translate(0,${f(Math.sin(t * 2) * 4)})`); const ca = Q('.caida'); if (ca.length) { const st = Math.floor((t * 2.5) % 5) * 38; ca[0].setAttribute('transform', `translate(0,${st})`); Q('.caida2')[0].setAttribute('transform', `translate(0,${st})`) } Q('.pw')[0].setAttribute('opacity', f(0.6 + 0.4 * Math.sin(t * 4))) };
     } else if (t0 === 'cartucho') {
       // cartucho de videojuego dorado de los 80, genérico y sin marca (etiqueta azul con montañas y estrellas propias), con carita (2026-12-23). ~560 de alto a escala 1.
       // estado: "feliz" | "triste" (lágrima) | "sorpresa"; corona:true.
@@ -504,6 +509,28 @@
         Q('.bb').forEach((e, i) => { const k = s.aparecer === false ? 1 : Math.max(0, Math.min(1, (lt - 0.2 - i * 0.45) / 0.25)); e.setAttribute('opacity', f(k)); e.setAttribute('transform', `translate(0,${f((1 - k) * 20)})`) });
         Q('.row').forEach((e, i) => { const k = Math.max(0, Math.min(1, (lt - 0.1 - i * 0.3) / 0.25)); e.setAttribute('opacity', f(k)) });
         const n = Q('.nt')[0]; if (n) { const k = Math.min(1, lt / 0.4); n.setAttribute('transform', `translate(0,${f((1 - k) * -60)})`); n.setAttribute('opacity', f(k)) } };
+    } else if (t0 === 'consola_bolsillo') {
+      // consola de bolsillo genérica de los 90, sin marca ni logos (2026-12-27): cuerpo azul marino, pantalla con bloques de colores que caen
+      // y se completan en líneas, cruceta y dos botones dorados. ~620 de alto a escala 1. sonar:true = ondas doradas (suena la música).
+      const sc = c1 || '#1b2a6b', sd = shade(sc, 0.7), sl = shade(sc, 1.35), cw = 24, X0 = -96, Y0 = -556;
+      const pal = [C.oro, C.cel, '#ffffff', '#ff8a7a', '#7CFFB2'];
+      const pila = ['........', '........', '........', '........', '........', '........', '........', '1.......', '12....3.', '1224.33.', '22443314', '0000..00'];
+      let cells = ''; pila.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') cells += `<rect x="${X0 + x * cw + 1}" y="${Y0 + y * cw + 1}" width="${cw - 2}" height="${cw - 2}" rx="3" fill="${pal[+ch]}"/>` }));
+      const wave = (k) => `<g class="wv" fill="none" stroke="${C.oro}" stroke-width="9" stroke-linecap="round"><path d="M${200 + k * 34},-430 A${70 + k * 34},${70 + k * 34} 0 0 1 ${200 + k * 34},-290"/><path d="M${-200 - k * 34},-430 A${70 + k * 34},${70 + k * 34} 0 0 0 ${-200 - k * 34},-290"/></g>`;
+      h = `${s.sonar ? wave(0) + wave(1) : ''}<g class="cb"><rect x="-170" y="-640" width="340" height="630" rx="40" fill="${sc}" stroke="#0a0e24" stroke-width="10"/><rect x="-170" y="-640" width="340" height="40" rx="20" fill="${sl}" opacity=".35"/>
+        <rect x="-130" y="-590" width="260" height="360" rx="22" fill="#2b3150"/><circle cx="-112" cy="-440" r="7" fill="#ff5a5a" class="led"/>
+        <rect x="${X0}" y="${Y0}" width="${cw * 8}" height="${cw * 12}" fill="#0c1336"/>${cells}
+        <rect class="linea" x="${X0}" y="${Y0 + 11 * cw}" width="${cw * 8}" height="${cw}" fill="#fff" opacity="0"/>
+        <g class="pieza">${[0, 1, 2].map(k => `<rect x="${X0 + (4 + k) * cw + 1}" y="${Y0 + 1}" width="${cw - 2}" height="${cw - 2}" rx="3" fill="${C.oro}"/>`).join('')}<rect x="${X0 + 5 * cw + 1}" y="${Y0 + cw + 1}" width="${cw - 2}" height="${cw - 2}" rx="3" fill="${C.oro}"/></g>
+        <g transform="translate(-80,-140)"><rect x="-58" y="-18" width="116" height="36" rx="8" fill="#0c1336"/><rect x="-18" y="-58" width="36" height="116" rx="8" fill="#0c1336"/></g>
+        <circle cx="62" cy="-120" r="28" fill="${C.oro}" stroke="${sd}" stroke-width="5"/><circle cx="120" cy="-165" r="28" fill="${C.oro}" stroke="${sd}" stroke-width="5"/>
+        <rect x="-60" y="-62" width="50" height="16" rx="8" fill="${sd}"/><rect x="10" y="-62" width="50" height="16" rx="8" fill="${sd}"/>
+</g>`;
+      box = [-290, -690, 580, 700];
+      upd = (Q, lt, t) => { const ring = s.sonar; Q('.cb')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 1.5) * 2)} 0 -320)`);
+        const q = (t * 2.2) % 11; Q('.pieza')[0].setAttribute('transform', `translate(0,${Math.min(9, Math.floor(q)) * cw})`);
+        Q('.linea')[0].setAttribute('opacity', q > 9.6 ? f(0.85 * Math.abs(Math.sin(t * 20))) : 0);
+        Q('.wv').forEach((e, k) => { const r = ((t * 1.6 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - r) : 0); e.setAttribute('transform', `translate(0,0)`) }) };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -512,7 +539,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
