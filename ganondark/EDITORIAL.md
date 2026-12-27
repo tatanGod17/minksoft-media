@@ -57,6 +57,8 @@ Lista que se revisa antes de generar la voz:
 - [ ] **Ningún cabo suelto** (usuario, 2026-12-16): cada hecho importante dice quién lo hizo, qué hizo y qué pasó después. Si algo termina («se detienen»), se explica cómo y por qué; si murió gente o no, se dice; si no se sabe, se dice claramente qué se sabe y cuál es la explicación más probable. Leer el guion como alguien que no conoce la historia y anotar sus preguntas: todas deben tener respuesta. La pregunta final abre una reflexión, nunca tapa un hueco.
 - **Nada que se muestre y luego se niegue** (ajuste del usuario en el 006): si un elemento no pertenece a la historia real, no se cuenta ni se dibuja; puede ir en la descripción o en un comentario fijado.
 - **Escenarios variados entre videos seguidos** (ajuste del usuario en el 006): no repetir la ciudad, la calle ni la luz del video anterior. Alternar día, atardecer y noche según lo que pase en la historia. Reutilizar un escenario solo cuando ya hayan pasado varios videos.
+- [ ] **Lugar y qué es** (usuario, 2026-12-27): en los primeros ~8 s la voz dice el nombre propio del lugar, objeto o persona, dónde está y qué es. Se repite al menos una vez más.
+- [ ] Las preguntas de lo imposible y del para qué (sección «Contexto, lugar y preguntas fundamentales») están en el guion cuando la historia las permite.
 - [ ] La pregunta final nace de la historia y no se parece a las anteriores.
 - [ ] Lo que es hecho, hipótesis, leyenda o ficción queda dicho en la narración.
 
@@ -162,3 +164,18 @@ El objetivo es publicar varios videos por semana. Se conserva la calidad de la h
 - **Sonidos con sentido:** cada efecto corresponde a algo que se ve o se nombra; no repetir gotas ni efectos de relleno.
 - Una pregunta nunca afirma lo que no hay (nada de «algo los perseguía» como hecho); si una hipótesis es rara o falsa, se dice.
 - Movimiento real en pantalla: el 3D de imágenes fijas «parecía imágenes y no video» (A002, poco éxito). En Expediente Abismo cada plano debe tener acción visible (figuras que caminan, nieve, agua, luz que barre), no solo zoom.
+
+## Contexto, lugar y preguntas fundamentales (usuario, 2026-12-27; manda en todos los videos)
+Lección del 015 (Göbekli Tepe): la voz dijo «en Turquía», pero nunca el nombre del lugar ni qué era. Al usuario le gustó la versión 2, centrada en el cómo y el para qué con lo místico como pregunta: es la fórmula de referencia.
+- **Nombrar y situar siempre:** en los primeros ~8 s la voz dice el **nombre propio** (lugar, objeto o persona), **dónde está** (país o región) y **qué es** («un recinto de pilares de piedra», «una tumba», «un barco», «un manuscrito»). Si el nombre es difícil de oír, va también en texto en pantalla. Se repite al menos una vez más (en la revelación o en el cierre) para que el público lo pueda buscar.
+- **Decir de qué se habla en cada dato:** nunca soltar una cifra o un hallazgo sin decir qué es lo que se ve («Este es el Pilar 43, un relieve con un buitre…», «En la cantera, una explanada de roca junto al templo…»). Leer el guion como alguien que no conoce la historia: si una frase deja la pregunta «¿qué es eso?» o «¿dónde?», se reescribe.
+- **Fórmula del cómo y el para qué:** primero lo que parece imposible (tamaño, peso, precisión, antigüedad, falta de herramientas); luego la pregunta mística, siempre como pregunta («¿Los ayudó alguien?»); después lo que dicen las pruebas (canteras, herramientas, experimentos, textos); a continuación «¿Y para qué?», con la explicación más probable; y al final una pregunta abierta que nazca de la historia.
+- **Preguntas fundamentales** (usarlas cuando la historia las permita; nunca como afirmación ni todas a la vez):
+  - ¿Para qué, si no había necesidad?
+  - ¿Por qué algo tan grande?
+  - ¿Cómo lograron cortes tan perfectos (como los bloques de las pirámides) sin metal o sin máquinas?
+  - ¿Y si la tumba nunca se encontró? ¿Qué falta por descubrir?
+  - ¿Quién sabía hacerlo y dónde lo aprendió?
+  - ¿Qué querían que viéramos o recordáramos?
+  Cada pregunta se contesta con datos reales o se dice con claridad qué sigue abierto.
+- **Lo místico, con respeto y sin engañar:** las ideas de civilizaciones perdidas, ayuda externa, cometas, energías y similares se presentan como «hay quien cree…» y en seguida se dice qué opinan los expertos y qué pruebas hay. Nunca se dibujan como si hubieran ocurrido (regla «nada que se muestre y luego se niegue»): se muestra el objeto real sobre el que se discute.
