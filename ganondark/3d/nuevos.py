@@ -436,3 +436,47 @@ if v=='rlyeh2': # R'lyeh: muros inclinados que se cruzan en ángulos imposibles,
     persona(-1.5,34.5,0,1.75,M('silueta'),M('silueta'),4); persona(.3,36.2,.3,1.7,M('silueta'),M('silueta'),6); luz('POINT',(-.6,33.6,2.6),None,40,(1,.62,.3),.1)
     luz('AREA',(10,160,90),(0,70,30),60000,(.45,.75,.7),60); luz('AREA',(-30,20,20),(0,70,20),1500,(.3,.45,.5),30); humo(.02,(.55,.78,.72),(0,80,30),(300,220,90),.55)
     camara((2,-4,1.4),(0,60,24),26,(0,35,3),8); saca('rlyeh_angulos',mas={'agua':[W_]})
+# ===== A003 v3 (2026-12-27, pedido del usuario): la puerta se abre y la bestia sale; final en el abismo real =====
+def bisagra(c):
+    o=bpy.data.objects.new('bisagra',None); bpy.context.collection.objects.link(o); o.location=c; return o
+if v=='puerta2': # la puerta de R'lyeh (mismo encuadre que rlyeh_puerta): ap=0…1 cuánto se abre · b=0…1 cuánto ha salido la criatura · k=cerca (sobre el hombro de los marineros)
+    ap=float(ARG.get('ap',0)); b=float(ARG.get('b',0)); k=ARG.get('k','ancho'); nueva((.01,.02,.02),.05); pv=piedra_v()
+    losas(-12,12,-4,14,1.8,'piedra',3); losas(-5.6,5.6,12.6,46,1.8,'piedra',5)
+    caja((-12.65,14,10),(14.7,3,22),pv); caja((12.65,14,10),(14.7,3,22),pv); caja((0,14,17.5),(10.8,3,9),pv,.05,(0,.03,0))
+    caja((-6.1,30,7),(1,32,15),pv); caja((6.1,30,7),(1,32,15),pv); caja((0,30,14.8),(13,32,1),pv); caja((0,46.5,7),(13,1,15),emis('fondo_n',(0,0,0),0))
+    for lado,sg in((-1,1),(1,-1)):
+        h=bisagra((lado*5.35,13.0,0)); h.rotation_euler=(0,0,sg*ap*math.radians(82)); hoja=caja((-lado*2.65,0,6.5),(5.3,.8,13),pv,.04); hoja.parent=h
+        sello_rel((0,0,0),1.7,pv); se=[o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('sello')][-1]; se.parent=h; se.location=(-lado*2.65,-.45,8.0)
+    luz('AREA',(0,40,7),(0,10,6),900*max(ap,.05),(.3,.62,.68),10); humo(.03+.03*ap,(.4,.68,.66),(0,30,7),(12,30,14),.6)
+    if ap>0: humo(.004+.018*ap,(.5,.72,.7),(0,9,5),(14,9,10),.5)
+    C=cthulhu2(0,32-17.5*b,-2.0,1.0,0,1.2) if b>0 else []
+    persona(-1.2,5.0,0,1.75,M('silueta'),M('silueta'),4); persona(1.0,5.6,.2,1.7,M('silueta'),M('silueta'),6); luz('POINT',(-.6,4.4,1.4),None,40,(1,.62,.3),.1); luz('AREA',(-1,4,2),(0,13,6),25*b,(1,.62,.3),2) if b>0 else None
+    luz('AREA',(-15,-10,25),(0,12,6),900,(.5,.7,.62),12); humo(.025,(.6,.8,.7),(0,4,6),(40,20,16),.5)
+    if k=='cerca': camara((1.6,7.6,0.9),(0,14,7.4),24,(0,13,6.8),6); saca('puerta_cerca',mas={'cria':C})
+    else: camara((0,-6,1.0),(0,12,6.5),24,(0,5,1.5),5); saca('puerta_a%d_b%d'%(round(ap*100),round(b*100)),mas={'cria':C} if C else {})
+if v=='abismo': # el océano real: k=sub (un sumergible con sus focos baja hacia la oscuridad) · k=sombra (más abajo, una forma inmensa, distinta de Cthulhu, apenas se adivina)
+    k=ARG.get('k','sub'); nueva((0,.008,.014),.02)
+    rejilla('talud',90,90,lambda u,w:(-60+120*u,10+90*w,-8-40*w**1.3+3*ruido(u*8,w*8)+.6*ruido(u*40,w*40)),M('tierra'))
+    pin=mat('casco',(.55,.45,.22),(.3,.24,.1),rug=.35,esc=6,bump=.2)
+    def sub(x,y,z):
+        cil((x,y,z),.9,4,pin,rot=(math.pi/2,0,0)); esf((x,y-2,z),.9,pin); esf((x,y+2,z),.9,M('hierro')); esf((x,y-2.6,z),.5,emis('cupula',(.8,.9,1),2))
+        for dx in(-.8,.8): luz('SPOT',(x+dx,y-2.4,z-.3),(x+dx*3,y-25,z-14),9000,(.85,.92,1),.2,28,.4); esf((x+dx,y-2.4,z-.3),.18,emis('foco',(1,.95,.85),40))
+        esf((x,y+2.9,z+.6),.12,emis('baliza',(1,.6,.2),30))
+    if k=='sub':
+        sub(1.5,26,-6); luz('POINT',(-1,22,-4),None,300,(.5,.7,.8),2); r=R(4)
+        for i in range(3): luz('SPOT',(r.uniform(-20,20),r.uniform(10,50),40),(r.uniform(-5,5),30,-20),20000,(.3,.6,.75),.6,8,.5)
+        humo(.028,(.35,.62,.7),(0,40,-15),(140,140,80),.7); camara((-4,15,-2.5),(1.5,30,-10),30,(1.5,26,-6),7); saca('abismo_sub')
+    else:
+        sub(-3,22,-5); pk=mat('piel_x',(.02,.02,.025),(.004,.004,.006),rug=.2,rug2=.5,esc=3,bump=.9,besc=40,spec=.9); r=R(66)
+        bulto((4,95,-38),(30,22,18),pk,.25,1.2,9,60,40)
+        for i in range(16): a=i/16*6.28; tentaculo2((4+24*math.cos(a),80,-38+14*math.sin(a)),(math.cos(a)*.8,-1,math.sin(a)*.8),r.uniform(40,70),3.5,pk,i*5+1,rizo=r.uniform(1.5,3)*(1 if i%2 else -1),peso=.02,vent=False)
+        luz('AREA',(4,160,-20),(4,95,-38),70000,(.25,.5,.6),80); humo(.03,(.3,.58,.66),(0,60,-25),(200,200,100),.7)
+        camara((-6,2,0),(-1,40,-18),28,(-3,22,-10),9); saca('abismo_sombra')
+if v=='calamar': # un calamar de las profundidades en silueta, iluminado de lado por un foco (animal real, sin rasgos de ninguna marca)
+    nueva((0,.008,.014),.02); pc=mat('calamar',(.14,.05,.05),(.05,.015,.02),rug=.25,rug2=.5,esc=5,bump=.6,besc=50,spec=.9,sss=.05)
+    bulto((0,4,0),(1.1,3.6,1.1),pc,.08,1.0,3,48,30); bulto((0,7.2,0),(2.3,.9,.12),pc,.1,1.2,4,30,16); bulto((0,.1,0),(.95,1.1,.95),pc,.1,1.5,5,30,20)
+    for kx in(-1,1): esf((kx*.82,-.1,.15),.32,mat('ojo_c',(.01,.01,.012),rug=.05,spec=1),(.4,1,1))
+    for i in range(8): a=i/8*6.28; tentaculo2((.5*math.cos(a),-.8,.5*math.sin(a)),(.35*math.cos(a),-1,.35*math.sin(a)),4.2+.6*math.sin(i*1.7),.24,pc,i*9+2,rizo=1.6*(1 if i%2 else -1),peso=.03)
+    for kx in(-1,1): tentaculo2((kx*.3,-.9,-.2),(kx*.25,-1,-.1),11,.11,pc,40+kx,rizo=.9*kx,peso=.015,n=30)
+    luz('SPOT',(-9,-6,4),(0,1,0),14000,(.8,.9,1),.3,26,.5); luz('AREA',(4,14,6),(0,2,0),600,(.3,.55,.65),8)
+    humo(.03,(.35,.62,.7),(0,0,0),(60,60,40),.7); camara((9,-11,-2.5),(0,-.5,0),38,(0,0,0),6); saca('calamar')

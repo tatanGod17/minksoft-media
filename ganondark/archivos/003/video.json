@@ -119,6 +119,16 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
+   "say": "Desde el fondo envía sueños a los más sensibles… para que, cuando las estrellas estén en posición, sus fieles lo liberen.",
+   "pre": 0.3
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
    "say": "En marzo de 1925, unos marineros llegan a esas coordenadas…",
    "pre": 0.6
   },
@@ -150,7 +160,7 @@
    "text": "",
    "captions": true,
    "say": "Y algo sale.",
-   "pre": 1.1
+   "pre": 2.2
   },
   {
    "type": "statement",
@@ -160,7 +170,7 @@
    "text": "",
    "captions": true,
    "say": "Solo uno vuelve con vida.",
-   "pre": 1.6
+   "pre": 2.4
   },
   {
    "type": "statement",
@@ -179,7 +189,28 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
-   "say": "Es ficción. Pero en 1997, en el Pacífico Sur, se grabó un sonido gigantesco: el Bloop.",
+   "say": "Es ficción. Pero más del ochenta por ciento del océano real sigue sin explorar.",
+   "pre": 0.9,
+   "caption": "Es ficción. Pero más del 80 % del océano real sigue sin explorar."
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "El calamar gigante no se filmó vivo en su hábitat hasta 2012… y el colosal, hasta 2025.",
+   "pre": 0.3
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "Lo que se hundió puede volver a subir…",
    "pre": 0.9
   },
   {
@@ -189,18 +220,8 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
-   "say": "La ciencia lo explicó: un iceberg rompiéndose en la Antártida.",
-   "pre": 0.15
-  },
-  {
-   "type": "statement",
-   "bg": "cine_cosmos",
-   "trans": "fundido",
-   "cam": "fijo",
-   "text": "",
-   "captions": true,
-   "say": "Aun así… lo que se hundió, puede volver a subir.",
-   "pre": 0.9
+   "say": "y en un mar tan inmenso… quizá algo igual, o peor, todavía espera.",
+   "pre": 0.3
   }
  ]
 }

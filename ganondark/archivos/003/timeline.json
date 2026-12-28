@@ -1,5 +1,5 @@
 {
- "total": 90.736,
+ "total": 107.424,
  "fps": 60,
  "scenes": [
   {
@@ -54,12 +54,12 @@
    "caps": [
     {
      "t": 6.24,
-     "d": 2.75,
+     "d": 2.73,
      "text": "En un relato de 1928,"
     },
     {
-     "t": 9.08,
-     "d": 1.85,
+     "t": 9.06,
+     "d": 1.87,
      "text": "el escritor Lovecraft"
     },
     {
@@ -306,24 +306,75 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
+   "say": "Desde el fondo envía sueños a los más sensibles… para que, cuando las estrellas estén en posición, sus fieles lo liberen.",
+   "pre": 0.3,
+   "start": 48.691,
+   "dur": 10.038,
+   "events": [],
+   "caps": [
+    {
+     "t": 48.94,
+     "d": 1.47,
+     "text": "Desde el fondo envía"
+    },
+    {
+     "t": 50.46,
+     "d": 2.01,
+     "text": "sueños a los más sensibles…"
+    },
+    {
+     "t": 52.64,
+     "d": 0.87,
+     "text": "para que,"
+    },
+    {
+     "t": 53.8,
+     "d": 1.25,
+     "text": "cuando las estrellas estén"
+    },
+    {
+     "t": 55.1,
+     "d": 1.17,
+     "text": "en posición,"
+    },
+    {
+     "t": 56.56,
+     "d": 0.97,
+     "text": "sus fieles"
+    },
+    {
+     "t": 57.58,
+     "d": 1.06,
+     "text": "lo liberen."
+    }
+   ],
+   "musica": "suspenso"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
    "say": "En marzo de 1925, unos marineros llegan a esas coordenadas…",
    "pre": 0.6,
-   "start": 48.691,
+   "start": 58.729,
    "dur": 5.134,
    "events": [],
    "caps": [
     {
-     "t": 49.26,
+     "t": 59.3,
      "d": 1.73,
      "text": "En marzo de 1925,"
     },
     {
-     "t": 51.04,
+     "t": 61.08,
      "d": 1.17,
      "text": "unos marineros llegan a"
     },
     {
-     "t": 52.26,
+     "t": 62.3,
      "d": 1.42,
      "text": "esas coordenadas…"
     }
@@ -339,27 +390,27 @@
    "captions": true,
    "say": "y ven surgir la ciudad del agua. Ángulos que no deberían existir.",
    "pre": 0.15,
-   "start": 53.825,
+   "start": 63.863,
    "dur": 5.295,
    "events": [],
    "caps": [
     {
-     "t": 53.94,
+     "t": 63.98,
      "d": 1.01,
      "text": "y ven surgir la"
     },
     {
-     "t": 55.0,
+     "t": 65.04,
      "d": 1.33,
      "text": "ciudad del agua."
     },
     {
-     "t": 56.42,
+     "t": 66.46,
      "d": 0.81,
      "text": "Ángulos que"
     },
     {
-     "t": 57.28,
+     "t": 67.32,
      "d": 1.76,
      "text": "no deberían existir."
     }
@@ -374,12 +425,12 @@
    "captions": true,
    "say": "Abren la puerta.",
    "pre": 0.9,
-   "start": 59.119,
+   "start": 69.157,
    "dur": 2.102,
    "events": [],
    "caps": [
     {
-     "t": 60.02,
+     "t": 70.06,
      "d": 1.16,
      "text": "Abren la puerta."
     }
@@ -394,13 +445,13 @@
    "text": "",
    "captions": true,
    "say": "Y algo sale.",
-   "pre": 1.1,
-   "start": 61.221,
-   "dur": 2.158,
+   "pre": 2.2,
+   "start": 71.259,
+   "dur": 3.258,
    "events": [],
    "caps": [
     {
-     "t": 62.3,
+     "t": 73.44,
      "d": 1.04,
      "text": "Y algo sale."
     }
@@ -415,13 +466,13 @@
    "text": "",
    "captions": true,
    "say": "Solo uno vuelve con vida.",
-   "pre": 1.6,
-   "start": 63.379,
-   "dur": 3.39,
+   "pre": 2.4,
+   "start": 74.517,
+   "dur": 4.19,
    "events": [],
    "caps": [
     {
-     "t": 65.0,
+     "t": 76.94,
      "d": 1.62,
      "text": "Solo uno vuelve con vida."
     }
@@ -436,22 +487,22 @@
    "captions": true,
    "say": "Embistió a la criatura con el barco… y la vio rehacerse.",
    "pre": 0.3,
-   "start": 66.769,
+   "start": 78.707,
    "dur": 4.377,
    "events": [],
    "caps": [
     {
-     "t": 67.04,
+     "t": 78.98,
      "d": 1.15,
      "text": "Embistió a la criatura"
     },
     {
-     "t": 68.24,
-     "d": 1.15,
+     "t": 80.18,
+     "d": 1.13,
      "text": "con el barco…"
     },
     {
-     "t": 69.56,
+     "t": 81.5,
      "d": 1.5,
      "text": "y la vio rehacerse."
     }
@@ -464,36 +515,32 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
-   "say": "Es ficción. Pero en 1997, en el Pacífico Sur, se grabó un sonido gigantesco: el Bloop.",
+   "say": "Es ficción. Pero más del ochenta por ciento del océano real sigue sin explorar.",
    "pre": 0.9,
-   "start": 71.146,
-   "dur": 10.32,
+   "caption": "Es ficción. Pero más del 80 % del océano real sigue sin explorar.",
+   "start": 83.084,
+   "dur": 6.182,
    "events": [],
    "caps": [
     {
-     "t": 72.02,
-     "d": 1.35,
+     "t": 83.98,
+     "d": 1.23,
      "text": "Es ficción."
     },
     {
-     "t": 73.58,
-     "d": 2.37,
-     "text": "Pero en 1997,"
+     "t": 85.34,
+     "d": 0.52,
+     "text": "Pero más del"
     },
     {
-     "t": 76.0,
-     "d": 1.51,
-     "text": "en el Pacífico Sur,"
+     "t": 85.9,
+     "d": 1.91,
+     "text": "80 % del océano real"
     },
     {
-     "t": 77.68,
-     "d": 2.55,
-     "text": "se grabó un sonido gigantesco:"
-    },
-    {
-     "t": 80.36,
-     "d": 1.0,
-     "text": "el Bloop."
+     "t": 87.86,
+     "d": 1.36,
+     "text": "sigue sin explorar."
     }
    ],
    "musica": "investiga"
@@ -505,26 +552,36 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
-   "say": "La ciencia lo explicó: un iceberg rompiéndose en la Antártida.",
-   "pre": 0.15,
-   "start": 81.466,
-   "dur": 4.934,
+   "say": "El calamar gigante no se filmó vivo en su hábitat hasta 2012… y el colosal, hasta 2025.",
+   "pre": 0.3,
+   "start": 89.266,
+   "dur": 8.286,
    "events": [],
    "caps": [
     {
-     "t": 81.58,
-     "d": 1.57,
-     "text": "La ciencia lo explicó:"
+     "t": 89.54,
+     "d": 1.07,
+     "text": "El calamar gigante no"
     },
     {
-     "t": 83.48,
-     "d": 1.61,
-     "text": "un iceberg rompiéndose en"
+     "t": 90.66,
+     "d": 0.95,
+     "text": "se filmó vivo en"
     },
     {
-     "t": 85.14,
-     "d": 1.18,
-     "text": "la Antártida."
+     "t": 91.66,
+     "d": 2.37,
+     "text": "su hábitat hasta 2012…"
+    },
+    {
+     "t": 94.3,
+     "d": 1.19,
+     "text": "y el colosal,"
+    },
+    {
+     "t": 95.54,
+     "d": 1.94,
+     "text": "hasta 2025."
     }
    ]
   },
@@ -535,29 +592,65 @@
    "cam": "fijo",
    "text": "",
    "captions": true,
-   "say": "Aun así… lo que se hundió, puede volver a subir.",
+   "say": "Lo que se hundió puede volver a subir…",
    "pre": 0.9,
-   "start": 86.4,
-   "dur": 4.337,
+   "start": 97.551,
+   "dur": 3.237,
    "events": [],
    "caps": [
     {
-     "t": 87.26,
-     "d": 0.91,
-     "text": "Aun así…"
+     "t": 98.46,
+     "d": 0.77,
+     "text": "Lo que se hundió"
     },
     {
-     "t": 88.26,
-     "d": 1.01,
-     "text": "lo que se hundió,"
-    },
-    {
-     "t": 89.32,
-     "d": 1.36,
-     "text": "puede volver a subir."
+     "t": 99.28,
+     "d": 1.44,
+     "text": "puede volver a subir…"
     }
    ],
    "musica": "misterio"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cosmos",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "captions": true,
+   "say": "y en un mar tan inmenso… quizá algo igual, o peor, todavía espera.",
+   "pre": 0.3,
+   "start": 100.788,
+   "dur": 6.636,
+   "events": [],
+   "caps": [
+    {
+     "t": 101.04,
+     "d": 0.63,
+     "text": "y en un mar"
+    },
+    {
+     "t": 101.72,
+     "d": 1.31,
+     "text": "tan inmenso…"
+    },
+    {
+     "t": 103.32,
+     "d": 1.85,
+     "text": "quizá algo igual,"
+    },
+    {
+     "t": 105.22,
+     "d": 0.83,
+     "text": "o peor,"
+    },
+    {
+     "t": 106.1,
+     "d": 1.26,
+     "text": "todavía espera."
+    }
+   ],
+   "musica": "vacio"
   }
  ],
  "meta": {
