@@ -531,6 +531,70 @@
         const q = (t * 2.2) % 11; Q('.pieza')[0].setAttribute('transform', `translate(0,${Math.min(9, Math.floor(q)) * cw})`);
         Q('.linea')[0].setAttribute('opacity', q > 9.6 ? f(0.85 * Math.abs(Math.sin(t * 20))) : 0);
         Q('.wv').forEach((e, k) => { const r = ((t * 1.6 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - r) : 0); e.setAttribute('transform', `translate(0,0)`) }) };
+    } else if (t0 === 'estuche_juego' || t0 === 'regalo') {
+      // estuche_juego (2026-12-28): estuche de videojuego genérico, sin marca ni logos (portada propia con montañas y estrellas). El disco sale por la derecha
+      //   y gira con un brillo de arcoíris. contenido:"disco" (por defecto) | "codigo" (tarjeta de descarga con un código, sin disco); tachado:true = ✕ roja sobre el disco.
+      //   ~460 de alto a escala 1. sale:false = el disco ya está afuera desde el cuadro 0.
+      // regalo (2026-12-28): caja de regalo con moño dorado. abierto:true = la tapa vuela y el papel queda roto, y sale el contenido: "estuche" | "cartucho" (gris, genérico) | "codigo".
+      //   retro:true = colores cálidos desteñidos y grano, como una foto de 1998. color = papel. ~520 de alto a escala 1 (cerrado ~330).
+      const retro = !!s.retro, W2 = (c) => retro ? shade(c, 0.85) : c;
+      const est = (x, y, k, cont, tach) => { // estuche con pies del estuche en (x,y)
+        const cw = 300 * k, chh = 400 * k, x0 = x - cw / 2, y0 = y - chh;
+        let g = `<g class="dsc" data-cx="${f(x + 30 * k)}" data-cy="${f(y0 + chh * 0.45)}" data-k="${k}">`;
+        if (cont === 'codigo') g += `<g class="dsci"><rect x="${f(x - 110 * k)}" y="${f(y0 + chh * 0.25)}" width="${f(240 * k)}" height="${f(150 * k)}" rx="${f(14 * k)}" fill="#f4f6fb" stroke="${W2(C.oro)}" stroke-width="${f(6 * k)}"/><text x="${f(x + 10 * k)}" y="${f(y0 + chh * 0.25 + 58 * k)}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${f(30 * k)}" fill="${C.navy}">CÓDIGO</text><text x="${f(x + 10 * k)}" y="${f(y0 + chh * 0.25 + 108 * k)}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="${f(26 * k)}" fill="#5a6488">X7K2-9QPL</text></g>`;
+        else g += `<g class="dsci"><circle cx="${f(x)}" cy="${f(y0 + chh * 0.45)}" r="${f(150 * k)}" fill="${retro ? '#c9c2ad' : '#dfe6f5'}" stroke="#9aa7c7" stroke-width="${f(4 * k)}"/><g class="iri"><path d="M${f(x)},${f(y0 + chh * 0.45)} L${f(x + 150 * k)},${f(y0 + chh * 0.45 - 40 * k)} A${f(150 * k)},${f(150 * k)} 0 0 1 ${f(x + 130 * k)},${f(y0 + chh * 0.45 + 75 * k)}Z" fill="${C.cel}" opacity=".7"/><path d="M${f(x)},${f(y0 + chh * 0.45)} L${f(x - 150 * k)},${f(y0 + chh * 0.45 + 40 * k)} A${f(150 * k)},${f(150 * k)} 0 0 1 ${f(x - 130 * k)},${f(y0 + chh * 0.45 - 75 * k)}Z" fill="#ffb3d1" opacity=".55"/><path d="M${f(x)},${f(y0 + chh * 0.45)} L${f(x + 40 * k)},${f(y0 + chh * 0.45 + 145 * k)} A${f(150 * k)},${f(150 * k)} 0 0 1 ${f(x - 60 * k)},${f(y0 + chh * 0.45 + 137 * k)}Z" fill="#ffe28a" opacity=".6"/></g><circle cx="${f(x)}" cy="${f(y0 + chh * 0.45)}" r="${f(48 * k)}" fill="#c9d1e8"/><circle cx="${f(x)}" cy="${f(y0 + chh * 0.45)}" r="${f(20 * k)}" fill="${C.navy}"/></g>`;
+        const tg = !tach ? '' : `<path class="tach" d="M${f(x - 120 * k + 150 * k)},${f(y0 + chh * 0.45 - 120 * k)} l${f(240 * k)},${f(240 * k)} M${f(x + 120 * k + 150 * k)},${f(y0 + chh * 0.45 - 120 * k)} l${f(-240 * k)},${f(240 * k)}" stroke="#e5484d" stroke-width="${f(30 * k)}" stroke-linecap="round"/>`;
+        g += `</g><rect x="${f(x0)}" y="${f(y0)}" width="${f(cw)}" height="${f(chh)}" rx="${f(16 * k)}" fill="${W2('#1b2a6b')}" stroke="#0a0e24" stroke-width="${f(8 * k)}"/><rect x="${f(x0 + 18 * k)}" y="${f(y0 + 22 * k)}" width="${f(cw - 36 * k)}" height="${f(chh - 44 * k)}" rx="${f(10 * k)}" fill="${W2('#24378a')}"/><path d="M${f(x0 + 18 * k)},${f(y0 + chh - 22 * k)} L${f(x0 + 18 * k)},${f(y0 + chh * 0.62)} L${f(x - 40 * k)},${f(y0 + chh * 0.42)} L${f(x + 10 * k)},${f(y0 + chh * 0.52)} L${f(x + 70 * k)},${f(y0 + chh * 0.34)} L${f(x0 + cw - 18 * k)},${f(y0 + chh * 0.56)} L${f(x0 + cw - 18 * k)},${f(y0 + chh - 22 * k)}Z" fill="${W2('#101943')}"/><path d="M${f(x + 70 * k)},${f(y0 + chh * 0.34)} l${f(-22 * k)},${f(30 * k)} l${f(44 * k)},0Z" fill="#f4f6fb"/><circle cx="${f(x0 + cw - 70 * k)}" cy="${f(y0 + 90 * k)}" r="${f(30 * k)}" fill="${W2(C.oro)}"/>${[[-90, 80], [-40, 130], [30, 70]].map(p => `<circle cx="${f(x + p[0] * k)}" cy="${f(y0 + p[1] * k)}" r="${f(6 * k)}" fill="#fff"/>`).join('')}<rect x="${f(x0 + 40 * k)}" y="${f(y0 + chh - 74 * k)}" width="${f(cw - 80 * k)}" height="${f(28 * k)}" rx="${f(8 * k)}" fill="${W2(C.oro)}" opacity=".9"/>` + tg;
+        return g;
+      };
+      const cartu = (x, y, k) => `<g><path d="M${f(x - 130 * k)},${f(y - 300 * k)} L${f(x + 130 * k)},${f(y - 300 * k)} L${f(x + 130 * k)},${f(y - 40 * k)} L${f(x + 105 * k)},${f(y)} L${f(x - 105 * k)},${f(y)} L${f(x - 130 * k)},${f(y - 40 * k)}Z" fill="${W2('#8d93a6')}" stroke="#4a5068" stroke-width="${f(7 * k)}"/><rect x="${f(x - 95 * k)}" y="${f(y - 260 * k)}" width="${f(190 * k)}" height="${f(150 * k)}" rx="${f(10 * k)}" fill="${W2('#24378a')}"/><path d="M${f(x - 95 * k)},${f(y - 120 * k)} L${f(x - 40 * k)},${f(y - 180 * k)} L${f(x)},${f(y - 150 * k)} L${f(x + 50 * k)},${f(y - 200 * k)} L${f(x + 95 * k)},${f(y - 140 * k)} L${f(x + 95 * k)},${f(y - 110 * k)} L${f(x - 95 * k)},${f(y - 110 * k)}Z" fill="${W2('#101943')}"/><circle cx="${f(x + 55 * k)}" cy="${f(y - 225 * k)}" r="${f(16 * k)}" fill="${W2(C.oro)}"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${f(x - 80 * k)}" y="${f(y - 90 * k + i * 14 * k)}" width="${f(160 * k)}" height="${f(6 * k)}" rx="${f(3 * k)}" fill="#6d7388"/>`).join('')}</g>`;
+      if (t0 === 'estuche_juego') {
+        h = `<g class="ej">${est(0, 0, 1, s.contenido || 'disco', s.tachado)}</g>`; box = [-200, -480, 560, 490];
+      } else {
+        const pc = W2(c1 || '#d94a4a'), pd = shade(pc, 0.72), cont = s.contenido || 'estuche', ab = !!s.abierto;
+        const rib = W2(C.oro);
+        let inner = '';
+        if (ab) inner = `<g class="cont">${cont === 'cartucho' ? cartu(0, -170, 0.9) : cont === 'codigo' ? `<rect x="-130" y="-420" width="260" height="170" rx="16" fill="#f4f6fb" stroke="${rib}" stroke-width="7"/><text x="0" y="-354" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="34" fill="${C.navy}">CÓDIGO</text><text x="0" y="-298" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="30" fill="#5a6488">X7K2-9QPL</text>` : est(0, -150, 0.8, 'nada', false)}</g>`;
+        const torn = ab ? `<path d="M-200,-250 l30,-26 l26,22 l30,-30 l24,26 l34,-24 l22,20 l30,-28 l26,24 l30,-22 l28,26 l20,-18 L200,-250Z" fill="${pd}"/>` : '';
+        h = `<g class="rg"><ellipse cx="0" cy="0" rx="230" ry="26" fill="#000" opacity=".25"/>${inner}<rect x="-200" y="-250" width="400" height="250" rx="14" fill="${pc}" stroke="${pd}" stroke-width="8"/>${torn}<rect x="-26" y="-250" width="52" height="250" fill="${rib}"/>${[...Array(9)].map((_, i) => `<circle cx="${-160 + i * 40}" cy="${-200 + (i % 3) * 60}" r="7" fill="#fff" opacity=".35"/>`).join('')}
+          <g class="tapa"><rect x="-222" y="-312" width="444" height="70" rx="12" fill="${pc}" stroke="${pd}" stroke-width="8"/><rect x="-26" y="-312" width="52" height="70" fill="${rib}"/><path d="M0,-312 C-40,-400 -150,-390 -110,-330 C-90,-305 -40,-312 0,-312Z M0,-312 C40,-400 150,-390 110,-330 C90,-305 40,-312 0,-312Z" fill="${rib}" stroke="${shade(C.oro, 0.7)}" stroke-width="6"/><circle cx="0" cy="-316" r="20" fill="${shade(C.oro, 0.85)}"/></g>
+          ${retro ? [...Array(60)].map((_, i) => `<circle class="gr" cx="${f(((i * 97) % 500) - 250)}" cy="${f(-((i * 61) % 560))}" r="2.2" fill="#fff4d6" opacity=".25"/>`).join('') : ''}</g>`;
+        box = [-260, -620, 520, 650];
+      }
+      upd = (Q, lt, t) => {
+        const sale = s.sale === false ? 1 : Math.max(0, Math.min(1, (lt - 0.15) / 0.6)), e = 1 - (1 - sale) ** 3;
+        Q('.dsc').forEach(g => { const k = +g.dataset.k; const di = g.querySelector('.dsci'); const iri = g.querySelector('.iri'); di.setAttribute('transform', `translate(${f(e * 150 * k)},0)`); if (iri) iri.setAttribute('transform', `rotate(${f(t * 140)} ${g.dataset.cx - 30 * k} ${g.dataset.cy})`); });
+        Q('.tach').forEach(ta => { const q = Math.max(0, Math.min(1, (lt - 0.8) / 0.25)); ta.setAttribute('opacity', f(q)) });
+        const tp = Q('.tapa')[0]; if (tp) { const q = s.abierto ? (s.sale === false ? 1 : Math.max(0, Math.min(1, (lt - 0.1) / 0.5))) : 0; tp.setAttribute('transform', `translate(${f(q * 170)},${f(-q * 190 + q * q * 40)}) rotate(${f(q * 28)} 0 -280)`) }
+        const ct = Q('.cont')[0]; if (ct) { const q = s.sale === false ? 1 : Math.max(0, Math.min(1, (lt - 0.3) / 0.6)); ct.setAttribute('transform', `translate(0,${f((1 - (1 - q) ** 3) * -60 + (1 - q) * 120)})`); ct.setAttribute('opacity', f(Math.min(1, q * 3))) }
+        const rg = Q('.rg')[0]; if (rg && !s.abierto) rg.setAttribute('transform', `rotate(${f(Math.sin(t * 9) * (((t % 2) < 0.5) ? 3 : 0))} 0 0)`);
+        Q('.gr').forEach((g, i) => g.setAttribute('opacity', f(0.1 + 0.25 * Math.abs(Math.sin(t * 17 + i)))));
+      };
+    } else if (t0 === 'post_red') {
+      // publicación de red social genérica (2026-12-28), sin logos de ninguna red: avatar con un control dorado, nombre, usuario, texto y contador de likes.
+      // nombre, usuario, lineas:[…], likes (número final), desde (0), t_likes (s, 2), mas:true (+), respuesta:"@cuenta" (línea «Respondiendo a…»),
+      // eliminado:true + t_eliminar (s) = la tarjeta se apaga y aparece «Esta publicación fue eliminada». Ancho 780 a escala 1; pies abajo al centro.
+      const L = s.lineas || [s.texto || ''], Hc = 250 + L.length * 52 + (s.respuesta ? 44 : 0);
+      const T = (x, y, t, sz, c, w, a) => `<text x="${x}" y="${y}" font-family="Poppins" font-weight="${w || 600}" font-size="${sz}" fill="${c}"${a ? ` text-anchor="${a}"` : ''}>${String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+      const y0 = -Hc; let yy = y0 + 70;
+      h = `<g class="pr"><rect x="-384" y="${y0 + 8}" width="780" height="${Hc}" rx="34" fill="#000" opacity=".25"/><rect x="-390" y="${y0}" width="780" height="${Hc}" rx="34" fill="#ffffff" stroke="#d5dbec" stroke-width="4"/>
+        <circle cx="-318" cy="${y0 + 70}" r="44" fill="${s.color_avatar || C.navy2}"/><g transform="translate(-318,${y0 + 70})"><rect x="-26" y="-14" width="52" height="28" rx="14" fill="${C.oro}"/><path d="M-14,-5 v10 M-19,0 h10" stroke="${C.navy}" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="-3" r="3.5" fill="${C.navy}"/><circle cx="18" cy="4" r="3.5" fill="${C.navy}"/></g>
+        ${T(-256, y0 + 62, s.nombre || 'Cuenta', 34, C.navy, 800)}${T(-256, y0 + 102, (s.usuario || '@cuenta') + (s.fecha ? ' · ' + s.fecha : ''), 26, '#7a84a6', 600)}`;
+      yy = y0 + 170; if (s.respuesta) { h += T(-350, yy - 8, 'Respondiendo a ' + s.respuesta, 26, '#4a7be0', 600); yy += 44 }
+      L.forEach((ln, i) => { h += T(-350, yy + i * 52, ln, 38, '#1d2240', 700) });
+      const yb = y0 + Hc - 50;
+      h += `<rect x="-390" y="${yb - 52}" width="780" height="3" fill="#e3e7f2"/><g class="hrt" transform="translate(-320,${yb})"><path d="M0,10 C-30,-14 -26,-40 -8,-40 C0,-40 0,-32 0,-30 C0,-32 0,-40 8,-40 C26,-40 30,-14 0,10Z" fill="#e5484d" transform="translate(0,-8) scale(1.1)"/></g>${T(-282, yb + 2, '0', 34, '#e5484d', 800).replace('<text', '<text class="lk"')}
+        <g transform="translate(130,${yb - 14})" stroke="#9aa3bf" stroke-width="5" fill="none"><path d="M-22,-14 h44 a10,10 0 0 1 10,10 v18 a10,10 0 0 1 -10,10 h-24 l-14,12 v-12 h-6 a10,10 0 0 1 -10,-10 v-18 a10,10 0 0 1 10,-10Z"/></g><g transform="translate(260,${yb - 14})" stroke="#9aa3bf" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-24,-8 l10,-10 l10,10 M-14,-18 v26 h22 M24,8 l-10,10 l-10,-10 M14,18 v-26 h-22"/></g>
+        ${s.eliminado ? `<g class="del" opacity="0"><rect x="-390" y="${y0}" width="780" height="${Hc}" rx="34" fill="#e9ecf4" opacity=".93"/><rect x="-330" y="${y0 + Hc / 2 - 50}" width="660" height="100" rx="20" fill="#d5dbec"/><circle cx="-270" cy="${y0 + Hc / 2}" r="26" fill="none" stroke="#7a84a6" stroke-width="7"/><path d="M-288,${y0 + Hc / 2 + 18} l36,-36" stroke="#7a84a6" stroke-width="7"/>${T(20, y0 + Hc / 2 + 12, 'Publicación eliminada', 36, '#5a6488', 800, 'middle')}</g>` : ''}</g>`;
+      box = [-420, y0 - 30, 840, Hc + 60];
+      const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      upd = (Q, lt, t) => {
+        const tl = s.t_likes ?? 2, q = Math.max(0, Math.min(1, (lt - 0.2) / tl)), e = 1 - (1 - q) ** 2.4, n = (s.desde || 0) + ((s.likes || 0) - (s.desde || 0)) * e;
+        const lk = Q('.lk')[0]; if (lk) lk.textContent = fmt(n) + (s.mas && q >= 1 ? '+' : '');
+        const hr = Q('.hrt')[0]; if (hr) { const p = q < 1 && q > 0 ? 1 + 0.18 * Math.abs(Math.sin(lt * 14)) : 1; hr.setAttribute('transform', hr.getAttribute('transform').replace(/ scale\([^)]*\)/, '') + ` scale(${f(p)})`) }
+        const d = Q('.del')[0]; if (d) d.setAttribute('opacity', f(Math.max(0, Math.min(1, (lt - (s.t_eliminar ?? 0)) / 0.3))));
+        const pr = Q('.pr')[0]; const a = Math.max(0, Math.min(1, lt / 0.35)); pr.setAttribute('transform', `translate(0,${f((1 - a) * 60)})`); pr.setAttribute('opacity', f(a));
+      };
     } else if (t0 === 'pinguino') {
       h = `<g class="pg"><ellipse cx="-40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="40" cy="-8" rx="36" ry="14" fill="#f08a24"/><ellipse cx="0" cy="-200" rx="110" ry="180" fill="#1d2240"/><ellipse cx="0" cy="-170" rx="78" ry="140" fill="#f4f6fb"/><ellipse class="flL" cx="-108" cy="-200" rx="26" ry="80" fill="#1d2240"/><ellipse class="flR" cx="108" cy="-200" rx="26" ry="80" fill="#1d2240"/>${eye(-30, -300, 14)}${eye(30, -300, 14)}<path d="M-20,-272 L20,-272 L0,-246Z" fill="#f08a24"/><circle cx="-56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/><circle cx="56" cy="-250" r="12" fill="#ff8a8a" opacity=".35"/></g>`;
       box = [-170, -400, 340, 410];
@@ -539,7 +603,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {

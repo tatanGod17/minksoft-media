@@ -1119,8 +1119,48 @@
     } };
   }
 
+  // ---------- sala de Navidad de noche (2026-12-28): árbol con luces y estrella a la izquierda, regalos debajo, ventana con nieve a la derecha,
+  // guirnalda de bombillos arriba, chimenea con medias y alfombra. Árbol x 90-520, y 560-1390; ventana x 640-1000, y 330-880; piso desde y 1390.
+  // "sala_navidad:vacio" = sin regalos bajo el árbol (para poner personajes u objetos ahí).
+  function sala_navidad(o, id) {
+    const r = R(61); const ROJO = '#d94a4a', VERDE = '#1f7a55';
+    let h = `<defs>${lg(id + 'wall', [[0, '#1f2c74'], [1, '#141d52']])}${lg(id + 'sky', [[0, '#070c2e'], [1, '#22337f']])}${rg(id + 'gl', '#ffd27a', 0.5)}${rg(id + 'fg', '#ff9a3a', 0.6)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}wall)"/>${[...Array(12)].map((_, i) => `<rect x="${i * 96}" y="0" width="3" height="1390" fill="#fff" opacity=".04"/>`).join('')}`;
+    // ventana con nieve
+    h += `<rect x="624" y="314" width="392" height="582" rx="10" fill="#0b1340"/><svg x="640" y="330" width="360" height="550" viewBox="0 0 360 550"><rect width="360" height="550" fill="url(#${id}sky)"/>${stars(r, 24, 300, 0, 360)}<circle cx="270" cy="100" r="40" fill="#fbeec2"/><path d="M0,470 L70,420 L140,470 L140,550 L0,550Z M170,450 L250,390 L330,450 L330,550 L170,550Z" fill="#0d1543"/><path d="M0,470 L70,420 L140,470 L130,474 L70,432 L10,474Z M170,450 L250,390 L330,450 L320,454 L250,402 L180,454Z" fill="#f4f8ff"/><rect class="hw" x="210" y="480" width="24" height="28" fill="${C.oro}"/><rect x="0" y="520" width="360" height="30" fill="#e6eeff"/>${[...Array(40)].map((_, i) => `<circle class="vfk" data-x="${f(r() * 360)}" data-y="${f(r() * 550)}" data-v="${f(30 + r() * 50)}" r="${f(1.5 + r() * 3)}" fill="#fff" opacity=".85"/>`).join('')}</svg><rect x="812" y="330" width="14" height="550" fill="#0b1340"/><rect x="640" y="598" width="360" height="12" fill="#0b1340"/><rect x="604" y="886" width="432" height="22" rx="8" fill="#3a2a1e"/>`;
+    // guirnalda de bombillos arriba
+    h += `<path d="M-20,250 Q540,360 1100,250" stroke="#0b1340" stroke-width="5" fill="none"/>`; for (let i = 0; i < 16; i++) { const q = i / 15, x = -20 + 1120 * q, y = 250 + 4 * 55 * q * (1 - q); h += `<circle class="lb" cx="${f(x)}" cy="${f(y + 14)}" r="12" fill="${[C.oro, ROJO, C.cel, '#7CFFB2'][i % 4]}"/>` }
+    // chimenea con medias (derecha, bajo la ventana)
+    h += `<g transform="translate(820,1390)"><rect x="-200" y="-400" width="400" height="400" fill="#7a3b2e"/>${[...Array(7)].map((_, i) => `<rect x="-200" y="${-400 + i * 58}" width="400" height="3" fill="#5a2a20"/>`).join('')}<rect x="-230" y="-430" width="460" height="40" rx="8" fill="#3a2a1e"/><rect x="-120" y="-280" width="240" height="280" rx="8" fill="#1a0f12"/><ellipse cx="0" cy="-40" rx="160" ry="120" fill="url(#${id}fg)"/><path class="fu" d="M-60,-10 Q-70,-90 -20,-140 Q-30,-80 10,-60 Q20,-130 50,-150 Q80,-70 60,-10Z" fill="#ffb13a"/><path class="fu2" d="M-30,-10 Q-30,-60 0,-90 Q10,-50 30,-40 Q40,-20 30,-10Z" fill="#ffe28a"/><rect x="-90" y="-22" width="180" height="22" rx="10" fill="#5a3a22"/>
+      ${[-140, -20, 100].map((x, i) => `<g class="med" data-x="${x + 20}"><path d="M${x},-390 h46 v70 q0,30 30,30 h20 q20,0 20,22 q0,24 -26,24 h-50 q-40,0 -40,-40Z" fill="${[ROJO, VERDE, ROJO][i]}"/><rect x="${x - 4}" y="-396" width="54" height="22" rx="6" fill="#f4f1e8"/></g>`).join('')}</g>`;
+    // árbol de Navidad (izquierda)
+    h += `<ellipse cx="300" cy="1000" rx="300" ry="420" fill="url(#${id}gl)"/>`;
+    const tr = [[300, 560], [420, 780], [370, 780], [470, 1010], [400, 1010], [520, 1300], [80, 1300], [200, 1010], [130, 1010], [230, 780], [180, 780]];
+    h += `<polygon points="${pts(tr)}" fill="${VERDE}"/><polygon points="${pts([[300, 560], [420, 780], [370, 780], [470, 1010], [400, 1010], [520, 1300], [300, 1300]])}" fill="#000" opacity=".15"/><rect x="275" y="1300" width="50" height="60" fill="#5a3a22"/>`;
+    h += `<path class="star" d="M300,500 L314,540 L356,540 L322,565 L335,606 L300,581 L265,606 L278,565 L244,540 L286,540Z" fill="${C.oro}" stroke="#fff4d6" stroke-width="3"/>`;
+    for (const [y, w] of [[720, 80], [920, 150], [1180, 210]]) { h += `<path d="M${300 - w},${y} Q300,${y + 60} ${300 + w},${y - 16}" stroke="${C.oro}" stroke-width="6" fill="none"/>`; for (let i = 0; i <= 5; i++) { const q = i / 5, x = 300 - w + 2 * w * q, yy = y + (1 - (2 * q - 1) ** 2) * 30 - q * 16; h += `<circle class="orn" cx="${f(x)}" cy="${f(yy + 12)}" r="12" fill="${[ROJO, C.cel, '#fff4d6'][i % 3]}"/>` } }
+    // piso y alfombra
+    h += `<rect x="0" y="1390" width="${W}" height="540" fill="#3a2a1e"/>${[...Array(9)].map((_, i) => `<rect x="0" y="${1420 + i * 58}" width="${W}" height="3" fill="#2a1d14"/>`).join('')}<ellipse cx="540" cy="1600" rx="500" ry="120" fill="${ROJO}" opacity=".55"/><ellipse cx="540" cy="1600" rx="440" ry="96" fill="none" stroke="${C.oro}" stroke-width="6" opacity=".6"/>`;
+    // regalos bajo el árbol
+    if (o.arg !== 'vacio') {
+      const gift = (x, y, w, hh, col, rib) => `<g><rect x="${x - w / 2}" y="${y - hh}" width="${w}" height="${hh}" rx="6" fill="${col}"/><rect x="${x - 9}" y="${y - hh}" width="18" height="${hh}" fill="${rib}"/><rect x="${x - w / 2}" y="${y - hh * 0.55}" width="${w}" height="16" fill="${rib}"/><path d="M${x},${y - hh} c-18,-34 -56,-30 -40,-6 c8,10 26,8 40,6Z M${x},${y - hh} c18,-34 56,-30 40,-6 c-8,10 -26,8 -40,6Z" fill="${rib}"/></g>`;
+      h += gift(150, 1410, 130, 110, ROJO, C.oro) + gift(290, 1420, 150, 90, C.cel, ROJO) + gift(430, 1405, 110, 130, C.oro, VERDE) + gift(220, 1440, 90, 70, VERDE, C.oro);
+    }
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.vfk').forEach((c, i) => { const x = +c.dataset.x, y = +c.dataset.y, v = +c.dataset.v; c.setAttribute('transform', `translate(${f(Math.sin(t + i) * 10)},${f(((y + t * v) % 570) - y - 10)})`); });
+        Q('.lb').forEach((e, i) => e.setAttribute('opacity', f(0.45 + 0.55 * Math.abs(Math.sin(t * 2.2 + i * 0.9)))));
+        Q('.orn').forEach((e, i) => e.setAttribute('opacity', f(0.7 + 0.3 * Math.sin(t * 3 + i))));
+        Q('.star')[0].setAttribute('transform', `translate(300,555) scale(${f(1 + 0.07 * Math.sin(t * 3))}) translate(-300,-555)`);
+        Q('.fu')[0].setAttribute('transform', `translate(0,-10) scale(1,${f(1 + 0.12 * Math.sin(t * 11))}) translate(0,10)`); Q('.fu2')[0].setAttribute('transform', `scale(${f(1 + 0.1 * Math.sin(t * 15))},1)`);
+        Q('.hw').forEach(e => e.setAttribute('opacity', Math.floor(t * 0.5) % 3 ? 1 : 0.3));
+      }
+    };
+  }
+
   const LIST = {
-    boda_virtual, lab_chip, campo, reino, sala_cine, edificio, parqueadero,
+    sala_navidad, boda_virtual, lab_chip, campo, reino, sala_cine, edificio, parqueadero,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,
     vikingo: (o, id) => mountains(o, id, true),
