@@ -94,6 +94,56 @@ def rotulos(a,t,i):
         if ('tx',k) not in _C: ta=q.get('tam',74); m=capa(lambda d:[d.text((W/2,q.get('y',850)+n*ta*1.4),l,font=F('inter-800.ttf' if ta>40 else 'inter-600.ttf',ta),fill=255,anchor='mm') for n,l in enumerate(q['lineas'])]); _C['tx',k]=(m,np.clip(cv2.GaussianBlur(cv2.dilate(m,np.ones((31,61))),(0,0),40),0,1))
         m,z=_C['tx',k]; a=pega(a*(1-.72*z[:,:,None]*al),m,COLS[q.get('color','hueso')],al*(1 if q.get('tam',74)>40 else .75))
     return a
+# ---------- capas animadas (30 cuadros/s): piezas RGBA renderizadas una vez y movidas aquí (ver LEEME.md)
+def carga4(n):
+    k=('4',n)
+    if k not in _C:
+        f=f'{G3D}/out/{n}.npy'
+        if os.path.exists(f): a=np.load(f).astype(np.float32)
+        else:
+            b=cv2.imread(f'{AQUI}/placas/{n}.webp',cv2.IMREAD_UNCHANGED)
+            if b is None: sys.exit(f'Falta la capa «{n}»')
+            al=b[:,:,3:4].astype(np.float32)/255; c=np.expm1(b[:,:,2::-1].astype(np.float32)/255*np.log1p(3200))/200; a=np.concatenate([c*al,al],2)
+        _C[k]=cv2.resize(a,DIM,interpolation=cv2.INTER_CUBIC if a.shape[0]<2112 else cv2.INTER_AREA).clip(0,None)
+    return _C[k]
+def quad_en(L,p):
+    for (p0,q0),(p1,q1) in zip(L,L[1:]):
+        if p<=p1+1e-9: u=(p-p0)/max(1e-9,p1-p0); return np.float32(q0)*(1-u)+np.float32(q1)*u
+    return np.float32(L[-1][1])
+def poli(q,blur=1.2):
+    m=np.zeros(DIM[::-1],np.float32); cv2.fillPoly(m,[np.int32(np.round(np.float32(q)*8))],1.,cv2.LINE_AA,3); return cv2.GaussianBlur(m,(0,0),blur)
+def compon(T,t,base):
+    C=T.get('capas')
+    if not C: return base
+    src=base.copy()
+    for c in C:
+        p=sm(lin(t,c['de'],c['a'])) if 'de' in c else 1.
+        if c.get('curva')=='entra': p=lin(t,c['de'],c['a'])**1.7
+        L=carga4(c['img'])
+        if 'quads' in c:   # pieza plana que gira: esquinas proyectadas desde Blender
+            q0=np.float32(c['quads'][0][1]); kk=('pm',c['img'],str(c['quads'][0][1]))
+            if kk not in _C: _C[kk]=L*poli(q0)[:,:,None]
+            Lw=cv2.warpPerspective(_C[kk],cv2.getPerspectiveTransform(q0,quad_en(c['quads'],p)),DIM,flags=cv2.INTER_LINEAR)
+        else:              # pieza que se acerca: escala desde el punto de fuga según la distancia real
+            if 'ondula' in c:
+                o=c['ondula']; w=np.clip((Yo2-o['de_y'])/(o['a_y']-o['de_y']),0,1)**1.3; f=o.get('fuerza',6)
+                L=cv2.remap(L,(Xo2+f*w*np.sin(Yo2*.018+t*2.1+Xo2*.006)).astype(np.float32),(Yo2+f*.4*w*np.sin(Xo2*.02+t*1.7)).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
+            d0,d1=c.get('distancia',[1,1]); sc=d1/(d0+(d1-d0)*p); fx,fy=c.get('fuga',[594,1056]); by=c.get('paso',0)*abs(math.sin(t*2.4))*sc
+            Lw=cv2.warpAffine(L,np.float32([[sc,0,fx*(1-sc)],[0,sc,fy*(1-sc)-by]]),DIM,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
+        if 'luz' in c: Lw[:,:,:3]*=val(c['luz'],p)
+        if 'niebla' in c:
+            nf=val(c['niebla'],p); col=np.float32(c.get('niebla_color',[.02,.05,.05])); Lw[:,:,:3]=Lw[:,:,:3]*(1-nf)+col*Lw[:,:,3:4]*nf
+        if 'recorte' in c:
+            r=c['recorte']; kk=('rc',str(r['quad']))
+            if kk not in _C: _C[kk]=poli(r['quad'],3)
+            m=_C[kk]+(1-_C[kk])*rp(p,r['hasta'][0],r['hasta'][1]); Lw=Lw*m[:,:,None]
+        src=Lw[:,:,:3]+src*(1-Lw[:,:,3:4])
+    e=T.get('encima')   # lo que va delante de todo (máscara del fondo): {"mascara":"..._m_gente"}
+    if e: m=carga(e['mascara'])[:,:,:1]; src=src*(1-m)+base*m
+    pv=T.get('previo')  # imagen inicial que se funde con la composición: {"img","de","a"}
+    if pv: k=rp(t,pv['de'],pv['a']); src=carga(pv['img'])*(1-k)+src*k
+    return src
+Yo2,Xo2=np.mgrid[0:DIM[1],0:DIM[0]].astype(np.float32)
 # ---------- una toma
 val=lambda v,u: v if not isinstance(v,list) else v[0]+(v[1]-v[0])*u     # [inicio, fin] o valor fijo
 def pinta(T,t,i,t1):
@@ -108,7 +158,7 @@ def pinta(T,t,i,t1):
             e=t-g
             if 0<e<2.6: on=on+1.2*np.exp(-e*1.1)*np.sin((Y-hz)*.060/(.35+p)-e*9)*np.clip(e*3,0,1)
         X=X+ag*(1.3+6*p)*(np.sin(Y*.085/(.3+p*1.6)+t*1.9)*.55+on*1.6); Y=Y+ag*(1+7*p)*(np.sin(Y*.05/(.3+p)+t*1.3+X*.004)*.4+on*.9)
-    im=toma(carga(n),(X,Y))
+    im=toma(compon(T,t,carga(n)),(X,Y))
     for c in T.get('cambios',[]):   # otra imagen del mismo encuadre: {"img","de","a","modo":"fundido|mancha","fuerza":1}
         k=lin(t,c['de'],c['a'])
         if k<=0: continue

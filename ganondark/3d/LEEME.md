@@ -30,3 +30,14 @@ Rostros realistas, animales, gente en movimiento o batallas: salen caros y se ve
 
 ## Cthulhu (A003 v2)
 El diseño oficial es `cthulhu2(x,y,z,s,alas,ojos)` en `nuevos.py` (escenarios `cth_*` e `idolo2`): úsalo siempre que vuelva la criatura, para que sea la misma en todas las tomas. `cthulhu()` (v1, caricaturesco) queda solo por las placas viejas.
+
+## Capas animadas (movimiento real a 30 cuadros/s) — obligatorio para lo que se mueve
+**Nunca** encadenes fotos con fundidos (`cambios`) para mostrar algo que se mueve (una puerta que se abre, una lágrima que cae, una criatura que sale): se ve «foto por foto». Animar todos los cuadros en Blender no es viable aquí (sin tarjeta gráfica, ~30 s por cuadro). Se hace por capas:
+1. Renderiza **una vez** cada pieza que se mueve, sola y con transparencia, con `saca_capa(nombre)` (en `nuevos.py`; RGBA lineal premultiplicado). El resto de la escena va con `visible_camera=False` (sigue dando luz y sombras) o `is_holdout=True` (lo que debe tapar a la pieza). Más el fondo sin la pieza (`saca`, con máscaras, p. ej. `gente` para lo que va delante).
+2. En la toma del guion: `"capas":[…]` (se dibujan en orden: la primera queda detrás), `"encima":{"mascara":"…_m_gente"}` (vuelve a poner delante lo del fondo) y `"previo":{"img","de","a"}` (imagen inicial que se funde con la composición).
+3. Cada capa: `img`, `de`, `a` (cuándo se mueve; `"curva":"entra"` acelera), y una de estas formas de moverse:
+   - **gira una pieza plana** (puerta, tapa, libro): `"quads":[[progreso,[[x,y]×4]],…]` — esquinas proyectadas desde la cámara de Blender (ejemplo: `v=puerta2 capa=hojas` guarda `puerta_quads.json`).
+   - **se acerca o se aleja**: `"distancia":[d_inicio,d_fin]` (metros a la cámara), `"fuga":[x,y]` (punto de fuga), `"paso":px` (balanceo al avanzar), `"ondula":{"de_y","a_y","fuerza"}` (tentáculos, telas, pelo).
+   - extras: `"luz":[a,b]`, `"niebla":[a,b]` + `"niebla_color"` (sale de la niebla), `"recorte":{"quad",[…],"hasta":[a,b]}` (queda dentro de un hueco hasta cruzarlo).
+4. Coordenadas en píxeles de 1188×2112. Ejemplo completo: la toma `puerta_fondo` de `../archivos/003/guion.json` (A003 v4). Las capas RGBA se guardan en `placas/` como webp con alfa (color en la misma escala logarítmica que las demás placas).
+5. Cada episodio de Archivos lleva al menos **un** momento con movimiento real hecho así (3-6 s), en el giro clave de la historia.

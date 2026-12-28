@@ -439,21 +439,62 @@ if v=='rlyeh2': # R'lyeh: muros inclinados que se cruzan en ángulos imposibles,
 # ===== A003 v3 (2026-12-27, pedido del usuario): la puerta se abre y la bestia sale; final en el abismo real =====
 def bisagra(c):
     o=bpy.data.objects.new('bisagra',None); bpy.context.collection.objects.link(o); o.location=c; return o
+def saca_capa(nom):
+    """capa con transparencia (RGBA premultiplicado, color lineal) para animar en el montaje"""
+    s=bpy.context.scene; s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; r=OUT+nom+'.exr'; s.render.filepath=r; t=time.time(); bpy.ops.render.render(write_still=True)
+    im=bpy.data.images.load(r); im.colorspace_settings.name='Non-Color'; q=np.empty(len(im.pixels),np.float32); im.pixels.foreach_get(q); w,h=im.size; q=q.reshape(h,w,4)[::-1]; bpy.data.images.remove(im); os.remove(r)
+    np.save(OUT+nom+'.npy',q.astype(np.float16)); print(nom,q.shape,'%.0f s'%(time.time()-t),flush=True)
+def objs_de(fn):
+    antes=set(bpy.data.objects); fn(); return [o for o in bpy.data.objects if o not in antes]
 if v=='puerta2': # la puerta de R'lyeh (mismo encuadre que rlyeh_puerta): ap=0…1 cuánto se abre · b=0…1 cuánto ha salido la criatura · k=cerca (sobre el hombro de los marineros)
-    ap=float(ARG.get('ap',0)); b=float(ARG.get('b',0)); k=ARG.get('k','ancho'); nueva((.01,.02,.02),.05); pv=piedra_v()
-    losas(-12,12,-4,14,1.8,'piedra',3); losas(-5.6,5.6,12.6,46,1.8,'piedra',5)
-    caja((-12.65,14,10),(14.7,3,22),pv); caja((12.65,14,10),(14.7,3,22),pv); caja((0,14,17.5),(10.8,3,9),pv,.05,(0,.03,0))
-    caja((-6.1,30,7),(1,32,15),pv); caja((6.1,30,7),(1,32,15),pv); caja((0,30,14.8),(13,32,1),pv); caja((0,46.5,7),(13,1,15),emis('fondo_n',(0,0,0),0))
+    # capa=fondo (abierta, sin hojas ni criatura; máscaras gente y hueco) | hojas (solo las hojas cerradas, RGBA + esquinas para girarlas) | cria (solo la criatura en el umbral, RGBA)
+    ap=float(ARG.get('ap',0)); b=float(ARG.get('b',0)); k=ARG.get('k','ancho'); capa=ARG.get('capa','')
+    if capa=='fondo': ap,b=1,0
+    if capa=='hojas': ap,b=0,0
+    if capa=='cria': ap,b=1,1
+    nueva((.01,.02,.02),.05); pv=piedra_v()
+    MUROS=objs_de(lambda:(losas(-12,12,-4,14,1.8,'piedra',3),losas(-5.6,5.6,12.6,46,1.8,'piedra',5),caja((-12.65,14,10),(14.7,3,22),pv),caja((12.65,14,10),(14.7,3,22),pv),caja((0,14,17.5),(10.8,3,9),pv,.05,(0,.03,0))))
+    HUECO=objs_de(lambda:(caja((-6.1,30,7),(1,32,15),pv),caja((6.1,30,7),(1,32,15),pv),caja((0,30,14.8),(13,32,1),pv),caja((0,46.5,7),(13,1,15),emis('fondo_n',(0,0,0),0))))
+    HOJAS=[]
     for lado,sg in((-1,1),(1,-1)):
-        h=bisagra((lado*5.35,13.0,0)); h.rotation_euler=(0,0,sg*ap*math.radians(82)); hoja=caja((-lado*2.65,0,6.5),(5.3,.8,13),pv,.04); hoja.parent=h
-        sello_rel((0,0,0),1.7,pv); se=[o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('sello')][-1]; se.parent=h; se.location=(-lado*2.65,-.45,8.0)
+        def hj(lado=lado,sg=sg):
+            h=bisagra((lado*5.35,13.0,0)); h.rotation_euler=(0,0,sg*ap*math.radians(82)); hoja=caja((-lado*2.65,0,6.5),(5.3,.8,13),pv,.04); hoja.parent=h
+            sello_rel((0,0,0),1.7,pv); se=[o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('sello')][-1]; se.parent=h; se.location=(-lado*2.65,-.45,8.0)
+        HOJAS+=objs_de(hj)
     luz('AREA',(0,40,7),(0,10,6),900*max(ap,.05),(.3,.62,.68),10); humo(.03+.03*ap,(.4,.68,.66),(0,30,7),(12,30,14),.6)
     if ap>0: humo(.004+.018*ap,(.5,.72,.7),(0,9,5),(14,9,10),.5)
     C=cthulhu2(0,32-17.5*b,-2.0,1.0,0,1.2) if b>0 else []
-    persona(-1.2,5.0,0,1.75,M('silueta'),M('silueta'),4); persona(1.0,5.6,.2,1.7,M('silueta'),M('silueta'),6); luz('POINT',(-.6,4.4,1.4),None,40,(1,.62,.3),.1); luz('AREA',(-1,4,2),(0,13,6),25*b,(1,.62,.3),2) if b>0 else None
+    GENTE=objs_de(lambda:(persona(-1.2,5.0,0,1.75,M('silueta'),M('silueta'),4),persona(1.0,5.6,.2,1.7,M('silueta'),M('silueta'),6)))
+    luz('POINT',(-.6,4.4,1.4),None,40,(1,.62,.3),.1); luz('AREA',(-1,4,2),(0,13,6),25*b,(1,.62,.3),2) if b>0 else None
     luz('AREA',(-15,-10,25),(0,12,6),900,(.5,.7,.62),12); humo(.025,(.6,.8,.7),(0,4,6),(40,20,16),.5)
-    if k=='cerca': camara((1.6,7.6,0.9),(0,14,7.4),24,(0,13,6.8),6); saca('puerta_cerca',mas={'cria':C})
-    else: camara((0,-6,1.0),(0,12,6.5),24,(0,5,1.5),5); saca('puerta_a%d_b%d'%(round(ap*100),round(b*100)),mas={'cria':C} if C else {})
+    if k=='cerca': camara((1.6,7.6,0.9),(0,14,7.4),24,(0,13,6.8),6); saca('puerta_cerca',mas={'cria':C}); sys.exit()
+    cam=camara((0,-6,1.0),(0,12,6.5),24,(0,5,1.5),5)
+    if capa=='fondo':
+        for o in HOJAS:
+            if o.type!='EMPTY': o.hide_render=True
+            for c in o.children_recursive: c.hide_render=True
+        saca('puerta_fondo',mas={'gente':[o for o in GENTE if o.type=='MESH'],'hueco':[o for o in HUECO if o.type=='MESH']})
+    elif capa in('hojas','cria'):
+        import json; from bpy_extras.object_utils import world_to_camera_view as w2c
+        vis=set(HOJAS+[q for o in HOJAS for q in o.children_recursive]) if capa=='hojas' else set(C)
+        for o in bpy.data.objects:
+            if o.type not in('MESH','CURVE') or o in vis: continue
+            if capa=='cria' and (o in MUROS): o.is_holdout=True
+            else: o.visible_camera=False
+        if capa=='hojas':
+            sc=bpy.context.scene; dep=bpy.context.evaluated_depsgraph_get(); px=lambda P:(lambda q:[round(q.x*1188,1),round((1-q.y)*2112,1)])(w2c(sc,cam,Vector(P)))
+            Q={}
+            for nom,lado,sg in(('izq',-1,1),('der',1,-1)):
+                L=[]
+                for ang in np.linspace(0,82,13):
+                    a_=sg*math.radians(ang); hx,hy=lado*5.35,13.0; P=[]
+                    for lx,lz in((0,13),(-lado*5.3,13),(-lado*5.3,0),(0,0)):
+                        P.append(px((hx+lx*math.cos(a_)+.4*math.sin(a_),hy+lx*math.sin(a_)-.4*math.cos(a_),lz)))
+                    L.append([round(float(ang)/82,4),P])
+                Q[nom]=L
+            Q['fuga']=px((0,1e5,1.0)); json.dump(Q,open(OUT+'puerta_quads.json','w'))
+        saca_capa('puerta_'+capa)
+    else: saca('puerta_a%d_b%d'%(round(ap*100),round(b*100)),mas={'cria':C} if C else {})
 if v=='abismo': # el océano real: k=sub (un sumergible con sus focos baja hacia la oscuridad) · k=sombra (más abajo, una forma inmensa, distinta de Cthulhu, apenas se adivina)
     k=ARG.get('k','sub'); nueva((0,.008,.014),.02)
     rejilla('talud',90,90,lambda u,w:(-60+120*u,10+90*w,-8-40*w**1.3+3*ruido(u*8,w*8)+.6*ruido(u*40,w*40)),M('tierra'))
