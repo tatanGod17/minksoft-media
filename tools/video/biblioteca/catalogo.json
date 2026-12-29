@@ -3040,6 +3040,107 @@
    "uso": "\"bg\":\"cine_mh370:despega\" (pista nocturna, el avión despega) | \":crucero\" (sobre las nubes, luna) | \":cabina\" (dos pilotos en silueta, pantallas) | \":radar[:pierde]\" (radar civil; la etiqueta MH370 se apaga a 1,2 s; pierde = ya no está) | \":mapa\" (Kuala Lumpur → IGARI → vuelta sobre Malasia, 2:22) | \":mapa:arco\" (satélite, arcos y 7.º arco en el sur del Índico; Reunión) | \":satelite\" (señales entre satélite y avión) | \":oceano\" (mar de noche, avión que se aleja ante la luna) | \":pantalla[:flash]\" (monitor con el video viral de los orbes) | \":efecto\" (biblioteca de efectos de los 90) | \":nubes\" (fotos de nubes de 2012) | \":playa[:africa]\" (pieza del ala en la Reunión; fragmentos en África) | \":barco\" (buque con sonar remolcado) | \":fondo\" (fondo marino con barrido de sonar) | \":muro\" (muro de mensajes y velas de las familias). Funciones avion() de perfil y avionTop().",
    "fuente": "Ganondark, Expediente 016 (2026-12-27), código propio",
    "licencia": "propia"
+  },
+  {
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "archivo": "escenas/cine.js",
+   "fuente": "Ganondark, Expediente 016 (2026-12-27), código propio",
+   "licencia": "propia",
+   "id": "cine_solomanta",
+   "etiquetas": [
+    "escuela",
+    "cueva",
+    "velas",
+    "diablo",
+    "sombra con cuernos",
+    "alumnos",
+    "capucha",
+    "libro",
+    "runas",
+    "escalera",
+    "luz",
+    "Transilvania",
+    "Rumania",
+    "leyenda",
+    "Solomonari",
+    "Scholomance",
+    "cine"
+   ],
+   "uso": "\"bg\":\"cine_solomanta:entrada\" (grieta en la montaña al atardecer, tres encapuchados caminan) | \":sombra\" (sombra con cuernos en la pared, velas) | \":clase\" (diez alumnos a la luz de las velas) | \":libro\" (libro que se escribe solo, ojos de animales) | \":salida\" (nueve suben hacia la luz, uno se queda)"
+  },
+  {
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "archivo": "escenas/cine.js",
+   "fuente": "Ganondark, Expediente 016 (2026-12-27), código propio",
+   "licencia": "propia",
+   "id": "cine_balaur",
+   "etiquetas": [
+    "dragón",
+    "balaur",
+    "tormenta",
+    "relámpago",
+    "cumbre",
+    "lago de montaña",
+    "luna",
+    "jinete",
+    "brida de oro",
+    "granizo",
+    "trigal",
+    "aldea",
+    "Cárpatos",
+    "leyenda",
+    "cine"
+   ],
+   "uso": "\"bg\":\"cine_balaur:cumbre\" (figura de blanco llama la tormenta) | \":lago\" (dragón bajo un lago de montaña de noche, crestas en la superficie) | \":vuelo\" (dragón con jinete y brida de oro entre nubes) | \":granizo\" (granizo sobre un trigal, aldea detrás)"
+  },
+  {
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "archivo": "escenas/cine.js",
+   "fuente": "Ganondark, Expediente 016 (2026-12-27), código propio",
+   "licencia": "propia",
+   "id": "cine_mendigo",
+   "etiquetas": [
+    "mendigo",
+    "harapos",
+    "bastón",
+    "puerta",
+    "casa campesina",
+    "atardecer",
+    "pan",
+    "camino",
+    "tormenta",
+    "noche",
+    "lluvia",
+    "leyenda",
+    "cine"
+   ],
+   "uso": "\"bg\":\"cine_mendigo:puerta\" (pide pan en la puerta al anochecer) | \":cierra\" (la puerta se cierra) | \":camino\" (se aleja mientras se forman nubes negras) | \":pan\" (le dan pan) | \":noche\" (llama de noche bajo la tormenta)"
+  },
+  {
+   "tipo": "escena_codigo",
+   "categoria": "escenario cinematográfico (canvas)",
+   "archivo": "escenas/cine.js",
+   "fuente": "Ganondark, Expediente 016 (2026-12-27), código propio",
+   "licencia": "propia",
+   "id": "cine_gerard",
+   "etiquetas": [
+    "libro",
+    "revista",
+    "1885",
+    "Emily Gerard",
+    "Transylvanian Superstitions",
+    "Drácula",
+    "Bram Stoker",
+    "1897",
+    "vela",
+    "cita",
+    "novela",
+    "cine"
+   ],
+   "uso": "\"bg\":\"cine_gerard:gerard[:segundo en que se enciende «Scholomance»]\" | \":dracula\" (cubierta amarilla de 1897 a la luz de una vela) | \":frase\" (la línea del capítulo 18 que se escribe sola)"
   }
  ]
 }

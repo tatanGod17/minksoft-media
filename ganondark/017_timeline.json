@@ -1,0 +1,603 @@
+{
+ "total": 81.072,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_solomanta:entrada",
+   "trans": "negro",
+   "cam": "fijo",
+   "text": "Diez entraban. *Uno se quedaba.*",
+   "say": "En Transilvania, Rumania, contaban que bajo la tierra había una escuela de magos, los solomonári: la Sholomántsa.",
+   "pre": 0.45,
+   "captions": true,
+   "caption": "En Transilvania, Rumania, contaban que bajo la tierra había una escuela de magos, los solomonari: la Șolomanța.",
+   "rotulo": "Șolomanța · Transilvania, Rumania",
+   "start": 0.0,
+   "dur": 7.409,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.4,
+     "d": 1.69,
+     "text": "En Transilvania, Rumania,"
+    },
+    {
+     "t": 2.14,
+     "d": 0.81,
+     "text": "contaban que bajo la"
+    },
+    {
+     "t": 3.0,
+     "d": 1.21,
+     "text": "tierra había una escuela"
+    },
+    {
+     "t": 4.26,
+     "d": 0.77,
+     "text": "de magos,"
+    },
+    {
+     "t": 5.08,
+     "d": 1.11,
+     "text": "los solomonari:"
+    },
+    {
+     "t": 6.24,
+     "d": 1.12,
+     "text": "la Șolomanța."
+    }
+   ],
+   "musica": "misterio"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_solomanta:sombra",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Su maestro… era el diablo.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 7.409,
+   "dur": 2.648,
+   "events": [],
+   "caps": [
+    {
+     "t": 7.56,
+     "d": 1.03,
+     "text": "Su maestro…"
+    },
+    {
+     "t": 8.96,
+     "d": 1.06,
+     "text": "era el diablo."
+    }
+   ],
+   "golpe": true
+  },
+  {
+   "type": "statement",
+   "bg": "cine_solomanta:clase",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*10* alumnos · 7 años sin sol",
+   "say": "Entraban diez alumnos… y pasaban siete años sin ver el sol.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 10.057,
+   "dur": 4.463,
+   "events": [],
+   "caps": [
+    {
+     "t": 10.2,
+     "d": 1.55,
+     "text": "Entraban diez alumnos…"
+    },
+    {
+     "t": 12.12,
+     "d": 1.13,
+     "text": "y pasaban siete años"
+    },
+    {
+     "t": 13.3,
+     "d": 1.16,
+     "text": "sin ver el sol."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_solomanta:libro",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Aprendían hechizos… y el idioma de los animales.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 14.52,
+   "dur": 3.367,
+   "events": [],
+   "caps": [
+    {
+     "t": 14.66,
+     "d": 1.31,
+     "text": "Aprendían hechizos…"
+    },
+    {
+     "t": 16.02,
+     "d": 0.67,
+     "text": "y el idioma de"
+    },
+    {
+     "t": 16.74,
+     "d": 1.08,
+     "text": "los animales."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_solomanta:salida",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Al terminar, nueve volvían a casa… al décimo, se lo quedaba el diablo.",
+   "pre": 0.3,
+   "captions": true,
+   "start": 17.887,
+   "dur": 5.46,
+   "events": [],
+   "caps": [
+    {
+     "t": 18.16,
+     "d": 1.01,
+     "text": "Al terminar,"
+    },
+    {
+     "t": 19.26,
+     "d": 1.59,
+     "text": "nueve volvían a casa…"
+    },
+    {
+     "t": 20.9,
+     "d": 0.75,
+     "text": "al décimo,"
+    },
+    {
+     "t": 21.7,
+     "d": 1.62,
+     "text": "se lo quedaba el diablo."
+    }
+   ],
+   "musica": "suspenso"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_balaur:cumbre",
+   "trans": "negro",
+   "cam": "fijo",
+   "text": "",
+   "say": "El elegido pasaba a fabricar las tormentas.",
+   "pre": 0.45,
+   "captions": true,
+   "start": 23.348,
+   "dur": 3.037,
+   "events": [],
+   "caps": [
+    {
+     "t": 23.78,
+     "d": 0.85,
+     "text": "El elegido pasaba a"
+    },
+    {
+     "t": 24.68,
+     "d": 1.66,
+     "text": "fabricar las tormentas."
+    }
+   ],
+   "musica": "tension"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_balaur:lago",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "*Balaur*",
+   "say": "Montaba un dragón, un balaur, que dormía en un lago sin fondo…",
+   "pre": 0.15,
+   "captions": true,
+   "caption": "Montaba un dragón, un balaur, que dormía en un lago sin fondo…",
+   "start": 26.384,
+   "dur": 4.308,
+   "events": [],
+   "caps": [
+    {
+     "t": 26.5,
+     "d": 1.19,
+     "text": "Montaba un dragón,"
+    },
+    {
+     "t": 27.74,
+     "d": 0.91,
+     "text": "un balaur,"
+    },
+    {
+     "t": 28.7,
+     "d": 0.71,
+     "text": "que dormía en un"
+    },
+    {
+     "t": 29.46,
+     "d": 1.2,
+     "text": "lago sin fondo…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_balaur:vuelo",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "y lo guiaba entre las nubes con una brida de oro.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 30.693,
+   "dur": 3.02,
+   "events": [],
+   "caps": [
+    {
+     "t": 30.8,
+     "d": 0.79,
+     "text": "y lo guiaba entre"
+    },
+    {
+     "t": 31.64,
+     "d": 0.83,
+     "text": "las nubes con una"
+    },
+    {
+     "t": 32.52,
+     "d": 1.12,
+     "text": "brida de oro."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_mendigo:puerta",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "En la tierra se disfrazaba de mendigo… y pedía pan de puerta en puerta.",
+   "pre": 0.3,
+   "captions": true,
+   "start": 33.713,
+   "dur": 4.817,
+   "events": [],
+   "caps": [
+    {
+     "t": 33.98,
+     "d": 0.59,
+     "text": "En la tierra se"
+    },
+    {
+     "t": 34.62,
+     "d": 1.65,
+     "text": "disfrazaba de mendigo…"
+    },
+    {
+     "t": 36.36,
+     "d": 0.73,
+     "text": "y pedía pan de"
+    },
+    {
+     "t": 37.14,
+     "d": 1.34,
+     "text": "puerta en puerta."
+    }
+   ],
+   "musica": "calma"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_mendigo:cierra",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Si lo echaban, cuentan algunas versiones…",
+   "pre": 0.15,
+   "captions": true,
+   "start": 38.53,
+   "dur": 2.527,
+   "events": [],
+   "caps": [
+    {
+     "t": 38.68,
+     "d": 0.67,
+     "text": "Si lo echaban,"
+    },
+    {
+     "t": 39.4,
+     "d": 1.6,
+     "text": "cuentan algunas versiones…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_balaur:granizo",
+   "trans": "corte",
+   "cam": "fijo",
+   "text": "",
+   "say": "el granizo arrasaba esos campos.",
+   "pre": 0.1,
+   "captions": true,
+   "start": 41.057,
+   "dur": 2.046,
+   "events": [],
+   "caps": [
+    {
+     "t": 41.12,
+     "d": 0.83,
+     "text": "el granizo arrasaba"
+    },
+    {
+     "t": 42.0,
+     "d": 1.06,
+     "text": "esos campos."
+    }
+   ],
+   "musica": "tension",
+   "golpe": true
+  },
+  {
+   "type": "statement",
+   "bg": "cine_mendigo:camino",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "¿Por qué un pueblo culparía del granizo… a un mendigo?",
+   "pre": 0.3,
+   "captions": true,
+   "start": 43.102,
+   "dur": 4.444,
+   "events": [],
+   "caps": [
+    {
+     "t": 43.32,
+     "d": 0.93,
+     "text": "¿Por qué un pueblo"
+    },
+    {
+     "t": 44.3,
+     "d": 1.77,
+     "text": "culparía del granizo…"
+    },
+    {
+     "t": 46.28,
+     "d": 1.18,
+     "text": "a un mendigo?"
+    }
+   ],
+   "musica": "investiga"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuenco",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "La explicación más probable: una sola tormenta podía arruinar la cosecha de un año.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 47.547,
+   "dur": 5.299,
+   "events": [],
+   "caps": [
+    {
+     "t": 47.68,
+     "d": 1.79,
+     "text": "La explicación más probable:"
+    },
+    {
+     "t": 49.64,
+     "d": 1.27,
+     "text": "una sola tormenta podía"
+    },
+    {
+     "t": 50.96,
+     "d": 1.07,
+     "text": "arruinar la cosecha de"
+    },
+    {
+     "t": 52.08,
+     "d": 0.74,
+     "text": "un año."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_mendigo:pan",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "La leyenda le ponía rostro a ese miedo… y una regla: no niegues el pan.",
+   "pre": 0.15,
+   "captions": true,
+   "start": 52.846,
+   "dur": 4.894,
+   "events": [],
+   "caps": [
+    {
+     "t": 53.02,
+     "d": 1.05,
+     "text": "La leyenda le ponía"
+    },
+    {
+     "t": 54.12,
+     "d": 1.21,
+     "text": "rostro a ese miedo…"
+    },
+    {
+     "t": 55.38,
+     "d": 0.83,
+     "text": "y una regla:"
+    },
+    {
+     "t": 56.26,
+     "d": 1.44,
+     "text": "no niegues el pan."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_gerard:gerard:5.7",
+   "trans": "negro",
+   "cam": "fijo",
+   "text": "Emily Gerard · *1885*",
+   "say": "En 1885, la escocesa Emily Gerard la publicó en inglés… como Scholomance.",
+   "pre": 0.45,
+   "captions": true,
+   "caption": "En 1885, la escocesa Emily Gerard la publicó en inglés… como «Scholomance».",
+   "start": 57.74,
+   "dur": 7.164,
+   "events": [],
+   "caps": [
+    {
+     "t": 58.16,
+     "d": 1.77,
+     "text": "En 1885,"
+    },
+    {
+     "t": 59.98,
+     "d": 1.79,
+     "text": "la escocesa Emily Gerard"
+    },
+    {
+     "t": 61.82,
+     "d": 1.39,
+     "text": "la publicó en inglés…"
+    },
+    {
+     "t": 63.26,
+     "d": 1.6,
+     "text": "como «Scholomance»."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_gerard:dracula",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "Bram Stoker la leyó, y en Drácula, de 1897, escribió que el conde se atrevió a estudiar allí…",
+   "pre": 0.15,
+   "captions": true,
+   "revelacion": true,
+   "start": 64.904,
+   "dur": 5.406,
+   "events": [],
+   "caps": [
+    {
+     "t": 65.06,
+     "d": 1.29,
+     "text": "Bram Stoker"
+    },
+    {
+     "t": 66.4,
+     "d": 0.85,
+     "text": "la leyó,"
+    },
+    {
+     "t": 67.56,
+     "d": 0.79,
+     "text": "y en Drácula,"
+    },
+    {
+     "t": 68.4,
+     "d": 1.91,
+     "text": "de 1897,"
+    }
+   ],
+   "musica": "revelacion"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_gerard:frase",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "",
+   "say": "donde el diablo reclama al décimo alumno.",
+   "pre": 0.1,
+   "captions": true,
+   "start": 70.31,
+   "dur": 5.389,
+   "events": [],
+   "caps": [
+    {
+     "t": 70.36,
+     "d": 0.99,
+     "text": "escribió que el conde"
+    },
+    {
+     "t": 71.4,
+     "d": 1.76,
+     "text": "se atrevió a estudiar allí…"
+    },
+    {
+     "t": 73.3,
+     "d": 1.07,
+     "text": "donde el diablo reclama"
+    },
+    {
+     "t": 74.42,
+     "d": 1.24,
+     "text": "al décimo alumno."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_mendigo:noche",
+   "trans": "fundido",
+   "cam": "fijo",
+   "text": "¿Le habrías negado *el pan*?",
+   "say": "La escuela es leyenda. El granizo, no… ¿Le habrías negado el pan?",
+   "pre": 0.6,
+   "captions": false,
+   "cta": "Sigue el expediente",
+   "start": 75.699,
+   "dur": 5.374,
+   "events": [],
+   "caps": [],
+   "musica": "misterio"
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 017",
+  "speed": 1.07,
+  "bg": "cine_cosmos",
+  "fps": 60
+ }
+}
