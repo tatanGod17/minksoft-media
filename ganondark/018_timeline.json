@@ -1,0 +1,723 @@
+{
+ "total": 82.457,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_bigear:noche",
+   "trans": "negro",
+   "text": "72 segundos. *Luego, silencio.*",
+   "say": "Ohio, Estados Unidos, 1977.",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "suspenso",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 0.0,
+   "dur": 3.329,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.42,
+     "d": 2.84,
+     "text": "Ohio, Estados Unidos, 1977."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:noche:2",
+   "trans": "fundido",
+   "text": "Big Ear",
+   "say": "El radiotelescopio Big Íar capta… la señal Uau.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "El radiotelescopio Big Ear capta… la señal Wow!",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 3.329,
+   "dur": 4.273,
+   "events": [],
+   "caps": [
+    {
+     "t": 3.44,
+     "d": 0.95,
+     "text": "El radiotelescopio"
+    },
+    {
+     "t": 4.44,
+     "d": 1.47,
+     "text": "Big Ear capta…"
+    },
+    {
+     "t": 5.96,
+     "d": 1.58,
+     "text": "la señal Wow!"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:noche:lejos",
+   "trans": "corte",
+   "text": "",
+   "say": "Una antena gigante…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 7.601,
+   "dur": 1.498,
+   "events": [],
+   "caps": [
+    {
+     "t": 7.72,
+     "d": 1.32,
+     "text": "Una antena gigante…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:noche:cierre",
+   "trans": "fundido",
+   "text": "Universidad Estatal de *Ohio*",
+   "say": "que buscaba otras civilizaciones.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 9.099,
+   "dur": 2.292,
+   "events": [],
+   "caps": [
+    {
+     "t": 9.18,
+     "d": 0.59,
+     "text": "que buscaba"
+    },
+    {
+     "t": 9.82,
+     "d": 1.52,
+     "text": "otras civilizaciones."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:haz",
+   "trans": "fundido",
+   "text": "*30 veces* el ruido",
+   "say": "Desde Sagitario llegó una señal treinta veces más fuerte que el ruido.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Desde Sagitario llegó una señal 30 veces más fuerte que el ruido.",
+   "musica": "tension",
+   "pings": 1.2,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 11.391,
+   "dur": 4.357,
+   "events": [],
+   "caps": [
+    {
+     "t": 11.54,
+     "d": 1.21,
+     "text": "Desde Sagitario llegó una"
+    },
+    {
+     "t": 12.8,
+     "d": 1.41,
+     "text": "señal 30 veces más"
+    },
+    {
+     "t": 14.26,
+     "d": 1.44,
+     "text": "fuerte que el ruido."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:linea",
+   "trans": "fundido",
+   "text": "Hidrógeno · *1420 MHz*",
+   "say": "En la frecuencia del hidrógeno… la que muchos esperaban oír de otro mundo.",
+   "captions": true,
+   "pre": 0.15,
+   "musica": "misterio",
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 15.748,
+   "dur": 4.435,
+   "events": [],
+   "caps": [
+    {
+     "t": 15.86,
+     "d": 0.25,
+     "text": "En la"
+    },
+    {
+     "t": 16.08,
+     "d": 1.63,
+     "text": "frecuencia del hidrógeno…"
+    },
+    {
+     "t": 17.76,
+     "d": 0.99,
+     "text": "la que muchos esperaban"
+    },
+    {
+     "t": 18.8,
+     "d": 1.34,
+     "text": "oír de otro mundo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:papel",
+   "trans": "negro",
+   "text": "Jerry Ehman",
+   "say": "Días después, el astrónomo Yerri Éman revisó la hoja impresa.",
+   "captions": true,
+   "pre": 0.45,
+   "caption": "Días después, el astrónomo Jerry Ehman revisó la hoja impresa.",
+   "musica": "investiga",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 20.183,
+   "dur": 5.132,
+   "events": [],
+   "caps": [
+    {
+     "t": 20.64,
+     "d": 1.21,
+     "text": "Días después,"
+    },
+    {
+     "t": 21.92,
+     "d": 1.67,
+     "text": "el astrónomo Jerry Ehman"
+    },
+    {
+     "t": 23.64,
+     "d": 1.62,
+     "text": "revisó la hoja impresa."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:circulo",
+   "trans": "fundido",
+   "text": "*6EQUJ5*",
+   "say": "Encerró en rojo: seis, e, cu, u, jota, cinco…",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Encerró en rojo: 6EQUJ5…",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 25.315,
+   "dur": 4.268,
+   "events": [],
+   "caps": [
+    {
+     "t": 25.44,
+     "d": 4.06,
+     "text": "Encerró en rojo: 6EQUJ5…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:wow",
+   "trans": "fundido",
+   "text": "",
+   "say": "y al margen escribió: ¡Uau!",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "y al margen escribió: «Wow!»",
+   "golpe": true,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 29.583,
+   "dur": 2.752,
+   "events": [],
+   "caps": [
+    {
+     "t": 29.84,
+     "d": 2.44,
+     "text": "y al margen escribió: «Wow!»"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:barras",
+   "trans": "fundido",
+   "text": "",
+   "say": "No es un mensaje: es la fuerza de la señal. Sube… y baja.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 32.335,
+   "dur": 4.768,
+   "events": [],
+   "caps": [
+    {
+     "t": 32.5,
+     "d": 1.29,
+     "text": "No es un mensaje:"
+    },
+    {
+     "t": 34.06,
+     "d": 0.55,
+     "text": "es la fuerza de"
+    },
+    {
+     "t": 34.66,
+     "d": 0.91,
+     "text": "la señal."
+    },
+    {
+     "t": 35.64,
+     "d": 0.63,
+     "text": "Sube…"
+    },
+    {
+     "t": 36.32,
+     "d": 0.76,
+     "text": "y baja."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:haz:barrido",
+   "trans": "fundido",
+   "text": "",
+   "say": "Es un punto del cielo cruzando la antena al girar la Tierra: setenta y dos segundos.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Es un punto del cielo cruzando la antena al girar la Tierra: 72 segundos.",
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 37.103,
+   "dur": 5.608,
+   "events": [],
+   "caps": [
+    {
+     "t": 37.22,
+     "d": 0.81,
+     "text": "Es un punto del"
+    },
+    {
+     "t": 38.08,
+     "d": 1.29,
+     "text": "cielo cruzando la antena"
+    },
+    {
+     "t": 39.42,
+     "d": 1.49,
+     "text": "al girar la Tierra:"
+    },
+    {
+     "t": 41.04,
+     "d": 1.64,
+     "text": "72 segundos."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:noche:vacia",
+   "trans": "negro",
+   "text": "",
+   "say": "Un mes apuntando allí… Nada.",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "vacio",
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 42.711,
+   "dur": 2.897,
+   "events": [],
+   "caps": [
+    {
+     "t": 43.14,
+     "d": 1.65,
+     "text": "Un mes apuntando allí…"
+    },
+    {
+     "t": 44.96,
+     "d": 0.6,
+     "text": "Nada."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_bigear:antenas",
+   "trans": "fundido",
+   "text": "",
+   "say": "Otros telescopios la buscaron por décadas. Nunca volvió.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 45.608,
+   "dur": 3.7,
+   "events": [],
+   "caps": [
+    {
+     "t": 45.74,
+     "d": 1.33,
+     "text": "Otros telescopios la buscaron"
+    },
+    {
+     "t": 47.12,
+     "d": 0.85,
+     "text": "por décadas."
+    },
+    {
+     "t": 48.02,
+     "d": 1.24,
+     "text": "Nunca volvió."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:papel:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "¿Alguien nos llamó… una sola vez?",
+   "captions": true,
+   "pre": 0.15,
+   "musica": "misterio",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 49.308,
+   "dur": 2.797,
+   "events": [],
+   "caps": [
+    {
+     "t": 49.4,
+     "d": 1.27,
+     "text": "¿Alguien nos llamó…"
+    },
+    {
+     "t": 51.0,
+     "d": 1.06,
+     "text": "una sola vez?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:tierra:luces",
+   "trans": "fundido",
+   "text": "",
+   "say": "Muchos sospechaban una interferencia humana, nunca hallada.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 52.106,
+   "dur": 3.974,
+   "events": [],
+   "caps": [
+    {
+     "t": 52.26,
+     "d": 0.93,
+     "text": "Muchos sospechaban una"
+    },
+    {
+     "t": 53.24,
+     "d": 1.59,
+     "text": "interferencia humana,"
+    },
+    {
+     "t": 54.98,
+     "d": 1.06,
+     "text": "nunca hallada."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:linea:debiles",
+   "trans": "negro",
+   "text": "",
+   "say": "En 2024, tras ver señales parecidas en Arecibo,",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "investiga",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 56.08,
+   "dur": 3.64,
+   "events": [],
+   "caps": [
+    {
+     "t": 56.5,
+     "d": 1.23,
+     "text": "En 2024,"
+    },
+    {
+     "t": 57.78,
+     "d": 1.19,
+     "text": "tras ver señales parecidas"
+    },
+    {
+     "t": 59.02,
+     "d": 0.77,
+     "text": "en Arecibo,"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_informe:ARECIBO WOW!/2024/HIPÓTESIS",
+   "trans": "fundido",
+   "text": "Universidad de *Puerto Rico*",
+   "say": "Abel Méndez propuso otra idea.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 59.72,
+   "dur": 2.586,
+   "events": [],
+   "caps": [
+    {
+     "t": 59.84,
+     "d": 2.42,
+     "text": "Abel Méndez propuso otra idea."
+    }
+   ],
+   "revelacion": true,
+   "musica": "revelacion"
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:nube",
+   "trans": "corte",
+   "text": "",
+   "say": "Una nube fría de hidrógeno…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 62.307,
+   "dur": 1.879,
+   "events": [],
+   "caps": [
+    {
+     "t": 62.44,
+     "d": 1.7,
+     "text": "Una nube fría de hidrógeno…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:magnetar",
+   "trans": "fundido",
+   "text": "",
+   "say": "golpeada por el destello de un magnetar, una estrella muerta…",
+   "captions": true,
+   "pre": 0.15,
+   "subida": true,
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 64.185,
+   "dur": 4.555,
+   "events": [],
+   "caps": [
+    {
+     "t": 64.34,
+     "d": 1.33,
+     "text": "golpeada por el destello"
+    },
+    {
+     "t": 65.72,
+     "d": 1.29,
+     "text": "de un magnetar,"
+    },
+    {
+     "t": 67.2,
+     "d": 1.42,
+     "text": "una estrella muerta…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:destello",
+   "trans": "fundido",
+   "text": "",
+   "say": "pudo brillar un instante, como un láser natural.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 68.74,
+   "dur": 3.526,
+   "events": [],
+   "caps": [
+    {
+     "t": 68.84,
+     "d": 1.47,
+     "text": "pudo brillar un instante,"
+    },
+    {
+     "t": 70.36,
+     "d": 1.84,
+     "text": "como un láser natural."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_hidrogeno:tierra",
+   "trans": "fundido",
+   "text": "",
+   "say": "Un fenómeno raro: por eso la señal Wow! no volvería.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Un fenómeno raro: por eso la señal Wow! no volvería. Aún es una hipótesis.",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 72.266,
+   "dur": 4.134,
+   "events": [],
+   "caps": [
+    {
+     "t": 72.4,
+     "d": 1.27,
+     "text": "Un fenómeno raro:"
+    },
+    {
+     "t": 74.08,
+     "d": 1.19,
+     "text": "por eso la señal Wow!"
+    },
+    {
+     "t": 75.32,
+     "d": 1.13,
+     "text": "no volvería."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:wow:2",
+   "trans": "corte",
+   "text": "",
+   "say": "Aún es una hipótesis.",
+   "captions": true,
+   "pre": 0,
+   "caption": "Un fenómeno raro: por eso la señal Wow! no volvería. Aún es una hipótesis.",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 76.4,
+   "dur": 1.949,
+   "events": [],
+   "caps": [
+    {
+     "t": 76.52,
+     "d": 1.78,
+     "text": "Aún es una hipótesis."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_bigear:noche:cierre:2",
+   "trans": "fundido",
+   "text": "¿Cuántas pasaron *sin leerse*?",
+   "say": "¿Cuántas veces habrá pasado… sin que nadie leyera el papel?",
+   "captions": false,
+   "pre": 0.6,
+   "cta": "Sigue el expediente",
+   "musica": "misterio",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 78.349,
+   "dur": 4.108,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 018",
+  "speed": 1.07,
+  "bg": "cine_cosmos",
+  "fps": 60
+ }
+}

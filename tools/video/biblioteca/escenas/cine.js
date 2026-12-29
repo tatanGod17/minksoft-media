@@ -3130,4 +3130,186 @@
     } };
   });
 
+  // ── Expediente 018 · la señal Wow! (2026-12-29): cine_bigear, cine_wow, cine_hidrogeno ──
+  const cl18 = x => Math.max(0, Math.min(1, x));
+  const scr18 = (g, f) => { g.globalCompositeOperation = 'screen'; f(); g.globalCompositeOperation = 'source-over' };
+  const grad18 = (g, y0, y1, c) => { const s = g.createLinearGradient(0, y0, 0, y1); c.forEach((k, i) => s.addColorStop(i / (c.length - 1), k)); g.fillStyle = s; g.fillRect(0, y0, W, y1 - y0 + 2) };
+  const zoom18 = (g, z, fx = 540, fy = 960) => { g.translate(fx, fy); g.scale(z, z); g.translate(-fx, -fy) };
+  const banda18 = g => { const bd = g.createLinearGradient(0, 1280, 0, 1490); bd.addColorStop(0, 'rgba(0,0,0,0)'); bd.addColorStop(0.5, 'rgba(0,0,0,0.42)'); bd.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = bd; g.fillRect(0, 1280, W, 210) };
+  const EST18 = (() => { const r = R(1801); return Array.from({ length: 760 }, () => ({ x: r() * 1500 - 210, y: r() * 1500 - 300, r: 0.5 + r() * r() * 2.4, f: r() * 6, v: 0.4 + r() * 1.8 })) })();
+  function estrellas18(g, t, a = 1, dx = 0, ymax = 2000) { g.fillStyle = '#E5DED0'; for (const s of EST18) { if (s.y > ymax) continue; const x = ((s.x + dx + 210) % 1500 + 1500) % 1500 - 210; g.globalAlpha = a * (0.35 + 0.65 * Math.abs(Math.sin(t * s.v + s.f))); if (s.r < 1.6) g.fillRect(x - s.r, s.y - s.r, s.r * 2, s.r * 2); else { g.beginPath(); g.arc(x, s.y, s.r, 0, 7); g.fill() } } g.globalAlpha = 1 }
+  let VIA18c = null;
+  function via18() { if (VIA18c) return VIA18c; const c = cv(760, 900), x = c.getContext('2d'); x.filter = 'blur(16px)';
+    for (let i = 0; i < 700; i++) { const u = hh(i, 1, 1804), d = (hh(i, 2, 1804) - 0.5) * (0.3 + hh(i, 3, 1804)) * 260; x.fillStyle = `rgba(${(170 + hh(i, 6, 1804) * 60) | 0},${(160 + hh(i, 7, 1804) * 40) | 0},215,${0.03 + hh(i, 4, 1804) * 0.06})`; x.beginPath(); x.arc(u * 760, 820 - u * 700 + d, 10 + hh(i, 5, 1804) * 36, 0, 7); x.fill() }
+    for (let i = 0; i < 140; i++) { const u = hh(i, 8, 1804); x.fillStyle = 'rgba(3,4,10,0.3)'; x.beginPath(); x.arc(u * 760, 820 - u * 700 + (hh(i, 9, 1804) - 0.5) * 70, 6 + hh(i, 10, 1804) * 20, 0, 7); x.fill() }
+    x.filter = 'none'; VIA18c = c; return c }
+  function cielo18(g, t, rot, alto = 1200) { grad18(g, 0, alto, ['#02030a', '#060918', '#0c1226', '#18203a']);
+    g.save(); g.translate(-700, -500); g.rotate(rot); g.translate(700, 500); scr18(g, () => g.drawImage(via18(), -200, -150, 1520, 1800)); estrellas18(g, t, 1, 0, alto); g.restore() }
+  // Big Ear: plano de tierra metálico, reflector plano inclinado al fondo (enrejado), caseta de las bocinas con luz
+  function bigear18(g, t, hz, s = 1, cx = 540) {
+    const pg = g.createLinearGradient(0, hz, 0, H); pg.addColorStop(0, '#222a40'); pg.addColorStop(0.25, '#121826'); pg.addColorStop(1, '#05060a'); g.fillStyle = pg; g.fillRect(0, hz, W, H - hz);
+    g.save(); g.beginPath(); g.rect(0, hz, W, H - hz); g.clip(); g.translate(0, hz * 2); g.scale(1, -1); estrellas18(g, t, 0.22, 0, hz); g.restore();
+    g.strokeStyle = 'rgba(130,140,175,0.13)'; g.lineWidth = 2; for (let i = -14; i <= 14; i++) { g.beginPath(); g.moveTo(cx + i * 30 * s, hz); g.lineTo(cx + i * 190, H); g.stroke() }
+    for (let k = 1; k < 14; k++) { const y = hz + (H - hz) * (k / 14) ** 2.2; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke() }
+    const w0 = 480 * s, w1 = 420 * s, h = 560 * s, y1 = hz - h; // reflector plano: base ancha, borde superior inclinado hacia atrás
+    g.fillStyle = '#05060c'; g.beginPath(); g.moveTo(cx - w0, hz); g.lineTo(cx - w1, y1); g.lineTo(cx + w1, y1); g.lineTo(cx + w0, hz); g.fill();
+    g.strokeStyle = 'rgba(110,122,160,0.42)'; g.lineWidth = Math.max(1, 2 * s); for (let i = 0; i <= 24; i++) { const u = i / 24; g.beginPath(); g.moveTo(cx - w0 + 2 * w0 * u, hz); g.lineTo(cx - w1 + 2 * w1 * u, y1); g.stroke() }
+    for (let k = 0; k <= 9; k++) { const v = k / 9, w = w0 + (w1 - w0) * v, y = hz - h * v; g.beginPath(); g.moveTo(cx - w, y); g.lineTo(cx + w, y); g.stroke() }
+    g.strokeStyle = 'rgba(190,200,230,0.5)'; g.lineWidth = 2.5 * s; g.beginPath(); g.moveTo(cx - w1, y1); g.lineTo(cx + w1, y1); g.stroke();
+    const roja = Math.sin(t * 3.2) > 0.2 ? 1 : 0.15; scr18(g, () => { halo(g, cx - w1, y1 - 6, 40 * s, 'rgba(255,40,30,A)', 0.8 * roja); halo(g, cx + w1, y1 - 6, 40 * s, 'rgba(255,40,30,A)', 0.8 * roja) });
+    g.fillStyle = '#0a0c14'; g.fillRect(cx + 150 * s, hz + 30 * s, 110 * s, 60 * s); g.fillStyle = 'rgba(255,196,120,0.9)'; g.fillRect(cx + 170 * s, hz + 45 * s, 26 * s, 18 * s);
+    scr18(g, () => halo(g, cx + 183 * s, hz + 54 * s, 90 * s, 'rgba(255,180,100,A)', 0.35)) }
+  function linterna18(g, x, y, s, t) { scr18(g, () => { const a = 0.22 + 0.03 * Math.sin(t * 7); g.fillStyle = `rgba(255,220,160,${a})`; g.beginPath(); g.moveTo(x + 10 * s, y - 48 * s); g.lineTo(x + 190 * s, y + 6 * s); g.lineTo(x + 70 * s, y + 18 * s); g.fill(); halo(g, x + 120 * s, y + 8 * s, 90 * s, 'rgba(255,210,150,A)', 0.35) }) }
+
+  // cine_bigear[:noche[:2|lejos|vacia|cierre]|haz[:barrido]|antenas|desmonte] — el radiotelescopio Big Ear (Universidad Estatal de Ohio) de noche bajo estrellas que giran
+  // (técnico con linterna, reflector con luces rojas, plano de tierra metálico); el cielo de Sagitario que pasa por el haz fijo de la antena (barrido = curva de intensidad
+  // y contador de 72 s); antenas de otros radiotelescopios que giran al atardecer; el desmontaje de 1998 de día (grúa, paneles).
+  reg('cine_bigear', (o, g) => {
+    const par = (o.arg || 'noche').split(':'), m = par[0], v = par[1] || '';
+    const TEA = [[0, 0], [-90, -175], [88, -155], [155, -330], [285, -175], [485, -220], [550, -66], [350, -22]], LIN = [[1, 2], [2, 0], [0, 1], [2, 7], [7, 4], [4, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]];
+    const PASTO = textura(270, 240, 22, 4, 1806, v2 => mezcla([52, 66, 40], [104, 120, 72], v2));
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'noche') { const rot = t * 0.005;
+        if (v === '2') zoom18(g, 1.5 - lt * 0.02, 540, 640); else if (v === 'cierre') zoom18(g, 1.16 - lt * 0.03, 540, 900); else if (v === 'lejos') zoom18(g, 1.0 + lt * 0.01, 540 + lt * 8, 1000); else zoom18(g, 1.03 + lt * 0.012, 540, 950);
+        cielo18(g, t, rot, 1250);
+        const hz = v === 'lejos' ? 1250 : 1180; bigear18(g, t, hz, v === 'lejos' ? 0.8 : 1);
+        if (v === '' ) { const x = 170 + lt * 60, y = 1300; figura(g, x, y, 1.55, '#030408', Math.sin(lt * 6.5) * 4, 'rgba(255,210,150,0.35)'); linterna18(g, x, y, 1.55, t) }
+        if (v === 'lejos') { for (let i = 0; i < 2; i++) { const x = 300 + i * 70 + lt * 18, y = hz + 6; figura(g, x, y, 0.42, '#020306', Math.sin(lt * 6 + i) * 3); linterna18(g, x, y, 0.42, t + i) } }
+        niebla(g, t, hz - 120, 320, v === 'vacia' ? 0.55 : 0.32, v === 'vacia' ? 30 : 12); banda18(g); vineta(g, 0.6);
+      } else if (m === 'haz') { const bar = v === 'barrido', p = cl18((lt - 0.3) / (bar ? 4.6 : 5.8)), dx = -p * 960 - lt * 6;
+        zoom18(g, 1.02 + lt * 0.01, 540, 800); grad18(g, 0, H, ['#02030a', '#070b1c', '#0e1430', '#090c18']);
+        g.save(); g.translate(dx * 0.6, 0); scr18(g, () => g.drawImage(via18(), -300, -100, 1900, 2100)); g.restore(); estrellas18(g, t, 1, dx, 1350);
+        const ox = 1000 + dx + 300, oy = bar ? 820 : 1120; g.strokeStyle = 'rgba(236,200,119,0.45)'; g.lineWidth = 2; LIN.forEach(([a, b]) => { g.beginPath(); g.moveTo(ox + TEA[a][0] * 0.7, oy + TEA[a][1] * 0.7); g.lineTo(ox + TEA[b][0] * 0.7, oy + TEA[b][1] * 0.7); g.stroke() });
+        g.fillStyle = '#f3e6c4'; TEA.forEach(([x, y]) => { g.beginPath(); g.arc(ox + x * 0.7, oy + y * 0.7, 4.5, 0, 7); g.fill() });
+        g.font = 'italic 600 40px "Playfair Display", Georgia, serif'; g.fillStyle = 'rgba(236,200,119,0.85)'; g.textAlign = 'left'; g.fillText('Sagitario', ox + 40, oy + 80);
+        const sx = ox - 210, sy = oy - 380, I = Math.exp(-(((sx - 540) / 150) ** 2));
+        const hb = g.createLinearGradient(440, 0, 640, 0); hb.addColorStop(0, 'rgba(236,200,119,0)'); hb.addColorStop(0.5, `rgba(236,200,119,${0.1 + 0.08 * I})`); hb.addColorStop(1, 'rgba(236,200,119,0)'); g.fillStyle = hb; g.fillRect(440, 0, 200, 1300);
+        g.strokeStyle = 'rgba(236,200,119,0.25)'; g.setLineDash([10, 14]); g.beginPath(); g.moveTo(450, 0); g.lineTo(450, 1300); g.moveTo(630, 0); g.lineTo(630, 1300); g.stroke(); g.setLineDash([]);
+        scr18(g, () => { halo(g, sx, sy, 50 + 230 * I, 'rgba(255,240,200,A)', 0.25 + 0.75 * I); halo(g, sx, sy, 14 + 30 * I, 'rgba(255,255,255,A)', 0.9) });
+        if (bar) { const x0 = 130, x1 = 950, yb = 1070, ah = 170; g.strokeStyle = 'rgba(229,222,208,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.stroke();
+          g.strokeStyle = '#ecc877'; g.lineWidth = 4; g.shadowColor = 'rgba(236,200,119,0.8)'; g.shadowBlur = 12; g.beginPath(); for (let k = 0; k <= 120; k++) { const q = k / 120; if (q > p) break; const xs = 1020 - q * 960, Ik = Math.exp(-(((xs + 90 - 540) / 150) ** 2)); const X = x0 + q * (x1 - x0), Y = yb - Ik * ah; k ? g.lineTo(X, Y) : g.moveTo(X, Y) } g.stroke(); g.shadowBlur = 0;
+          g.font = '700 54px "Playfair Display", Georgia, serif'; g.textAlign = 'center'; g.fillStyle = '#f3e6c4'; g.fillText(Math.round(72 * cl18((p - 0.18) / 0.64)) + ' s', 540, 860) }
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'antenas') { zoom18(g, 1.04 + lt * 0.012, 540, 1100); cieloD(g, 1170, t, 'tarde', [820, 1080]);
+        g.save(); g.beginPath(); g.rect(0, 0, W, 560); g.clip(); estrellas18(g, t, 0.45, 0, 560); g.restore();
+        grad18(g, 1168, H, ['#1c1420', '#0c080e', '#050407']);
+        const D = [[985, 1172, 0.32], [880, 1180, 0.42], [735, 1192, 0.56], [540, 1212, 0.76], [270, 1250, 1.05]];
+        D.forEach(([x, y, s], i) => { const a = -0.55 + lt * 0.035 + Math.sin(t * 0.3 + i) * 0.02, hp = 330 * s, cy = y - hp;
+          g.fillStyle = '#0a070d'; g.beginPath(); g.moveTo(x - 40 * s, y); g.lineTo(x - 16 * s, cy); g.lineTo(x + 16 * s, cy); g.lineTo(x + 40 * s, y); g.fill();
+          g.save(); g.translate(x, cy - 30 * s); g.rotate(a); const r = 175 * s; g.fillStyle = '#0c0910'; g.beginPath(); g.ellipse(0, 0, r, r * 0.42, 0, 0, 7); g.fill();
+          g.strokeStyle = 'rgba(255,170,110,0.55)'; g.lineWidth = 3 * s; g.beginPath(); g.ellipse(0, 0, r, r * 0.42, 0, -1.2, 0.9); g.stroke();
+          g.strokeStyle = '#0c0910'; g.lineWidth = 6 * s; [[-r * 0.8, 0], [r * 0.8, 0], [0, r * 0.35]].forEach(([px, py]) => { g.beginPath(); g.moveTo(px, py); g.lineTo(0, -r * 0.95); g.stroke() }); g.restore() });
+        scr18(g, () => halo(g, 735, 1192 - 380, 18, 'rgba(255,50,40,A)', Math.sin(t * 3) > 0 ? 0.8 : 0.1)); niebla(g, t, 1080, 260, 0.25, 10); banda18(g); vineta(g, 0.55);
+      } else if (m === 'desmonte') { zoom18(g, 1.03 + lt * 0.012, 540, 1000); cieloD(g, 1130, t, 'gris', [900, 300]);
+        g.fillStyle = '#4a5440'; g.fillRect(0, 1120, W, H - 1120); g.globalAlpha = 0.6; g.drawImage(PASTO, 0, 1120, W, H - 1120); g.globalAlpha = 1; grad18(g, 1120, H, ['rgba(40,44,40,0.1)', 'rgba(10,12,12,0.75)']);
+        const hz = 1125, cx = 400; g.strokeStyle = '#2a2e36'; g.lineWidth = 6; for (let i = 0; i <= 10; i++) { const u = i / 10; if (i === 4 || i === 7) continue; g.beginPath(); g.moveTo(cx - 330 + 660 * u, hz); g.lineTo(cx - 290 + 580 * u, hz - 380); g.stroke() }
+        g.lineWidth = 5; for (let k = 0; k <= 5; k++) { const vv = k / 5, w = 330 - 40 * vv, y = hz - 380 * vv; g.beginPath(); g.moveTo(cx - w, y); g.lineTo(cx + (k > 3 ? -w + 300 : w), y); g.stroke() }
+        g.fillStyle = 'rgba(70,76,88,0.85)'; for (let i = 0; i < 4; i++) { g.save(); g.translate(560 + i * 70, 1190 + i * 18); g.rotate(-0.1 + i * 0.05); g.fillRect(-60, -10, 120, 16); g.restore() }
+        g.fillStyle = '#23262e'; g.fillRect(870, 470, 34, 660); g.strokeStyle = '#23262e'; g.lineWidth = 4; for (let y = 480; y < 1120; y += 40) { g.beginPath(); g.moveTo(870, y); g.lineTo(904, y + 40); g.stroke() }
+        g.fillRect(470, 452, 470, 26); g.fillRect(904, 440, 90, 50); const hx = 560 + Math.sin(t * 1.1) * 6, hy = 640 + lt * 38; g.strokeStyle = '#1a1c22'; g.lineWidth = 3; g.beginPath(); g.moveTo(560, 478); g.lineTo(hx, hy); g.stroke();
+        g.save(); g.translate(hx, hy + 70); g.rotate(Math.sin(t * 1.1) * 0.06); g.strokeStyle = '#2a2e36'; g.lineWidth = 5; g.strokeRect(-110, 0, 220, 130); for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(-110 + i * 44, 0); g.lineTo(-110 + i * 44, 130); g.stroke() } g.beginPath(); g.moveTo(-110, 0); g.lineTo(110, 130); g.stroke(); g.restore();
+        g.beginPath(); g.moveTo(hx, hy); g.lineTo(hx - 110, hy + 70); g.moveTo(hx, hy); g.lineTo(hx + 110, hy + 70); g.stroke();
+        figura(g, 650 + lt * 22, 1270, 1.15, '#15171c', Math.sin(lt * 6) * 4); figura(g, 300 - lt * 10, 1250, 1.05, '#15171c', Math.sin(lt * 5 + 1) * 3);
+        banda18(g); vineta(g, 0.5);
+      }
+      g.restore();
+    } };
+  });
+
+  // cine_wow[:papel[:2]|circulo|wow[:2]|barras|archivo] — la hoja impresa de Big Ear (papel continuo con columnas de caracteres): luz de ventana sobre el escritorio,
+  // el círculo rojo alrededor de 6EQUJ5, «Wow!» escrito al margen, las seis barras de intensidad (6, E, Q, U, J, 5 = 6, 14, 26, 30, 19, 5 veces el ruido) y el archivo de cajas.
+  let PAP18 = null; const COL18 = 9, FIL18 = 34, CW18 = 24, RH18 = 40;
+  function papel18() { if (PAP18) return PAP18; const c = cv(840, 2600), x = c.getContext('2d'); x.fillStyle = '#e4dcc6'; x.fillRect(0, 0, 840, 2600);
+    for (let r = 0; r < 65; r++) if (Math.floor(r / 3) % 2 === 0) { x.fillStyle = 'rgba(150,190,150,0.22)'; x.fillRect(56, r * RH18, 728, RH18) }
+    x.fillStyle = '#b9b09a'; x.fillRect(0, 0, 56, 2600); x.fillRect(784, 0, 56, 2600); x.fillStyle = '#2a2620'; for (let y = 20; y < 2600; y += 40) { x.beginPath(); x.arc(28, y, 9, 0, 7); x.arc(812, y, 9, 0, 7); x.fill() }
+    x.strokeStyle = 'rgba(90,80,60,0.35)'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(0, 1300); x.lineTo(840, 1300); x.stroke(); x.setLineDash([]);
+    x.font = '600 25px "DejaVu Sans Mono", monospace'; x.fillStyle = 'rgba(38,38,56,0.86)'; const sec = '6EQUJ5';
+    for (let r = 0; r < 64; r++) { for (let cI = 0; cI < 29; cI++) { let ch = ' '; const q = hh(r, cI, 1807); if (cI === COL18 && r >= FIL18 && r < FIL18 + 6) ch = sec[r - FIL18]; else if ((cI === COL18 && (r === FIL18 - 1 || r === FIL18 + 6)) || (Math.abs(cI - COL18) === 1 && r >= FIL18 - 1 && r <= FIL18 + 6)) ch = ' '; else ch = q < 0.42 ? ' ' : q < 0.86 ? '1' : q < 0.96 ? '2' : '3';
+      x.fillText(ch, 90 + cI * CW18, r * RH18 + 29) } }
+    PAP18 = c; return c }
+  const techo18 = g => { const s = g.createLinearGradient(0, 0, 0, 760); s.addColorStop(0, 'rgba(6,5,8,0.94)'); s.addColorStop(0.55, 'rgba(6,5,8,0.78)'); s.addColorStop(1, 'rgba(6,5,8,0)'); g.fillStyle = s; g.fillRect(0, 0, W, 760) };
+  const POS18 = () => [90 + COL18 * CW18 + 8, FIL18 * RH18 + 3 * RH18 - 4]; // centro de la columna 6EQUJ5 en el papel
+  reg('cine_wow', (o, g) => {
+    const par = (o.arg || 'papel').split(':'), m = par[0], v = par[1] || '';
+    const MAD = textura(240, 420, 16, 4, 1808, (q, x) => mezcla([30, 20, 14], [86, 60, 40], q * (0.7 + 0.3 * Math.sin(x * 0.35))));
+    const mesa = (dia) => { g.drawImage(MAD, 0, 0, W, H); g.fillStyle = dia ? 'rgba(20,16,20,0.25)' : 'rgba(6,5,8,0.55)'; g.fillRect(0, 0, W, H) };
+    const ventana = (t, a = 1) => scr18(g, () => { g.save(); g.filter = 'blur(28px)'; for (let i = 0; i < 2; i++) { const x = -260 + i * 470 + (t * 6) % 40; g.fillStyle = `rgba(255,232,190,${0.22 * a})`; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 360, 0); g.lineTo(x + 760, H); g.lineTo(x + 400, H); g.fill() } g.restore() });
+    const polvo = (t, n = 40) => scr18(g, () => { g.fillStyle = 'rgba(255,236,200,0.7)'; for (let i = 0; i < n; i++) { const x = (hh(i, 1, 1809) * W + Math.sin(t * 0.3 + i) * 40 + t * 9) % W, y = (hh(i, 2, 1809) * H - t * (8 + hh(i, 3, 1809) * 10) + H * 4) % H; g.globalAlpha = 0.3 + 0.5 * hh(i, 4, 1809); g.beginPath(); g.arc(x, y, 1.5 + hh(i, 5, 1809) * 2, 0, 7); g.fill() } g.globalAlpha = 1 });
+    const circulo = (p) => { if (p <= 0) return; const [cx, cy] = POS18(); g.strokeStyle = 'rgba(196,28,26,0.92)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); const n = 80; for (let k = 0; k <= n * p; k++) { const a = -1.4 + k / n * 6.9, rr = 1 + 0.05 * Math.sin(k * 0.3); const X = cx + Math.cos(a) * 34 * rr, Y = cy + Math.sin(a) * 158 * rr + k * 0.15; k ? g.lineTo(X, Y) : g.moveTo(X, Y) } g.stroke() };
+    const wow = (p) => { if (p <= 0) return; const [cx, cy] = POS18(); g.save(); g.beginPath(); g.rect(cx - 330, cy - 120, 260 * p, 200); g.clip(); g.translate(cx - 205, cy + 20); g.rotate(-0.12); g.font = 'italic 700 92px "Playfair Display", Georgia, serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(190,26,24,0.93)'; g.fillText('Wow!', 0, 0); g.restore() };
+    const hoja = (X, Y, z, rot, dy = 0) => { const [cx, cy] = POS18(); g.save(); g.translate(X, Y); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy - dy); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(14, 14, 840, 2600); g.drawImage(papel18(), 0, 0); return () => g.restore() };
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'papel') { const noche = v === '2'; zoom18(g, 1.02 + lt * 0.012, 540, 900); mesa(!noche);
+        const fin = hoja(560, 820, noche ? 1.05 : 0.95, -0.06, noche ? lt * 8 : 250 + lt * 24); if (noche) { circulo(1); wow(1) } fin();
+        g.save(); g.translate(860, 1180); g.rotate(-0.7); g.fillStyle = '#7a0e0e'; g.fillRect(-12, -150, 24, 260); g.fillStyle = '#d8d0c0'; g.beginPath(); g.moveTo(-12, 110); g.lineTo(12, 110); g.lineTo(0, 150); g.fill(); g.restore();
+        if (noche) scr18(g, () => halo(g, 220, 380, 760, 'rgba(255,170,90,A)', 0.3 + 0.03 * Math.sin(t * 8))); else { ventana(t); polvo(t) }
+        g.fillStyle = noche ? 'rgba(10,6,4,0.25)' : 'rgba(10,8,12,0.12)'; g.fillRect(0, 0, W, H); techo18(g); banda18(g); vineta(g, noche ? 0.7 : 0.5);
+      } else if (m === 'circulo' || m === 'wow') { const z = (m === 'circulo' ? 1.9 : 1.7) + lt * 0.03; mesa(1);
+        const fin = hoja(m === 'wow' ? 640 : 560, 840, z, -0.04); circulo(m === 'circulo' ? cl18((lt - 0.4) / 1.3) : 1); if (m === 'wow') wow(cl18((lt - 0.25) / 1.1)); fin();
+        ventana(t, 0.8); polvo(t, 25); techo18(g); banda18(g); vineta(g, 0.55);
+      } else if (m === 'barras') { zoom18(g, 1.0 + lt * 0.01, 540, 900); mesa(0); g.globalAlpha = 0.18; const fin = hoja(540, 900, 1.2, 0); fin(); g.globalAlpha = 1; g.fillStyle = 'rgba(4,4,8,0.55)'; g.fillRect(0, 0, W, H);
+        const VAL = [6, 14, 26, 30, 19, 5], CH = '6EQUJ5', yb = 1060, x0 = 175, dx = 146;
+        g.strokeStyle = 'rgba(229,222,208,0.3)'; g.lineWidth = 2; g.beginPath(); g.moveTo(110, yb); g.lineTo(970, yb); g.stroke();
+        VAL.forEach((val, i) => { const p = cl18((lt - 0.3 - i * 0.42) / 0.5), hgt = val * 19 * sm(p), x = x0 + i * dx; const gb = g.createLinearGradient(0, yb - hgt, 0, yb); gb.addColorStop(0, '#f3dca6'); gb.addColorStop(1, '#8a6a30'); g.fillStyle = gb; g.fillRect(x - 42, yb - hgt, 84, hgt);
+          if (p > 0) { scr18(g, () => halo(g, x, yb - hgt, 70, 'rgba(236,200,119,A)', 0.35 * p)); g.font = '700 70px "DejaVu Sans Mono", monospace'; g.textAlign = 'center'; g.fillStyle = i === 3 ? '#ff6a50' : '#f3e6c4'; g.globalAlpha = p; g.fillText(CH[i], x, yb + 82); g.font = '600 32px "Playfair Display", Georgia, serif'; g.fillStyle = '#ecc877'; g.fillText(val, x, yb - hgt - 18); g.globalAlpha = 1 } });
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'archivo') { zoom18(g, 1.04 + lt * 0.02, 540, 900); grad18(g, 0, H, ['#07070b', '#0e0d12', '#07060a']); const vx = 540, vy = 860;
+        for (const lado of [-1, 1]) for (let k = 0; k < 7; k++) { const z0 = 1 / (1 + k * 0.45), z1 = 1 / (1 + (k + 1) * 0.45); for (let f = 0; f < 6; f++) { const yA = (f - 3) * 230, yB = yA + 190, xa = vx + lado * 520 * z0, xb = vx + lado * 520 * z1;
+          g.fillStyle = `rgb(${(46 + hh(k, f, 1810 + lado) * 30) | 0},${(36 + hh(k, f, 1811) * 20) | 0},28)`; g.beginPath(); g.moveTo(xa, vy + yA * z0); g.lineTo(xb, vy + yA * z1); g.lineTo(xb, vy + yB * z1); g.lineTo(xa, vy + yB * z0); g.fill();
+          g.fillStyle = 'rgba(220,210,180,0.5)'; const xm = (xa + xb) / 2, zm = (z0 + z1) / 2; g.fillRect(xm - 10 * zm, vy + (yA + 70) * zm, 20 * zm, 34 * zm) } }
+        g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, 0, W, H); const ang = Math.sin(t * 0.55) * 0.5;
+        scr18(g, () => { g.save(); g.filter = 'blur(20px)'; g.translate(540, 1900); g.rotate(ang); g.fillStyle = 'rgba(255,220,160,0.2)'; g.beginPath(); g.moveTo(-30, 0); g.lineTo(30, 0); g.lineTo(330, -1500); g.lineTo(-330, -1500); g.fill(); g.restore(); halo(g, 540 + Math.sin(ang) * 1100, 400, 360, 'rgba(255,210,150,A)', 0.35) });
+        polvo(t, 50); banda18(g); vineta(g, 0.6);
+      }
+      g.restore();
+    } };
+  });
+
+  // cine_hidrogeno[:linea[:debiles]|nube|magnetar|destello|tierra[:luces]] — la frecuencia del hidrógeno (1420 MHz: pico que se alza sobre el ruido; débiles = picos de Arecibo 2020),
+  // una nube fría de hidrógeno en el espacio, un magnetar con líneas de campo que giran y una erupción, el frente de luz que enciende la nube y la hace brillar como un láser
+  // natural hacia la Tierra, y el borde de la Tierra de noche (luces = transmisores humanos con ondas de radio).
+  reg('cine_hidrogeno', (o, g) => {
+    const par = (o.arg || 'linea').split(':'), m = par[0], v = par[1] || '';
+    const NUBE = textura(360, 480, 5, 6, 1812, (q, x, y) => { const d = Math.hypot((x - 180) / 180, (y - 240) / 240), k = Math.max(0, q - 0.34 - d * 0.24) * 2.2; return [80 + 60 * k, 100 + 70 * k, 190 + 50 * k, Math.min(255, k * 330)] });
+    const espacio = (t, a = 1) => { grad18(g, 0, H, ['#020208', '#05071a', '#03040c']); estrellas18(g, t, a) };
+    const nube = (x, y, s, t, a = 1) => scr18(g, () => { g.globalAlpha = a; g.save(); g.translate(x, y); g.rotate(t * 0.01); g.drawImage(NUBE, -360 * s, -480 * s, 720 * s, 960 * s); g.rotate(-t * 0.02); g.globalAlpha = a * 0.5; g.drawImage(NUBE, -300 * s, -420 * s, 600 * s, 840 * s); g.restore(); g.globalAlpha = 1 });
+    const tierra = (t, luces) => { const cx = 540, cy = 2520, r = 1320; g.fillStyle = '#04070e'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      scr18(g, () => { g.strokeStyle = 'rgba(110,170,255,0.55)'; g.lineWidth = 10; g.filter = 'blur(8px)'; g.beginPath(); g.arc(cx, cy, r + 6, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); g.filter = 'none'; g.lineWidth = 2; g.strokeStyle = 'rgba(170,210,255,0.8)'; g.beginPath(); g.arc(cx, cy, r, Math.PI * 1.2, Math.PI * 1.8); g.stroke() });
+      if (luces) { for (let i = 0; i < 70; i++) { const a = Math.PI * (1.28 + hh(i, 1, 1813) * 0.44), d = r - 20 - hh(i, 2, 1813) ** 2 * 260, x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d; if (y > 1320 && y < 1450) continue; scr18(g, () => halo(g, x, y, 8 + hh(i, 3, 1813) * 10, 'rgba(255,200,120,A)', 0.6)) }
+        for (let j = 0; j < 4; j++) { const a = Math.PI * (1.36 + j * 0.09), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; const on = Math.sin(t * 4 + j * 2) > 0.3; scr18(g, () => halo(g, x, y - 4, 16, 'rgba(255,60,40,A)', on ? 0.9 : 0.2));
+          for (let q = 0; q < 3; q++) { const rr = ((t * 70 + q * 110 + j * 40) % 330); g.strokeStyle = `rgba(180,200,255,${0.35 * (1 - rr / 330)})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rr, Math.PI * 1.05, Math.PI * 1.95); g.stroke() } } } };
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'linea') { const deb = v === 'debiles'; zoom18(g, 1.02 + lt * 0.01, 540, 900); grad18(g, 0, H, ['#030309', '#080a18', '#040409']);
+        g.strokeStyle = 'rgba(140,150,190,0.08)'; g.lineWidth = 1; for (let x = 80; x <= 1000; x += 46) { g.beginPath(); g.moveTo(x, 700); g.lineTo(x, 1230); g.stroke() } for (let y = 700; y <= 1230; y += 53) { g.beginPath(); g.moveTo(80, y); g.lineTo(1000, y); g.stroke() }
+        const yb = 1200, A = deb ? 0 : 400 * sm(cl18((lt - 0.5) / 1.1)), P = deb ? [[300, 110, 0.4], [520, 150, 1.0], [790, 95, 1.6]] : [];
+        g.strokeStyle = '#ecc877'; g.lineWidth = 3; g.shadowColor = 'rgba(236,200,119,0.9)'; g.shadowBlur = 10; g.beginPath(); const f = Math.floor(t * 24);
+        for (let x = 80; x <= 1000; x += 3) { let y = yb - 16 - (hh(x, f, 1814) - 0.5) * 34 - A * Math.exp(-(((x - 620) / 7) ** 2)); for (const [px, pa, pt] of P) y -= pa * sm(cl18((lt - pt) / 0.6)) * Math.exp(-(((x - px) / 6) ** 2)); x === 80 ? g.moveTo(x, y) : g.lineTo(x, y) } g.stroke(); g.shadowBlur = 0;
+        g.font = '600 34px "Playfair Display", Georgia, serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(236,200,119,0.9)'; if (!deb) g.fillText('1420 MHz', 620, 1262); else g.fillText('Arecibo · 2020', 540, 1262);
+        if (!deb && A > 50) scr18(g, () => halo(g, 620, yb - A, 120, 'rgba(255,230,170,A)', 0.45));
+        const ax = 540, ay = 470; scr18(g, () => { halo(g, ax, ay, 150, 'rgba(160,180,255,A)', 0.35); halo(g, ax, ay, 26, 'rgba(255,255,255,A)', 0.95) });
+        g.strokeStyle = 'rgba(170,185,255,0.5)'; g.lineWidth = 2; for (let k = 0; k < 2; k++) { g.save(); g.translate(ax, ay); g.rotate(k * 1.1 + t * 0.2); g.beginPath(); g.ellipse(0, 0, 170, 60, 0, 0, 7); g.stroke(); const a = t * 2.4 + k * 3; scr18(g, () => halo(g, Math.cos(a) * 170, Math.sin(a) * 60, 18, 'rgba(200,220,255,A)', 0.95)); g.restore() }
+        banda18(g); vineta(g, 0.5);
+      } else if (m === 'nube') { zoom18(g, 1.05 + lt * 0.02, 540, 800); espacio(t); nube(540 + Math.sin(t * 0.1) * 20, 820, 1.7, t, 1); niebla(g, t, 1000, 300, 0.12, 8); banda18(g); vineta(g, 0.55);
+      } else if (m === 'magnetar') { zoom18(g, 1.02 + lt * 0.015, 600, 760); espacio(t, 0.8); const x = 620, y = 740, ax = 0.5 + t * 0.9, f0 = 1.3, fl = lt > f0 ? Math.exp(-(lt - f0) * 1.6) : 0;
+        scr18(g, () => { halo(g, x, y, 380, 'rgba(110,140,255,A)', 0.3 + 0.4 * fl); g.save(); g.translate(x, y); g.rotate(ax); g.lineWidth = 2;
+          for (let k = 1; k <= 7; k++) { const L = 60 + k * 48; g.strokeStyle = `rgba(150,175,255,${0.42 - k * 0.04})`; for (const sg of [1, -1]) { g.beginPath(); for (let i = 0; i <= 40; i++) { const th = i / 40 * Math.PI, rr = L * Math.sin(th) ** 2; const X = sg * rr * Math.sin(th), Y = rr * Math.cos(th); i ? g.lineTo(X, Y) : g.moveTo(X, Y) } g.stroke() } }
+          const cb = g.createLinearGradient(0, 0, 0, -620); cb.addColorStop(0, 'rgba(200,215,255,0.55)'); cb.addColorStop(1, 'rgba(200,215,255,0)'); g.fillStyle = cb; g.beginPath(); g.moveTo(0, 0); g.lineTo(-40, -620); g.lineTo(40, -620); g.fill(); g.rotate(Math.PI); g.beginPath(); g.moveTo(0, 0); g.lineTo(-40, -620); g.lineTo(40, -620); g.fill(); g.restore();
+          halo(g, x, y, 40, 'rgba(255,255,255,A)', 1); if (lt > f0) { const rr = (lt - f0) * 950; g.strokeStyle = `rgba(220,230,255,${0.8 * fl})`; g.lineWidth = 14 * fl + 2; g.beginPath(); g.arc(x, y, rr, 0, 7); g.stroke(); g.fillStyle = `rgba(200,215,255,${0.35 * Math.exp(-(lt - f0) * 4)})`; g.fillRect(0, 0, W, H) } });
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'destello') { zoom18(g, 1.03 + lt * 0.02, 420, 820); espacio(t, 0.8); const R0 = 150 + lt * 520, hit = cl18((R0 - 900) / 200), dec = lt > 2.2 ? Math.exp(-(lt - 2.2) * 0.9) : 1, b = hit * dec;
+        nube(400, 800, 1.0, t, 0.9 + b * 0.6); scr18(g, () => { g.strokeStyle = `rgba(210,225,255,${0.7 * (1 - hit * 0.6)})`; g.lineWidth = 10; g.filter = 'blur(4px)'; g.beginPath(); g.arc(1400, 500, R0, Math.PI * 0.55, Math.PI * 1.3); g.stroke(); g.filter = 'none';
+          halo(g, 400, 800, 420, 'rgba(255,225,160,A)', 0.75 * b); halo(g, 400, 800, 60, 'rgba(255,255,240,A)', b);
+          if (b > 0.05) { const L = cl18((lt - 1.5) / 0.8); g.strokeStyle = `rgba(255,240,200,${0.85 * b})`; g.lineWidth = 6; g.shadowColor = 'rgba(255,220,150,1)'; g.shadowBlur = 24; g.beginPath(); g.moveTo(400, 800); g.lineTo(400 - 420 * L, 800 + 420 * L); g.stroke(); g.shadowBlur = 0 } });
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'tierra') { const lu = v === 'luces'; zoom18(g, 1.02 + lt * 0.012, 540, 1100); espacio(t, 0.9); tierra(t, lu);
+        if (!lu) { const p = cl18((lt - 0.3) / 1.4), fade = lt > 1.7 ? Math.exp(-(lt - 1.7) * 1.2) : 1; scr18(g, () => { g.strokeStyle = `rgba(255,235,190,${0.5 * fade})`; g.lineWidth = 3; g.beginPath(); g.moveTo(-20, 120); g.lineTo(-20 + 560 * p, 120 + 1080 * p); g.stroke(); halo(g, -20 + 560 * p, 120 + 1080 * p, 60, 'rgba(255,240,200,A)', 0.9 * fade) }) }
+        banda18(g); vineta(g, 0.5);
+      }
+      g.restore();
+    } };
+  });
+
 })();
