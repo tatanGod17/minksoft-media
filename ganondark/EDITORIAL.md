@@ -187,3 +187,13 @@ El usuario pidió música de fondo que cambie con la historia (la del motor casi
 - Nivel de referencia: la música, multiplicada por 0,3 en la mezcla, unos 10 dB por debajo de la voz en promedio (la compresión lateral la baja más mientras se habla).
 - **En Archivos del Abismo (3D)**, `montar.py` hace su propio sonido. La música va después: marca `"musica"` en el `timeline.json` de la voz, corre `musica.py <carpeta> --ganancia_db 5` y mézclala sobre el MP4 del taller (A003):
   `ffmpeg -i base.mp4 -i <carpeta>/music.wav -filter_complex "[1:a]aresample=48000,apad,volume=0.22[m];[0:a]asplit=2[a][sc];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[md];[a][md]amix=inputs=2:normalize=0:duration=first,volume=1.5dB,alimiter=limit=0.84:level=false[o]" -map 0:v -map "[o]" -c:v copy -c:a aac -b:a 192k final.mp4`
+
+## Enfoque de misterio y ocultismo (usuario, 2026-12-30; manda en todos los videos)
+Lección del 019 (Ars Goetia): la primera versión «cerraba como si nada» y contaba poco de lo que decía el libro. Al usuario le gustó la v2 (`019_timeline_v2.json`, 98 s): es el modelo.
+- **Contar lo que dice la fuente, con detalle concreto:** si es un libro, un relato o una leyenda, qué dice exactamente (nombres, aspectos, poderes, lo que pasó y qué fue de cada uno), citado del texto real y dicho como «según el libro», «cuenta la leyenda». Nada inventado: cada descripción sale de la fuente.
+- **Misticismo y ocultismo como parte central** del video, no como adorno: rituales, símbolos, prohibiciones, lo que se prometía. Se cuenta como cultura e historia; nunca como instrucciones paso a paso.
+- **Figuras de lo que se describe:** las entidades, criaturas u objetos de la fuente se dibujan (siluetas, sombras, contraluz, estilo grabado), tal como los describe el texto, con su nombre en pantalla. No contradice «nada que se muestre y luego se niegue»: se muestran como lo que dice el libro, nunca como hechos comprobados.
+- **El dato real, breve y en su sitio:** quién lo escribió, cuándo y de dónde salió, en una o dos frases (hecho, hipótesis o leyenda, dicho así).
+- **Final con incertidumbre, nunca cerrado:** algo que no volvió, algo que se quedó, un nombre que aparece en otro libro, una pregunta concreta. Si hay serie, el final nombra lo siguiente («Se llama Abramelin.») con el rótulo «Parte N: …» y el siguiente video **empieza donde terminó este**.
+- **Series:** cuando ESTADO.md tiene una serie en curso, los siguientes Expedientes la continúan en orden antes que rotar de tema o categoría.
+- **Duración:** hasta ~100 s cuando la historia lo da (170-240 palabras); sin relleno. Los planos siguen sin pasar de ~5 s.
