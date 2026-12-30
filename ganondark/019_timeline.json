@@ -1,0 +1,660 @@
+{
+ "total": 78.816,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_goetia:libro",
+   "trans": "negro",
+   "text": "72 nombres. *72 sellos.*",
+   "say": "Ars Goetia: un libro de magia",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "misterio",
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 0.0,
+   "dur": 2.46,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.42,
+     "d": 1.25,
+     "text": "Ars Goetia:"
+    },
+    {
+     "t": 1.72,
+     "d": 0.81,
+     "text": "un libro de magia"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_wow:archivo",
+   "trans": "fundido",
+   "text": "",
+   "say": "cuyos manuscritos guarda la Biblioteca Británica, en Londres.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 2.46,
+   "dur": 3.868,
+   "events": [],
+   "caps": [
+    {
+     "t": 2.58,
+     "d": 1.25,
+     "text": "cuyos manuscritos guarda la"
+    },
+    {
+     "t": 3.88,
+     "d": 1.31,
+     "text": "Biblioteca Británica,"
+    },
+    {
+     "t": 5.24,
+     "d": 1.02,
+     "text": "en Londres."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:sellos",
+   "trans": "fundido",
+   "text": "",
+   "say": "Dice contener los nombres de setenta y dos demonios… cada uno con su sello.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Dice contener los nombres de 72 demonios… cada uno con su sello.",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 6.328,
+   "dur": 4.965,
+   "events": [],
+   "caps": [
+    {
+     "t": 6.48,
+     "d": 1.27,
+     "text": "Dice contener los nombres"
+    },
+    {
+     "t": 7.8,
+     "d": 1.85,
+     "text": "de 72 demonios…"
+    },
+    {
+     "t": 9.86,
+     "d": 1.36,
+     "text": "cada uno con su sello."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:trono:2",
+   "trans": "fundido",
+   "text": "Bael",
+   "say": "El primero es Bael, un rey, según el libro…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 11.293,
+   "dur": 2.627,
+   "events": [],
+   "caps": [
+    {
+     "t": 11.4,
+     "d": 0.99,
+     "text": "El primero es Bael,"
+    },
+    {
+     "t": 12.44,
+     "d": 0.35,
+     "text": "un rey,"
+    },
+    {
+     "t": 12.84,
+     "d": 1.0,
+     "text": "según el libro…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:bael:1.65",
+   "trans": "fundido",
+   "text": "",
+   "say": "que aparece como gato, como sapo… o como hombre.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 13.919,
+   "dur": 3.923,
+   "events": [],
+   "caps": [
+    {
+     "t": 14.0,
+     "d": 1.43,
+     "text": "que aparece como gato,"
+    },
+    {
+     "t": 15.48,
+     "d": 0.99,
+     "text": "como sapo…"
+    },
+    {
+     "t": 16.64,
+     "d": 1.12,
+     "text": "o como hombre."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:trono",
+   "trans": "negro",
+   "text": "Rey *Salomón*",
+   "say": "Todo se atribuye al rey Salomón, que según la Biblia reinó hace casi tres mil años.",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "calma",
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 17.842,
+   "dur": 5.494,
+   "events": [],
+   "caps": [
+    {
+     "t": 18.22,
+     "d": 0.91,
+     "text": "Todo se atribuye al"
+    },
+    {
+     "t": 19.18,
+     "d": 0.85,
+     "text": "rey Salomón,"
+    },
+    {
+     "t": 20.08,
+     "d": 1.23,
+     "text": "que según la Biblia"
+    },
+    {
+     "t": 21.36,
+     "d": 0.97,
+     "text": "reinó hace casi tres"
+    },
+    {
+     "t": 22.38,
+     "d": 0.88,
+     "text": "mil años."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:vasija",
+   "trans": "fundido",
+   "text": "",
+   "say": "Cuenta el libro que Salomón encerró a los setenta y dos en una vasija de bronce…",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Cuenta el libro que Salomón encerró a los 72 en una vasija de bronce…",
+   "musica": "suspenso",
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 23.337,
+   "dur": 4.729,
+   "events": [],
+   "caps": [
+    {
+     "t": 23.44,
+     "d": 0.85,
+     "text": "Cuenta el libro que"
+    },
+    {
+     "t": 24.34,
+     "d": 1.03,
+     "text": "Salomón encerró a los"
+    },
+    {
+     "t": 25.42,
+     "d": 1.57,
+     "text": "72 en una vasija"
+    },
+    {
+     "t": 27.04,
+     "d": 0.96,
+     "text": "de bronce…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:lago",
+   "trans": "fundido",
+   "text": "",
+   "say": "y la arrojó a un lago de Babilonia.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 28.066,
+   "dur": 2.335,
+   "events": [],
+   "caps": [
+    {
+     "t": 28.16,
+     "d": 0.73,
+     "text": "y la arrojó a"
+    },
+    {
+     "t": 28.94,
+     "d": 1.44,
+     "text": "un lago de Babilonia."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:rompen",
+   "trans": "fundido",
+   "text": "",
+   "say": "Luego, unos babilonios la rompieron buscando un tesoro… y los espíritus escaparon.",
+   "captions": true,
+   "pre": 0.15,
+   "musica": "tension",
+   "golpe": true,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 30.402,
+   "dur": 5.7,
+   "events": [],
+   "caps": [
+    {
+     "t": 30.54,
+     "d": 0.39,
+     "text": "Luego,"
+    },
+    {
+     "t": 30.98,
+     "d": 1.57,
+     "text": "unos babilonios la rompieron"
+    },
+    {
+     "t": 32.6,
+     "d": 1.41,
+     "text": "buscando un tesoro…"
+    },
+    {
+     "t": 34.28,
+     "d": 1.78,
+     "text": "y los espíritus escaparon."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:libro:2",
+   "trans": "negro",
+   "text": "",
+   "say": "Es una leyenda. ¿Quién escribió de verdad la Goetia?",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "investiga",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 36.101,
+   "dur": 3.767,
+   "events": [],
+   "caps": [
+    {
+     "t": 36.52,
+     "d": 1.15,
+     "text": "Es una leyenda."
+    },
+    {
+     "t": 37.72,
+     "d": 1.09,
+     "text": "¿Quién escribió de verdad"
+    },
+    {
+     "t": 38.86,
+     "d": 0.94,
+     "text": "la Goetia?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:pluma",
+   "trans": "fundido",
+   "text": "Inglaterra · *siglo XVII*",
+   "say": "Su autor no firmó. Los manuscritos son de la Inglaterra del siglo diecisiete.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Su autor no firmó. Los manuscritos son de la Inglaterra del siglo XVII.",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 39.869,
+   "dur": 4.643,
+   "events": [],
+   "caps": [
+    {
+     "t": 40.0,
+     "d": 1.33,
+     "text": "Su autor no firmó."
+    },
+    {
+     "t": 41.38,
+     "d": 0.93,
+     "text": "Los manuscritos son de"
+    },
+    {
+     "t": 42.36,
+     "d": 2.1,
+     "text": "la Inglaterra del siglo XVII."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:sellos:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Su fama de domador de demonios venía de leyendas antiguas,",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 44.511,
+   "dur": 4.069,
+   "events": [],
+   "caps": [
+    {
+     "t": 44.66,
+     "d": 0.85,
+     "text": "Su fama de domador"
+    },
+    {
+     "t": 45.56,
+     "d": 1.07,
+     "text": "de demonios"
+    },
+    {
+     "t": 46.74,
+     "d": 1.91,
+     "text": "venía de leyendas antiguas,"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_pergamino:Testamento",
+   "trans": "corte",
+   "text": "",
+   "say": "como el Testamento de Salomón.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 48.58,
+   "dur": 1.967,
+   "events": [],
+   "caps": [
+    {
+     "t": 48.7,
+     "d": 1.76,
+     "text": "como el Testamento de Salomón."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:lista",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y de sus setenta y dos nombres… sesenta y ocho ya estaban impresos en una lista del siglo dieciséis.",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Y de sus 72 nombres… 68 ya estaban impresos en una lista del siglo XVI.",
+   "musica": "revelacion",
+   "revelacion": true,
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 50.547,
+   "dur": 6.653,
+   "events": [],
+   "caps": [
+    {
+     "t": 50.66,
+     "d": 1.85,
+     "text": "Y de sus 72 nombres…"
+    },
+    {
+     "t": 52.56,
+     "d": 1.13,
+     "text": "68"
+    },
+    {
+     "t": 53.74,
+     "d": 1.29,
+     "text": "ya estaban impresos en"
+    },
+    {
+     "t": 55.08,
+     "d": 2.06,
+     "text": "una lista del siglo XVI."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:pluma:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Nadie los reveló: se copiaron de libro en libro.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 57.2,
+   "dur": 3.438,
+   "events": [],
+   "caps": [
+    {
+     "t": 57.36,
+     "d": 1.33,
+     "text": "Nadie los reveló:"
+    },
+    {
+     "t": 58.8,
+     "d": 0.93,
+     "text": "se copiaron de libro"
+    },
+    {
+     "t": 59.78,
+     "d": 0.8,
+     "text": "en libro."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:libro:3",
+   "trans": "negro",
+   "text": "Aleister Crowley · *1904*",
+   "say": "En 1904, el ocultista Aleister Crowley",
+   "captions": true,
+   "pre": 0.45,
+   "musica": "misterio",
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 60.638,
+   "dur": 4.242,
+   "events": [],
+   "caps": [
+    {
+     "t": 61.06,
+     "d": 1.47,
+     "text": "En 1904,"
+    },
+    {
+     "t": 62.58,
+     "d": 2.37,
+     "text": "el ocultista Aleister Crowley"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_boleskine:casa",
+   "trans": "fundido",
+   "text": "",
+   "say": "lo publicó desde su casa junto al lago Ness, en Escocia.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 64.88,
+   "dur": 3.754,
+   "events": [],
+   "caps": [
+    {
+     "t": 65.0,
+     "d": 0.85,
+     "text": "lo publicó desde su"
+    },
+    {
+     "t": 65.9,
+     "d": 1.61,
+     "text": "casa junto al lago Ness,"
+    },
+    {
+     "t": 67.56,
+     "d": 1.02,
+     "text": "en Escocia."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_boleskine:ritual",
+   "trans": "fundido",
+   "text": "",
+   "say": "Allí había intentado antes un ritual mucho más largo y temido… y lo dejó a medias.",
+   "captions": true,
+   "pre": 0.15,
+   "musica": "tension",
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 68.634,
+   "dur": 5.423,
+   "events": [],
+   "caps": [
+    {
+     "t": 68.76,
+     "d": 1.47,
+     "text": "Allí había intentado antes"
+    },
+    {
+     "t": 70.28,
+     "d": 1.09,
+     "text": "un ritual mucho más"
+    },
+    {
+     "t": 71.42,
+     "d": 1.15,
+     "text": "largo y temido…"
+    },
+    {
+     "t": 72.62,
+     "d": 1.36,
+     "text": "y lo dejó a medias."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_boleskine:abramelin",
+   "trans": "fundido",
+   "text": "Próximo expediente: *Abramelin*",
+   "say": "Venía de otro libro: el de Abramelin. ¿Por qué lo abandonó?",
+   "captions": false,
+   "pre": 0.6,
+   "cta": "Sigue el expediente",
+   "musica": "misterio",
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "start": 74.057,
+   "dur": 4.759,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 019",
+  "speed": 1.07,
+  "bg": "cine_cosmos",
+  "fps": 60
+ }
+}

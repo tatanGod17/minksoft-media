@@ -3312,4 +3312,130 @@
     } };
   });
 
+  // ── Expediente 019 · Ars Goetia (2026-12-30): cine_goetia, cine_salomon, cine_boleskine ──
+  const PERG19 = (() => { let c = null; return () => c || (c = textura(300, 420, 7, 5, 1901, v => mezcla([128, 104, 70], [214, 192, 150], v))) })();
+  const MAD19 = (() => { let c = null; return () => c || (c = textura(240, 420, 16, 4, 1902, (q, x) => mezcla([22, 14, 10], [74, 50, 34], q * (0.7 + 0.3 * Math.sin(x * 0.35))))) })();
+  // sello circular propio (no copia ningún sello real): doble anillo, marcas y un trazo con remates en círculo; p = fracción dibujada
+  function sello19(g, x, y, r, sem, p, col = 'rgba(236,200,119,A)', a = 1) { if (p <= 0) return; const rr = R(sem), c = col.replace('A', a); g.save(); g.translate(x, y); g.strokeStyle = c; g.lineCap = 'round'; g.lineWidth = Math.max(1.5, r * 0.035);
+    g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, p * 2)); g.stroke(); if (p > 0.15) { g.beginPath(); g.arc(0, 0, r * 0.86, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, (p - 0.15) * 2.2)); g.stroke() }
+    const n = 6 + Math.floor(rr() * 4), P = Array.from({ length: n }, () => [(rr() - 0.5) * r * 1.3, (rr() - 0.5) * r * 1.3]); const q = Math.max(0, (p - 0.35) / 0.65) * (n - 1);
+    g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i <= Math.floor(q); i++) g.lineTo(...P[i]); if (q % 1 && Math.floor(q) + 1 < n) { const A = P[Math.floor(q)], B = P[Math.floor(q) + 1], f = q % 1; g.lineTo(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f) } g.stroke();
+    if (p > 0.4) { g.beginPath(); g.arc(...P[0], r * 0.07, 0, 7); g.stroke() } if (p >= 1) { g.beginPath(); g.arc(...P[n - 1], r * 0.07, 0, 7); g.stroke(); for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283; g.beginPath(); g.moveTo(Math.cos(an) * r * 0.88, Math.sin(an) * r * 0.88); g.lineTo(Math.cos(an) * r * 0.98, Math.sin(an) * r * 0.98); g.stroke() } }
+    g.restore() }
+  function lineas19(g, x, y, w, n, sem, alto = 30, col = 'rgba(60,36,20,0.6)') { g.fillStyle = col; for (let r = 0; r < n; r++) { const ww = w - (r === n - 1 ? w * 0.45 : hh(r, 1, sem) * 50); for (let X = x; X < x + ww;) { const s = 18 + hh(r, X | 0, sem) * 52; g.fillRect(X, y + r * alto, Math.min(s, x + ww - X), alto * 0.32); X += s + 10 } } }
+
+  // cine_goetia[:libro[:2]|sellos|bael|lista|pluma] — el grimorio a la luz de una vela (páginas que pasan), sellos propios que se dibujan en oro,
+  // la sombra de Bael en la pared (gato → sapo → hombre), dos listas de nombres unidas por líneas (siglo XVI y Goetia; los no compartidos en rojo)
+  // y una pluma anónima que escribe de noche junto a una ventana con tejados de Londres.
+  reg('cine_goetia', (o, g) => {
+    const par = (o.arg || 'libro').split(':'), m = par[0], v = par[1] || '';
+    const W16 = ['Baël', 'Agares', 'Marbas', 'Pruflas', 'Amon', 'Barbatos', 'Buer', 'Gusoyn'];
+    const GO = ['Bael', 'Agares', 'Vassago', 'Samigina', 'Marbas', 'Valefor', 'Amon', 'Barbatos', 'Paimon'];
+    const mesa = () => { g.drawImage(MAD19(), 0, 0, W, H); g.fillStyle = 'rgba(6,4,6,0.5)'; g.fillRect(0, 0, W, H) };
+    const pagina = (x, y, w, h, sem, sellos, t, lt) => { g.drawImage(PERG19(), x, y, w, h); g.fillStyle = 'rgba(60,40,20,0.15)'; g.fillRect(x, y, w, h); lineas19(g, x + 40, y + 60, w - 80, 9, sem, 34); if (sellos) sello19(g, x + w / 2, y + h * 0.66, w * 0.27, sem, 1, 'rgba(70,30,20,A)', 0.8); lineas19(g, x + 40, y + h - 150, w - 80, 3, sem + 7, 34) };
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'libro') { const dos = v === '2'; zoom18(g, (dos ? 1.25 : 1.04) + lt * 0.015, 540, dos ? 900 : 1000); mesa();
+        g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(120, 560, 860, 820); g.fillStyle = '#2a1208'; g.fillRect(100, 540, 880, 820);
+        pagina(130, 560, 410, 780, 1903, 1, t, lt); pagina(540, 560, 410, 780, 1904, 1, t, lt); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(528, 560, 24, 780);
+        const f = ((lt + (dos ? 0.8 : 0)) % 2.6) / 1.2; if (f < 1) { const a = f * Math.PI, w = 410 * Math.cos(a); g.save(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(540, 560, Math.max(0, w), 780); if (w > 0) { g.drawImage(PERG19(), 540, 560, w, 780) } else { g.drawImage(PERG19(), 540 + w, 560, -w, 780) } g.fillStyle = `rgba(30,18,10,${0.15 + 0.35 * Math.abs(Math.sin(a))})`; g.fillRect(Math.min(540, 540 + w), 560, Math.abs(w), 780); g.restore() }
+        velaS(g, 900, 380, 2.2, t, 1); scr18(g, () => halo(g, 900, 360, 700, 'rgba(255,160,80,A)', 0.32 + 0.04 * Math.sin(t * 9))); chispasSuben(g, t, 10, 600, 500, '#ffcf8a', 0.3);
+        banda18(g); vineta(g, 0.7);
+      } else if (m === 'sellos') { zoom18(g, 1.02 + lt * 0.02, 540, 900); g.drawImage(PERG19(), 0, 0, W, H); g.fillStyle = 'rgba(20,10,6,0.72)'; g.fillRect(0, 0, W, H);
+        const pos = [[300, 520], [780, 520], [540, 820], [300, 1120], [780, 1120]];
+        pos.forEach(([x, y], i) => { const p = cl18((lt - 0.2 - i * 0.55) / 0.9); sello19(g, x, y, 150, 1910 + i, p, 'rgba(236,200,119,A)', 0.95); if (p > 0 && p < 1) scr18(g, () => halo(g, x, y, 220, 'rgba(236,190,110,A)', 0.25)) });
+        velaS(g, 980, 1650, 1.6, t, 2); scr18(g, () => halo(g, 980, 1630, 500, 'rgba(255,160,80,A)', 0.25)); banda18(g); vineta(g, 0.7);
+      } else if (m === 'bael') { zoom18(g, 1.03 + lt * 0.012, 540, 900); grad18(g, 0, H, ['#1a1410', '#2a1f18', '#100c0a']);
+        g.fillStyle = 'rgba(30,22,18,0.6)'; for (let y = 120; y < 1500; y += 110) g.fillRect(0, y, W, 3);
+        const fl = 1 + 0.04 * Math.sin(t * 11) + 0.03 * Math.sin(t * 23), ph = lt / (parseFloat(v) || 1.35), k = Math.floor(ph), fr = ph - k;
+        const forma = (i, a) => { if (a <= 0) return; g.save(); g.globalAlpha = a * 0.85; g.translate(540, 1180); g.scale(fl, fl); g.fillStyle = '#060404'; g.filter = 'blur(4px)'; const s = 3.2;
+          if (i % 3 === 0) { g.beginPath(); g.ellipse(0, -60 * s, 70 * s, 42 * s, 0, 0, 7); g.fill(); g.beginPath(); g.arc(62 * s, -112 * s, 30 * s, 0, 7); g.fill(); g.beginPath(); g.moveTo(42 * s, -130 * s); g.lineTo(48 * s, -170 * s); g.lineTo(62 * s, -138 * s); g.moveTo(68 * s, -138 * s); g.lineTo(84 * s, -168 * s); g.lineTo(88 * s, -128 * s); g.fill();
+            g.lineWidth = 12 * s; g.strokeStyle = '#060404'; g.beginPath(); g.moveTo(-66 * s, -70 * s); g.quadraticCurveTo(-120 * s, -110 * s, -96 * s, -170 * s + Math.sin(t * 2) * 10); g.stroke(); g.fillRect(-50 * s, -40 * s, 14 * s, 40 * s); g.fillRect(36 * s, -40 * s, 14 * s, 40 * s) }
+          else if (i % 3 === 1) { g.beginPath(); g.ellipse(0, -40 * s, 92 * s, 46 * s, 0, 0, 7); g.fill(); for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 40 * s, -82 * s, 18 * s, 0, 7); g.fill(); g.beginPath(); g.ellipse(sx * 90 * s, -12 * s, 40 * s, 14 * s, sx * 0.4, 0, 7); g.fill() } }
+          else { g.scale(3.4, 3.4); figura(g, 0, 0, 1.6, '#060404') }
+          g.restore() };
+        if (k >= 2) forma(2, 1); else { forma(k, 1 - sm(cl18((fr - 0.7) / 0.3))); forma(k + 1, sm(cl18((fr - 0.7) / 0.3))) }
+        velaS(g, 540, 1500, 2.4, t, 3); scr18(g, () => halo(g, 540, 1480, 760, 'rgba(255,150,70,A)', 0.35 * fl)); banda18(g); vineta(g, 0.72);
+      } else if (m === 'lista') { zoom18(g, 1.02 + lt * 0.012, 540, 900); g.drawImage(PERG19(), 0, 0, W, H); g.fillStyle = 'rgba(14,8,6,0.8)'; g.fillRect(0, 0, W, H);
+        g.textAlign = 'center'; g.font = '600 38px "Playfair Display", Georgia, serif'; g.fillStyle = '#ecc877'; g.fillText('Siglo XVI', 270, 720); g.fillText('Ars Goetia', 810, 720);
+        g.font = '500 34px "Playfair Display", Georgia, serif'; const y0 = 800, dy = 58;
+        W16.forEach((nm, i) => { g.fillStyle = nm === 'Pruflas' ? 'rgba(200,90,70,0.9)' : 'rgba(229,222,208,0.85)'; g.fillText(nm, 270, y0 + i * dy) });
+        GO.forEach((nm, i) => { const j = W16.findIndex(w => w.replace('ë', 'e').slice(0, 4) === nm.slice(0, 4)), p = cl18((lt - 0.3 - i * 0.16) / 0.4); g.fillStyle = nm === 'Vassago' ? 'rgba(220,90,70,0.95)' : 'rgba(229,222,208,0.85)'; g.fillText(nm, 810, y0 + i * dy);
+          if (j >= 0 && p > 0) { g.strokeStyle = 'rgba(236,200,119,0.7)'; g.lineWidth = 2.5; g.beginPath(); const x1 = 380, y1 = y0 + j * dy - 12, x2 = 700, y2 = y0 + i * dy - 12; g.moveTo(x1, y1); g.lineTo(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p); g.stroke() } });
+        banda18(g); vineta(g, 0.6);
+      } else if (m === 'pluma') { zoom18(g, 1.03 + lt * 0.015, 600, 1000); grad18(g, 0, H, ['#0a0810', '#120e14', '#0a0708']);
+        g.fillStyle = '#0c1426'; g.fillRect(140, 240, 420, 560); for (let i = 0; i < 9; i++) { const x = 150 + i * 46, hgt = 120 + hh(i, 1, 1920) * 160; g.fillStyle = '#05070c'; g.fillRect(x, 800 - hgt, 40, hgt); g.beginPath(); g.moveTo(x - 4, 800 - hgt); g.lineTo(x + 20, 800 - hgt - 40); g.lineTo(x + 44, 800 - hgt); g.fill(); if (hh(i, 2, 1920) > 0.6) { g.fillStyle = 'rgba(255,190,110,0.8)'; g.fillRect(x + 14, 800 - hgt + 40, 10, 14) } }
+        g.fillStyle = '#d8d0c0'; g.beginPath(); g.arc(470, 330, 30, 0, 7); g.fill(); g.strokeStyle = '#1a120c'; g.lineWidth = 14; g.strokeRect(140, 240, 420, 560); g.beginPath(); g.moveTo(350, 240); g.lineTo(350, 800); g.moveTo(140, 520); g.lineTo(560, 520); g.stroke();
+        g.save(); g.translate(560, 1180); g.rotate(-0.05); g.drawImage(PERG19(), -380, -300, 760, 620); g.fillStyle = 'rgba(40,24,12,0.25)'; g.fillRect(-380, -300, 760, 620); const n = cl18(lt / 4.5) * 9;
+        g.fillStyle = 'rgba(40,22,12,0.75)'; let px = -320, py = -230; for (let r = 0; r < Math.ceil(n); r++) { const w = (r < Math.floor(n) ? 1 : n % 1) * 620; for (let X = 0; X < w;) { const s = 14 + hh(r, X | 0, 1921) * 44; g.fillRect(-320 + X, -230 + r * 52, Math.min(s, w - X), 13); X += s + 9 } px = -320 + w; py = -230 + r * 52 } g.restore();
+        const qx = 560 + px - 2 + Math.sin(t * 22) * 3, qy = 1180 + py + 4; g.save(); g.translate(qx, qy); g.rotate(-0.9); g.fillStyle = '#e8e0cc'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(40, -120, 20, -300); g.quadraticCurveTo(-10, -140, 0, 0); g.fill(); g.strokeStyle = '#3a2a1a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(18, -290); g.stroke(); g.restore();
+        velaS(g, 920, 900, 2.0, t, 4); scr18(g, () => halo(g, 920, 880, 700, 'rgba(255,160,80,A)', 0.36)); banda18(g); vineta(g, 0.7);
+      }
+      g.restore();
+    } };
+  });
+
+  // cine_salomon[:trono|vasija|lago|rompen] — leyenda de la Goetia: el rey en su trono a pleno día (anillo que brilla), sombras que se hunden en una vasija
+  // de bronce sellada, la vasija que se hunde en un lago de Babilonia al atardecer (zigurat), y babilonios que la rompen en la orilla mientras escapan humos oscuros.
+  reg('cine_salomon', (o, g) => {
+    const m = (o.arg || 'trono').split(':')[0];
+    const PIEDRA = textura(270, 480, 14, 5, 1930, v => mezcla([120, 96, 70], [206, 180, 140], v));
+    const vasija = (x, y, s, br = 1) => { g.save(); g.translate(x, y); g.scale(s, s); const gb = g.createLinearGradient(-90, 0, 90, 0); gb.addColorStop(0, '#3a2410'); gb.addColorStop(0.45, `rgb(${(170 * br) | 0},${(120 * br) | 0},${(56 * br) | 0})`); gb.addColorStop(1, '#2a180a'); g.fillStyle = gb;
+      g.beginPath(); g.moveTo(-40, -200); g.lineTo(40, -200); g.quadraticCurveTo(40, -160, 70, -130); g.quadraticCurveTo(120, -60, 80, 0); g.lineTo(-80, 0); g.quadraticCurveTo(-120, -60, -70, -130); g.quadraticCurveTo(-40, -160, -40, -200); g.fill();
+      g.fillStyle = '#4a3014'; g.fillRect(-52, -214, 104, 18); g.strokeStyle = 'rgba(255,220,150,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-60, -110); g.quadraticCurveTo(-80, -60, -55, -10); g.stroke(); g.restore() };
+    const humo = (x, y, t, n, a, sube) => { g.save(); g.filter = 'blur(10px)'; for (let i = 0; i < n; i++) { const q = ((t * 0.35 + i / n) % 1), r = 40 + q * 120; const X = x + Math.sin(i * 2.1 + t * 1.2) * (30 + q * (sube ? 200 : 60)), Y = sube ? y - q * 900 : y - (1 - q) * 700; g.fillStyle = `rgba(8,6,10,${a * Math.sin(q * Math.PI)})`; g.beginPath(); g.arc(X, Y, r * (sube ? 1 : 1 - q * 0.7), 0, 7); g.fill() } g.restore() };
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'trono') { zoom18(g, 1.03 + lt * 0.015, 540, 900); g.drawImage(PIEDRA, 0, 0, W, H); g.fillStyle = 'rgba(30,20,14,0.45)'; g.fillRect(0, 0, W, H);
+        for (const x of [90, 990]) { g.fillStyle = '#2a1e16'; g.fillRect(x - 60, 0, 120, 1500); g.fillStyle = 'rgba(255,220,160,0.12)'; g.fillRect(x - 60, 0, 30, 1500) }
+        scr18(g, () => { g.save(); g.filter = 'blur(24px)'; g.fillStyle = 'rgba(255,226,170,0.35)'; g.beginPath(); g.moveTo(380, 0); g.lineTo(700, 0); g.lineTo(760 + Math.sin(t * 0.2) * 20, 1500); g.lineTo(300, 1500); g.fill(); g.restore() });
+        grad18(g, 1380, H, ['#2a1e16', '#100a08']); g.fillStyle = '#120c0a'; g.fillRect(330, 760, 420, 640); g.fillRect(300, 1240, 480, 60); g.beginPath(); g.moveTo(330, 760); g.lineTo(540, 640); g.lineTo(750, 760); g.fill();
+        tunica(g, 540, 1260, 520, { col: '#07050a', borde: 'rgba(255,220,160,0.45)' }); g.fillStyle = '#b8903c'; g.beginPath(); g.moveTo(500, 760); for (let i = 0; i <= 4; i++) { g.lineTo(500 + i * 20, i % 2 ? 750 : 718) } g.lineTo(580, 760); g.fill();
+        const pu = 0.55 + 0.45 * Math.sin(t * 2.2); scr18(g, () => { halo(g, 610, 1010, 90, 'rgba(255,210,120,A)', 0.9 * pu); halo(g, 610, 1010, 14, 'rgba(255,255,230,A)', 1) }); chispasSuben(g, t, 18, 1300, 900, '#ffe0a0', 0.35); banda18(g); vineta(g, 0.55);
+      } else if (m === 'vasija') { zoom18(g, 1.04 + lt * 0.02, 540, 1000); grad18(g, 0, H, ['#0e0a10', '#1a1218', '#0a0708']); scr18(g, () => halo(g, 540, 1000, 800, 'rgba(255,170,90,A)', 0.3));
+        g.fillStyle = '#1a1210'; g.fillRect(260, 1180, 560, 300); g.fillStyle = '#2a1c16'; g.fillRect(240, 1160, 600, 30); humo(540, 980, t, 14, 0.75, false); vasija(540, 1160, 1.5, 1.1);
+        const p = cl18((lt - 2.2) / 0.8); if (p > 0) { sello19(g, 540, 1020, 70, 1931, p, 'rgba(255,215,140,A)', 1); scr18(g, () => halo(g, 540, 1020, 200, 'rgba(255,200,120,A)', 0.5 * p)) }
+        velaS(g, 200, 1100, 1.8, t, 5); velaS(g, 880, 1100, 1.8, t, 6); banda18(g); vineta(g, 0.65);
+      } else if (m === 'lago') { zoom18(g, 1.02 + lt * 0.012, 540, 900); cieloD(g, 760, t, 'tarde', [760, 700]);
+        g.fillStyle = '#1a1018'; g.beginPath(); g.moveTo(560, 760); for (let k = 0; k < 5; k++) { const w = 260 - k * 46, y = 760 - k * 62; g.lineTo(560 - w, y); g.lineTo(560 - w, y - 62); g.lineTo(560 + w, y - 62); g.lineTo(560 + w, y) } g.fill(); g.fillRect(0, 730, W, 40);
+        const wg = g.createLinearGradient(0, 760, 0, H); wg.addColorStop(0, '#3a3040'); wg.addColorStop(0.08, '#1a2430'); wg.addColorStop(1, '#03070a'); g.fillStyle = wg; g.fillRect(0, 770, W, H - 770);
+        scr18(g, () => { g.strokeStyle = 'rgba(255,190,130,0.35)'; g.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = 780 + i * 8, x = (hh(i, 1, 1932) * W + t * 20) % W; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 80 + i * 6, y); g.stroke() } });
+        const y = 860 + lt * 150; vasija(540, y + 200, 0.9, 0.8); g.fillStyle = 'rgba(200,220,230,0.45)'; for (let i = 0; i < 16; i++) { const q = (t * 0.6 + i / 16) % 1; g.beginPath(); g.arc(540 + Math.sin(i * 3 + t * 3) * 40, y + 40 - q * (y - 790), 3 + hh(i, 2, 1933) * 6, 0, 7); g.fill() }
+        g.strokeStyle = 'rgba(200,220,240,0.4)'; g.lineWidth = 2; for (let k = 0; k < 3; k++) { const rr = ((lt * 120 + k * 90) % 300); g.beginPath(); g.ellipse(540, 775, rr, rr * 0.12, 0, 0, 7); g.stroke() } banda18(g); vineta(g, 0.6);
+      } else if (m === 'rompen') { zoom18(g, 1.03 + lt * 0.012, 540, 1000); cieloD(g, 900, t, 'tarde', [200, 860]); g.fillStyle = 'rgba(20,10,20,0.35)'; g.fillRect(0, 0, W, 900);
+        g.fillStyle = '#2a2430'; g.fillRect(0, 880, W, 80); grad18(g, 940, H, ['#2a2018', '#0c0806']);
+        const rota = lt > 1.6; vasija(560, 1260, 1.2, 0.9); if (rota) { scr18(g, () => halo(g, 560, 1050, 260, 'rgba(255,200,130,A)', 0.4 * Math.exp(-(lt - 1.6)))); humo(560, 1060, t, 16, 0.85 * cl18((lt - 1.6) / 0.5), true); g.strokeStyle = '#0a0604'; g.lineWidth = 4; g.beginPath(); g.moveTo(520, 1040); g.lineTo(560, 1120); g.lineTo(530, 1180); g.stroke() }
+        personaSil(g, 330, 1300, 1.7, 2, lt < 1.6 ? lt : 1.6); personaSil(g, 800, 1300, 1.6, rota ? 0 : 2, lt + 0.6); banda18(g); vineta(g, 0.55);
+      }
+      g.restore();
+    } };
+  });
+
+  // cine_boleskine[:casa|ritual|abramelin] — una casa de campo junto a un lago escocés al anochecer (niebla, ventana encendida, olas), un cuarto con velas
+  // y una figura de espaldas en túnica que camina, y un libro cerrado con «ABRAMELIN» en oro a la luz de una vela (para cerrar con el siguiente expediente).
+  reg('cine_boleskine', (o, g) => {
+    const m = (o.arg || 'casa').split(':')[0];
+    const TELA = textura(300, 420, 30, 4, 1940, v => mezcla([40, 22, 16], [96, 52, 36], v));
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'casa') { zoom18(g, 1.03 + lt * 0.012, 540, 950); cieloD(g, 1000, t, 'noche', null); estrellas18(g, t, 0.35, 0, 500);
+        montesS(g, 1000, t, ['#1a2030', '#121620', '#0a0c12'], 4.1, 1.1); const wg = g.createLinearGradient(0, 1000, 0, H); wg.addColorStop(0, '#2a3446'); wg.addColorStop(1, '#05070a'); g.fillStyle = wg; g.fillRect(0, 1000, W, H - 1000);
+        mar(g, t, 1020, 0.4); g.fillStyle = '#07080c'; g.beginPath(); g.moveTo(0, 1300); g.quadraticCurveTo(500, 1180, W, 1240); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        g.fillStyle = '#0c0d12'; g.fillRect(300, 1010, 480, 210); g.beginPath(); g.moveTo(280, 1010); g.lineTo(540, 900); g.lineTo(800, 1010); g.fill(); g.fillRect(340, 880, 34, 90); g.fillRect(700, 880, 34, 90);
+        const on = 0.85 + 0.1 * Math.sin(t * 7); g.fillStyle = `rgba(255,190,110,${on})`; g.fillRect(380, 1080, 50, 60); g.fillStyle = 'rgba(255,190,110,0.25)'; g.fillRect(640, 1080, 50, 60); scr18(g, () => halo(g, 405, 1110, 180, 'rgba(255,170,90,A)', 0.45));
+        g.fillStyle = 'rgba(255,190,110,0.15)'; for (let i = 0; i < 8; i++) g.fillRect(380 + Math.sin(t * 2 + i) * 8, 1240 + i * 18, 50 - i * 4, 4);
+        niebla(g, t, 920, 360, 0.5, 18); banda18(g); vineta(g, 0.6);
+      } else if (m === 'ritual') { zoom18(g, 1.04 + lt * 0.015, 540, 1000); grad18(g, 0, H, ['#0a0608', '#160e0c', '#080506']); g.drawImage(TELA, 0, 0, W, 900); g.fillStyle = 'rgba(8,5,6,0.6)'; g.fillRect(0, 0, W, 900);
+        g.strokeStyle = 'rgba(236,200,119,0.4)'; g.lineWidth = 4; g.beginPath(); g.ellipse(540, 1300, 400, 110, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(540, 1300, 360, 96, 0, 0, 7); g.stroke();
+        for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, x = 540 + Math.cos(a) * 400, y = 1300 + Math.sin(a) * 110; velaS(g, x, y - 60, 1.2, t, i + 7) } scr18(g, () => halo(g, 540, 1240, 700, 'rgba(255,160,80,A)', 0.3));
+        tunica(g, 540 + Math.sin(lt * 0.6) * 60, 1330, 470, { col: '#050306', paso: (lt * 0.5) % 1, borde: 'rgba(255,170,100,0.4)' }); banda18(g); vineta(g, 0.7);
+      } else if (m === 'abramelin') { zoom18(g, 1.0 + lt * 0.03, 540, 940); g.drawImage(MAD19(), 0, 0, W, H); g.fillStyle = 'rgba(6,4,6,0.6)'; g.fillRect(0, 0, W, H);
+        g.save(); g.translate(560, 1420); g.scale(0.72, 0.72); g.rotate(-0.04); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(-330, -440, 690, 900); g.drawImage(TELA, -350, -460, 690, 900); g.strokeStyle = '#b8903c'; g.lineWidth = 5; g.strokeRect(-310, -420, 610, 820);
+        const a = cl18((lt - 0.6) / 1.5); g.textAlign = 'center'; g.font = '700 74px "Playfair Display", Georgia, serif'; g.fillStyle = `rgba(214,170,80,${0.4 + 0.6 * a})`; g.shadowColor = 'rgba(255,200,100,0.9)'; g.shadowBlur = 24 * a; g.fillText('ABRAMELIN', -5, -150); g.shadowBlur = 0; sello19(g, -5, 120, 130, 1941, 1, 'rgba(214,170,80,A)', 0.7); g.restore();
+        velaS(g, 170, 520, 2.0, t, 9); scr18(g, () => halo(g, 170, 500, 700, 'rgba(255,160,80,A)', 0.35 + 0.05 * Math.sin(t * 9))); banda18(g); vineta(g, 0.7);
+      }
+      g.restore();
+    } };
+  });
+
 })();
