@@ -508,6 +508,21 @@
         st.forEach((e, i) => { const y = -500 + i * 112; scr += `<g class="row" data-i="${i}"><circle cx="-104" cy="${y + 40}" r="30" fill="${[C.cel, C.oro, '#7CFFB2', '#ff9ab0'][i % 4]}"/><circle cx="-104" cy="${y + 32}" r="11" fill="#fff" opacity=".8"/><path d="M-124,${y + 62} q20,-22 40,0" fill="#fff" opacity=".8"/><rect x="-62" y="${y + 14}" width="${110 - i * 12}" height="14" rx="7" fill="#9aa7c7"/>${T(-62, y + 60, e, 22, C.navy, 700)}</g>` });
       } else if (pt === 'notif') {
         scr = `<rect x="-150" y="-600" width="300" height="560" rx="30" fill="${C.navy}"/>${T(-50, -470, '10:09', 52, '#fff', 800)}<g class="nt"><rect x="-130" y="-400" width="260" height="96" rx="20" fill="#f4f6fb"/><circle cx="-92" cy="-352" r="22" fill="#7CFFB2"/><rect x="-58" y="-376" width="120" height="13" rx="6" fill="${C.navy2}"/>${T(-58, -326, s.texto || 'Nuevo estado', 20, C.navy, 700)}</g>`;
+      } else if (pt === 'descarga') {
+        // (2026-12-30) actualización que se descarga, se rechaza y vuelve a empezar: barra en bucle, «✕ Rechazada» y contador de copias que sube (ritmo copias/s).
+        scr += `<rect x="-150" y="-600" width="300" height="70" rx="30" fill="${C.navy2}"/><rect x="-150" y="-560" width="300" height="30" fill="${C.navy2}"/>${T(-118, -552, 'Actualización', 26, '#fff', 800)}`;
+        scr += `<circle cx="0" cy="-430" r="54" fill="${C.cel}"/><path d="M0,-462 v52 M-22,-432 l22,24 l22,-24" stroke="${C.navy}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+        scr += `${T(-112, -340, s.titulo || 'Audífonos', 26, C.navy, 800)}${T(-112, -306, s.sub || 'Firmware · 18 MB', 22, '#5a6488', 600)}`;
+        scr += `<rect x="-120" y="-280" width="240" height="22" rx="11" fill="#c9d1e8"/><rect class="pg" x="-120" y="-280" width="0" height="22" rx="11" fill="${C.oro}"/>`;
+        scr += `<g class="rj" opacity="0"><rect x="-120" y="-244" width="240" height="56" rx="16" fill="#e5484d"/>${T(-92, -206, '✕ Rechazada', 28, '#fff', 800)}</g>`;
+        scr += `<rect x="-120" y="-170" width="240" height="96" rx="18" fill="#fff" stroke="#c9d1e8" stroke-width="3"/>${T(-100, -130, 'Copias', 22, '#5a6488', 700)}<text class="nc" x="100" y="-96" text-anchor="end" font-family="Poppins" font-weight="800" font-size="46" fill="${C.navy}">1</text>`;
+      } else if (pt === 'almacenamiento') {
+        // (2026-12-30) almacenamiento que se llena: contador de GB (desde → gb en t_gb s), barra con «Datos del sistema» creciendo en dorado y aviso rojo.
+        scr += `<rect x="-150" y="-600" width="300" height="70" rx="30" fill="${C.navy2}"/><rect x="-150" y="-560" width="300" height="30" fill="${C.navy2}"/>${T(-118, -552, 'Almacenamiento', 26, '#fff', 800)}`;
+        scr += `${T(-120, -466, 'Datos del sistema', 24, '#5a6488', 700)}<text class="gb" x="-120" y="-394" font-family="Poppins" font-weight="800" font-size="64" fill="${C.navy}">0 GB</text>`;
+        scr += `<rect x="-120" y="-360" width="240" height="34" rx="12" fill="#c9d1e8"/><rect x="-120" y="-360" width="60" height="34" rx="12" fill="${C.cel}"/><rect class="sb" x="-64" y="-360" width="0" height="34" fill="${C.oro}"/>`;
+        scr += `<circle cx="-110" cy="-290" r="9" fill="${C.cel}"/>${T(-92, -282, 'Apps y fotos', 20, C.navy, 600)}<circle cx="-110" cy="-252" r="9" fill="${C.oro}"/>${T(-92, -244, 'Datos del sistema', 20, C.navy, 600)}`;
+        scr += `<g class="av" opacity="0"><rect x="-130" y="-200" width="260" height="110" rx="20" fill="#e5484d"/>${T(-106, -152, '⚠ Almacenamiento', 24, '#fff', 800)}${T(-106, -116, 'casi lleno', 24, '#fff', 800)}</g>`;
       } else {
         const b = (x, y, w, mine, t) => `<g class="bb"><rect x="${x}" y="${y}" width="${w}" height="60" rx="20" fill="${mine ? '#c8f0d2' : '#fff'}" stroke="#c9d1e8" stroke-width="2"/>${T(x + 18, y + 39, t, 22, C.navy, 600)}${mine ? `<path d="M${x + w - 46},${y + 44} l6,6 l12,-14 M${x + w - 34},${y + 44} l6,6 l12,-14" stroke="#4a8be0" stroke-width="3.5" fill="none" stroke-linecap="round"/>` : ''}</g>`;
         scr += `<rect x="-150" y="-600" width="300" height="70" rx="30" fill="${C.navy2}"/><rect x="-150" y="-560" width="300" height="30" fill="${C.navy2}"/><circle cx="-108" cy="-552" r="20" fill="${C.oro}"/>${T(-78, -544, 'Mamá', 24, '#fff', 800)}`;
@@ -519,7 +534,27 @@
         Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', ring ? f(1 - q) : 0) });
         Q('.bb').forEach((e, i) => { const k = s.aparecer === false ? 1 : Math.max(0, Math.min(1, (lt - 0.2 - i * 0.45) / 0.25)); e.setAttribute('opacity', f(k)); e.setAttribute('transform', `translate(0,${f((1 - k) * 20)})`) });
         Q('.row').forEach((e, i) => { const k = Math.max(0, Math.min(1, (lt - 0.1 - i * 0.3) / 0.25)); e.setAttribute('opacity', f(k)) });
-        const n = Q('.nt')[0]; if (n) { const k = Math.min(1, lt / 0.4); n.setAttribute('transform', `translate(0,${f((1 - k) * -60)})`); n.setAttribute('opacity', f(k)) } };
+        const n = Q('.nt')[0]; if (n) { const k = s.aparecer === false ? 1 : Math.min(1, lt / 0.4); n.setAttribute('transform', `translate(0,${f((1 - k) * -60)})`); n.setAttribute('opacity', f(k)) }
+        const pg = Q('.pg')[0]; if (pg) { const cyc = s.ciclo || 1.3, q = (lt % cyc) / cyc; pg.setAttribute('width', f(240 * Math.min(1, q / 0.7))); Q('.rj')[0].setAttribute('opacity', q > 0.72 ? 1 : 0);
+          Q('.nc')[0].textContent = String(Math.floor((s.desde || 1) + lt / cyc)) }
+        const gb = Q('.gb')[0]; if (gb) { const d = s.desde || 0, g2 = s.gb || 120, k = d === g2 ? 1 : Math.min(1, Math.max(0, lt / (s.t_gb || 2.5))), e = 1 - Math.pow(1 - k, 2), v = d + (g2 - d) * e;
+          gb.textContent = `${Math.round(v)} GB`; Q('.sb')[0].setAttribute('width', f(176 * (0.1 + 0.9 * e))); Q('.av')[0].setAttribute('opacity', k > 0.85 ? f(0.75 + 0.25 * Math.abs(Math.sin(t * 6))) : 0) } };
+    } else if (t0 === 'audifonos') {
+      // (2026-12-30) estuche de audífonos inalámbricos genérico, sin marca ni logos: estuche blanco abierto con dos audífonos redondos y luz de estado.
+      // rechaza:true = cada `ciclo` s una flecha de descarga baja y rebota con una ✕ roja (rechazan la actualización). sonar:true = ondas doradas. ~420 de alto a escala 1.
+      const wv = (k) => `<g class="wv" data-k="${k}" fill="none" stroke="${C.oro}" stroke-width="9" stroke-linecap="round"><path d="M${200 + k * 34},-260 A${70 + k * 34},${70 + k * 34} 0 0 1 ${200 + k * 34},-120"/><path d="M${-200 - k * 34},-260 A${70 + k * 34},${70 + k * 34} 0 0 0 ${-200 - k * 34},-120"/></g>`;
+      const bud = (x, r) => `<g class="bd" transform="translate(${x},-440) rotate(${r})"><rect x="-16" y="0" width="32" height="150" rx="16" fill="#ffffff" stroke="#b9c3dc" stroke-width="5"/><ellipse cx="${x < 0 ? -10 : 10}" cy="-18" rx="48" ry="38" fill="#ffffff" stroke="#b9c3dc" stroke-width="5"/><ellipse cx="${x < 0 ? -42 : 42}" cy="-22" rx="11" ry="17" fill="#2b3150"/><rect x="-10" y="134" width="20" height="12" rx="4" fill="${C.oro}"/></g>`;
+      h = `${s.sonar ? wv(0) + wv(1) : ''}<g class="au"><g transform="rotate(-14 -170 -240)"><rect x="-170" y="-310" width="340" height="80" rx="40" fill="#e3e9f5" stroke="#9aa7c7" stroke-width="6"/></g>
+        <rect x="-170" y="-240" width="340" height="240" rx="80" fill="#f4f6fb" stroke="#9aa7c7" stroke-width="7"/><rect x="-120" y="-226" width="240" height="26" rx="13" fill="#c9d1e3"/><path d="M-160,-180 H160" stroke="#d9dfee" stroke-width="6"/><circle class="led" cx="0" cy="-70" r="10" fill="#7CFFB2"/>
+        ${bud(-95, -18)}${bud(95, 18)}</g>
+        ${s.rechaza ? `<g class="ar" opacity="0"><circle cx="0" cy="-520" r="64" fill="${C.cel}" stroke="#fff" stroke-width="6"/><path d="M0,-560 v66 M-28,-522 l28,30 l28,-30" stroke="${C.navy}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g class="xx" opacity="0"><circle cx="120" cy="-420" r="58" fill="#e5484d" stroke="#fff" stroke-width="6"/><path d="M96,-444 l48,48 M144,-444 l-48,48" stroke="#fff" stroke-width="14" stroke-linecap="round"/></g>` : ''}`;
+      box = [-290, -600, 580, 610];
+      upd = (Q, lt, t) => { Q('.au')[0].setAttribute('transform', `rotate(${f(Math.sin(t * 1.4) * 1.5)} 0 -120)`); Q('.bd').forEach((e, i) => { const b0 = e.getAttribute('data-b') || e.getAttribute('transform'); e.setAttribute('data-b', b0); e.setAttribute('transform', `translate(0,${f(Math.sin(t * 2.2 + i * 1.7) * 10)}) ${b0}`) });
+        Q('.led')[0].setAttribute('opacity', f(0.55 + 0.45 * Math.abs(Math.sin(t * 3))));
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * 1.8 + k * 0.5) % 1); e.setAttribute('opacity', f(1 - q)) });
+        const ar = Q('.ar')[0]; if (ar) { const cyc = s.ciclo || 1.3, q = (lt % cyc) / cyc; const y = q < 0.55 ? -120 + q / 0.55 * 160 : 40 - (q - 0.55) / 0.45 * 220;
+          ar.setAttribute('transform', `translate(0,${f(y)})`); ar.setAttribute('opacity', q < 0.9 ? 1 : f((1 - q) * 10));
+          const x = Q('.xx')[0]; x.setAttribute('opacity', q > 0.5 && q < 0.95 ? 1 : 0); x.setAttribute('transform', `translate(0,0) scale(1)`) } };
     } else if (t0 === 'consola_bolsillo') {
       // consola de bolsillo genérica de los 90, sin marca ni logos (2026-12-27): cuerpo azul marino, pantalla con bloques de colores que caen
       // y se completan en líneas, cruceta y dos botones dorados. ~620 de alto a escala 1. sonar:true = ondas doradas (suena la música).
@@ -641,7 +676,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro', 'audifonos'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
