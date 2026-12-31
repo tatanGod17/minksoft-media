@@ -1,0 +1,1029 @@
+{
+ "total": 101.769,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_principes:umbral",
+   "trans": "negro",
+   "text": "Primero, un ángel. *Después, los príncipes del infierno.*",
+   "say": "El Libro de Abramelin…",
+   "captions": true,
+   "pre": 0.45,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 0.0,
+   "dur": 2.039,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.42,
+     "d": 1.54,
+     "text": "El Libro de Abramelin…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:arsenal",
+   "trans": "fundido",
+   "text": "",
+   "say": "un manuscrito de magia que guarda la Biblioteca del Arsenal, en París.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 2.039,
+   "dur": 4.456,
+   "events": [],
+   "caps": [
+    {
+     "t": 2.16,
+     "d": 1.27,
+     "text": "un manuscrito de magia"
+    },
+    {
+     "t": 3.48,
+     "d": 1.09,
+     "text": "que guarda la Biblioteca"
+    },
+    {
+     "t": 4.62,
+     "d": 0.79,
+     "text": "del Arsenal,"
+    },
+    {
+     "t": 5.46,
+     "d": 0.94,
+     "text": "en París."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_carta",
+   "trans": "fundido",
+   "text": "",
+   "say": "Es el ritual que Aleister Crowley dejó a medias, junto al lago Ness.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 6.495,
+   "dur": 4.262,
+   "events": [],
+   "caps": [
+    {
+     "t": 6.6,
+     "d": 0.79,
+     "text": "Es el ritual que"
+    },
+    {
+     "t": 7.44,
+     "d": 0.77,
+     "text": "Aleister Crowley"
+    },
+    {
+     "t": 8.26,
+     "d": 1.09,
+     "text": "dejó a medias,"
+    },
+    {
+     "t": 9.4,
+     "d": 1.28,
+     "text": "junto al lago Ness."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:worms",
+   "trans": "fundido",
+   "text": "",
+   "say": "Dice ser del siglo quince, de Alemania.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "calma",
+   "caption": "Dice ser del siglo XV, de Alemania.",
+   "start": 10.757,
+   "dur": 2.495,
+   "events": [],
+   "caps": [
+    {
+     "t": 10.9,
+     "d": 1.31,
+     "text": "Dice ser del siglo XV,"
+    },
+    {
+     "t": 12.26,
+     "d": 0.94,
+     "text": "de Alemania."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:carta",
+   "trans": "fundido",
+   "text": "",
+   "say": "Abraham de Vorms le escribe a su hijo Lamec…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "caption": "Abraham de Worms le escribe a su hijo Lamec…",
+   "start": 13.253,
+   "dur": 2.853,
+   "events": [],
+   "caps": [
+    {
+     "t": 13.4,
+     "d": 0.87,
+     "text": "Abraham de Worms le"
+    },
+    {
+     "t": 14.32,
+     "d": 1.68,
+     "text": "escribe a su hijo Lamec…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:desierto",
+   "trans": "fundido",
+   "text": "",
+   "say": "que aprendió la magia de un sabio egipcio: Abramelin.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 16.106,
+   "dur": 3.845,
+   "events": [],
+   "caps": [
+    {
+     "t": 16.2,
+     "d": 1.03,
+     "text": "que aprendió la magia"
+    },
+    {
+     "t": 17.28,
+     "d": 1.55,
+     "text": "de un sabio egipcio:"
+    },
+    {
+     "t": 18.94,
+     "d": 0.96,
+     "text": "Abramelin."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:colina",
+   "trans": "fundido",
+   "text": "",
+   "say": "Vivía junto al Nilo, en una colina rodeada de árboles.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 19.951,
+   "dur": 3.575,
+   "events": [],
+   "caps": [
+    {
+     "t": 20.06,
+     "d": 1.29,
+     "text": "Vivía junto al Nilo,"
+    },
+    {
+     "t": 21.4,
+     "d": 1.07,
+     "text": "en una colina rodeada"
+    },
+    {
+     "t": 22.52,
+     "d": 0.96,
+     "text": "de árboles."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:florines",
+   "trans": "fundido",
+   "text": "",
+   "say": "Le pidió diez florines de oro… para setenta y dos pobres.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "caption": "Le pidió 10 florines de oro… para 72 pobres.",
+   "start": 23.526,
+   "dur": 4.001,
+   "events": [],
+   "caps": [
+    {
+     "t": 23.66,
+     "d": 1.33,
+     "text": "Le pidió 10 florines"
+    },
+    {
+     "t": 25.04,
+     "d": 0.63,
+     "text": "de oro…"
+    },
+    {
+     "t": 25.72,
+     "d": 1.74,
+     "text": "para 72 pobres."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:juramento",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y que jurara dejar sus falsas creencias.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "start": 27.528,
+   "dur": 2.6,
+   "events": [],
+   "caps": [
+    {
+     "t": 27.64,
+     "d": 0.83,
+     "text": "Y que jurara dejar"
+    },
+    {
+     "t": 28.52,
+     "d": 1.56,
+     "text": "sus falsas creencias."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:lunas",
+   "trans": "fundido",
+   "text": "",
+   "say": "Según el libro, el ritual dura seis lunas…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "suspenso",
+   "start": 30.128,
+   "dur": 2.859,
+   "events": [],
+   "caps": [
+    {
+     "t": 30.28,
+     "d": 1.03,
+     "text": "Según el libro,"
+    },
+    {
+     "t": 31.36,
+     "d": 1.599,
+     "text": "el ritual dura seis lunas…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:sala",
+   "trans": "fundido",
+   "text": "",
+   "say": "Encierro, oración y pureza… en un oratorio",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 32.987,
+   "dur": 3.547,
+   "events": [],
+   "caps": [
+    {
+     "t": 33.12,
+     "d": 2.19,
+     "text": "Encierro, oración y pureza…"
+    },
+    {
+     "t": 35.4,
+     "d": 1.08,
+     "text": "en un oratorio"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:terraza",
+   "trans": "fundido",
+   "text": "",
+   "say": "con una terraza de arena, donde aparecerán los espíritus.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 36.534,
+   "dur": 3.854,
+   "events": [],
+   "caps": [
+    {
+     "t": 36.64,
+     "d": 1.65,
+     "text": "con una terraza de arena,"
+    },
+    {
+     "t": 38.36,
+     "d": 0.25,
+     "text": "donde"
+    },
+    {
+     "t": 38.6,
+     "d": 1.74,
+     "text": "aparecerán los espíritus."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:angel",
+   "trans": "fundido",
+   "text": "",
+   "say": "Al final llega el santo ángel guardián.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "sube",
+    "fuerza": 0.45
+   },
+   "subida": true,
+   "start": 40.388,
+   "dur": 2.982,
+   "events": [],
+   "caps": [
+    {
+     "t": 40.52,
+     "d": 0.81,
+     "text": "Al final"
+    },
+    {
+     "t": 41.38,
+     "d": 1.94,
+     "text": "llega el santo ángel guardián."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_principes:llamada",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y después… el mago llama a los príncipes del infierno:",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "tension",
+   "golpe": true,
+   "start": 43.37,
+   "dur": 3.739,
+   "events": [],
+   "caps": [
+    {
+     "t": 43.48,
+     "d": 1.07,
+     "text": "Y después…"
+    },
+    {
+     "t": 44.68,
+     "d": 0.69,
+     "text": "el mago llama a"
+    },
+    {
+     "t": 45.42,
+     "d": 1.64,
+     "text": "los príncipes del infierno:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_principes:tres",
+   "trans": "fundido",
+   "text": "",
+   "say": "Lucifer, Leviatán, Satán…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 47.109,
+   "dur": 2.21,
+   "events": [],
+   "caps": [
+    {
+     "t": 47.22,
+     "d": 2.06,
+     "text": "Lucifer, Leviatán, Satán…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_principes:belial",
+   "trans": "fundido",
+   "text": "",
+   "say": "y Belial, el que nunca volvió a la vasija.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 49.319,
+   "dur": 2.731,
+   "events": [],
+   "caps": [
+    {
+     "t": 49.42,
+     "d": 0.79,
+     "text": "y Belial,"
+    },
+    {
+     "t": 50.26,
+     "d": 0.77,
+     "text": "el que nunca volvió"
+    },
+    {
+     "t": 51.08,
+     "d": 0.94,
+     "text": "a la vasija."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_principes:ocho",
+   "trans": "fundido",
+   "text": "",
+   "say": "Detrás, ocho más, como Paimon y Asmodeo.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 52.05,
+   "dur": 2.789,
+   "events": [],
+   "caps": [
+    {
+     "t": 52.22,
+     "d": 0.99,
+     "text": "Detrás, ocho más,"
+    },
+    {
+     "t": 53.26,
+     "d": 1.5,
+     "text": "como Paimon y Asmodeo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:letras",
+   "trans": "fundido",
+   "text": "",
+   "say": "Para mandarlos, el libro da cuadrados de letras:",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 54.84,
+   "dur": 3.23,
+   "events": [],
+   "caps": [
+    {
+     "t": 54.94,
+     "d": 1.03,
+     "text": "Para mandarlos,"
+    },
+    {
+     "t": 56.02,
+     "d": 0.97,
+     "text": "el libro da cuadrados"
+    },
+    {
+     "t": 57.04,
+     "d": 0.92,
+     "text": "de letras:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:agua",
+   "trans": "corte",
+   "text": "",
+   "say": "para caminar bajo el agua…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 58.07,
+   "dur": 1.76,
+   "events": [],
+   "caps": [
+    {
+     "t": 58.16,
+     "d": 1.6,
+     "text": "para caminar bajo el agua…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:tesoro",
+   "trans": "corte",
+   "text": "",
+   "say": "encontrar tesoros…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 59.83,
+   "dur": 1.696,
+   "events": [],
+   "caps": [
+    {
+     "t": 59.96,
+     "d": 1.5,
+     "text": "encontrar tesoros…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:animal",
+   "trans": "fundido",
+   "text": "",
+   "say": "o convertir a un hombre en animal.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 61.526,
+   "dur": 2.292,
+   "events": [],
+   "caps": [
+    {
+     "t": 61.64,
+     "d": 0.75,
+     "text": "o convertir a un"
+    },
+    {
+     "t": 62.44,
+     "d": 1.32,
+     "text": "hombre en animal."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:mesa",
+   "trans": "fundido",
+   "text": "",
+   "say": "Su traductor, Máthers, advirtió: no los dejes a la vista…",
+   "captions": true,
+   "pre": 0.15,
+   "caption": "Su traductor, Mathers, advirtió: no los dejes a la vista…",
+   "cam": {
+    "tipo": "baja",
+    "fuerza": 0.45
+   },
+   "musica": "suspenso",
+   "start": 63.817,
+   "dur": 4.166,
+   "events": [],
+   "caps": [
+    {
+     "t": 63.96,
+     "d": 1.31,
+     "text": "Su traductor, Mathers,"
+    },
+    {
+     "t": 65.32,
+     "d": 1.03,
+     "text": "advirtió:"
+    },
+    {
+     "t": 66.44,
+     "d": 0.57,
+     "text": "no los dejes a"
+    },
+    {
+     "t": 67.06,
+     "d": 0.86,
+     "text": "la vista…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_cuadrados:gato",
+   "trans": "fundido",
+   "text": "",
+   "say": "pueden obsesionar a niños… o a animales.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 67.983,
+   "dur": 3.001,
+   "events": [],
+   "caps": [
+    {
+     "t": 68.08,
+     "d": 1.69,
+     "text": "pueden obsesionar a niños…"
+    },
+    {
+     "t": 69.82,
+     "d": 1.12,
+     "text": "o a animales."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_boleskine:casa",
+   "trans": "fundido",
+   "text": "",
+   "say": "Crowley compró Boleskine para hacerlo:",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "investiga",
+   "start": 70.985,
+   "dur": 3.04,
+   "events": [],
+   "caps": [
+    {
+     "t": 71.08,
+     "d": 0.83,
+     "text": "Crowley"
+    },
+    {
+     "t": 72.04,
+     "d": 1.92,
+     "text": "compró Boleskine para hacerlo:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:terraza:norte",
+   "trans": "fundido",
+   "text": "",
+   "say": "abrió una puerta al norte y preparó la terraza de arena.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 74.025,
+   "dur": 3.168,
+   "events": [],
+   "caps": [
+    {
+     "t": 74.16,
+     "d": 0.83,
+     "text": "abrió una puerta al"
+    },
+    {
+     "t": 75.04,
+     "d": 0.79,
+     "text": "norte y preparó la"
+    },
+    {
+     "t": 75.88,
+     "d": 1.26,
+     "text": "terraza de arena."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_oratorio:vacia",
+   "trans": "fundido",
+   "text": "",
+   "say": "Meses después, lo dejó todo. ¿Por qué?",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "vacio",
+   "golpe": true,
+   "start": 77.193,
+   "dur": 2.348,
+   "events": [],
+   "caps": [
+    {
+     "t": 77.34,
+     "d": 0.65,
+     "text": "Meses después,"
+    },
+    {
+     "t": 78.04,
+     "d": 0.69,
+     "text": "lo dejó todo."
+    },
+    {
+     "t": 78.78,
+     "d": 0.7,
+     "text": "¿Por qué?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_diodati:papeles",
+   "trans": "fundido",
+   "text": "",
+   "say": "Lo llamó a París el jefe de su orden mágica…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "revelacion",
+   "start": 79.541,
+   "dur": 2.93,
+   "events": [],
+   "caps": [
+    {
+     "t": 79.68,
+     "d": 0.79,
+     "text": "Lo llamó a París"
+    },
+    {
+     "t": 80.52,
+     "d": 0.61,
+     "text": "el jefe de su"
+    },
+    {
+     "t": 81.18,
+     "d": 1.2,
+     "text": "orden mágica…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_estudio",
+   "trans": "fundido",
+   "text": "",
+   "say": "Máthers. El mismo que había traducido el libro.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "revelacion": true,
+   "caption": "Mathers. El mismo que había traducido el libro.",
+   "start": 82.471,
+   "dur": 3.666,
+   "events": [],
+   "caps": [
+    {
+     "t": 82.64,
+     "d": 0.97,
+     "text": "Mathers."
+    },
+    {
+     "t": 83.84,
+     "d": 0.81,
+     "text": "El mismo que había"
+    },
+    {
+     "t": 84.7,
+     "d": 1.38,
+     "text": "traducido el libro."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:colina:fade",
+   "trans": "fundido",
+   "text": "",
+   "say": "Nadie sabe quién fue Abraham… ni si Abramelin existió.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 86.137,
+   "dur": 3.999,
+   "events": [],
+   "caps": [
+    {
+     "t": 86.3,
+     "d": 1.83,
+     "text": "Nadie sabe quién fue Abraham…"
+    },
+    {
+     "t": 88.34,
+     "d": 1.74,
+     "text": "ni si Abramelin existió."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_abramelin:libro:DE PRAESTIGIIS/DAEMONUM/1577/arriba",
+   "trans": "fundido",
+   "text": "",
+   "say": "En mil quinientos setenta y siete, un médico imprimió muchos",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "caption": "En 1577, un médico imprimió muchos",
+   "start": 90.137,
+   "dur": 4.013000000000005,
+   "events": [],
+   "caps": [
+    {
+     "t": 90.26,
+     "d": 2.39,
+     "text": "En 1577,"
+    },
+    {
+     "t": 92.82,
+     "d": 1.33,
+     "text": "un médico imprimió muchos"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:lista",
+   "trans": "corte",
+   "text": "",
+   "say": "de esos nombres en una lista…",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 94.15,
+   "dur": 1.9439999999999884,
+   "events": [],
+   "caps": [
+    {
+     "t": 94.2,
+     "d": 0.85,
+     "text": "de esos nombres en"
+    },
+    {
+     "t": 95.1,
+     "d": 0.94,
+     "text": "una lista…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_sombras:muchas",
+   "trans": "fundido",
+   "text": "",
+   "say": "no para invocarlos… sino para desenmascararlos.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 96.094,
+   "dur": 3.436,
+   "events": [],
+   "caps": [
+    {
+     "t": 96.24,
+     "d": 1.27,
+     "text": "no para invocarlos…"
+    },
+    {
+     "t": 97.56,
+     "d": 1.88,
+     "text": "sino para desenmascararlos."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_abramelin:libro:PSEUDOMONARCHIA/DAEMONUM/1577",
+   "trans": "fundido",
+   "text": "Parte 3: *Pseudomonarchia Daemonum*",
+   "say": "Se llama Pseudomonarquía Demónum.",
+   "captions": false,
+   "pre": 0.0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "cta": "Sigue el expediente",
+   "start": 99.53,
+   "dur": 2.239,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 020",
+  "speed": 1.07,
+  "fps": 60
+ }
+}
