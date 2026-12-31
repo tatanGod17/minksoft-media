@@ -7,7 +7,7 @@
   "trans_auto_misterio": ["zoom", "glitch", "iris", "whip", "flash", "spin"],
   "cams": ["zoom-in", "pan-der", "zoom-out", "sube", "pan-izq", "orbita"],
   "sonido_transiciones": {"glitch": "glitch", "flash": "shutter", "ninguna": null, "corte": null, "*": "whoosh"},
-  "duracion_max": 38
+  "duracion_max": 50
  },
  "visual": {
   "marca_agua": {"imagen": "logo-pantera-blanco.png"},
