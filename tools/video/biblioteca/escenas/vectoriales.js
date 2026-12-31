@@ -1159,7 +1159,40 @@
     };
   }
 
+  // ---------- fiesta de Año Nuevo: noche con fuegos artificiales sobre la ciudad (2026-12-31) ----------
+  // ano_nuevo[:TEXTO]: cielo de medianoche con estrellas y fuegos artificiales que suben y estallan en ciclo (dorado, celeste, blanco, rosado),
+  // ciudad en silueta con ventanas encendidas, terraza con baranda y guirnalda de bombillos abajo (y≈1380). TEXTO opcional en un letrero de neón sobre los edificios (y≈1180).
+  function ano_nuevo(o, id) {
+    const r = R(2027), txt = (o.arg || '').trim();
+    let h = `<defs>${lg(id + 'sky', [[0, '#050a26'], [0.55, '#14205e'], [1, '#2a3a8c']])}${rg(id + 'g', '#ffd27a', 0.45)}</defs>`;
+    h += `<rect width="${W}" height="${H}" fill="url(#${id}sky)"/>${stars(r, 60, 1000)}`;
+    const cols = [C.oro, C.cel, '#ffffff', '#ff8fb1', C.oro, '#7CFFB2', C.cel, C.oro];
+    const spots = [[190, 170], [880, 150], [540, 90], [100, 820], [985, 780], [300, 1020], [790, 1000], [560, 1130]];
+    spots.forEach(([cx, cy], i) => { const n = 14 + (i % 3) * 2, col = cols[i]; let rays = '';
+      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; rays += `<line x1="${f(Math.cos(a) * 0.35)}" y1="${f(Math.sin(a) * 0.35)}" x2="${f(Math.cos(a))}" y2="${f(Math.sin(a))}" stroke="${col}" stroke-width="0.07" stroke-linecap="round"/><circle cx="${f(Math.cos(a) * 1.13)}" cy="${f(Math.sin(a) * 1.13)}" r="0.05" fill="${col}"/>` }
+      h += `<g class="fw" data-x="${cx}" data-y="${cy}" data-r="${110 + (i % 3) * 40}" data-p="${f(2.1 + (i % 4) * 0.35)}" data-o="${f(i * 0.53)}"><line class="rk" x1="0" y1="0" x2="0" y2="40" stroke="${col}" stroke-width="6" stroke-linecap="round"/><g class="bu">${rays}</g></g>` });
+    h += skyline(r, W, 1250, '#0d1645', 0.4) + skyline(R(77), W, 1330, '#0a1138', 0.25);
+    if (txt) h += `<g><rect x="250" y="1110" width="580" height="120" rx="22" fill="#0b1340" stroke="${C.oro}" stroke-width="6"/><text class="neo" x="540" y="1192" font-family="Poppins" font-weight="800" font-size="64" fill="${C.oro}" text-anchor="middle" letter-spacing="4">${esc(txt)}</text></g>`;
+    h += `<rect x="0" y="1380" width="${W}" height="560" fill="#141d55"/><rect x="0" y="1380" width="${W}" height="14" fill="#2a3a8c"/>`;
+    for (let x = 20; x < W; x += 70) h += `<rect x="${x}" y="1300" width="10" height="86" fill="#2a3a8c"/>`;
+    h += `<rect x="0" y="1296" width="${W}" height="12" rx="6" fill="#3a4ca6"/><ellipse cx="540" cy="1500" rx="520" ry="90" fill="url(#${id}g)"/>`;
+    h += `<path d="M-20,1240 Q540,1330 1100,1240" stroke="#0b1340" stroke-width="4" fill="none"/>`;
+    for (let i = 0; i < 16; i++) { const q = i / 15, x = -20 + 1120 * q, y = 1240 + 4 * 45 * q * (1 - q); h += `<circle class="lb" cx="${f(x)}" cy="${f(y + 10)}" r="10" fill="${[C.oro, '#ff8fb1', C.cel, '#7CFFB2'][i % 4]}"/>` }
+    return {
+      svg: h, upd(Q, lt, t) {
+        twinkle(Q, t);
+        Q('.lb').forEach((e, i) => e.setAttribute('opacity', f(0.45 + 0.55 * Math.abs(Math.sin(t * 2.4 + i * 0.8)))));
+        Q('.fw').forEach(e => { const P = +e.dataset.p, q = ((t + +e.dataset.o) % P) / P, cx = +e.dataset.x, cy = +e.dataset.y, R0 = +e.dataset.r;
+          const rk = e.querySelector('.rk'), bu = e.querySelector('.bu');
+          if (q < 0.18) { const k = q / 0.18; rk.setAttribute('opacity', 1); rk.setAttribute('transform', `translate(${cx},${f(cy + (1 - k) * 700)})`); bu.setAttribute('opacity', 0) }
+          else { const k = (q - 0.18) / 0.82, e2 = 1 - (1 - Math.min(1, k * 1.6)) ** 3; rk.setAttribute('opacity', 0);
+            bu.setAttribute('transform', `translate(${cx},${f(cy + k * 40)}) scale(${f(R0 * (0.15 + 0.85 * e2))})`); bu.setAttribute('opacity', f(k < 0.6 ? 1 : (1 - k) / 0.4)) } });
+      }
+    };
+  }
+
   const LIST = {
+    ano_nuevo,
     sala_navidad, boda_virtual, lab_chip, campo, reino, sala_cine, edificio, parqueadero,
     montanas: (o, id) => mountains(o, id, false),
     biblioteca,

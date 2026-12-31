@@ -555,6 +555,26 @@
         const ar = Q('.ar')[0]; if (ar) { const cyc = s.ciclo || 1.3, q = (lt % cyc) / cyc; const y = q < 0.55 ? -120 + q / 0.55 * 160 : 40 - (q - 0.55) / 0.45 * 220;
           ar.setAttribute('transform', `translate(0,${f(y)})`); ar.setAttribute('opacity', q < 0.9 ? 1 : f((1 - q) * 10));
           const x = Q('.xx')[0]; x.setAttribute('opacity', q > 0.5 && q < 0.95 ? 1 : 0); x.setAttribute('transform', `translate(0,0) scale(1)`) } };
+    } else if (t0 === 'antena') {
+      // (2026-12-31) torre de antena de celular genérica, ~720 de alto a escala 1: torre de celosía con 3 paneles y luz de aviso.
+      // Por defecto emite ondas doradas. saturada:true = sobres de mensajes llegan de ambos lados y se amontonan alrededor de los paneles, las ondas se vuelven rojas y late un aviso «!» (red llena). Video del «Feliz año» por SMS.
+      const sat = !!s.saturada, wc = sat ? '#e5484d' : C.oro;
+      const wv = (k) => `<g class="wv" data-k="${k}" fill="none" stroke="${wc}" stroke-width="9" stroke-linecap="round"><path d="M${110 + k * 40},-660 A${80 + k * 40},${80 + k * 40} 0 0 1 ${110 + k * 40},-500"/><path d="M${-110 - k * 40},-660 A${80 + k * 40},${80 + k * 40} 0 0 0 ${-110 - k * 40},-500"/></g>`;
+      let lat = ''; for (let i = 0; i < 9; i++) { const y0 = -i * 66, y1 = -(i + 1) * 66, w0 = 130 - i * 11, w1 = 130 - (i + 1) * 11; lat += `<path d="M${-w0},${y0} L${w1},${y1} M${w0},${y0} L${-w1},${y1} M${-w1},${y1} H${w1}" stroke="#8fa0c9" stroke-width="7"/>` }
+      let env = ''; if (sat) { const rr = (k) => { const v = Math.sin(k * 99.13) * 43758.5; return v - Math.floor(v) };
+        for (let i = 0; i < 16; i++) { const side = i % 2 ? 1 : -1, sx = side * (520 + rr(i) * 140), sy = -180 - rr(i + 7) * 420, ex = side * (55 + rr(i + 3) * 150), ey = -470 - rr(i + 11) * 220;
+          env += `<g class="sb" data-sx="${f(sx)}" data-sy="${f(sy)}" data-ex="${f(ex)}" data-ey="${f(ey)}" data-d="${f(i * 0.12)}" data-r="${f((rr(i + 5) - 0.5) * 40)}"><rect x="-34" y="-23" width="68" height="46" rx="7" fill="#ffffff" stroke="${C.navy2}" stroke-width="4"/><path d="M-30,-19 L0,4 L30,-19" stroke="${C.navy2}" stroke-width="4" fill="none" stroke-linejoin="round"/></g>` } }
+      h = `${wv(0)}${wv(1)}<rect x="-150" y="-12" width="300" height="24" rx="10" fill="#2f3a5a"/><path d="M-130,0 L-31,-594 M130,0 L31,-594" stroke="#b9c3dc" stroke-width="14" stroke-linecap="round"/>${lat}
+        <rect x="-8" y="-700" width="16" height="110" fill="#b9c3dc"/>${[-1, 0, 1].map(k => `<rect x="${k * 54 - 20}" y="-640" width="40" height="110" rx="8" fill="#e6eeff" stroke="#8fa0c9" stroke-width="5"/>`).join('')}
+        <circle class="lz" cx="0" cy="-706" r="17" fill="#e5484d"/>${env}
+        ${sat ? `<g class="al"><circle cx="0" cy="-820" r="52" fill="#e5484d" stroke="#fff" stroke-width="7"/><text x="0" y="-798" font-family="Poppins" font-weight="800" font-size="66" fill="#fff" text-anchor="middle">!</text></g>` : ''}`;
+      box = [-320, -880, 640, 890];
+      upd = (Q, lt, t) => { Q('.lz')[0].setAttribute('opacity', f(0.35 + 0.65 * Math.abs(Math.sin(t * (sat ? 7 : 2.5)))));
+        Q('.wv').forEach(e => { const k = +e.dataset.k; const q = ((t * (sat ? 2.6 : 1.6) + k * 0.5) % 1); e.setAttribute('opacity', f(1 - q)) });
+        Q('.sb').forEach((e, i) => { const q = Math.max(0, Math.min(1, (lt - +e.dataset.d) / 0.9)), k = 1 - (1 - q) ** 3;
+          const x = +e.dataset.sx + (+e.dataset.ex - +e.dataset.sx) * k, y = +e.dataset.sy + (+e.dataset.ey - +e.dataset.sy) * k, j = q >= 1 ? Math.sin(t * 18 + i) * 4 : 0;
+          e.setAttribute('transform', `translate(${f(x + j)},${f(y)}) rotate(${e.dataset.r})`); e.setAttribute('opacity', q > 0 ? 1 : 0) });
+        const a = Q('.al')[0]; if (a) a.setAttribute('transform', `translate(0,-820) scale(${f(1 + 0.12 * Math.abs(Math.sin(t * 5)))}) translate(0,820)`) };
     } else if (t0 === 'consola_bolsillo') {
       // consola de bolsillo genérica de los 90, sin marca ni logos (2026-12-27): cuerpo azul marino, pantalla con bloques de colores que caen
       // y se completan en líneas, cruceta y dos botones dorados. ~620 de alto a escala 1. sonar:true = ondas doradas (suena la música).
@@ -676,7 +696,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro', 'audifonos'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro', 'audifonos', 'antena'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
