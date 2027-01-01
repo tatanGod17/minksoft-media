@@ -1,0 +1,1046 @@
+{
+ "total": 108.149,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_corte:legiones",
+   "trans": "negro",
+   "text": "Defendía a las acusadas. *Y publicó la lista del infierno.*",
+   "say": "Pseudomonarquía Demónum…",
+   "captions": true,
+   "pre": 0.45,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "caption": "Pseudomonarchia Daemonum…",
+   "musica": "misterio",
+   "start": 0.0,
+   "dur": 2.343,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.42,
+     "d": 1.74,
+     "text": "Pseudomonarchia Daemonum…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:imprenta:PSEUDOMONARCHIA/DAEMONUM/1577",
+   "trans": "fundido",
+   "text": "",
+   "say": "la «falsa monarquía de los demonios»:",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 2.343,
+   "dur": 2.476,
+   "events": [],
+   "caps": [
+    {
+     "t": 2.5,
+     "d": 1.13,
+     "text": "la «falsa monarquía de"
+    },
+    {
+     "t": 3.68,
+     "d": 1.04,
+     "text": "los demonios»:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:reyes",
+   "trans": "fundido",
+   "text": "",
+   "say": "una lista de sesenta y nueve reyes y duques del infierno.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "caption": "una lista de 69 reyes y duques del infierno.",
+   "start": 4.819,
+   "dur": 3.312,
+   "events": [],
+   "caps": [
+    {
+     "t": 4.94,
+     "d": 1.31,
+     "text": "una lista de 69"
+    },
+    {
+     "t": 6.3,
+     "d": 1.78,
+     "text": "reyes y duques del infierno."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:rin",
+   "trans": "fundido",
+   "text": "",
+   "say": "La publicó en mil quinientos setenta y siete un médico de Cléveris, junto al Rin:",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "caption": "La publicó en 1577 un médico de Cléveris, junto al Rin:",
+   "musica": "calma",
+   "start": 8.131,
+   "dur": 5.378,
+   "events": [],
+   "caps": [
+    {
+     "t": 8.28,
+     "d": 2.31,
+     "text": "La publicó en 1577"
+    },
+    {
+     "t": 10.64,
+     "d": 1.59,
+     "text": "un médico de Cléveris,"
+    },
+    {
+     "t": 12.28,
+     "d": 1.12,
+     "text": "junto al Rin:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:estudio:nombre",
+   "trans": "corte",
+   "text": "",
+   "say": "Johann Weyer.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 13.51,
+   "dur": 1.346,
+   "events": [],
+   "caps": [
+    {
+     "t": 13.62,
+     "d": 1.14,
+     "text": "Johann Weyer."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:agrippa",
+   "trans": "fundido",
+   "text": "",
+   "say": "De joven, fue alumno del ocultista Cornelio Agrippa.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 14.856,
+   "dur": 3.731,
+   "events": [],
+   "caps": [
+    {
+     "t": 15.0,
+     "d": 0.85,
+     "text": "De joven,"
+    },
+    {
+     "t": 16.04,
+     "d": 1.15,
+     "text": "fue alumno del ocultista"
+    },
+    {
+     "t": 17.24,
+     "d": 1.28,
+     "text": "Cornelio Agrippa."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_brujas:hoguera",
+   "trans": "fundido",
+   "text": "",
+   "say": "En mil quinientos sesenta y tres, en plena caza de brujas,",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "caption": "En 1563, en plena caza de brujas,",
+   "musica": "tension",
+   "golpe": true,
+   "start": 18.586,
+   "dur": 3.658,
+   "events": [],
+   "caps": [
+    {
+     "t": 18.7,
+     "d": 1.83,
+     "text": "En 1563,"
+    },
+    {
+     "t": 20.58,
+     "d": 1.6,
+     "text": "en plena caza de brujas,"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_brujas:juicio",
+   "trans": "fundido",
+   "text": "",
+   "say": "Weyer escribió que muchas acusadas no eran brujas…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 22.244,
+   "dur": 3.33,
+   "events": [],
+   "caps": [
+    {
+     "t": 22.38,
+     "d": 1.17,
+     "text": "Weyer escribió que muchas"
+    },
+    {
+     "t": 23.6,
+     "d": 1.86,
+     "text": "acusadas no eran brujas…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_brujas:melancolia",
+   "trans": "corte",
+   "text": "",
+   "say": "sino enfermas de melancolía…",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "musica": "duelo",
+   "start": 25.573,
+   "dur": 1.976,
+   "events": [],
+   "caps": [
+    {
+     "t": 25.72,
+     "d": 1.74,
+     "text": "sino enfermas de melancolía…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_brujas:cura",
+   "trans": "corte",
+   "text": "",
+   "say": "y que no debían ser juzgadas.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 27.549,
+   "dur": 2.045,
+   "events": [],
+   "caps": [
+    {
+     "t": 27.66,
+     "d": 0.69,
+     "text": "y que no debían"
+    },
+    {
+     "t": 28.4,
+     "d": 1.1,
+     "text": "ser juzgadas."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:imprenta:DE PRAESTIGIIS/DAEMONUM/1563",
+   "trans": "fundido",
+   "text": "",
+   "say": "Catorce años después, a ese libro contra las hogueras…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 29.594,
+   "dur": 3.413,
+   "events": [],
+   "caps": [
+    {
+     "t": 29.68,
+     "d": 1.43,
+     "text": "Catorce años después,"
+    },
+    {
+     "t": 31.16,
+     "d": 0.77,
+     "text": "a ese libro contra"
+    },
+    {
+     "t": 31.98,
+     "d": 0.939,
+     "text": "las hogueras…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:lista",
+   "trans": "corte",
+   "text": "",
+   "say": "le añadió la lista.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 33.007,
+   "dur": 1.519,
+   "events": [],
+   "caps": [
+    {
+     "t": 33.14,
+     "d": 1.32,
+     "text": "le añadió la lista."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:libro:3",
+   "trans": "fundido",
+   "text": "",
+   "say": "¿Por qué un defensor de las acusadas imprimiría los nombres del infierno?",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "suspenso",
+   "start": 34.525,
+   "dur": 4.47,
+   "events": [],
+   "caps": [
+    {
+     "t": 34.6,
+     "d": 1.09,
+     "text": "¿Por qué un defensor"
+    },
+    {
+     "t": 35.74,
+     "d": 1.41,
+     "text": "de las acusadas imprimiría"
+    },
+    {
+     "t": 37.2,
+     "d": 1.72,
+     "text": "los nombres del infierno?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:circulo",
+   "trans": "fundido",
+   "text": "",
+   "say": "Para que todos vieran el engaño de los magos.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 38.996,
+   "dur": 2.704,
+   "events": [],
+   "caps": [
+    {
+     "t": 39.08,
+     "d": 0.81,
+     "text": "Para que todos vieran"
+    },
+    {
+     "t": 39.94,
+     "d": 1.66,
+     "text": "el engaño de los magos."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:bael",
+   "trans": "fundido",
+   "text": "",
+   "say": "Según la lista, el primer rey es Bael…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 41.7,
+   "dur": 2.667,
+   "events": [],
+   "caps": [
+    {
+     "t": 41.84,
+     "d": 0.57,
+     "text": "Según la lista,"
+    },
+    {
+     "t": 42.46,
+     "d": 1.8,
+     "text": "el primer rey es Bael…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:bael:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "con tres cabezas: de sapo, de hombre y de gato.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 44.366,
+   "dur": 4.164,
+   "events": [],
+   "caps": [
+    {
+     "t": 44.46,
+     "d": 1.27,
+     "text": "con tres cabezas:"
+    },
+    {
+     "t": 45.78,
+     "d": 0.85,
+     "text": "de sapo,"
+    },
+    {
+     "t": 46.72,
+     "d": 0.85,
+     "text": "de hombre"
+    },
+    {
+     "t": 47.62,
+     "d": 0.86,
+     "text": "y de gato."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:agares",
+   "trans": "fundido",
+   "text": "",
+   "say": "Agares, un anciano montado en un cocodrilo.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 48.53,
+   "dur": 2.621,
+   "events": [],
+   "caps": [
+    {
+     "t": 48.68,
+     "d": 0.7,
+     "text": "Agares, un anciano"
+    },
+    {
+     "t": 49.38,
+     "d": 1.72,
+     "text": "montado en un cocodrilo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:bileth",
+   "trans": "fundido",
+   "text": "",
+   "say": "Bílet, en un caballo pálido, precedido de trompetas.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "caption": "Bileth, en un caballo pálido, precedido de trompetas.",
+   "start": 51.151,
+   "dur": 3.593,
+   "events": [],
+   "caps": [
+    {
+     "t": 51.32,
+     "d": 1.59,
+     "text": "Bileth, en un caballo pálido,"
+    },
+    {
+     "t": 52.96,
+     "d": 1.68,
+     "text": "precedido de trompetas."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:amon",
+   "trans": "fundido",
+   "text": "",
+   "say": "Amón, un lobo con cola de serpiente.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 54.744,
+   "dur": 3.181,
+   "events": [],
+   "caps": [
+    {
+     "t": 54.88,
+     "d": 0.77,
+     "text": "Amón,"
+    },
+    {
+     "t": 55.86,
+     "d": 0.81,
+     "text": "un lobo con cola"
+    },
+    {
+     "t": 56.72,
+     "d": 1.12,
+     "text": "de serpiente."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:legiones:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Cada legión, dice el texto: seis mil seiscientos sesenta y seis demonios.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "caption": "Cada legión, dice el texto: 6.666 demonios.",
+   "start": 57.925,
+   "dur": 2.275,
+   "events": [],
+   "caps": [
+    {
+     "t": 58.02,
+     "d": 0.97,
+     "text": "Cada legión,"
+    },
+    {
+     "t": 59.04,
+     "d": 1.15,
+     "text": "dice el texto:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:legiones:3",
+   "trans": "fundido",
+   "text": "*6.666* por legión",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 60.2,
+   "dur": 3.416,
+   "events": [],
+   "caps": [
+    {
+     "t": 60.28,
+     "d": 3.28,
+     "text": "6.666 demonios."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:vasija",
+   "trans": "fundido",
+   "text": "",
+   "say": "Aquí está la leyenda de la vasija de Salomón…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "investiga",
+   "start": 63.616,
+   "dur": 2.835,
+   "events": [],
+   "caps": [
+    {
+     "t": 63.76,
+     "d": 0.989,
+     "text": "Aquí está la leyenda"
+    },
+    {
+     "t": 64.799,
+     "d": 1.561,
+     "text": "de la vasija de Salomón…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:vidrio",
+   "trans": "fundido",
+   "text": "",
+   "say": "aunque en el latín de Weyer no era de bronce… sino de vidrio.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 66.451,
+   "dur": 4.071,
+   "events": [],
+   "caps": [
+    {
+     "t": 66.58,
+     "d": 0.71,
+     "text": "aunque en el latín"
+    },
+    {
+     "t": 67.34,
+     "d": 0.77,
+     "text": "de Weyer no era"
+    },
+    {
+     "t": 68.16,
+     "d": 1.03,
+     "text": "de bronce…"
+    },
+    {
+     "t": 69.24,
+     "d": 1.22,
+     "text": "sino de vidrio."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_salomon:rompen",
+   "trans": "fundido",
+   "text": "",
+   "say": "Al romperla en Babilonia, todos volvieron…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 70.522,
+   "dur": 3.072,
+   "events": [],
+   "caps": [
+    {
+     "t": 70.66,
+     "d": 1.57,
+     "text": "Al romperla en Babilonia,"
+    },
+    {
+     "t": 72.28,
+     "d": 1.2,
+     "text": "todos volvieron…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_demonios:belial",
+   "trans": "fundido",
+   "text": "",
+   "say": "menos Belial, que se metió en una estatua.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 73.594,
+   "dur": 2.816,
+   "events": [],
+   "caps": [
+    {
+     "t": 73.74,
+     "d": 0.95,
+     "text": "menos Belial,"
+    },
+    {
+     "t": 74.74,
+     "d": 0.57,
+     "text": "que se metió en"
+    },
+    {
+     "t": 75.36,
+     "d": 1.0,
+     "text": "una estatua."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:lista:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Weyer copió también cómo invocarlos…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "vacio",
+   "start": 76.41,
+   "dur": 2.507,
+   "events": [],
+   "caps": [
+    {
+     "t": 76.56,
+     "d": 1.07,
+     "text": "Weyer copió también"
+    },
+    {
+     "t": 77.68,
+     "d": 1.16,
+     "text": "cómo invocarlos…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_weyer:tacha",
+   "trans": "fundido",
+   "text": "",
+   "say": "pero quitó partes a propósito, para que no sirviera.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 78.917,
+   "dur": 3.209,
+   "events": [],
+   "caps": [
+    {
+     "t": 79.0,
+     "d": 1.75,
+     "text": "pero quitó partes a propósito,"
+    },
+    {
+     "t": 80.8,
+     "d": 1.28,
+     "text": "para que no sirviera."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:pluma",
+   "trans": "fundido",
+   "text": "",
+   "say": "En mil quinientos ochenta y cuatro, otro escéptico, Reginald Scot, la tradujo al inglés.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "caption": "En 1584, otro escéptico, Reginald Scot, la tradujo al inglés.",
+   "musica": "revelacion",
+   "subida": true,
+   "start": 82.126,
+   "dur": 3.614,
+   "events": [],
+   "caps": [
+    {
+     "t": 82.24,
+     "d": 2.11,
+     "text": "En 1584,"
+    },
+    {
+     "t": 84.42,
+     "d": 1.35,
+     "text": "otro escéptico,"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_estudio",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 85.74,
+   "dur": 2.96,
+   "events": [],
+   "caps": [
+    {
+     "t": 85.82,
+     "d": 1.27,
+     "text": "Reginald Scot,"
+    },
+    {
+     "t": 87.16,
+     "d": 1.44,
+     "text": "la tradujo al inglés."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:sellos",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y en el siglo diecisiete, la Ars Goetia copió sesenta y ocho nombres de la Pseudomonarquía.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "caption": "Y en el siglo XVII, la Ars Goetia copió 68 nombres de la Pseudomonarchia.",
+   "revelacion": true,
+   "start": 88.7,
+   "dur": 3.28,
+   "events": [],
+   "caps": [
+    {
+     "t": 88.82,
+     "d": 1.65,
+     "text": "Y en el siglo XVII,"
+    },
+    {
+     "t": 90.6,
+     "d": 1.41,
+     "text": "la Ars Goetia"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_goetia:libro:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 91.98,
+   "dur": 3.196,
+   "events": [],
+   "caps": [
+    {
+     "t": 92.06,
+     "d": 1.63,
+     "text": "copió 68 nombres de"
+    },
+    {
+     "t": 93.74,
+     "d": 1.38,
+     "text": "la Pseudomonarchia."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:reyes:3",
+   "trans": "fundido",
+   "text": "",
+   "say": "El médico que quería desenmascararlos… les dio la fama.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 95.176,
+   "dur": 3.772,
+   "events": [],
+   "caps": [
+    {
+     "t": 95.3,
+     "d": 0.41,
+     "text": "El médico"
+    },
+    {
+     "t": 95.76,
+     "d": 1.89,
+     "text": "que quería desenmascararlos…"
+    },
+    {
+     "t": 97.84,
+     "d": 1.06,
+     "text": "les dio la fama."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:reyes:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Solo uno quedó fuera: Pruflas, que habita junto a la torre de Babilonia.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 98.948,
+   "dur": 2.232,
+   "events": [],
+   "caps": [
+    {
+     "t": 99.12,
+     "d": 1.69,
+     "text": "Solo uno quedó fuera:"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_corte:pruflas",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 101.18,
+   "dur": 3.393,
+   "events": [],
+   "caps": [
+    {
+     "t": 101.26,
+     "d": 1.73,
+     "text": "Pruflas, que habita junto a"
+    },
+    {
+     "t": 103.04,
+     "d": 1.46,
+     "text": "la torre de Babilonia."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_weyer:cierre",
+   "trans": "fundido",
+   "text": "¿Qué decían las partes *que no quiso imprimir?*",
+   "say": "¿Qué decían… las partes que Weyer no quiso imprimir?",
+   "captions": false,
+   "pre": 0.0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "cta": "Sigue el expediente",
+   "start": 104.573,
+   "dur": 3.577,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 021",
+  "speed": 1.07,
+  "fps": 60
+ }
+}
