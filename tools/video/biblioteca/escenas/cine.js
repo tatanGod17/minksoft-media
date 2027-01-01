@@ -3913,4 +3913,174 @@
     } };
   });
 
+  // ── Expediente 022 · Miyamoto Musashi (2027-01-01): cine_musashi, cine_yokai ──
+  // cine_musashi[:cumbre[:2]|cueva[:vela]|nino|cuentas|sombras|kioto|duelo|pino|isla[:vacia]|barca|golpe|dos|pintura|bano]
+  // cine_yokai[:montana|tengu|murcielago|lobos|lagarto|ballena|himeji|zorro|grabado]
+  function samurai22(g, x, y, h, o = {}) { const k = h / 200, t = o.t || 0, w = Math.sin(t * 2.2) * (o.viento ?? 1); g.save(); g.translate(x, y); g.scale(k * (o.vuelta ? -1 : 1), k); const C = o.col || '#050406'; g.fillStyle = C; g.strokeStyle = C;
+    const ab = o.abre || 0; g.beginPath(); g.moveTo(-14, -96); g.lineTo(14, -96); g.lineTo(34 + ab + w * 2, 0); g.lineTo(4, 0); g.lineTo(0, -40); g.lineTo(-4, 0); g.lineTo(-34 - ab + w * 2, 0); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-15, -96); g.lineTo(-22, -156); g.quadraticCurveTo(0, -166, 22, -156); g.lineTo(15, -96); g.fill();
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 20, -156); g.lineTo(s * 36 + w * 3, -150); g.lineTo(s * 38 + w * 5, -104); g.lineTo(s * 22, -112); g.fill() }
+    g.beginPath(); g.arc(0, -174, 12, 0, 7); g.fill(); g.beginPath(); g.ellipse(-2, -189, 4, 7, -0.3, 0, 7); g.fill();
+    g.lineCap = 'round'; const hoja = o.bokken ? '#5a3a1c' : C;
+    if (!o.dos && !o.alta) { g.lineWidth = 5; g.beginPath(); g.moveTo(-6, -100); g.lineTo(-64, -62); g.stroke(); g.lineWidth = 4; g.beginPath(); g.moveTo(-4, -104); g.lineTo(-44, -82); g.stroke() }
+    else { g.lineWidth = 4; g.beginPath(); g.moveTo(-4, -104); g.lineTo(-40, -84); g.stroke() }
+    const arma = (ax, ay, ang, L, col) => { g.save(); g.translate(ax, ay); g.rotate(ang); g.strokeStyle = C; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -22); g.stroke(); g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -22); g.quadraticCurveTo(3, -22 - L / 2, 6, -22 - L); g.stroke(); if (o.brillo && !o.bokken) { g.globalCompositeOperation = 'screen'; g.strokeStyle = `rgba(230,240,255,${o.brillo})`; g.lineWidth = 2; g.beginPath(); g.moveTo(1, -26); g.quadraticCurveTo(4, -22 - L / 2, 6, -20 - L); g.stroke(); g.globalCompositeOperation = 'source-over' } g.restore() };
+    g.lineWidth = 9; if (o.alta) { g.beginPath(); g.moveTo(-16, -150); g.lineTo(-4, -200); g.moveTo(16, -150); g.lineTo(4, -200); g.stroke(); arma(0, -200, o.ang ?? 0.35, o.largo || 110, hoja) }
+    else if (o.dos) { const a = o.ang ?? 0; g.beginPath(); g.moveTo(-18, -150); g.lineTo(-44, -196); g.moveTo(18, -150); g.lineTo(44, -176); g.stroke(); arma(-44, -196, -0.5 + a, 100, hoja); arma(44, -176, 0.9 - a, 66, hoja) }
+    else if (o.frente) { g.beginPath(); g.moveTo(-16, -150); g.lineTo(18, -128); g.moveTo(16, -150); g.lineTo(22, -126); g.stroke(); arma(22, -126, o.ang ?? 1.1, o.largo || 110, hoja) }
+    if (o.borde) { g.strokeStyle = o.borde; g.lineWidth = 2.2 / k; g.beginPath(); g.arc(0, -174, 12, -1.4, 1.2); g.moveTo(22, -156); g.lineTo(15, -96); g.lineTo(34 + ab + w * 2, 0); g.stroke() }
+    g.restore() }
+  function cae22(g, x, y, h, q, o = {}) { g.save(); g.translate(x, y); g.rotate(sm(cl18(q)) * (o.lado || 1) * 1.45); samurai22(g, 0, 0, h, o); g.restore() }
+  function pino22(g, x, y, s, t, col = '#040305') { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.beginPath(); g.moveTo(-30, 0); g.quadraticCurveTo(-10, -200, -70, -380); g.quadraticCurveTo(-40, -520, 60, -620); g.lineTo(80, -600); g.quadraticCurveTo(0, -500, -20, -380); g.quadraticCurveTo(40, -200, 30, 0); g.fill();
+    [[-160, -400, 150], [60, -560, 190], [-80, -640, 150], [140, -420, 130], [-20, -300, 110], [200, -620, 120]].forEach(([px, py, r], i) => { const d = Math.sin(t * 0.8 + i) * 6; g.beginPath(); g.ellipse(px + d, py, r, r * 0.28, (i % 2 ? 0.06 : -0.06), 0, 7); g.fill(); g.beginPath(); g.ellipse(px + d + r * 0.3, py - r * 0.18, r * 0.6, r * 0.2, 0, 0, 7); g.fill() }); g.restore() }
+  function techo22(g, cx, y, w, h, col) { g.fillStyle = col; g.beginPath(); g.moveTo(cx - w / 2 - 30, y - 8); g.quadraticCurveTo(cx - w / 2 + 10, y, cx - w / 2 + 40, y - h); g.lineTo(cx + w / 2 - 40, y - h); g.quadraticCurveTo(cx + w / 2 - 10, y, cx + w / 2 + 30, y - 8); g.lineTo(cx + w / 2, y + 6); g.lineTo(cx - w / 2, y + 6); g.fill() }
+  function pagoda22(g, cx, base, s, col) { for (let i = 0; i < 5; i++) { const w = (200 - i * 26) * s, y = base - i * 90 * s; g.fillStyle = col; g.fillRect(cx - w * 0.32, y - 60 * s, w * 0.64, 60 * s); techo22(g, cx, y - 56 * s, w, 26 * s, col) } g.fillRect(cx - 3 * s, base - 540 * s, 6 * s, 90 * s) }
+  function castillo22(g, cx, base, s, t, fant = 0) { g.fillStyle = '#1a1c22'; g.beginPath(); g.moveTo(cx - 260 * s, base); g.lineTo(cx - 200 * s, base - 160 * s); g.lineTo(cx + 200 * s, base - 160 * s); g.lineTo(cx + 260 * s, base); g.fill();
+    for (let i = 0; i < 5; i++) { const w = (380 - i * 64) * s, y = base - 160 * s - i * 92 * s; g.fillStyle = '#8a8c94'; g.fillRect(cx - w * 0.4, y - 70 * s, w * 0.8, 70 * s); g.fillStyle = 'rgba(10,12,20,0.5)'; for (let k = 0; k < 4; k++) g.fillRect(cx - w * 0.32 + k * w * 0.18, y - 48 * s, 14 * s, 18 * s); techo22(g, cx, y - 66 * s, w, 30 * s, '#14161c') }
+    if (fant > 0) { const y = base - 160 * s - 4 * 92 * s - 40 * s; scr18(g, () => { halo(g, cx, y, 160 * s, 'rgba(120,200,255,A)', fant * (0.6 + 0.3 * Math.sin(t * 3))); g.fillStyle = `rgba(170,230,255,${fant})`; g.fillRect(cx - 8 * s, y - 10 * s, 16 * s, 20 * s) }) } }
+  function tengu22(g, x, y, s, t, col = '#050304', borde) { g.save(); g.translate(x, y); g.scale(s, s); const a = Math.sin(t * 5) * 0.5; g.fillStyle = col;
+    for (const sx of [-1, 1]) { g.save(); g.scale(sx, 1); g.translate(20, -150); g.rotate(-a * 0.4); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(120, -120 - a * 60, 260, -80 - a * 90); for (let i = 0; i < 6; i++) g.lineTo(240 - i * 40, -40 - a * 60 + i * 24 + (i % 2) * 24); g.quadraticCurveTo(60, 20, 0, 30); g.fill(); g.restore() }
+    samurai22(g, 0, 0, 200, { col, t, viento: 0.6 }); g.beginPath(); g.moveTo(6, -178); g.lineTo(44, -170); g.lineTo(8, -168); g.fill(); g.fillRect(-9, -196, 18, 10);
+    g.save(); g.translate(30, -150); g.rotate(-0.6 + Math.sin(t * 3) * 0.3); g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, -60); g.quadraticCurveTo(0, -80, 30, -60); g.closePath(); g.fill(); g.restore();
+    g.globalCompositeOperation = 'screen'; halo(g, 6, -176, 14, 'rgba(255,60,30,A)', 0.9); g.restore() }
+  function murci22(g, x, y, s, t, col = '#030204') { g.save(); g.translate(x, y); g.scale(s, s); const a = Math.sin(t * 4); g.fillStyle = col;
+    for (const sx of [-1, 1]) { g.save(); g.scale(sx, 1); g.beginPath(); g.moveTo(20, -10); const yy = -60 - a * 90; g.quadraticCurveTo(150, yy - 40, 300, yy); g.lineTo(270, yy + 60); g.quadraticCurveTo(230, yy + 50, 210, yy + 90); g.quadraticCurveTo(170, yy + 80, 150, yy + 120); g.quadraticCurveTo(100, yy + 110, 80, 50); g.quadraticCurveTo(50, 30, 20, 30); g.fill(); g.restore() }
+    g.beginPath(); g.ellipse(0, 10, 36, 56, 0, 0, 7); g.fill(); g.beginPath(); g.arc(0, -50, 30, 0, 7); g.fill(); g.beginPath(); g.moveTo(-22, -66); g.lineTo(-30, -110); g.lineTo(-6, -76); g.moveTo(22, -66); g.lineTo(30, -110); g.lineTo(6, -76); g.fill();
+    g.globalCompositeOperation = 'screen'; for (const d of [-12, 12]) halo(g, d, -52, 16, 'rgba(255,200,60,A)', 0.9); g.restore() }
+  function ballena22(g, x, y, s, t, col = '#06080c') { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.beginPath(); g.moveTo(-420, -20); g.quadraticCurveTo(-300, -200, 60, -190); g.quadraticCurveTo(300, -180, 380, -60); g.quadraticCurveTo(420, -10, 380, 20); g.lineTo(-420, 20); g.fill();
+    const f = Math.sin(t * 1.2) * 0.2; g.save(); g.translate(-420, -20); g.rotate(f); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-80, -30, -170, -120); g.quadraticCurveTo(-120, -30, -160, 40); g.quadraticCurveTo(-80, 0, 0, 20); g.fill(); g.restore(); g.restore() }
+  function zorro22(g, x, y, s, t, a = 1) { if (a <= 0.01) return; g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha = a;
+    scr18(g, () => { for (let i = 0; i < 5; i++) { const an = -2.3 + i * 0.32 + Math.sin(t * 2 + i) * 0.08; g.save(); g.rotate(an); g.fillStyle = 'rgba(140,220,255,0.35)'; g.beginPath(); g.ellipse(0, -170, 34, 150, 0, 0, 7); g.fill(); g.restore() } halo(g, 0, -80, 380, 'rgba(120,200,255,A)', 0.35) });
+    g.fillStyle = '#04060a'; g.beginPath(); g.ellipse(0, -70, 110, 60, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(80, -90); g.quadraticCurveTo(120, -150, 150, -170); g.lineTo(160, -220); g.lineTo(176, -176); g.lineTo(196, -214); g.lineTo(200, -168); g.quadraticCurveTo(250, -150, 270, -140); g.lineTo(206, -124); g.quadraticCurveTo(160, -100, 110, -50); g.fill();
+    g.lineWidth = 14; g.strokeStyle = '#04060a'; g.lineCap = 'round'; [[-70, 0], [-40, 0], [60, 0], [90, 0]].forEach(([lx]) => { g.beginPath(); g.moveTo(lx, -70); g.lineTo(lx + 6, 0); g.stroke() });
+    scr18(g, () => { halo(g, 188, -168, 20, 'rgba(160,240,255,A)', 0.95); for (let i = 0; i < 4; i++) { const an = t * 1.5 + i * 1.57; halo(g, Math.cos(an) * 260, -120 + Math.sin(an) * 60, 46, 'rgba(120,210,255,A)', 0.7) } }); g.globalAlpha = 1; g.restore() }
+  function destello22(g, x, y, q, r = 700) { if (q <= 0 || q >= 1) return; const a = Math.sin(q * Math.PI); scr18(g, () => { halo(g, x, y, r, 'rgba(255,240,220,A)', 0.85 * a); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 300 * q - 100, y + 160 - 300 * q); g.lineTo(x + 300 * q + 100, y - 160 + 300 * q); g.stroke() }) }
+  function olas22(g, t, y0, col1, col2, luz) { grad18(g, y0, H, [col1, col2]); for (let i = 0; i < 26; i++) { const y = y0 + i * i * 1.6 + 6, a = 0.12 + i * 0.006; g.strokeStyle = luz ? `rgba(${luz},${a * 2})` : `rgba(255,255,255,${a})`; g.lineWidth = 2 + i * 0.12; g.beginPath(); for (let x = -20; x <= W + 20; x += 20) { const yy = y + Math.sin(x * 0.012 + t * 1.3 + i) * (3 + i * 0.5); x < 0 ? g.moveTo(x, yy) : g.lineTo(x, yy) } g.stroke() } }
+  const PAPEL22 = (() => { let c = null; return () => c || (c = textura(300, 420, 9, 5, 2201, v => mezcla([196, 184, 160], [236, 228, 210], v))) })();
+
+  reg('cine_musashi', (o, g) => {
+    const ps = (o.arg || 'cumbre').split(':'), m = ps[0], v = ps[1] || '';
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      if (m === 'cumbre') { const no = v === '2'; zoom18(g, 1.03 + lt * 0.018, 540, 1100); cieloD(g, 1200, t, no ? 'noche' : 'tarde', no ? null : [540, 1080]); if (no) { estrellas18(g, t, 0.7, 0, 1000); scr18(g, () => halo(g, 760, 420, 280, 'rgba(210,220,255,A)', 0.45)); g.fillStyle = '#ece8dc'; g.beginPath(); g.arc(760, 420, 70, 0, 7); g.fill() }
+        g.fillStyle = no ? '#0c1224' : '#3a2440'; g.beginPath(); g.moveTo(0, 1100); for (let x = 0; x <= W; x += 20) g.lineTo(x, 1020 - 90 * Math.sin(x * 0.004 + 0.6) - 30 * Math.sin(x * 0.015)); g.lineTo(W, 1200); g.lineTo(0, 1200); g.fill(); niebla(g, t, 980, 260, 0.5, 12);
+        g.fillStyle = '#060407'; g.beginPath(); g.moveTo(0, 1400); g.quadraticCurveTo(540, 1180, W, 1380); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        for (let i = 0; i < 60; i++) { const x = i * 19, b = 1290 + Math.abs(x - 540) * 0.2 * (x > 540 ? 0.8 : 1) - 40, hgt = 40 + hh(i, 1, 2202) * 50, s = Math.sin(t * 2 + i * 0.4) * 16; g.strokeStyle = '#060407'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, b + 20); g.quadraticCurveTo(x + s * 0.5, b - hgt / 2, x + s, b - hgt); g.stroke() }
+        samurai22(g, 540, 1285, 380, { t, borde: no ? 'rgba(200,210,255,0.6)' : 'rgba(255,190,120,0.7)' });
+        for (let i = 0; i < 20; i++) { const q = (t * 0.15 + hh(i, 1, 2203)) % 1; g.fillStyle = no ? 'rgba(220,220,255,0.5)' : 'rgba(255,200,170,0.6)'; g.save(); g.translate(q * W * 1.2 - 60, 600 + hh(i, 2, 2203) * 600 + Math.sin(t + i) * 30); g.rotate(t * 2 + i); g.fillRect(-5, -2, 10, 4); g.restore() }
+        banda18(g); vineta(g, 0.5);
+      } else if (m === 'cueva') { const ap = v === 'vela' ? 1 - 0.6 * sm(cl18((lt - 1.0) / 1.2)) : 1; zoom18(g, 1.03 + lt * 0.02, 540, 1100); g.drawImage(PIEDRA20(), 0, 0, W, H); g.fillStyle = `rgba(6,4,4,${0.5 + 0.35 * (1 - ap)})`; g.fillRect(0, 0, W, H);
+        g.fillStyle = '#020102'; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, 500); g.quadraticCurveTo(900, 300, 540, 280); g.quadraticCurveTo(180, 300, 0, 520); g.fill(); g.fillRect(0, 0, 90, H); g.fillRect(W - 90, 0, 90, H);
+        scr18(g, () => halo(g, 760, 1060, 800, 'rgba(255,150,70,A)', 0.5 * ap)); g.fillStyle = '#140c08'; g.fillRect(0, 1300, W, H - 1300);
+        g.save(); g.translate(430, 1330); arrod20(g, 0, 0, 2.2, '#030203', 0.6, `rgba(255,170,100,${0.5 * ap})`); g.fillStyle = '#030203'; g.beginPath(); g.ellipse(6, -398, 9, 15, -0.3, 0, 7); g.fill(); g.restore();
+        g.save(); g.translate(660, 1290); g.fillStyle = `rgba(220,206,180,${0.5 + 0.4 * ap})`; g.fillRect(-10, -14, 240, 28); g.fillStyle = '#4a2a18'; g.fillRect(-20, -18, 14, 36); g.fillRect(226, -18, 14, 36); g.fillStyle = 'rgba(20,12,8,0.8)'; for (let i = 0; i < 8; i++) g.fillRect(20 + i * 24, -10, 4, 20); g.restore();
+        if (ap > 0.02) { g.save(); g.globalAlpha = ap; velaS(g, 900, 1230, 1.3, t, 4); g.restore() } else { g.save(); g.filter = 'blur(8px)'; for (let k = 0; k < 4; k++) { const q = (t * 0.3 + k / 4) % 1; g.fillStyle = `rgba(180,170,160,${0.3 * Math.sin(q * Math.PI)})`; g.beginPath(); g.arc(900 + Math.sin(q * 6) * 14, 1190 - q * 240, 10 + q * 24, 0, 7); g.fill() } g.restore(); g.fillStyle = '#d8ccb0'; g.fillRect(891, 1230, 18, 78) }
+        if (v !== 'vela') { texto20(g, 'Miyamoto Musashi', 540, 560, 64, cl18((lt - 0.2) / 0.6)); texto20(g, 'c. 1584 – 1645 · Japón', 540, 620, 38, cl18((lt - 0.4) / 0.6), '229,222,208') }
+        banda18(g); vineta(g, 0.6);
+      } else if (m === 'nino') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); cieloD(g, 1150, t, 'tarde', [300, 1100]); g.fillStyle = '#2a1a22'; g.fillRect(0, 1100, W, 60); grad18(g, 1150, H, ['#3a2418', '#0c0806']);
+        const q = cl18((lt - 1.2) / 0.5); samurai22(g, 380 + q * 60, 1380, 250, { t, frente: true, bokken: true, ang: 1.1 - q * 1.6, borde: 'rgba(255,190,120,0.6)' });
+        if (q < 0.6) samurai22(g, 720, 1380, 420, { t, vuelta: true, alta: true, ang: -0.3, brillo: 0.6, borde: 'rgba(255,190,120,0.6)' }); else cae22(g, 720, 1380, 420, (lt - 1.5) / 0.6, { t, vuelta: true, lado: 1 });
+        destello22(g, 600, 1050, (lt - 1.25) / 0.5, 500); g.save(); g.filter = 'blur(10px)'; for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(140,100,70,0.25)'; g.beginPath(); g.arc(400 + i * 60 + Math.sin(t + i) * 20, 1390, 50, 0, 7); g.fill() } g.restore();
+        texto20(g, '13 años', 540, 560, 60, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.55);
+      } else if (m === 'cuentas') { zoom18(g, 1.02 + lt * 0.012, 540, 900); g.drawImage(PAPEL22(), 0, 0, W, H); g.fillStyle = 'rgba(40,26,14,0.35)'; g.fillRect(0, 0, W, H); scr18(g, () => halo(g, 540, 900, 900, 'rgba(255,200,130,A)', 0.2));
+        const tot = Math.min(60, Math.floor(lt * 17) + 1), cx0 = 250, cy0 = 640; g.strokeStyle = 'rgba(14,10,8,0.92)'; g.lineCap = 'round';
+        let bx = 0, by = 0;
+        for (let n = 0; n < tot; n++) { const gi = Math.floor(n / 5), si = n % 5, x = cx0 + (gi % 4) * 200, y = cy0 + Math.floor(gi / 4) * 230, u = 64; g.lineWidth = 15 - (n % 3);
+          const S = [[x - u, y - u, x + u, y - u], [x, y - u, x, y + u], [x, y - 4, x + u * 0.8, y - 4], [x - u * 0.6, y - 10, x - u * 0.6, y + u], [x - u * 1.1, y + u, x + u * 1.1, y + u]][si]; g.beginPath(); g.moveTo(S[0], S[1]); g.lineTo(S[2], S[3]); g.stroke(); bx = S[2]; by = S[3] }
+        g.strokeStyle = '#1a1008'; g.lineWidth = 12; g.beginPath(); g.moveTo(bx + 10, by - 10); g.lineTo(bx + 140, by - 240); g.stroke(); g.fillStyle = '#0a0604'; g.beginPath(); g.ellipse(bx + 8, by - 6, 10, 18, -0.6, 0, 7); g.fill();
+        texto20(g, tot >= 60 ? '60+ duelos · 0 derrotas' : String(tot), 540, 470, tot >= 60 ? 58 : 80, 1, '236,200,119'); vineta(g, 0.5);
+      } else if (m === 'sombras') { zoom18(g, 1.04 + lt * 0.02, 540, 1100); grad18(g, 0, H, ['#0a0a10', '#1c1a22', '#08080a']); scr18(g, () => halo(g, 540, 1000, 700, 'rgba(200,200,220,A)', 0.2)); niebla(g, t, 900, 500, 0.6, 10);
+        const E = []; for (let i = 0; i < 10; i++) { const an = i / 10 * Math.PI * 2 + lt * 0.15, d = 380, x = 540 + Math.cos(an) * d, y = 1280 + Math.sin(an) * d * 0.35; E.push([y, x, i]) } E.sort((a, b) => a[0] - b[0]);
+        let yo = false; for (const [y, x, i] of E) { if (!yo && y > 1280) { samurai22(g, 540, 1300, 400, { t, dos: true, brillo: 0.5, borde: 'rgba(220,220,240,0.6)' }); yo = true } g.globalAlpha = cl18((lt - i * 0.12) / 0.6) * (0.5 + 0.5 * (y - 1140) / 280); samurai22(g, x, y, 230 + (y - 1150) * 0.5, { t: t + i, vuelta: x > 540, frente: true, col: '#0a0a0e' }); g.globalAlpha = 1 } if (!yo) samurai22(g, 540, 1300, 400, { t, dos: true });
+        niebla(g, t * 1.3, 1200, 400, 0.4, 18); banda18(g); vineta(g, 0.6);
+      } else if (m === 'kioto') { zoom18(g, 1.03 + lt * 0.015, 540, 1000); cieloD(g, 1050, t, 'tarde', [820, 900]); g.fillStyle = '#4a2a48'; g.beginPath(); g.moveTo(0, 1000); for (let x = 0; x <= W; x += 20) g.lineTo(x, 880 - 70 * Math.sin(x * 0.005 + 1.5)); g.lineTo(W, 1060); g.lineTo(0, 1060); g.fill();
+        pagoda22(g, 760, 1120, 1.15, '#150c14'); for (let i = 0; i < 7; i++) { const x = 40 + i * 150, w = 160 + hh(i, 1, 2204) * 60; g.fillStyle = '#0e080e'; g.fillRect(x - w / 2 + 20, 1120, w - 40, 120); techo22(g, x, 1124, w, 34, '#0e080e') } niebla(g, t, 1050, 250, 0.45, 9);
+        grad18(g, 1240, H, ['#0e080c', '#040204']); scr18(g, () => { for (const x of [120, 330, 520, 880]) { g.fillStyle = 'rgba(255,180,100,0.8)'; g.fillRect(x, 1170, 10, 14); halo(g, x + 5, 1177, 30, 'rgba(255,180,100,A)', 0.6) } });
+        for (let i = 0; i < 6; i++) { const q = (t * 0.03 + i / 6) % 1; alado19(g, 200 + q * 700, 500 + Math.sin(i) * 60, 0.3, t * 8 + i, '#140a12') }
+        texto20(g, 'Kioto · 1604', 540, 470, 60, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.5);
+      } else if (m === 'duelo' || m === 'golpe') { const pl = m === 'golpe'; zoom18(g, 1.03 + lt * 0.02, 540, 1150);
+        if (pl) { cieloD(g, 1100, t, 'tarde', [540, 1000]); olas22(g, t, 1100, '#5a3a48', '#2a1a22', '255,190,140'); grad18(g, 1250, H, ['#8a6a50', '#3a2a1c', '#140c08']) }
+        else { g.drawImage(MAD19(), 0, 0, W, H); g.fillStyle = 'rgba(14,10,8,0.5)'; g.fillRect(0, 0, W, H); scr18(g, () => { g.fillStyle = 'rgba(255,240,210,0.1)'; g.beginPath(); g.moveTo(300, 0); g.lineTo(700, 0); g.lineTo(900, 1500); g.lineTo(200, 1500); g.fill() }); g.fillStyle = '#2a1c12'; g.fillRect(0, 1250, W, H - 1250); g.fillStyle = 'rgba(0,0,0,0.3)'; for (let i = 0; i < 12; i++) g.fillRect(i * 96, 1250, 3, H - 1250) }
+        const q = cl18((lt - 1.0) / 0.45), X = 330 + q * 260; samurai22(g, X, 1420, 430, { t, alta: q < 0.5, frente: q >= 0.5, ang: q < 0.5 ? -0.5 : 1.7, largo: pl ? 150 : 110, bokken: true, borde: 'rgba(255,200,140,0.6)' });
+        if (lt < 1.35) samurai22(g, 760, 1420, pl ? 470 : 420, { t, vuelta: true, frente: true, ang: 1.0, largo: pl ? 170 : 110, brillo: 0.7, borde: 'rgba(255,200,140,0.5)' }); else cae22(g, 760, 1420, pl ? 470 : 420, (lt - 1.35) / 0.6, { t, vuelta: true, frente: true, ang: 1.0, largo: pl ? 170 : 110 });
+        destello22(g, 660, 1150, (lt - 1.1) / 0.5, 600); if (pl) { g.fillStyle = 'rgba(200,170,130,0.6)'; for (let i = 0; i < 30; i++) { const s = cl18((lt - 1.4) / 0.8); if (s <= 0 || s >= 1) break; g.beginPath(); g.arc(760 + (hh(i, 1, 2205) - 0.5) * 400 * s, 1420 - Math.sin(s * Math.PI) * hh(i, 2, 2205) * 160, 4, 0, 7); g.fill() } }
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'pino') { zoom18(g, 1.03 + lt * 0.016, 540, 1100); cieloD(g, 1150, t, 'noche', null); estrellas18(g, t, 0.5, 0, 900); grad18(g, 1150, H, ['#14121a', '#060508']); niebla(g, t, 1050, 300, 0.5, 10);
+        pino22(g, 620, 1300, 1.25, t); for (let i = 0; i < 9; i++) { const x = 480 + i * 60 + (i % 2) * 20, y = 1330 + (i % 3) * 18; samurai22(g, x, y, 230, { t: t + i, vuelta: true, frente: true, ang: -0.2, largo: 170, col: '#070609' }) }
+        antorcha(g, 470, 1080, 1.0, t, 1); antorcha(g, 1010, 1100, 1.0, t, 2); const X = 100 + lt * 50; samurai22(g, X, 1420, 380, { t, dos: true, borde: 'rgba(255,170,100,0.5)' });
+        texto20(g, 'Ichijō-ji · Kioto', 540, 470, 56, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.55);
+      } else if (m === 'isla') { const va = v === 'vacia'; zoom18(g, 1.03 + lt * 0.016, 540, 1100); cieloD(g, 1050, t, va ? 'noche' : 'tarde', va ? null : [760, 1000]); if (va) { estrellas18(g, t, 0.5, 0, 900); g.fillStyle = '#ece8dc'; g.beginPath(); g.arc(300, 420, 50, 0, 7); g.fill() }
+        g.fillStyle = va ? '#0a0e18' : '#2a1a2a'; g.beginPath(); g.moveTo(560, 1050); g.quadraticCurveTo(760, 900, 1100, 930); g.lineTo(1100, 1060); g.fill(); olas22(g, t, 1050, va ? '#1a2230' : '#5a3a48', va ? '#060810' : '#1a1218', va ? '200,210,255' : '255,190,140');
+        g.fillStyle = va ? '#1c1c22' : '#6a5040'; g.beginPath(); g.moveTo(0, 1380); g.quadraticCurveTo(500, 1300, W, 1400); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        if (!va) { samurai22(g, 760, 1430, 420, { t, frente: true, ang: 0.5, largo: 190, brillo: 0.6, borde: 'rgba(255,200,140,0.6)' }); const bx = 150 + lt * 40; g.fillStyle = '#0a0608'; g.beginPath(); g.moveTo(bx - 110, 1180); g.lineTo(bx + 110, 1180); g.lineTo(bx + 80, 1210); g.lineTo(bx - 80, 1210); g.fill(); samurai22(g, bx, 1182, 120, { t }); samurai22(g, bx - 70, 1182, 110, { t, vuelta: true }) }
+        else { g.strokeStyle = '#0a0a0e'; g.lineWidth = 8; g.beginPath(); g.moveTo(600, 1450); g.lineTo(760, 1420); g.stroke() }
+        texto20(g, va ? '' : 'Isla de Ganryū · 1612', 540, 470, 54, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.5);
+      } else if (m === 'barca') { zoom18(g, 1.04 + lt * 0.02, 540, 1150); cieloD(g, 1000, t, 'tarde', [540, 960]); olas22(g, t, 1000, '#6a4050', '#1a1016', '255,190,140');
+        const by = 1350 + Math.sin(t * 1.4) * 10, rk = Math.sin(t * 1.4) * 0.03; g.save(); g.translate(540, by); g.rotate(rk); g.fillStyle = '#0a0608'; g.beginPath(); g.moveTo(-380, -40); g.quadraticCurveTo(0, 30, 400, -70); g.lineTo(330, 40); g.lineTo(-320, 40); g.fill();
+        samurai22(g, 260, -30, 300, { t, vuelta: true, frente: true, ang: -1.9, largo: 220, col: '#0a0608' }); g.save(); g.translate(-80, -30); arrod20(g, 0, 0, 1.6, '#060406', 0.4, 'rgba(255,190,130,0.5)'); g.restore();
+        const q = (lt * 0.6) % 1; g.strokeStyle = '#4a3020'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(-160, -160); g.lineTo(80, -230); g.stroke(); g.strokeStyle = '#c8c0b0'; g.lineWidth = 4; g.beginPath(); g.moveTo(-30 + q * 80, -200 - q * 20); g.lineTo(-10 + q * 80, -180 - q * 20); g.stroke();
+        g.fillStyle = '#d8b890'; for (let i = 0; i < 6; i++) { const s = (lt * 1.5 + i / 6) % 1; g.fillRect(-20 + q * 80 + s * 60, -200 - s * 40 + s * s * 160, 6, 3) } g.restore();
+        banda18(g); vineta(g, 0.5);
+      } else if (m === 'dos') { zoom18(g, 1.04 + lt * 0.02, 540, 1100); cieloD(g, 1150, t, 'noche', null); estrellas18(g, t, 0.5, 0, 1000); scr18(g, () => halo(g, 540, 520, 420, 'rgba(210,220,255,A)', 0.4)); g.fillStyle = '#ece8dc'; g.beginPath(); g.arc(540, 520, 90, 0, 7); g.fill();
+        grad18(g, 1150, H, ['#1a1a24', '#060608']); for (let i = 0; i < 4; i++) { g.fillStyle = '#0c0c12'; g.fillRect(80 + i * 280, 900, 30, 300) } g.fillRect(40, 880, 1000, 30);
+        const a = Math.sin(lt * 1.6) * 0.6; samurai22(g, 540, 1420, 460, { t, dos: true, ang: a, brillo: 0.9, abre: 10, borde: 'rgba(210,220,255,0.6)' });
+        scr18(g, () => { for (let j = 0; j < 2; j++) { g.strokeStyle = `rgba(220,230,255,${0.25 + 0.2 * Math.sin(t * 3 + j)})`; g.lineWidth = 3; g.beginPath(); g.arc(540, 1100, 260 + j * 60, -2.6 + a + j, -1.2 + a + j); g.stroke() } });
+        banda18(g); vineta(g, 0.55);
+      } else if (m === 'pintura') { zoom18(g, 1.02 + lt * 0.012, 540, 900); g.drawImage(PAPEL22(), 0, 0, W, H); g.fillStyle = 'rgba(30,20,12,0.25)'; g.fillRect(0, 0, W, H);
+        const p = cl18(lt / 2.6); g.strokeStyle = 'rgba(12,10,10,0.9)'; g.lineCap = 'round'; g.lineWidth = 16; const P = [[180, 1300], [330, 1100], [430, 950], [560, 800], [640, 620], [700, 440]]; const n = p * (P.length - 1);
+        g.beginPath(); g.moveTo(P[0][0], P[0][1]); for (let i = 1; i <= Math.floor(n); i++) g.lineTo(P[i][0], P[i][1]); const f = n - Math.floor(n), i0 = Math.floor(n); let ex = P[i0][0], ey = P[i0][1]; if (i0 < P.length - 1) { ex += (P[i0 + 1][0] - ex) * f; ey += (P[i0 + 1][1] - ey) * f; g.lineTo(ex, ey) } g.stroke();
+        g.lineWidth = 7; if (p > 0.5) { g.beginPath(); g.moveTo(430, 950); g.lineTo(330, 860); g.moveTo(560, 800); g.lineTo(700, 760); g.stroke() }
+        const b = cl18((lt - 2.0) / 0.8); if (b > 0) { g.save(); g.globalAlpha = b; g.translate(690, 440); g.fillStyle = '#0c0a0a'; g.beginPath(); g.ellipse(0, -40, 40, 30, -0.3, 0, 7); g.fill(); g.beginPath(); g.arc(28, -74, 20, 0, 7); g.fill(); g.beginPath(); g.moveTo(46, -76); g.lineTo(64, -70); g.lineTo(46, -68); g.fill(); g.beginPath(); g.moveTo(-34, -30); g.lineTo(-100, 10); g.lineTo(-30, -14); g.fill(); g.restore() }
+        g.strokeStyle = '#1a1008'; g.lineWidth = 12; g.beginPath(); g.moveTo(ex + 10, ey - 10); g.lineTo(ex + 150, ey - 250); g.stroke(); g.fillStyle = '#0a0604'; g.beginPath(); g.ellipse(ex + 6, ey - 4, 10, 18, -0.6, 0, 7); g.fill();
+        g.fillStyle = '#a02a1a'; g.fillRect(820, 1250, 60, 60); vineta(g, 0.45);
+      } else if (m === 'bano') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); sala21(g, 0.72); scr18(g, () => halo(g, 540, 1000, 700, 'rgba(255,170,90,A)', 0.35));
+        g.fillStyle = '#2a1a10'; g.fillRect(0, 1250, W, H - 1250); g.fillStyle = '#3a2416'; g.beginPath(); g.ellipse(540, 1200, 260, 60, 0, 0, 7); g.fill(); g.fillRect(280, 1200, 520, 160); g.fillStyle = '#1a2a30'; g.beginPath(); g.ellipse(540, 1200, 230, 46, 0, 0, 7); g.fill();
+        g.save(); g.filter = 'blur(18px)'; for (let i = 0; i < 12; i++) { const q = (t * 0.15 + i / 12) % 1; g.fillStyle = `rgba(230,225,215,${0.35 * Math.sin(q * Math.PI)})`; g.beginPath(); g.arc(400 + hh(i, 1, 2206) * 280 + Math.sin(q * 4 + i) * 40, 1180 - q * 700, 50 + q * 80, 0, 7); g.fill() } g.restore();
+        g.strokeStyle = '#080506'; g.lineCap = 'round'; g.lineWidth = 10; g.beginPath(); g.moveTo(880, 1300); g.lineTo(930, 1000); g.stroke(); g.lineWidth = 8; g.beginPath(); g.moveTo(910, 1300); g.lineTo(950, 1090); g.stroke(); texto20(g, 'nunca entraba al baño', 540, 470, 50, cl18((lt - 0.4) / 0.6)); banda18(g); vineta(g, 0.6);
+      }
+      g.restore();
+    } };
+  });
+
+  reg('cine_yokai', (o, g) => {
+    const m = (o.arg || 'montana').split(':')[0];
+    return { draw(lt, t) {
+      g.save(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+      const rot = (s, sub) => { texto20(g, s, 540, 470, 62, cl18((lt - 0.3) / 0.6)); if (sub) texto20(g, sub, 540, 528, 34, cl18((lt - 0.6) / 0.6), '229,222,208', '"Inter", Arial, sans-serif', 500) };
+      if (m === 'montana') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); grad18(g, 0, 1200, ['#06060c', '#14142a', '#2a2840']); montesS(g, 1150, t, ['#121226', '#0a0a16'], 5, 1.1); const r = (t * 0.7) % 3; rayoS(g, 300 + hh(Math.floor(t * 0.7 / 3), 1, 2207) * 500, 0, 900, Math.floor(t), r < 0.2 ? 1 - r / 0.2 : 0);
+        g.fillStyle = '#05050a'; g.beginPath(); g.moveTo(0, 1500); g.lineTo(380, 1320); g.lineTo(620, 1300); g.lineTo(W, 1480); g.lineTo(W, H); g.lineTo(0, H); g.fill(); samurai22(g, 500, 1310, 330, { t, viento: 2, frente: true, ang: 0.6, brillo: 0.5, borde: 'rgba(170,180,255,0.5)' });
+        g.strokeStyle = 'rgba(180,190,220,0.25)'; g.lineWidth = 2; for (let i = 0; i < 80; i++) { const x = (hh(i, 1, 2208) * W + t * 300) % W, y = (hh(i, 2, 2208) * H + t * 900) % H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 10, y + 30); g.stroke() } banda18(g); vineta(g, 0.55);
+      } else if (m === 'tengu') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); cieloD(g, 1150, t, 'tarde', [300, 1000]); g.fillStyle = 'rgba(40,10,30,0.3)'; g.fillRect(0, 0, W, 1150); montesS(g, 1150, t, ['#3a2240', '#1a1020'], 7, 0.9); grad18(g, 1250, H, ['#100a10', '#040204']);
+        pino22(g, 900, 1400, 1.0, t); const ty = 880 + Math.sin(t * 1.5) * 40, tx = 640 + Math.sin(t * 0.7) * 60; tengu22(g, tx, ty, 1.6, t, '#050304', 'rgba(255,170,110,0.5)');
+        samurai22(g, 330, 1420, 400, { t, alta: true, ang: 0.6, brillo: 0.7, borde: 'rgba(255,170,110,0.6)' }); rot('TENGU', 'según los grabados japoneses'); banda18(g); vineta(g, 0.55);
+      } else if (m === 'murcielago') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); cieloD(g, 1150, t, 'noche', null); estrellas18(g, t, 0.6, 0, 900); scr18(g, () => halo(g, 540, 600, 500, 'rgba(160,170,220,A)', 0.25)); montesS(g, 1200, t, ['#121628', '#080a14'], 11, 1.2); grad18(g, 1300, H, ['#08080e', '#030306']);
+        const q = lt / 3, X = 900 - q * 500, Y = 700 + Math.sin(q * Math.PI) * 260; murci22(g, X, Y, 1.6, t); samurai22(g, 420, 1450, 380, { t, alta: true, ang: 0.5, brillo: 0.6, borde: 'rgba(200,200,255,0.5)' }); scr18(g, () => { halo(g, 300, 1330, 120, 'rgba(255,180,90,A)', 0.6) }); g.fillStyle = 'rgba(255,200,120,0.85)'; g.fillRect(292, 1318, 16, 24);
+        rot('Montes de Tanba', 'un murciélago monstruoso'); banda18(g); vineta(g, 0.55);
+      } else if (m === 'lobos') { zoom18(g, 1.04 + lt * 0.02, 540, 1150); cieloD(g, 1100, t, 'noche', null); estrellas18(g, t, 0.5, 0, 900); g.fillStyle = '#ece8dc'; g.beginPath(); g.arc(860, 660, 55, 0, 7); g.fill(); grad18(g, 1100, H, ['#c8ccd8', '#6a7080', '#1a1c24']);
+        for (let i = 0; i < 9; i++) { const x = i * 130 - 20; g.fillStyle = '#0a0c14'; g.beginPath(); g.moveTo(x, 1130); g.lineTo(x + 50, 760 - hh(i, 1, 2209) * 160); g.lineTo(x + 100, 1130); g.fill() }
+        const L = [[180, 1420, 1.0, 0], [860, 1440, 1.1, 1], [300, 1260, 0.7, 0], [760, 1250, 0.7, 1], [540, 1220, 0.55, 0]]; for (const [x, y, s, vv] of L) { g.save(); g.translate(x + Math.sin(t * 2 + x) * 20, y); if (vv) g.scale(-1, 1); lobo20(g, 0, 0, s, '#06070c'); g.restore() }
+        samurai22(g, 540, 1470, 420, { t, dos: true, ang: Math.sin(t) * 0.3, brillo: 0.7, borde: 'rgba(210,220,255,0.6)' }); g.fillStyle = 'rgba(240,240,255,0.8)'; for (let i = 0; i < 60; i++) { const x = (hh(i, 1, 2210) * W + t * 40) % W, y = (hh(i, 2, 2210) * H + t * 120) % H; g.fillRect(x, y, 3, 3) }
+        rot('Una manada de lobos'); banda18(g); vineta(g, 0.55);
+      } else if (m === 'lagarto') { zoom18(g, 1.03 + lt * 0.02, 540, 1100); cieloD(g, 1000, t, 'gris', null); g.fillStyle = '#2a2e34'; g.beginPath(); g.moveTo(0, 500); g.lineTo(600, 700); g.lineTo(W, 620); g.lineTo(W, H); g.lineTo(0, H); g.fill(); g.fillStyle = '#1a1c22'; g.beginPath(); g.moveTo(0, 900); g.quadraticCurveTo(500, 1000, W, 880); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        g.save(); g.translate(560 - lt * 40, 980); g.rotate(0.25); cocod21(g, 0, 0, 1.7, lt * 2.4, '#07080a'); g.restore(); scr18(g, () => { const a = 0.7 + 0.3 * Math.sin(t * 4); halo(g, 560 - lt * 40 + 520, 1100, 24, 'rgba(255,200,60,A)', a) });
+        samurai22(g, 380, 1420, 360, { t, frente: true, ang: 0.9, brillo: 0.6, borde: 'rgba(230,230,240,0.5)' }); niebla(g, t, 1200, 300, 0.4, 12); rot('Lagartos gigantes'); banda18(g); vineta(g, 0.55);
+      } else if (m === 'ballena') { zoom18(g, 1.03 + lt * 0.02, 540, 1150); grad18(g, 0, 1100, ['#0a0c14', '#1a2230', '#3a4a5a']); const r = (t * 0.6) % 4; rayoS(g, 820, 0, 800, Math.floor(t * 0.6 / 4), r < 0.2 ? 1 - r / 0.2 : 0);
+        olas22(g, t * 1.6, 1050, '#2a3a48', '#060a10'); const by = 1260 + Math.sin(t * 0.9) * 20; ballena22(g, 560, by, 1.15, t); samurai22(g, 620, by - 200, 330, { t, viento: 2, alta: true, ang: 0.8 + Math.sin(t * 2) * 0.2, brillo: 0.8, borde: 'rgba(200,220,255,0.5)' });
+        g.fillStyle = 'rgba(220,230,240,0.55)'; for (let i = 0; i < 30; i++) { const q = (t * 0.6 + i / 30) % 1; g.beginPath(); g.arc(880 + Math.sin(i) * 40 * q, by - 200 - q * 420 + q * q * 200, 6 + q * 10, 0, 7); g.fill() }
+        g.strokeStyle = 'rgba(240,240,255,0.5)'; g.lineWidth = 4; for (let i = 0; i < 12; i++) { const x = 100 + i * 80 + Math.sin(t * 2 + i) * 20; g.beginPath(); g.arc(x, by + 30, 30, Math.PI, 0); g.stroke() } rot('Y hasta una ballena'); banda18(g); vineta(g, 0.5);
+      } else if (m === 'himeji') { zoom18(g, 1.03 + lt * 0.016, 540, 1000); cieloD(g, 1150, t, 'noche', null); estrellas18(g, t, 0.6, 0, 1000); castillo22(g, 540, 1240, 1.2, t, cl18((lt - 0.8) / 1.0)); grad18(g, 1240, H, ['#0c0e14', '#040406']); niebla(g, t, 1100, 300, 0.45, 8);
+        samurai22(g, 240, 1460, 300, { t, borde: 'rgba(170,220,255,0.5)' }); rot('Castillo de Himeji'); banda18(g); vineta(g, 0.55);
+      } else if (m === 'zorro') { zoom18(g, 1.04 + lt * 0.02, 540, 1100); g.drawImage(MAD19(), 0, 0, W, H); g.fillStyle = 'rgba(4,8,14,0.75)'; g.fillRect(0, 0, W, H); g.fillStyle = '#0c0a0c'; g.fillRect(0, 1300, W, H - 1300);
+        for (const x of [120, 960]) { g.fillStyle = '#0a0808'; g.fillRect(x - 40, 0, 80, 1300) } const k = cl18((lt - 2.2) / 0.5);
+        zorro22(g, 700, 1300, 1.3, t, 1 - k); samurai22(g, 300 + cl18((lt - 1.9) / 0.4) * 200, 1440, 420, { t, alta: lt < 2.1, frente: lt >= 2.1, ang: lt < 2.1 ? -0.4 : 1.6, brillo: 0.8, borde: 'rgba(150,220,255,0.6)' }); destello22(g, 620, 1100, (lt - 2.0) / 0.5, 700);
+        rot('Espíritu zorro', 'según el relato del castillo'); banda18(g); vineta(g, 0.6);
+      } else if (m === 'grabado') { zoom18(g, 1.02 + lt * 0.015, 540, 1000); g.drawImage(MAD19(), 0, 0, W, H); g.fillStyle = 'rgba(14,8,6,0.5)'; g.fillRect(0, 0, W, H); scr18(g, () => halo(g, 540, 900, 900, 'rgba(255,180,100,A)', 0.3));
+        const up = sm(cl18((lt - 0.4) / 1.4)); g.fillStyle = '#5a3a22'; g.fillRect(170, 640, 740, 820); g.save(); g.translate(540, 1050); g.scale(1, 1 - up * 0.02); g.translate(-540, -1050 - up * 120);
+        g.drawImage(PAPEL22(), 190, 660, 700, 780); g.save(); g.beginPath(); g.rect(190, 660, 700, 780); g.clip(); g.globalAlpha = 0.9; g.fillStyle = '#c84a2a'; g.beginPath(); g.arc(700, 820, 70, 0, 7); g.fill(); g.fillStyle = '#2a3a5a'; g.fillRect(190, 1240, 700, 200); murci22(g, 620, 900, 0.9, 2); samurai22(g, 420, 1300, 380, { t: 1, alta: true, ang: 0.5, col: '#141018' }); g.strokeStyle = '#141018'; g.lineWidth = 6; g.strokeRect(210, 680, 660, 740); g.restore(); g.restore();
+        rot('Grabados y novelas', 'siglos después de su muerte'); banda18(g); vineta(g, 0.55);
+      }
+      g.restore();
+    } };
+  });
+
 })();

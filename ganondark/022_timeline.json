@@ -1,0 +1,980 @@
+{
+ "total": 102.471,
+ "fps": 60,
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "cine_musashi:cumbre",
+   "trans": "negro",
+   "text": "Más de 60 duelos. *Ninguno perdido.*",
+   "say": "Miyamoto Musashi…",
+   "captions": true,
+   "pre": 0.45,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 0.0,
+   "dur": 1.842,
+   "events": [],
+   "caps": [
+    {
+     "t": 0.44,
+     "d": 1.34,
+     "text": "Miyamoto Musashi…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:cueva",
+   "trans": "fundido",
+   "text": "",
+   "say": "el samurái que escribió el Libro de los cinco anillos en una cueva de Kumamoto, Japón.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 1.842,
+   "dur": 5.193,
+   "events": [],
+   "caps": [
+    {
+     "t": 1.96,
+     "d": 1.07,
+     "text": "el samurái que escribió"
+    },
+    {
+     "t": 3.08,
+     "d": 0.809,
+     "text": "el Libro de los"
+    },
+    {
+     "t": 3.939,
+     "d": 0.951,
+     "text": "cinco anillos en una"
+    },
+    {
+     "t": 4.94,
+     "d": 2.02,
+     "text": "cueva de Kumamoto, Japón."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:nino",
+   "trans": "fundido",
+   "text": "",
+   "say": "Según ese libro, a los trece años venció a su primer rival.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "tension",
+   "golpe": true,
+   "start": 7.035,
+   "dur": 3.931,
+   "events": [],
+   "caps": [
+    {
+     "t": 7.18,
+     "d": 0.95,
+     "text": "Según ese libro,"
+    },
+    {
+     "t": 8.18,
+     "d": 0.87,
+     "text": "a los trece años"
+    },
+    {
+     "t": 9.1,
+     "d": 1.8,
+     "text": "venció a su primer rival."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:cuentas",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y hasta los veintinueve, peleó más de sesenta veces… sin perder nunca.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "caption": "Y hasta los 29, peleó más de 60 veces… sin perder nunca.",
+   "start": 10.967,
+   "dur": 4.842,
+   "events": [],
+   "caps": [
+    {
+     "t": 11.06,
+     "d": 1.11,
+     "text": "Y hasta los 29,"
+    },
+    {
+     "t": 12.22,
+     "d": 1.95,
+     "text": "peleó más de 60 veces…"
+    },
+    {
+     "t": 14.52,
+     "d": 1.22,
+     "text": "sin perder nunca."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:kioto",
+   "trans": "fundido",
+   "text": "",
+   "say": "En mil seiscientos cuatro, en Kioto, desafió a la escuela Yoshioka.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "caption": "En 1604, en Kioto, desafió a la escuela Yoshioka.",
+   "musica": "investiga",
+   "start": 15.808,
+   "dur": 4.819,
+   "events": [],
+   "caps": [
+    {
+     "t": 15.92,
+     "d": 1.55,
+     "text": "En 1604,"
+    },
+    {
+     "t": 17.52,
+     "d": 0.95,
+     "text": "en Kioto,"
+    },
+    {
+     "t": 18.56,
+     "d": 2.02,
+     "text": "desafió a la escuela Yoshioka."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:duelo",
+   "trans": "fundido",
+   "text": "",
+   "say": "Venció a su jefe, Seijūrō… y después a su hermano.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 20.627,
+   "dur": 3.576,
+   "events": [],
+   "caps": [
+    {
+     "t": 20.76,
+     "d": 1.81,
+     "text": "Venció a su jefe, Seijūrō…"
+    },
+    {
+     "t": 22.8,
+     "d": 1.38,
+     "text": "y después a su hermano."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:pino",
+   "trans": "fundido",
+   "text": "",
+   "say": "Cuentan que luego lo esperaron armados, junto a un pino de Ichijō-ji.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "musica": "tension",
+   "start": 24.203,
+   "dur": 4.613,
+   "events": [],
+   "caps": [
+    {
+     "t": 24.3,
+     "d": 1.19,
+     "text": "Cuentan que luego lo"
+    },
+    {
+     "t": 25.54,
+     "d": 1.33,
+     "text": "esperaron armados,"
+    },
+    {
+     "t": 26.92,
+     "d": 0.71,
+     "text": "junto a un pino"
+    },
+    {
+     "t": 27.68,
+     "d": 1.08,
+     "text": "de Ichijō-ji."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:sombras:2",
+   "trans": "corte",
+   "text": "",
+   "say": "Tampoco pudieron con él.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 28.816,
+   "dur": 1.717,
+   "events": [],
+   "caps": [
+    {
+     "t": 28.92,
+     "d": 1.56,
+     "text": "Tampoco pudieron con él."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:isla",
+   "trans": "fundido",
+   "text": "",
+   "say": "En mil seiscientos doce, en la isla de Ganryū, lo esperaba Sasaki Kojirō.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "musica": "suspenso",
+   "caption": "En 1612, en la isla de Ganryū, lo esperaba Sasaki Kojirō.",
+   "start": 30.533,
+   "dur": 3.867,
+   "events": [],
+   "caps": [
+    {
+     "t": 30.66,
+     "d": 1.77,
+     "text": "En 1612,"
+    },
+    {
+     "t": 32.64,
+     "d": 1.55,
+     "text": "en la isla de Ganryū,"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:isla:2",
+   "trans": "corte",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 34.4,
+   "dur": 1.963,
+   "events": [],
+   "caps": [
+    {
+     "t": 34.48,
+     "d": 1.84,
+     "text": "lo esperaba Sasaki Kojirō."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:barca",
+   "trans": "fundido",
+   "text": "",
+   "say": "Cuentan que Musashi llegó tarde… con una espada de madera tallada de un remo.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 36.363,
+   "dur": 2.597,
+   "events": [],
+   "caps": [
+    {
+     "t": 36.46,
+     "d": 1.29,
+     "text": "Cuentan que Musashi"
+    },
+    {
+     "t": 37.8,
+     "d": 1.07,
+     "text": "llegó tarde…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:barca:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 38.96,
+   "dur": 2.643,
+   "events": [],
+   "caps": [
+    {
+     "t": 39.04,
+     "d": 0.77,
+     "text": "con una espada de"
+    },
+    {
+     "t": 39.86,
+     "d": 1.7,
+     "text": "madera tallada de un remo."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:golpe",
+   "trans": "fundido",
+   "text": "",
+   "say": "Un solo golpe. Kojirō no se levantó.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 41.602,
+   "dur": 3.024,
+   "events": [],
+   "caps": [
+    {
+     "t": 41.74,
+     "d": 1.21,
+     "text": "Un solo golpe."
+    },
+    {
+     "t": 43.1,
+     "d": 1.48,
+     "text": "Kojirō no se levantó."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:dos",
+   "trans": "fundido",
+   "text": "",
+   "say": "Peleaba con dos espadas a la vez…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 44.626,
+   "dur": 2.194,
+   "events": [],
+   "caps": [
+    {
+     "t": 44.72,
+     "d": 1.09,
+     "text": "Peleaba con dos espadas"
+    },
+    {
+     "t": 45.86,
+     "d": 0.88,
+     "text": "a la vez…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:pintura",
+   "trans": "fundido",
+   "text": "",
+   "say": "pintaba… y esculpía.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 46.82,
+   "dur": 2.287,
+   "events": [],
+   "caps": [
+    {
+     "t": 46.92,
+     "d": 0.93,
+     "text": "pintaba…"
+    },
+    {
+     "t": 48.04,
+     "d": 1.0,
+     "text": "y esculpía."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:bano",
+   "trans": "fundido",
+   "text": "",
+   "say": "Y dicen que nunca entraba al baño… para que no lo sorprendieran sin armas.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 49.107,
+   "dur": 4.908,
+   "events": [],
+   "caps": [
+    {
+     "t": 49.22,
+     "d": 0.97,
+     "text": "Y dicen que nunca"
+    },
+    {
+     "t": 50.24,
+     "d": 1.41,
+     "text": "entraba al baño…"
+    },
+    {
+     "t": 51.8,
+     "d": 0.43,
+     "text": "para que no lo"
+    },
+    {
+     "t": 52.28,
+     "d": 1.68,
+     "text": "sorprendieran sin armas."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:montana",
+   "trans": "fundido",
+   "text": "",
+   "say": "Era tan invencible, que siglos después ya no le bastaban los hombres.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "musica": "revelacion",
+   "subida": true,
+   "start": 54.015,
+   "dur": 4.358,
+   "events": [],
+   "caps": [
+    {
+     "t": 54.14,
+     "d": 1.49,
+     "text": "Era tan invencible,"
+    },
+    {
+     "t": 55.74,
+     "d": 0.93,
+     "text": "que siglos después ya"
+    },
+    {
+     "t": 56.72,
+     "d": 1.6,
+     "text": "no le bastaban los hombres."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:grabado",
+   "trans": "fundido",
+   "text": "",
+   "say": "Novelas, teatro y grabados lo pusieron a cazar monstruos.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "revelacion": true,
+   "start": 58.373,
+   "dur": 3.612,
+   "events": [],
+   "caps": [
+    {
+     "t": 58.52,
+     "d": 1.53,
+     "text": "Novelas, teatro y grabados lo"
+    },
+    {
+     "t": 60.1,
+     "d": 1.84,
+     "text": "pusieron a cazar monstruos."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:tengu",
+   "trans": "fundido",
+   "text": "",
+   "say": "Un tengu, el demonio alado de las montañas.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 61.985,
+   "dur": 3.029,
+   "events": [],
+   "caps": [
+    {
+     "t": 62.12,
+     "d": 0.85,
+     "text": "Un tengu,"
+    },
+    {
+     "t": 63.02,
+     "d": 0.81,
+     "text": "el demonio alado de"
+    },
+    {
+     "t": 63.88,
+     "d": 1.08,
+     "text": "las montañas."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:murcielago",
+   "trans": "fundido",
+   "text": "",
+   "say": "Un murciélago monstruoso en los montes de Tanba.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 65.015,
+   "dur": 2.869,
+   "events": [],
+   "caps": [
+    {
+     "t": 65.14,
+     "d": 1.25,
+     "text": "Un murciélago monstruoso en"
+    },
+    {
+     "t": 66.44,
+     "d": 1.38,
+     "text": "los montes de Tanba."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:lobos",
+   "trans": "corte",
+   "text": "",
+   "say": "Una manada de lobos.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "start": 67.884,
+   "dur": 1.504,
+   "events": [],
+   "caps": [
+    {
+     "t": 68.02,
+     "d": 1.32,
+     "text": "Una manada de lobos."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:lagarto",
+   "trans": "corte",
+   "text": "",
+   "say": "Lagartos gigantes…",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 69.388,
+   "dur": 1.663,
+   "events": [],
+   "caps": [
+    {
+     "t": 69.54,
+     "d": 1.42,
+     "text": "Lagartos gigantes…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:ballena",
+   "trans": "corte",
+   "text": "",
+   "say": "y hasta una ballena.",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 71.051,
+   "dur": 1.454,
+   "events": [],
+   "caps": [
+    {
+     "t": 71.16,
+     "d": 1.3,
+     "text": "y hasta una ballena."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:himeji",
+   "trans": "fundido",
+   "text": "",
+   "say": "En el castillo de Himeji subió a una torre embrujada…",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "suspenso",
+   "start": 72.504,
+   "dur": 3.16,
+   "events": [],
+   "caps": [
+    {
+     "t": 72.62,
+     "d": 0.69,
+     "text": "En el castillo de"
+    },
+    {
+     "t": 73.36,
+     "d": 1.01,
+     "text": "Himeji subió a una"
+    },
+    {
+     "t": 74.42,
+     "d": 1.16,
+     "text": "torre embrujada…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:zorro",
+   "trans": "fundido",
+   "text": "",
+   "say": "donde un espíritu zorro le tendió una trampa. Musashi lo mató.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "golpe": true,
+   "start": 75.664,
+   "dur": 4.774,
+   "events": [],
+   "caps": [
+    {
+     "t": 75.8,
+     "d": 1.47,
+     "text": "donde un espíritu zorro"
+    },
+    {
+     "t": 77.32,
+     "d": 1.59,
+     "text": "le tendió una trampa."
+    },
+    {
+     "t": 79.16,
+     "d": 1.22,
+     "text": "Musashi lo mató."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:cumbre:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "¿Por qué convertir a un hombre real en cazador de monstruos?",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 80.438,
+   "dur": 3.364,
+   "events": [],
+   "caps": [
+    {
+     "t": 80.52,
+     "d": 0.81,
+     "text": "¿Por qué convertir a"
+    },
+    {
+     "t": 81.38,
+     "d": 0.81,
+     "text": "un hombre real en"
+    },
+    {
+     "t": 82.24,
+     "d": 1.5,
+     "text": "cazador de monstruos?"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_yokai:grabado:2",
+   "trans": "fundido",
+   "text": "",
+   "say": "Porque en esos relatos los héroes peleaban contra monstruos… y Musashi ya era leyenda.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-der",
+    "fuerza": 0.45
+   },
+   "start": 83.802,
+   "dur": 3.218,
+   "events": [],
+   "caps": [
+    {
+     "t": 83.9,
+     "d": 0.99,
+     "text": "Porque en esos relatos"
+    },
+    {
+     "t": 84.94,
+     "d": 0.93,
+     "text": "los héroes peleaban"
+    },
+    {
+     "t": 85.92,
+     "d": 1.13,
+     "text": "contra monstruos…"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:cumbre:3",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "start": 87.02,
+   "dur": 2.128,
+   "events": [],
+   "caps": [
+    {
+     "t": 87.1,
+     "d": 1.98,
+     "text": "y Musashi ya era leyenda."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:cueva:vela",
+   "trans": "fundido",
+   "text": "",
+   "say": "Murió en mil seiscientos cuarenta y cinco, meses después de terminar su libro.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "musica": "vacio",
+   "caption": "Murió en 1645, meses después de terminar su libro.",
+   "start": 89.148,
+   "dur": 4.98,
+   "events": [],
+   "caps": [
+    {
+     "t": 89.3,
+     "d": 2.69,
+     "text": "Murió en 1645,"
+    },
+    {
+     "t": 92.18,
+     "d": 1.07,
+     "text": "meses después de terminar"
+    },
+    {
+     "t": 93.3,
+     "d": 0.78,
+     "text": "su libro."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:isla:vacia",
+   "trans": "fundido",
+   "text": "",
+   "say": "Pero de Sasaki Kojirō casi no queda rastro. Hay historiadores que dudan de que existiera.",
+   "captions": true,
+   "pre": 0.15,
+   "cam": {
+    "tipo": "pan-izq",
+    "fuerza": 0.45
+   },
+   "musica": "misterio",
+   "start": 94.128,
+   "dur": 3.352,
+   "events": [],
+   "caps": [
+    {
+     "t": 94.22,
+     "d": 1.49,
+     "text": "Pero de Sasaki Kojirō"
+    },
+    {
+     "t": 95.76,
+     "d": 1.59,
+     "text": "casi no queda rastro."
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "bg": "cine_musashi:sombras:3",
+   "trans": "fundido",
+   "text": "",
+   "say": "",
+   "captions": true,
+   "pre": 0,
+   "cam": {
+    "tipo": "zoom-out",
+    "fuerza": 0.45
+   },
+   "start": 97.48,
+   "dur": 2.559,
+   "events": [],
+   "caps": [
+    {
+     "t": 97.56,
+     "d": 1.23,
+     "text": "Hay historiadores que dudan"
+    },
+    {
+     "t": 98.84,
+     "d": 1.14,
+     "text": "de que existiera."
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "bg": "cine_musashi:isla:vacia:2",
+   "trans": "fundido",
+   "text": "¿Contra quién peleó *en aquella isla?*",
+   "say": "¿Contra quién peleó… en aquella isla?",
+   "captions": false,
+   "pre": 0.0,
+   "cam": {
+    "tipo": "zoom-in",
+    "fuerza": 0.45
+   },
+   "cta": "Sigue el expediente",
+   "start": 100.039,
+   "dur": 2.432,
+   "events": [],
+   "caps": []
+  }
+ ],
+ "meta": {
+  "voice": "eleven:DDyMXX97XgrNnGh9hobt",
+  "voice_fallback": "piper:es_ES-davefx-medium",
+  "mood": "cine_epico",
+  "fx": [
+   "polvo"
+  ],
+  "karaoke": false,
+  "eleven_settings": {
+   "stability": 0.55,
+   "style": 0.15
+  },
+  "musica_volumen": 0.3,
+  "crf": 21,
+  "css": ".scene.statement,.scene.stat{justify-content:flex-start;padding-top:40px}.scene.hook{justify-content:flex-start}.scene.hook .t{font-size:84px}#cap span{font-size:54px}.end .q{font-size:60px}.hl{color:#ecc877}.statement .s{color:#f3dca6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.8)}.serie{color:#f3dca6!important;border-color:rgba(243,220,166,.75)!important;text-shadow:0 2px 8px rgba(0,0,0,.9)}.hook .t,.statement .t{text-shadow:0 3px 8px rgba(0,0,0,.7),0 4px 34px rgba(0,0,0,.95)}#bgs{filter:brightness(1.12) contrast(1.04)}",
+  "niebla_fuerza": 0.3,
+  "marca": "ganondark",
+  "serie": "Expediente Abismo · 022",
+  "speed": 1.07,
+  "fps": 60
+ }
+}
