@@ -472,6 +472,38 @@
         Q('.tiro').forEach(e => { const q = ((t * 1.6 + +e.dataset.i / 3) % 1); e.setAttribute('x', f(-70 + q * 300)); e.setAttribute('transform', `translate(0,${f(nv ? Math.sin((t - q / 1.6) * 2.2) * 40 : 0)})`) });
         Q('.ene').forEach(e => { const i = +e.dataset.i; e.setAttribute('transform', `translate(${f(200 - ((t * 60 + i * 50) % 140))},${f(Math.sin(t * 3 + i) * 20)})`) });
         Q('.opt').forEach((e, i) => e.setAttribute('transform', `translate(${f(Math.sin(t * 4 + i * 3) * 8)},0)`)); const go = Q('.go')[0]; if (go) go.setAttribute('opacity', (t * 2.5) % 1 < 0.7 ? 1 : 0.2); const bm = Q('.bum')[0]; if (bm) bm.setAttribute('transform', `translate(-170,-470) scale(${f(0.6 + Math.min(1, lt / 0.5) * 0.5)}) translate(120,390)`); };
+    } else if (t0 === 'monitor_tienda') {
+      // monitor plano moderno con una tienda de juegos genérica, sin marca ni logos (2027-01-02, video de los juegos con IA en Steam). ~600 de alto a escala 1.
+      // Cuadrícula de 3x3 portadas propias (montañas, estrellas, planetas). ia:[índices] = esas portadas reciben un sello dorado «IA» (uno a uno desde t_ia, cada paso s;
+      // aparecer:false = todos desde el cuadro 0). contador:true = barra «NUEVOS HOY» con un número que sube de `desde` a `hasta` en `t_cont` s (titulo cambia el rótulo).
+      // aviso:true = la portada 0 se amplía con el recuadro «Contenido generado con IA» (como el aviso de las páginas de juegos).
+      const ia = s.ia || [], ap = s.aparecer !== false, t_ia = s.t_ia || 0.3, paso = s.paso || 0.35;
+      const pal = [['#2a5bd7', '#A9C8FF'], ['#6b2430', '#ff8a7a'], ['#173d2a', '#7CFFB2'], ['#3a2466', '#c9a8ff'], ['#1b2a6b', '#E8B03A'], ['#5a3a12', '#ffcf6b'], ['#0f4c5c', '#8ee6f0'], ['#4a1838', '#ff9ad1'], ['#20304f', '#ffffff']];
+      const tw = 132, th = 96, gx = -212, gy = -520;
+      const portada = (i, x, y) => { const [a, b] = pal[i % 9]; const m = i % 3;
+        const arte = m === 0 ? `<path d="M${x},${y + th} L${x + 40},${y + 50} L${x + 66},${y + 74} L${x + 96},${y + 38} L${x + tw},${y + th}Z" fill="${b}" opacity=".85"/>`
+          : m === 1 ? `<circle cx="${x + tw / 2}" cy="${y + th / 2}" r="26" fill="${b}"/><ellipse cx="${x + tw / 2}" cy="${y + th / 2}" rx="48" ry="9" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`
+            : `<path d="M${x + tw / 2},${y + 18} l9,22 l23,2 l-18,15 l6,23 l-20,-12 l-20,12 l6,-23 l-18,-15 l23,-2Z" fill="${b}"/>`;
+        return `<g><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="8" fill="${a}"/>${arte}<rect x="${x + 10}" y="${y + th - 20}" width="${50 + (i * 17) % 40}" height="9" rx="4" fill="#fff" opacity=".85"/></g>`; };
+      let grid = '', sellos = '';
+      for (let i = 0; i < 9; i++) { const x = gx + (i % 3) * (tw + 14), y = gy + Math.floor(i / 3) * (th + 12); grid += portada(i, x, y);
+        const k = ia.indexOf(i); if (k >= 0) sellos += `<g class="sia" data-d="${ap ? f(t_ia + k * paso) : -1}" data-x="${x + tw - 26}" data-y="${y + 22}"><circle cx="${x + tw - 26}" cy="${y + 22}" r="22" fill="${C.oro}" stroke="#fff" stroke-width="4"/><text x="${x + tw - 26}" y="${y + 31}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="24" fill="${C.navy}">IA</text></g>`; }
+      const cont = s.contador ? `<rect x="-230" y="-590" width="460" height="52" fill="#0c1336"/><text x="-212" y="-555" font-family="Poppins" font-weight="800" font-size="24" fill="${C.cel}">${s.titulo || 'NUEVOS HOY'}</text><text class="num" x="212" y="-553" text-anchor="end" font-family="Poppins" font-weight="800" font-size="32" fill="${C.oro}">${s.desde || 0}</text>`
+        : `<rect x="-230" y="-590" width="460" height="52" fill="#0c1336"/><text x="-212" y="-555" font-family="Poppins" font-weight="800" font-size="24" fill="${C.cel}">TIENDA DE JUEGOS</text><circle cx="200" cy="-564" r="9" fill="${C.oro}"/><circle cx="174" cy="-564" r="9" fill="#fff" opacity=".5"/>`;
+      const aviso = s.aviso ? `<g class="av"><rect x="-200" y="-500" width="400" height="230" rx="14" fill="#f4f6fb" stroke="${C.oro}" stroke-width="7"/><rect x="-184" y="-484" width="140" height="100" rx="8" fill="${pal[0][0]}"/><path d="M-184,-384 L-144,-434 L-118,-410 L-88,-446 L-44,-384Z" fill="${pal[0][1]}"/>
+        <text x="-30" y="-452" font-family="Poppins" font-weight="800" font-size="22" fill="${C.navy}">Juego nuevo</text><rect x="-30" y="-436" width="150" height="10" rx="5" fill="#c9d0e0"/><rect x="-30" y="-418" width="110" height="10" rx="5" fill="#c9d0e0"/>
+        <rect x="-184" y="-366" width="368" height="80" rx="10" fill="#fff4d6" stroke="${C.oro}" stroke-width="4"/><circle cx="-150" cy="-326" r="20" fill="${C.oro}"/><text x="-150" y="-318" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="20" fill="${C.navy}">IA</text>
+        <text x="-118" y="-334" font-family="Poppins" font-weight="800" font-size="19" fill="${C.navy}">Contenido generado</text><text x="-118" y="-308" font-family="Poppins" font-weight="800" font-size="19" fill="${C.navy}">con IA</text></g>` : '';
+      h = `<g class="mt"><rect x="-130" y="-70" width="260" height="40" rx="14" fill="#2b3150"/><rect x="-34" y="-180" width="68" height="120" fill="#2b3150"/>
+        <rect x="-290" y="-640" width="580" height="470" rx="26" fill="#0a0e24" stroke="#3a4266" stroke-width="6"/><rect x="-262" y="-612" width="524" height="414" rx="12" fill="#151b36"/>
+        <g transform="translate(0,0)"><rect x="-246" y="-600" width="492" height="390" rx="8" fill="#151b36"/>${cont}${grid}${sellos}${aviso}</g>
+        <rect x="-262" y="-612" width="524" height="40" fill="#fff" opacity=".04"/><circle class="pw" cx="0" cy="-186" r="6" fill="${C.cel}"/></g>`;
+      box = [-310, -660, 620, 660];
+      upd = (Q, lt, t) => { Q('.sia').forEach(e => { const d = +e.dataset.d, q = d < 0 ? 1 : Math.max(0, Math.min(1, (lt - d) / 0.25)); const sc = q <= 0 ? 0 : q < 1 ? 0.3 + 0.7 * q + 0.3 * Math.sin(q * Math.PI) : 1 + 0.05 * Math.sin(t * 4 + +e.dataset.x);
+          e.setAttribute('transform', `translate(${e.dataset.x},${e.dataset.y}) scale(${f(sc)}) translate(${-e.dataset.x},${-e.dataset.y})`); e.setAttribute('opacity', q > 0 ? 1 : 0) });
+        const n = Q('.num')[0]; if (n) { const a = +(s.desde || 0), b = +(s.hasta || 0), q = Math.min(1, lt / (s.t_cont || 3)); n.textContent = String(Math.round(a + (b - a) * (1 - (1 - q) ** 2))) }
+        const av = Q('.av')[0]; if (av) { const q = Math.min(1, lt / 0.4), k = 0.6 + 0.52 * (1 - (1 - q) ** 3); av.setAttribute('transform', `translate(0,-385) scale(${f(k)}) translate(0,385)`); av.setAttribute('opacity', f(q)) }
+        Q('.pw')[0].setAttribute('opacity', f(0.5 + 0.5 * Math.sin(t * 3))) };
     } else if (t0 === 'cartucho') {
       // cartucho de videojuego dorado de los 80, genérico y sin marca (etiqueta azul con montañas y estrellas propias), con carita (2026-12-23). ~560 de alto a escala 1.
       // estado: "feliz" | "triste" (lágrima) | "sorpresa"; corona:true.
@@ -696,7 +728,7 @@
     return { svg: `<g>${h}</g>`, box, upd };
   }
 
-  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro', 'audifonos', 'antena'];
+  const CRIATURAS = ['escarabajo', 'hormiga', 'abeja', 'mariposa', 'perro', 'gato', 'pajaro', 'robot', 'pinguino', 'celular', 'caballero', 'mascota_virtual', 'sonda', 'consola', 'consola_cubo', 'sensor_movimiento', 'monitor_retro', 'cartucho', 'smartphone', 'consola_bolsillo', 'estuche_juego', 'regalo', 'post_red', 'control_retro', 'audifonos', 'antena', 'monitor_tienda'];
   window.PERSONAJES = {
     presets: Object.keys(PRESETS), criaturas: CRIATURAS, poses: Object.keys(POSES), objetos: Object.keys(ITEMS),
     build(spec) {
