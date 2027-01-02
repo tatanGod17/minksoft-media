@@ -4014,7 +4014,7 @@
         g.fillStyle = va ? '#1c1c22' : '#6a5040'; g.beginPath(); g.moveTo(0, 1380); g.quadraticCurveTo(500, 1300, W, 1400); g.lineTo(W, H); g.lineTo(0, H); g.fill();
         if (!va) { samurai22(g, 760, 1430, 420, { t, frente: true, ang: 0.5, largo: 190, brillo: 0.6, borde: 'rgba(255,200,140,0.6)' }); const bx = 150 + lt * 40; g.fillStyle = '#0a0608'; g.beginPath(); g.moveTo(bx - 110, 1180); g.lineTo(bx + 110, 1180); g.lineTo(bx + 80, 1210); g.lineTo(bx - 80, 1210); g.fill(); samurai22(g, bx, 1182, 120, { t }); samurai22(g, bx - 70, 1182, 110, { t, vuelta: true }) }
         else { g.strokeStyle = '#0a0a0e'; g.lineWidth = 8; g.beginPath(); g.moveTo(600, 1450); g.lineTo(760, 1420); g.stroke() }
-        texto20(g, va ? '' : 'Isla de Ganryū · 1612', 540, 470, 54, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.5);
+        texto20(g, va ? '' : 'Ganryūjima · estrecho de Kanmon', 540, 470, 38, cl18((lt - 0.3) / 0.6)); banda18(g); vineta(g, 0.5);
       } else if (m === 'barca') { zoom18(g, 1.04 + lt * 0.02, 540, 1150); cieloD(g, 1000, t, 'tarde', [540, 960]); olas22(g, t, 1000, '#6a4050', '#1a1016', '255,190,140');
         const by = 1350 + Math.sin(t * 1.4) * 10, rk = Math.sin(t * 1.4) * 0.03; g.save(); g.translate(540, by); g.rotate(rk); g.fillStyle = '#0a0608'; g.beginPath(); g.moveTo(-380, -40); g.quadraticCurveTo(0, 30, 400, -70); g.lineTo(330, 40); g.lineTo(-320, 40); g.fill();
         samurai22(g, 260, -30, 300, { t, vuelta: true, frente: true, ang: -1.9, largo: 220, col: '#0a0608' }); g.save(); g.translate(-80, -30); arrod20(g, 0, 0, 1.6, '#060406', 0.4, 'rgba(255,190,130,0.5)'); g.restore();
